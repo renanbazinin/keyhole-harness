@@ -1,0 +1,110 @@
+{
+  "name": "keyhole-harness",
+  "version": "0.1.0-alpha.0",
+  "description": "Runs a chat question through a model with tools and keeps every request inside the model's context window, however small. For the browser and Node.",
+  "keywords": [
+    "llm",
+    "harness",
+    "small-models",
+    "context-window",
+    "tool-calling",
+    "webgpu",
+    "webllm",
+    "ollama",
+    "openai",
+    "browser"
+  ],
+  "license": "MIT",
+  "author": "renanbazinin",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22.12"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./openai": {
+      "types": "./dist/openai/index.d.ts",
+      "default": "./dist/openai/index.js"
+    },
+    "./webllm": {
+      "types": "./dist/webllm/index.d.ts",
+      "default": "./dist/webllm/index.js"
+    },
+    "./files": {
+      "types": "./dist/files/index.d.ts",
+      "default": "./dist/files/index.js"
+    },
+    "./large-files": {
+      "types": "./dist/large-files/index.d.ts",
+      "default": "./dist/large-files/index.js"
+    },
+    "./sandbox": {
+      "types": "./dist/sandbox/index.d.ts",
+      "default": "./dist/sandbox/index.js"
+    },
+    "./web": {
+      "types": "./dist/web/index.d.ts",
+      "default": "./dist/web/index.js"
+    },
+    "./memory": {
+      "types": "./dist/memory/index.d.ts",
+      "default": "./dist/memory/index.js"
+    },
+    "./testing": {
+      "types": "./dist/testing/index.d.ts",
+      "default": "./dist/testing/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "typesVersions": {
+    "*": {
+      "openai": [
+        "./dist/openai/index.d.ts"
+      ],
+      "webllm": [
+        "./dist/webllm/index.d.ts"
+      ],
+      "files": [
+        "./dist/files/index.d.ts"
+      ],
+      "large-files": [
+        "./dist/large-files/index.d.ts"
+      ],
+      "sandbox": [
+        "./dist/sandbox/index.d.ts"
+      ],
+      "web": [
+        "./dist/web/index.d.ts"
+      ],
+      "memory": [
+        "./dist/memory/index.d.ts"
+      ],
+      "testing": [
+        "./dist/testing/index.d.ts"
+      ]
+    }
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "check:core": "node scripts/check-core-imports.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "npm run typecheck && npm run check:core && npm test && npm run build",
+    "prepublishOnly": "npm run check"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "vitest": "3.2.7"
+  }
+}
