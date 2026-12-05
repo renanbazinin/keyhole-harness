@@ -8,7 +8,7 @@ import type {
   ModelReply,
   ModelRequest,
   SendHooks,
-} from "../harness/types.js";
+} from "../core/types.js";
 
 /**
  * One scripted answer to `send`. The reply fields are returned as given; `text` defaults to the

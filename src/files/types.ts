@@ -1,4 +1,13 @@
-// Shared public contracts for the browser-native TinyHarness (zero node: imports).
+// The types of the files side and of askWithHarness (zero node: imports).
+import type {
+  ChatMessage,
+  ExtraToolDefinition,
+  ModelAdapter,
+  ModelErrorKind,
+  ModelUsage,
+  ToolStepRecord,
+  ToolTurn,
+} from "../core/types.js";
 
 export type DocumentFormat =
   | "log"
@@ -123,43 +132,6 @@ export type DocumentPlan = {
   decisions: DocumentPlanDecision[];
 };
 
-export type JsonSchema = {
-  type: "string" | "integer" | "number" | "boolean" | "object" | "array";
-  description?: string;
-  enum?: string[];
-  properties?: Record<string, JsonSchema>;
-  required?: string[];
-  items?: JsonSchema;
-};
-
-export type ToolDeclaration = {
-  name: string;
-  description: string;
-  parameters: JsonSchema & { type: "object" };
-};
-
-export type ToolResult = Record<string, unknown>;
-
-export type ToolCall = {
-  id?: string;
-  name: string;
-  args: Record<string, unknown>;
-  problem?: string;
-  repaired?: boolean;
-  source?: "native" | "xml_tag" | "fenced_json" | "raw_json";
-};
-
-export type ToolTurn = {
-  role: "tools";
-  calls: Array<
-    ToolCall & {
-      result: ToolResult;
-      masked?: boolean;
-      deduped?: boolean;
-    }
-  >;
-};
-
 export type BuiltInToolName =
   | "search_document"
   | "read_document"
@@ -168,130 +140,6 @@ export type BuiltInToolName =
   | "analyze_whole_document";
 
 export type ToolName = BuiltInToolName | (string & {});
-
-export type ExtraToolDefinition = {
-  declaration: ToolDeclaration;
-  execute: (args: Record<string, unknown>, context: { signal?: AbortSignal }) => Promise<ToolResult>;
-  describe?: (args: Record<string, unknown>) => string;
-};
-
-export type ModelCapabilities = {
-  contextTokens?: number;
-  maxRequestBytes?: number;
-  supportsTools?: boolean;
-  supportsStreaming?: boolean;
-  tokenScale?: number;
-  outputTokens?: number;
-  appendOnly?: boolean;
-  clearsToolResults?: boolean;
-};
-
-export type ModelPart = { text: string };
-
-export type ModelTextMessage = {
-  role: "user" | "assistant";
-  parts: ModelPart[];
-};
-
-export type ToolAnswer = {
-  call: ToolCall;
-  result: ToolResult;
-};
-
-export type ModelToolRound = {
-  role: "tools";
-  calls: ToolCall[];
-  answers: ToolAnswer[];
-  raw?: unknown;
-};
-
-export type ModelMessage = ModelTextMessage | ModelToolRound;
-
-export type ChatTurn = {
-  role: "user" | "assistant" | "model";
-  text: string;
-};
-
-export type ChatMessage = ChatTurn | ToolTurn | ModelTextMessage;
-
-export type ModelRequest = {
-  system: string;
-  messages: ModelMessage[];
-  tools?: ToolDeclaration[];
-  toolChoice?: "auto" | "none";
-  maxOutputTokens?: number;
-  temperature?: number;
-};
-
-export type ModelUsage = {
-  inputTokens: number;
-  cachedInputTokens: number;
-  outputTokens: number;
-  thoughtTokens: number;
-};
-
-export type ModelReply = {
-  text: string;
-  thinking?: string;
-  calls: ToolCall[];
-  raw?: unknown;
-  finishReason?: string;
-  finish?: "complete" | "cut" | "filtered" | "malformed_call" | "empty" | "other";
-  usage?: Partial<ModelUsage>;
-  providerUsage?: Record<string, unknown>;
-};
-
-export type SendHooks = {
-  onText?: (delta: string) => void;
-  onThinking?: (delta: string) => void;
-  /**
-   * Called before an adapter re-reports text it already streamed through `onText` as something
-   * else (e.g. reasoning, when a server template opened `<think>` in the prompt): `text` is ALL text
-   * streamed through `onText` since the request started (or since the previous retraction).
-   * Consumers remove it from the visible answer. Optional: adapters that never retract ignore it.
-   */
-  onTextRetract?: (text: string) => void;
-  signal?: AbortSignal;
-};
-
-/**
- * What `GenerateText` hands to `onUsage`: token counts plus, when the provider reports one, a copy
- * of its raw usage object (e.g. WebLLM's `usage.extra` speeds).
- */
-export type GenerateTextUsage = Partial<ModelUsage> & { providerUsage?: Record<string, unknown> };
-
-export type GenerateText = (request: {
-  system: string;
-  prompt: string;
-  maxOutputTokens: number;
-  signal?: AbortSignal;
-  onTruncated?: () => void;
-  onUsage?: (usage: GenerateTextUsage) => void;
-}) => Promise<string>;
-
-export interface ModelAdapter {
-  readonly id: string;
-  readonly name?: string;
-  readonly capabilities: ModelCapabilities;
-  send(request: ModelRequest, hooks?: SendHooks): Promise<ModelReply>;
-  generateText?: GenerateText;
-}
-
-export type ModelErrorKind =
-  | "context_overflow"
-  | "quota"
-  | "rate_limit"
-  | "timeout"
-  | "unreachable"
-  | "server"
-  | "auth"
-  | "invalid";
-
-export type ModelErrorClass = {
-  kind: ModelErrorKind;
-  limitTokens?: number;
-  requestedTokens?: number;
-};
 
 export type NumberRange = [from: number, to: number];
 
@@ -351,25 +199,6 @@ export type TurnBudgetSnapshot = {
   savingsPercent: number;
   tokenScale: number;
   reportedInputTokens?: number;
-};
-
-export type ToolStepRecord = {
-  id: string;
-  turn: number;
-  name: string;
-  args: Record<string, unknown>;
-  describe: string;
-  summary: string;
-  startedAt: number;
-  durationMs: number;
-  resultChars: number;
-  resultTokens: number;
-  deduped?: boolean;
-  sameAsToolTurn?: number;
-  masked?: boolean;
-  repaired?: boolean;
-  error?: string;
-  result?: ToolResult;
 };
 
 export type HarnessEvent =

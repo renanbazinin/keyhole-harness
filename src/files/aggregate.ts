@@ -1,5 +1,5 @@
 import { DocumentTextError } from "./errors.js";
-import { composed, foldCase, sliceWhole, splitLines } from "./text-utils.js";
+import { composed, foldCase, sliceWhole, splitLines } from "../core/text-utils.js";
 import type { StoredDocument } from "./types.js";
 
 export const MAX_AGGREGATE_GROUPS = 10_000;

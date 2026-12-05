@@ -1,4 +1,4 @@
-import { LineIndex } from "./text-utils.js";
+import { LineIndex } from "../core/text-utils.js";
 import type { DocumentMeta, DocumentStore, StoredDocument } from "./types.js";
 
 /** In-memory `DocumentStore` with pre-indexed `LineIndex` for O(1) line-range reads. */

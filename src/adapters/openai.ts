@@ -1,6 +1,6 @@
-import { ModelRequestError } from "../harness/errors.js";
-import { createThinkStreamFilter, extractThinkingAndText } from "../harness/thinking.js";
-import { parseToolCallsFromText } from "../harness/tool-parser.js";
+import { ModelRequestError } from "../core/errors.js";
+import { createThinkStreamFilter, extractThinkingAndText } from "../core/thinking.js";
+import { parseToolCallsFromText } from "../core/tool-parser.js";
 import type {
   GenerateText,
   ModelAdapter,
@@ -13,7 +13,7 @@ import type {
   SendHooks,
   ToolCall,
   ToolDeclaration,
-} from "../harness/types.js";
+} from "../core/types.js";
 
 /** Why testing / connecting to an OpenAI-compatible server failed. */
 export type ConnectErrorCode =

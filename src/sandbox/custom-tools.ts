@@ -1,4 +1,4 @@
-import type { ExtraToolDefinition, ToolResult } from "../harness/types.js";
+import type { ExtraToolDefinition, ToolResult } from "../core/types.js";
 import { runJsInSandbox } from "./sandbox.js";
 
 /** A tool the user wrote in JavaScript: its code runs in the sandbox with the argument as `input`. */

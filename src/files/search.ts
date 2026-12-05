@@ -1,5 +1,5 @@
 import { logTemplate, timeKey } from "./analyze.js";
-import { composed, foldCase, LineIndex, sliceWhole } from "./text-utils.js";
+import { composed, foldCase, LineIndex, sliceWhole } from "../core/text-utils.js";
 import type { StoredDocument } from "./types.js";
 
 export type GroupBy = "capture" | "minute" | "hour" | "day" | "shape";

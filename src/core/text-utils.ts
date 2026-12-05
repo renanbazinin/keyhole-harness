@@ -255,6 +255,11 @@ export function numberLines(lines: readonly string[], from = 1): string {
   return lines.map((text, index) => `${from + index}| ${text}`).join("\n");
 }
 
+/** One line for the UI: line breaks and runs of white space become one space. */
+export function stepLine(text: string): string {
+  return text.replace(/[\r\n\t]+/g, " ").replace(/\s+/g, " ").trim();
+}
+
 /** Fast 1-based line lookups over a string. */
 export class LineIndex {
   readonly starts: Uint32Array;

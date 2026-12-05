@@ -1,4 +1,4 @@
-import type { ExtraToolDefinition, ToolResult } from "../harness/types.js";
+import type { ExtraToolDefinition, ToolResult } from "../core/types.js";
 
 export type SandboxResult = {
   ok: boolean;

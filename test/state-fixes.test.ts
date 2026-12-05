@@ -12,7 +12,7 @@ import {
   type ModelAdapter,
   type ModelReply,
   type SendHooks,
-} from "../src/harness/index.js";
+} from "../src/index.js";
 
 /** A store with one searchable log, so the harness runs its tools phase. */
 async function searchableStore(id: string): Promise<MemoryDocumentStore> {

@@ -1,5 +1,6 @@
 import { aggregateTable, FILTER_OPS, MAX_SHOWN_GROUPS, type AggregateRequest, type FilterOp } from "./aggregate.js";
-import { safeErrorMessage } from "./errors.js";
+import { safeErrorMessage } from "../core/errors.js";
+import { plainCut } from "../core/masking.js";
 import {
   analyzeWholeDocument,
   MAX_ITEM_LABELS,
@@ -10,18 +11,16 @@ import {
 } from "./map-reduce.js";
 import { formatBytes, outlineLines, TABLE_FORMATS } from "./plan.js";
 import { GROUP_BY_VALUES, searchDocument, type GroupBy, type GroupResult, type LineMatch } from "./search.js";
-import { LineIndex, numberLines, plural, sliceWhole, wellFormedJson } from "./text-utils.js";
+import { LineIndex, numberLines, plural, sliceWhole, stepLine, wellFormedJson } from "../core/text-utils.js";
 import type {
-  Budget,
-  DocumentStore,
   ExtraToolDefinition,
   GenerateText,
   ModelUsage,
-  StoredDocument,
   ToolCall,
   ToolDeclaration,
   ToolResult,
-} from "./types.js";
+} from "../core/types.js";
+import type { Budget, DocumentStore, StoredDocument } from "./types.js";
 
 export const TOOL_NAMES = {
   search: "search_document",
@@ -272,18 +271,7 @@ function fit(result: ToolResult, listKey: string | null, limit: number): ToolRes
     while (kept.length > 1 && JSON.stringify(trimmed()).length > limit) kept.pop();
     if (JSON.stringify(trimmed()).length <= limit) return trimmed();
   }
-  const serialized = JSON.stringify(result);
-  let size = limit;
-  let cut: ToolResult;
-  do {
-    size = Math.floor(size * 0.82);
-    cut = {
-      truncated: true,
-      partial: sliceWhole(serialized, size),
-      note: "Result cut to size limit. Request a narrower range.",
-    };
-  } while (JSON.stringify(cut).length > limit && size > 100);
-  return cut;
+  return plainCut(result, limit);
 }
 
 export function fitAnswer(result: ToolResult, limit: number): ToolResult {
@@ -499,10 +487,6 @@ export function repeatedFailureHint(call: { name: string; args: Record<string, u
   return searchMode(call.args.mode) === "regex"
     ? 'Two regex searches in a row failed. Try mode="exact" with a plain string or ID, or mode="keywords".'
     : "This search failed twice in a row. Check arguments or answer from what you have.";
-}
-
-export function stepLine(text: string): string {
-  return text.replace(/[\r\n\t]+/g, " ").replace(/\s+/g, " ").trim();
 }
 
 export function toolResultSummary(result: ToolResult): string {

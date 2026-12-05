@@ -19,7 +19,7 @@ import {
   renderToolGuide,
   resolveBudget,
   utf8Bytes,
-} from "../src/harness/index.js";
+} from "../src/index.js";
 
 describe("tokens & budget", () => {
   it("weights digits, camelCase, punctuation, newlines, and non-ASCII scripts", () => {

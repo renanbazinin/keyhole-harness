@@ -24,7 +24,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run typecheck
-      # Fails when a file reachable from the core entry imports a Node built-in.
+      # Fails when a file reachable from the root entry imports a Node built-in, or a file in
+      # src/core imports anything outside src/core or has the word "document".
       - run: npm run check:core
       - run: npm test
       - run: npm run build

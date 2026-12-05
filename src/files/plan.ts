@@ -1,15 +1,37 @@
-import { numberedSize } from "./tokens.js";
-import { numberLines, plural, sliceWhole, splitLines, wellFormed } from "./text-utils.js";
+import { numberLines, plural, sliceWhole, splitLines, wellFormed } from "../core/text-utils.js";
+import type { ExtraToolDefinition } from "../core/types.js";
 import type {
   Budget,
   DocumentFormat,
   DocumentMeta,
   DocumentPlan,
   DocumentPlanDecision,
-  ExtraToolDefinition,
   OutlineEntry,
   StoredDocument,
 } from "./types.js";
+
+/** Total character count of decimal line numbers 1..count. */
+function digitsUpTo(count: number): number {
+  let digits = 0;
+  for (let width = 1, first = 1; first <= count; width++, first *= 10) {
+    digits += (Math.min(count, first * 10 - 1) - first + 1) * width;
+  }
+  return digits;
+}
+
+/**
+ * Estimates tokens and bytes when a document's lines are prefixed with `"123| "`.
+ */
+export function numberedSize(
+  meta: Pick<DocumentMeta, "estimatedTokens" | "lines" | "textBytes" | "jsonBytes">,
+): { tokens: number; bytes: number } {
+  const lines = Math.max(1, meta.lines);
+  const digits = digitsUpTo(lines);
+  return {
+    tokens: Math.ceil(meta.estimatedTokens + 1.1 * digits + 1.5 * lines),
+    bytes: Math.ceil((meta.jsonBytes ?? meta.textBytes * 1.08) + digits + 4 * lines),
+  };
+}
 
 export const REQUEST_BYTES_MARGIN = 64 * 1024;
 const CARD_PREVIEW_LINES = 8;

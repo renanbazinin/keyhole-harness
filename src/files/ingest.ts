@@ -2,8 +2,8 @@ import { buildCsvProfile, buildLogProfile, buildOutline, looksLikeCode, looksLik
 import { resolveBudget } from "./budget.js";
 import { planDocuments } from "./plan.js";
 import { MemoryDocumentStore } from "./store.js";
-import { estimateTokens, textSizes } from "./tokens.js";
-import { LineIndex, normalizeText, splitLines, wrapLongLines } from "./text-utils.js";
+import { estimateTokens, textSizes } from "../core/tokens.js";
+import { LineIndex, normalizeText, splitLines, wrapLongLines } from "../core/text-utils.js";
 import type {
   AskOptions,
   AskResult,

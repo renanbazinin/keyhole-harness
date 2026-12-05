@@ -1,10 +1,10 @@
-import { ModelRequestError } from "../harness/errors.js";
+import { ModelRequestError } from "../core/errors.js";
 import {
   createThinkStreamFilter,
   extractThinkingAndText,
   stripThinkTags,
-} from "../harness/thinking.js";
-import { parseToolCallsFromText } from "../harness/tool-parser.js";
+} from "../core/thinking.js";
+import { parseToolCallsFromText } from "../core/tool-parser.js";
 import { isChunkLoadError, isOffline } from "./chunk-load.js";
 
 export { stripThinkTags };
@@ -20,7 +20,7 @@ import type {
   SendHooks,
   ToolCall,
   ToolDeclaration,
-} from "../harness/types.js";
+} from "../core/types.js";
 
 /** Why loading an in-browser (WebGPU) model failed. */
 export type LoadErrorCode =

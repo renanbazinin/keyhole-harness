@@ -16,7 +16,7 @@ import {
   parseToolCallsFromText,
   type ModelAdapter,
   type ModelRequest,
-} from "../src/harness/index.js";
+} from "../src/index.js";
 import { createJsSandboxTool } from "../src/sandbox/index.js";
 
 describe("WebLLM model catalog & worker freeze guards", () => {

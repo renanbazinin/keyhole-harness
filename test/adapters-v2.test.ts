@@ -37,7 +37,7 @@ import {
   ModelRequestError,
   withRetry,
   type ModelRequest,
-} from "../src/harness/index.js";
+} from "../src/index.js";
 import type { LoadErrorCode } from "../src/adapters/webllm.js";
 
 // ---------------------------------------------------------------------------

@@ -1,7 +1,8 @@
-import { estimateTokens } from "./tokens.js";
-import { sliceWhole } from "./text-utils.js";
+import { maskRounds } from "../core/masking.js";
+import { sliceWhole } from "../core/text-utils.js";
+import type { ModelMessage, ToolCall, ToolResult } from "../core/types.js";
 import { TOOL_NAMES } from "./tools.js";
-import type { Evidence, ModelMessage, ModelToolRound, NumberRange, ToolCall, ToolResult } from "./types.js";
+import type { Evidence, NumberRange } from "./types.js";
 
 function rangeOf(value: unknown): NumberRange | undefined {
   if (typeof value === "number" && Number.isFinite(value)) return [value, value];
@@ -226,52 +227,5 @@ export function maskToolRounds(
   tokensFreed: number;
   maskedRoundIndices: Set<number>;
 } {
-  const roundIndices: number[] = [];
-  for (let i = 0; i < messages.length; i++) {
-    if (messages[i]!.role === "tools") roundIndices.push(i);
-  }
-
-  const keep = Math.max(0, Math.trunc(keepFullRounds));
-  const cutoff = Math.max(0, roundIndices.length - keep);
-  const indicesToMask = new Set(roundIndices.slice(0, cutoff));
-
-  if (indicesToMask.size === 0) {
-    return {
-      messages: [...messages],
-      roundsMasked: 0,
-      tokensFreed: 0,
-      maskedRoundIndices: new Set(),
-    };
-  }
-
-  let roundsMasked = 0;
-  let tokensFreed = 0;
-  const maskedRoundIndices = new Set<number>();
-
-  const out = messages.map((msg, idx): ModelMessage => {
-    if (!indicesToMask.has(idx) || msg.role !== "tools") return msg;
-    const round = msg as ModelToolRound;
-    let changed = false;
-    let savedThisRound = 0;
-
-    const newAnswers = round.answers.map((ans) => {
-      const stub = stubResult(ans.call, ans.result);
-      if (!stub) return ans;
-      const beforeTok = estimateTokens(JSON.stringify(ans.result));
-      const afterTok = estimateTokens(JSON.stringify(stub));
-      if (afterTok >= beforeTok) return ans;
-      changed = true;
-      savedThisRound += beforeTok - afterTok;
-      return { call: ans.call, result: stub };
-    });
-
-    if (!changed) return msg;
-    roundsMasked++;
-    tokensFreed += savedThisRound;
-    maskedRoundIndices.add(idx);
-    // Drop `raw` so provider-formatted messages are rebuilt with masked answers
-    return { role: "tools", calls: round.calls, answers: newAnswers };
-  });
-
-  return { messages: out, roundsMasked, tokensFreed, maskedRoundIndices };
+  return maskRounds(messages, keepFullRounds, stubResult);
 }

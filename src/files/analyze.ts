@@ -1,4 +1,4 @@
-import { sliceWhole } from "./text-utils.js";
+import { sliceWhole } from "../core/text-utils.js";
 import type {
   CsvColumnProfile,
   CsvProfile,

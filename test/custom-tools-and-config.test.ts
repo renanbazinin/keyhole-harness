@@ -6,7 +6,7 @@ import {
   MemoryDocumentStore,
   type ModelAdapter,
   type ModelRequest,
-} from "../src/harness/index.js";
+} from "../src/index.js";
 import {
   buildCustomExtraTools,
   isValidCustomToolName,

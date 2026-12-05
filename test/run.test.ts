@@ -1,7 +1,7 @@
 // From the Studio's test/run.test.ts (tiny-harness-studio at 12757f9): the cases that test only the harness.
 import { describe, expect, it } from "vitest";
 import { createOpenAiAdapter, listOpenAiModels, type TextRetractHooks } from "../src/adapters/openai.js";
-import type { ModelRequest, SendHooks } from "../src/harness/types.js";
+import type { ModelRequest, SendHooks } from "../src/index.js";
 
 // ---------------------------------------------------------------------------
 // Fixture helpers (real HarnessEvent / AskResult shapes, fixed timestamps)

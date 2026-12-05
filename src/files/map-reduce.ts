@@ -1,9 +1,10 @@
-import { modelErrorOf } from "./errors.js";
+import { modelErrorOf } from "../core/errors.js";
 import { outlineLines } from "./plan.js";
 import { searchDocument } from "./search.js";
-import { estimateTokens, jsonBytes } from "./tokens.js";
-import { composed, foldCase, LineIndex, numberLines, plural, sliceWhole } from "./text-utils.js";
-import type { Budget, GenerateText, ModelUsage, StoredDocument } from "./types.js";
+import { estimateTokens, jsonBytes } from "../core/tokens.js";
+import { composed, foldCase, LineIndex, numberLines, plural, sliceWhole } from "../core/text-utils.js";
+import type { GenerateText, ModelUsage } from "../core/types.js";
+import type { Budget, StoredDocument } from "./types.js";
 
 const NOTHING = "NOTHING RELEVANT";
 export const PART_OUTPUT_TOKENS = 2_048;

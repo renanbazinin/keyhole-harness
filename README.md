@@ -38,19 +38,20 @@ The package keeps nothing between questions: send the conversation with each que
 
 | Import | What | State |
 | --- | --- | --- |
-| `keyhole-harness` | The loop, the budget, the events, and for now the document tools | Seeded |
+| `keyhole-harness` | The core loop (`createHarness`, plugins, events), and everything of `keyhole-harness/files` | Seeded |
 | `keyhole-harness/openai` | Adapter for servers that speak the OpenAI API (Ollama, LM Studio, llama.cpp, OpenRouter, OpenAI) | Seeded |
 | `keyhole-harness/webllm` | Adapter for models on the GPU in the browser. Needs the optional peer `@mlc-ai/web-llm` | Seeded |
 | `keyhole-harness/sandbox` | `run_js_sandbox` and custom JS tools, in a Web Worker | Seeded |
-| `keyhole-harness/files` | File tools as a plugin | Empty |
-| `keyhole-harness/testing` | A scripted fake model | Empty |
+| `keyhole-harness/files` | File tools as a plugin (`files()`), the budget, and `askWithHarness` | Seeded |
+| `keyhole-harness/testing` | A scripted fake model | New |
 | `keyhole-harness/large-files` | Node bridge to `llm-large-files` | Empty |
 | `keyhole-harness/web` | `web_search` and `web_fetch` | Empty |
 | `keyhole-harness/memory` | Notes with `remember` and `recall` | Empty |
 
 ### What differs from the Studio's copies
 
-- `src/harness` is unchanged.
+- `src/harness` is split into `src/core` (the loop, no file code) and `src/files` (the file tools
+  as a plugin). `askWithHarness` runs the loop with that plugin and behaves as before.
 - The adapters and the sandbox define the types they took from the app: `ConnectErrorCode`,
   `LoadErrorCode`, `CodedError`, `CustomToolSpec`.
 - The WebGPU adapter imports `@mlc-ai/web-llm` directly. The Studio wrapped that import to notice a
@@ -66,8 +67,9 @@ npm ci
 npm run check   # typecheck, the core import check, tests, build
 ```
 
-Needs Node 22.12 or later. `npm run check:core` fails when a file reachable from the core entry
-imports a Node built-in: the core must run in a browser.
+Needs Node 22.12 or later. `npm run check:core` fails when a file reachable from the root entry
+imports a Node built-in (the package must run in a browser), when a file in `src/core` imports
+anything outside `src/core`, or when one has the word "document".
 
 ## License
 

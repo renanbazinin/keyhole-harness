@@ -165,16 +165,16 @@ export function modelErrorOf(
   return undefined;
 }
 
-/** An error whose full message is for the model (e.g. table column names), while UI logs use `eventMessage`. */
-export class DocumentTextError extends Error {
+/** An error with a second, shorter message: `safeErrorMessage` returns `eventMessage`. */
+export class EventMessageError extends Error {
   constructor(message: string, readonly eventMessage: string) {
     super(message);
-    this.name = "DocumentTextError";
+    this.name = "EventMessageError";
   }
 }
 
 export function safeErrorMessage(error: unknown): string {
-  if (error instanceof DocumentTextError) return error.eventMessage;
+  if (error instanceof EventMessageError) return error.eventMessage;
   if (error instanceof Error) return error.message;
   return String(error);
 }

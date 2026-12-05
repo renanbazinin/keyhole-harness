@@ -1,3 +1,4 @@
-// The core entry. Until the plugin seam is carved (phase 3), it is the whole harness as seeded from
-// the Studio: the loop together with the document tools.
-export * from "./harness/index.js";
+// The root entry: the core (src/core: the loop and its types) and everything of keyhole-harness/files
+// (src/files: the file tools, the store, askWithHarness). It exports every name it exported before the split.
+export * from "./core/index.js";
+export * from "./files/index.js";
