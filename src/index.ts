@@ -1,3 +1,3 @@
-// The core entry: the loop, the budget, the history, the tool registry and the events.
-// Empty in the skeleton. It must never import a Node built-in (npm run check:core).
-export {};
+// The core entry. Until the plugin seam is carved (phase 3), it is the whole harness as seeded from
+// the Studio: the loop together with the document tools.
+export * from "./harness/index.js";

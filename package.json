@@ -103,7 +103,16 @@
     "check": "npm run typecheck && npm run check:core && npm test && npm run build",
     "prepublishOnly": "npm run check"
   },
+  "peerDependencies": {
+    "@mlc-ai/web-llm": "^0.2.79"
+  },
+  "peerDependenciesMeta": {
+    "@mlc-ai/web-llm": {
+      "optional": true
+    }
+  },
   "devDependencies": {
+    "@mlc-ai/web-llm": "0.2.89",
     "typescript": "5.9.3",
     "vitest": "3.2.7"
   }

@@ -1,3 +1,2 @@
-// keyhole-harness/webllm: the WebGPU adapter (phase 1).
-// Empty until that phase.
-export {};
+// keyhole-harness/webllm: the WebGPU adapter. Needs the optional peer @mlc-ai/web-llm.
+export * from "../adapters/webllm.js";

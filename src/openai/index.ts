@@ -1,3 +1,2 @@
-// keyhole-harness/openai: the OpenAI-compatible adapter (phase 1).
-// Empty until that phase.
-export {};
+// keyhole-harness/openai: the OpenAI-compatible adapter.
+export * from "../adapters/openai.js";
