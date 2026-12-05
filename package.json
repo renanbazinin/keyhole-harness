@@ -16,6 +16,14 @@
   ],
   "license": "MIT",
   "author": "renanbazinin",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/renanbazinin/keyhole-harness.git"
+  },
+  "homepage": "https://github.com/renanbazinin/keyhole-harness#readme",
+  "bugs": {
+    "url": "https://github.com/renanbazinin/keyhole-harness/issues"
+  },
   "type": "module",
   "sideEffects": false,
   "engines": {
@@ -101,6 +109,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "check": "npm run typecheck && npm run check:core && npm test && npm run build",
+    "prepare": "npm run build",
     "prepublishOnly": "npm run check"
   },
   "peerDependencies": {
