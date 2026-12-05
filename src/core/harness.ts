@@ -7,6 +7,7 @@ import { parseToolCallsFromText } from "./tool-parser.js";
 import type {
   BudgetSnapshot,
   ChatMessage,
+  ChatTurn,
   ContextBlock,
   Harness,
   HarnessConfig,
@@ -128,10 +129,20 @@ export function createHarness(config: HarnessConfig): Harness {
         thoughtTokens: 0,
       };
 
+      const lastUserMsg = [...question.messages]
+        .reverse()
+        .find((m): m is ChatTurn | ModelTextMessage => m.role === "user");
+      const latestUserText = !lastUserMsg
+        ? ""
+        : "parts" in lastUserMsg
+          ? lastUserMsg.parts.map((p) => p.text).join("\n")
+          : lastUserMsg.text;
+
       // The plugins start the question. Only a promise is awaited.
       const context: QuestionContext = {
         model,
         contextTokens,
+        userText: latestUserText,
         signal,
         emit,
         addUsage: (u) => {
@@ -149,10 +160,6 @@ export function createHarness(config: HarnessConfig): Harness {
       }
 
       const baseMessages = toInitialMessages(question.messages);
-      const lastUserMsg = [...baseMessages]
-        .reverse()
-        .find((m): m is ModelTextMessage => m.role === "user");
-      const latestUserText = lastUserMsg ? lastUserMsg.parts.map((p) => p.text).join("\n") : "";
       const languageDirective = detectLanguageDirective(latestUserText);
       const historyBaseTokens = baseMessages
         .filter((m) => m.role !== "tools")

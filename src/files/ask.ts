@@ -39,6 +39,7 @@ export function askWithHarness(options: AskOptions): Promise<AskResult> {
       contextTokens: model.capabilities.contextTokens,
       maxRequestBytes: model.capabilities.maxRequestBytes,
     });
+    const more = options.plugins ?? [];
     const harness = createHarness({
       model,
       plugins: [
@@ -49,7 +50,9 @@ export function askWithHarness(options: AskOptions): Promise<AskResult> {
           wholeDocumentAnalysis: options.wholeDocumentAnalysis,
           maxWholeDocumentReads: options.limits?.wholeDocumentReads,
           extraTools: options.extraTools,
+          ...(more.length > 0 ? { sources: true } : {}),
         }),
+        ...more,
       ],
       system: options.system?.trim() || SEED_DEFAULT_SYSTEM,
       notes: SEED_NOTES,

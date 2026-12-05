@@ -317,6 +317,8 @@ export type Plugin = {
 export type QuestionContext = {
   model: ModelAdapter;
   contextTokens: number;
+  /** The text of the latest user message. */
+  userText: string;
   signal?: AbortSignal;
   /** Sends an event of the plugin's own to the caller, in order with the loop's events. */
   emit(event: PluginEvent): void;
@@ -376,7 +378,7 @@ export type ContextBlock = {
   text: string;
 };
 
-/** Where text that is too large for the window goes. The files plugin will implement it (phase 5). */
+/** Where text that is too large for the window goes. The files plugin implements it. */
 export interface SourceStore {
   put(source: {
     kind: "file" | "web" | "conversation" | "tool-result" | "note";
@@ -384,4 +386,7 @@ export interface SourceStore {
     text: string;
   }): Promise<{ id: string; card: string }>;
   delete(id: string): Promise<void>;
+  /** The passages of a stored text that best match `query`, as the store's search tool returns
+   *  them, with at most `characters` of passages. */
+  search?(id: string, query: string, characters: number, signal?: AbortSignal): Promise<ToolResult>;
 }

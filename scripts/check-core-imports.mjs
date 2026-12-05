@@ -1,6 +1,6 @@
 // Checks the core. Run it with: npm run check:core
-// - No file reachable from the root entry (src/index.ts) imports a Node built-in: the package must
-//   run in a browser.
+// - No file reachable from the root entry (src/index.ts) or the web entry (src/web/index.ts) imports a
+//   Node built-in: the package must run in a browser.
 // - Every file under src/core (the loop and its types) imports only files under src/core: no
 //   package, no node: import, nothing of src/files.
 // - No file under src/core contains the word "document", in any letter case, in code, strings or
@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 import ts from "typescript";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const entry = join(root, "src", "index.ts");
+const entries = [join(root, "src", "index.ts"), join(root, "src", "web", "index.ts")];
 const core = join(root, "src", "core");
 const builtins = new Set(builtinModules);
 const isBuiltin = (specifier) => specifier.startsWith("node:") || builtins.has(specifier);
@@ -28,7 +28,7 @@ function sourceOf(from, specifier) {
 const importsOf = (file) => ts.preProcessFile(readFileSync(file, "utf8"), true, true).importedFiles.map((f) => f.fileName);
 
 const seen = new Set();
-const queue = [entry];
+const queue = [...entries];
 const reached = [];
 while (queue.length > 0) {
   const file = queue.pop();
@@ -70,7 +70,7 @@ for (const file of coreFiles) {
 }
 
 const problems = [
-  ...(reached.length > 0 ? [`The root entry reaches a Node built-in:\n  ${reached.join("\n  ")}`] : []),
+  ...(reached.length > 0 ? [`A browser entry reaches a Node built-in:\n  ${reached.join("\n  ")}`] : []),
   ...(outside.length > 0 ? [`A file in src/core imports something outside src/core:\n  ${outside.join("\n  ")}`] : []),
   ...(words.length > 0 ? [`A file in src/core has the word "document":\n  ${words.join("\n  ")}`] : []),
 ];
@@ -79,6 +79,6 @@ if (problems.length > 0) {
   process.exit(1);
 }
 console.log(
-  `check:core: ${seen.size} file(s) reachable from src/index.ts, no Node built-in imported; ` +
+  `check:core: ${seen.size} file(s) reachable from src/index.ts and src/web/index.ts, no Node built-in imported; ` +
     `${coreFiles.length} file(s) in src/core, which import only src/core and have no "document" word.`,
 );

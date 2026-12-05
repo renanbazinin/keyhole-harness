@@ -5,14 +5,17 @@ import type {
   Plugin,
   QuestionContext,
   QuestionHooks,
+  SourceStore,
   ToolCall,
   ToolDeclaration,
   ToolDefinition,
+  ToolResult,
 } from "../core/types.js";
 import { resolveBudget } from "./budget.js";
 import { checkCitations } from "./citations.js";
 import { evidenceOf, mergeRanges, stubResult } from "./masking.js";
-import { canBeReadWhole, planDocuments, renderToolGuide, TABLE_FORMATS } from "./plan.js";
+import { ingestDocument } from "./ingest.js";
+import { canBeReadWhole, planDocuments, renderCard, renderToolGuide, TABLE_FORMATS } from "./plan.js";
 import {
   alreadyShown,
   BUILTIN_DECLARATIONS,
@@ -64,6 +67,10 @@ export function files(options: {
   /** Other tools to offer after the file tools. The guide lists them, and their results follow the
    *  file tools' size rules. */
   extraTools?: ExtraToolDefinition[];
+  /** true: offer the question's tools a store (`ToolContext.sources`) for text too long for the
+   *  window, such as a web page. Each text comes back as a card and is read with the file tools,
+   *  which are then offered from the start. The texts are kept in memory for the question only. */
+  sources?: boolean;
 }): Plugin {
   const begin = (question: QuestionContext, budget: Budget, docs: StoredDocument[]): QuestionHooks => {
     const { model } = question;
@@ -106,7 +113,7 @@ export function files(options: {
       names: namesById,
       budget,
       generate: model.generateText,
-      hasSearchable: plan.searchable.length > 0,
+      hasSearchable: plan.searchable.length > 0 || options.sources === true,
       wholeReads: options.wholeDocumentAnalysis !== false && canWholeRead,
       hasTables,
       maxWholeDocumentReads: options.maxWholeDocumentReads,
@@ -114,14 +121,83 @@ export function files(options: {
       onWholeReadUsage: (u) => question.addUsage(u),
     });
 
+    // Texts put in the question's store. Results from web pages carry untrusted: true, as the web
+    // tools' own results do.
+    const webIds = new Set<string>();
+    let nextSource = 1;
+    const sources: SourceStore | undefined =
+      options.sources === true
+        ? {
+            async put(source) {
+              let id: string;
+              do id = `${source.kind}-${nextSource++}`;
+              while (Object.hasOwn(namesById, id));
+              const doc = await ingestDocument({
+                id,
+                name: source.name,
+                text: source.text,
+                format: source.kind === "web" ? "markdown" : "text",
+              });
+              await toolSet.addSource(doc);
+              namesById[id] = source.name;
+              if (source.kind === "web") webIds.add(id);
+              return { id, card: renderCard(doc.meta, doc.meta.previewLines, "not_offered") };
+            },
+            async delete(id) {
+              await toolSet.removeSource(id);
+              webIds.delete(id);
+            },
+            // `characters` is for the passages: the result's other fields, which echo the name and
+            // the query, get room of their own.
+            search: (id, query, characters, signal) => {
+              const echo = JSON.stringify({
+                document: namesById[id] ?? "",
+                mode: "keywords",
+                query,
+                note: "Passage cut to lines 0000000-0000000 to fit size limit.",
+              }).length;
+              return toolSet.execute(
+                TOOL_NAMES.search,
+                { document_id: id, query, mode: "keywords", max_results: 1 },
+                { maxResultCharacters: characters + echo },
+                signal,
+              );
+            },
+          }
+        : undefined;
+    const fromWeb = (args: Record<string, unknown>) =>
+      typeof args.document_id === "string" && webIds.has(args.document_id.trim());
+
     // Every tool runs and is described through the tool set by name, so an extra tool still wins
     // a name clash. File tools that are not declared still run when the model calls them.
     const definition = (declaration: ToolDeclaration, hidden: boolean): ToolDefinition => ({
       declaration,
       ...(hidden ? { hidden: true } : {}),
-      execute: (args, ctx) => toolSet.execute(declaration.name, args, {}, ctx.signal),
+      execute: sources
+        ? async (args, ctx) => {
+            if (!fromWeb(args)) return toolSet.execute(declaration.name, args, {}, ctx.signal);
+            // Room for the mark within the usual size of a result; first, so that a cut keeps it.
+            const room = budget.toolResultCharacters - 20;
+            const result = await toolSet.execute(declaration.name, args, { maxResultCharacters: room }, ctx.signal);
+            return typeof result.error === "string" ? result : { untrusted: true, ...result };
+          }
+        : (args, ctx) => toolSet.execute(declaration.name, args, {}, ctx.signal),
       describe: (args) => toolSet.describe(declaration.name, args),
       ...FILE_RULES,
+      // A stand-in or a shrunk result can keep some of a web page's text: it keeps the mark too.
+      ...(sources
+        ? {
+            standIn: (call: ToolCall, result: ToolResult) => {
+              const stub = stubResult(call, result);
+              return stub && result.untrusted === true ? { untrusted: true, ...stub } : stub;
+            },
+            shrink: (result: ToolResult, characters: number) => {
+              if (result.untrusted !== true) return fitAnswer(result, characters);
+              const shrunk = fitAnswer(result, characters - 20);
+              return shrunk.untrusted === true ? shrunk : { untrusted: true, ...shrunk };
+            },
+          }
+        : {}),
     });
     const tools = toolSet.declarations.map((declaration) => definition(declaration, false));
     const declared = new Set(toolSet.declarations.map((declaration) => declaration.name));
@@ -136,6 +212,7 @@ export function files(options: {
 
     return {
       tools,
+      ...(sources ? { sources } : {}),
       context(): ContextBlock[] {
         for (const meta of plan.inline) {
           evidence.push({
@@ -159,7 +236,12 @@ export function files(options: {
         ];
       },
       afterToolCall(call, result) {
-        const ev = evidenceOf(call, result);
+        // A tool that brings a passage of a stored text with it (web_fetch's `found`) showed those lines.
+        const shown =
+          typeof result.document_id === "string" && Array.isArray(result.found)
+            ? evidenceOf({ ...call, name: TOOL_NAMES.search, args: { document_id: result.document_id } }, { passages: result.found })
+            : undefined;
+        const ev = evidenceOf(call, result) ?? (shown ? { ...shown, tool: call.name } : undefined);
         if (ev) {
           evidence.push(ev);
           const cov = coverage[ev.documentId];

@@ -10,8 +10,9 @@ import {
   type WholeItemsResult,
 } from "./map-reduce.js";
 import { formatBytes, outlineLines, TABLE_FORMATS } from "./plan.js";
-import { GROUP_BY_VALUES, searchDocument, type GroupBy, type GroupResult, type LineMatch } from "./search.js";
-import { LineIndex, numberLines, plural, sliceWhole, stepLine, wellFormedJson } from "../core/text-utils.js";
+import { MemoryDocumentStore } from "./store.js";
+import { GROUP_BY_VALUES, searchDocument, searchTerms, type GroupBy, type GroupResult, type LineMatch, type RankedPassage } from "./search.js";
+import { foldCase, LineIndex, numberLines, plural, sliceWhole, stepLine, wellFormedJson } from "../core/text-utils.js";
 import type {
   ExtraToolDefinition,
   GenerateText,
@@ -270,8 +271,86 @@ function fit(result: ToolResult, listKey: string | null, limit: number): ToolRes
     const trimmed = () => ({ ...result, [listKey!]: kept, note: makeNote() });
     while (kept.length > 1 && JSON.stringify(trimmed()).length > limit) kept.pop();
     if (JSON.stringify(trimmed()).length <= limit) return trimmed();
+    if (listKey === "passages" && kept.length === 1) {
+      const shorter = shortenPassage(result, kept[0] as RankedPassage, list.length, before, limit);
+      if (shorter) return shorter;
+    }
   }
   return plainCut(result, limit);
+}
+
+/** A keyword result whose one passage is still too long: keeps the line with the most search terms
+ *  whole, and as many lines after and before it as fit; a line too long alone, the stretch of it
+ *  around its first search term. */
+function shortenPassage(
+  result: ToolResult,
+  passage: RankedPassage,
+  total: number,
+  before: string,
+  limit: number,
+): ToolResult | undefined {
+  if (typeof passage.text !== "string") return undefined;
+  const lines = passage.text.split("\n");
+  const numberOf = (line: string) => Number(/^(\d+)\|/.exec(line)?.[1]);
+  if (!lines.every((line) => Number.isFinite(numberOf(line)))) return undefined;
+  const terms = searchTerms(typeof result.query === "string" ? result.query : "").flatMap((t) => t.variants);
+  const hits = (line: string) => {
+    const text = foldCase(line.replace(/^\d+\|/, ""));
+    return terms.filter((term) => text.includes(term)).length;
+  };
+  const scores = lines.map(hits);
+  const best = scores.indexOf(Math.max(...scores));
+  const more = total > 1 ? ` Showing 1 of ${total} results.` : "";
+  const build = (first: number, last: number): ToolResult => {
+    const from = numberOf(lines[first]!);
+    const to = numberOf(lines[last]!);
+    return {
+      ...result,
+      passages: [{ ...passage, from, to, text: lines.slice(first, last + 1).join("\n") }],
+      note: `${before}Passage cut to lines ${from}-${to} to fit size limit.${more}`,
+    };
+  };
+  const fits = (first: number, last: number) => JSON.stringify(build(first, last)).length <= limit;
+  if (!fits(best, best)) {
+    const line = lines[best]!;
+    const n = numberOf(line);
+    const prefix = /^\d+\|\s?/.exec(line)![0];
+    const body = line.slice(prefix.length);
+    // foldCase keeps the length, so a place in the folded line is the same place in the line.
+    const folded = foldCase(body);
+    const positions = terms.map((term) => folded.indexOf(term)).filter((i) => i >= 0);
+    const hit = positions.length > 0 ? Math.min(...positions) : 0;
+    const low = (at: number) => at > 0 && at < body.length && /[\udc00-\udfff]/.test(body[at]!);
+    const part = (width: number): ToolResult => {
+      let start = Math.max(0, Math.min(hit - Math.floor(width / 3), body.length - width));
+      let end = Math.min(body.length, start + width);
+      // Not inside a pair of UTF-16 units.
+      if (low(start)) start++;
+      if (low(end)) end--;
+      const text = `${prefix}${start > 0 ? "…" : ""}${body.slice(start, end)}${end < body.length ? "…" : ""}`;
+      return {
+        ...result,
+        passages: [{ ...passage, from: n, to: n, text }],
+        note: `${before}Passage cut to part of line ${n} to fit size limit.${more}`,
+      };
+    };
+    let lo = 0;
+    let hi = body.length;
+    while (lo < hi) {
+      const mid = Math.ceil((lo + hi) / 2);
+      if (JSON.stringify(part(mid)).length <= limit) lo = mid;
+      else hi = mid - 1;
+    }
+    return lo >= 40 ? part(lo) : undefined;
+  }
+  let first = best;
+  let last = best;
+  for (let grew = true; grew; ) {
+    grew = false;
+    if (last + 1 < lines.length && fits(first, last + 1)) (last++, (grew = true));
+    if (first > 0 && fits(first - 1, last)) (first--, (grew = true));
+  }
+  return build(first, last);
 }
 
 export function fitAnswer(result: ToolResult, limit: number): ToolResult {
@@ -447,7 +526,10 @@ export function alreadyShown(
   ) {
     return undefined;
   }
-  if (typeof result.note === "string" && (result.note.startsWith("Showing ") || result.note.startsWith("The scan stopped early"))) {
+  if (
+    typeof result.note === "string" &&
+    (result.note.startsWith("Showing ") || result.note.startsWith("The scan stopped early") || result.note.includes("Passage cut to "))
+  ) {
     return undefined;
   }
 
@@ -517,6 +599,10 @@ export type HarnessToolSet = {
     signal?: AbortSignal,
   ): Promise<ToolResult>;
   describe(name: string, args: Record<string, unknown>): string;
+  /** Lets the tools read a text added during the question (a page from the web), kept apart from the
+   *  store. */
+  addSource(document: StoredDocument): Promise<void>;
+  removeSource(id: string): Promise<void>;
 };
 
 export function createDocumentTools(options: {
@@ -534,6 +620,10 @@ export function createDocumentTools(options: {
 }): HarnessToolSet {
   const allowed = new Set(options.documentIds);
   const names = new Map<string, string>(Object.entries(options.names ?? {}));
+  // Texts added during the question, read from their own store.
+  const sources = new MemoryDocumentStore();
+  const sourceIds = new Set<string>();
+  const storeOf = (id: string): DocumentStore => (sourceIds.has(id) ? sources : options.store);
   const extraMap = new Map<string, ExtraToolDefinition>();
   for (const extra of options.extraTools ?? []) {
     extraMap.set(extra.declaration.name, extra);
@@ -573,7 +663,7 @@ export function createDocumentTools(options: {
           : `Unknown document_id ${JSON.stringify(id)}. No files are attached.`,
       );
     }
-    const doc = await options.store.get(id);
+    const doc = await storeOf(id).get(id);
     if (!doc) throw new Error(`Document ${id} is no longer in the store.`);
     names.set(id, doc.meta.name);
     return doc;
@@ -581,6 +671,17 @@ export function createDocumentTools(options: {
 
   return {
     declarations,
+    async addSource(document) {
+      await sources.put(document);
+      sourceIds.add(document.meta.id);
+      allowed.add(document.meta.id);
+      names.set(document.meta.id, document.meta.name);
+    },
+    async removeSource(id) {
+      if (!sourceIds.delete(id)) return;
+      await sources.delete(id);
+      allowed.delete(id);
+    },
     has(name: string) {
       return (
         (Object.values(TOOL_NAMES) as string[]).includes(name) || extraMap.has(name)
@@ -720,7 +821,7 @@ export function createDocumentTools(options: {
             };
           }
           const clampedEnd = Math.min(end, total);
-          const rawLines = await options.store.readLines(doc.meta.id, start, clampedEnd);
+          const rawLines = await storeOf(doc.meta.id).readLines(doc.meta.id, start, clampedEnd);
           const numbered = numberLines(rawLines, start);
           const result: ToolResult = {
             document: doc.meta.name,

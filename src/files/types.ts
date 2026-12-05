@@ -5,6 +5,7 @@ import type {
   ModelAdapter,
   ModelErrorKind,
   ModelUsage,
+  Plugin,
   ToolStepRecord,
   ToolTurn,
 } from "../core/types.js";
@@ -271,6 +272,9 @@ export type AskOptions = {
   keepFullRounds?: number;
   wholeDocumentAnalysis?: boolean;
   extraTools?: ExtraToolDefinition[];
+  /** More plugins, after the files plugin (for example `web()` from `keyhole-harness/web`). When there
+   *  is one, the files plugin also offers them its store for long texts (`files({ sources: true })`). */
+  plugins?: Plugin[];
   /** Bypass harness cards/tools and send raw truncated document text for side-by-side comparison. */
   bypassHarness?: boolean;
   onText?: (delta: string) => void;

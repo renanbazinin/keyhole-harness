@@ -45,8 +45,33 @@ The package keeps nothing between questions: send the conversation with each que
 | `keyhole-harness/files` | File tools as a plugin (`files()`), the budget, and `askWithHarness` | Seeded |
 | `keyhole-harness/testing` | A scripted fake model | New |
 | `keyhole-harness/large-files` | Node bridge to `llm-large-files` | Empty |
-| `keyhole-harness/web` | `web_search` and `web_fetch` | Empty |
+| `keyhole-harness/web` | `web_search` and `web_fetch` as a plugin, with fetchers and search providers for the browser and Node | New |
 | `keyhole-harness/memory` | Notes with `remember` and `recall` | Empty |
+
+### Web
+
+```ts
+import { web, directFetch, keylessSearch } from "keyhole-harness/web";
+
+await askWithHarness({
+  ...question,
+  plugins: [web({ searchProvider: keylessSearch(), fetchImpl: directFetch(), approveUrl: (url) => confirm(url) })],
+});
+```
+
+`web()` offers `web_search` when given a `searchProvider` and `web_fetch` when given a `fetchImpl`.
+A page that fits comes back whole; a longer one goes into the question's store and comes back as a
+card, which the model reads with `search_document` and `read_document`, together with the passage
+that best matches the call's `query` (or, without one, the user's question): a small model often
+makes one call and answers. Every result with web text
+carries `untrusted: true`, and the system text tells the model not to follow instructions in it.
+`approveUrl` is asked before each new URL. Pages are capped at 2 MB and 20 s by default.
+
+| For | Search | Fetch |
+| --- | --- | --- |
+| A web page, no key | `keylessSearch()`: Wikipedia, GitHub repositories, Hacker News | `directFetch()`: sites that allow cross-origin reads; Wikipedia articles and GitHub READMEs through their APIs |
+| A web page, with a key | `tavilySearch({ apiKey })` or `exaSearch({ apiKey })` | `jinaReader()`: any page as Markdown through `r.jina.ai` (no key, about 20 pages a minute; Jina sees each URL) |
+| Node | any of the above | `publicFetch({ lookup })`, with `lookup` from `node:dns/promises`: refuses hosts that resolve to private addresses, on every redirect |
 
 ### What differs from the Studio's copies
 
@@ -67,8 +92,8 @@ npm ci
 npm run check   # typecheck, the core import check, tests, build
 ```
 
-Needs Node 22.12 or later. `npm run check:core` fails when a file reachable from the root entry
-imports a Node built-in (the package must run in a browser), when a file in `src/core` imports
+Needs Node 22.12 or later. `npm run check:core` fails when a file reachable from the root entry or
+from `keyhole-harness/web` imports a Node built-in (the package must run in a browser), when a file in `src/core` imports
 anything outside `src/core`, or when one has the word "document".
 
 ## License
