@@ -1,0 +1,282 @@
+# 10-turn-limit
+# Format: test/helpers/golden.ts. @id is an entry of the table; <...> is a marker.
+
+## table
+@9889c2c3 = {inline:[],searchable:[{id:"log",name:"app.log",mimeType:"text/plain",format:"log",bytes:11598,textBytes:11598,jsonBytes:11759,characters:11598,lines:160,estimatedTokens:6491,wrappedLines:0,outline:[],logProfile:{levels:{INFO:143,WARN:12,ERROR:5},firstTimestamp:"2026-03-01T10:00:01Z",lastTimestamp:"2026-03-01T10:02:40Z",topIssues:[{template:"ERROR payment failed for order <n> code=E<n>",level:"ERROR",count:5,firstLine:29,lastLine:145},{template:"WARN slow query took <n>ms on shard <n>",level:"WARN",count:12,firstLine:13,lastLine:156}]},previewLines:["2026-03-01T10:00:01Z INFO request 1 served path=/api/items/1 status=200","2026-03-01T10:00:02Z INFO request 2 served path=/api/items/2 status=200","2026-03-01T10:00:03Z INFO request 3 served path=/api/items/3 status=200","2026-03-01T10:00:04Z INFO request 4 served path=/api/items/4 status=200","2026-03-01T10:00:05Z INFO request 5 served path=/api/items/5 status=200","2026-03-01T10:00:06Z INFO request 6 served path=/api/items/6 status=200","2026-03-01T10:00:07Z INFO request 7 served path=/api/items/7 status=200","2026-03-01T10:00:08Z INFO request 8 served path=/api/items/8 status=200","2026-03-01T10:00:09Z INFO request 9 served path=/api/items/9 status=200","2026-03-01T10:00:10Z INFO request 10 served path=/api/items/10 status=200","2026-03-01T10:00:11Z INFO request 11 served path=/api/items/11 status=200","2026-03-01T10:00:12Z INFO request 12 served path=/api/items/12 status=200","2026-03-01T10:00:13Z WARN slow query took 113ms on shard 3","2026-03-01T10:00:14Z INFO request 14 served path=/api/items/14 status=200","2026-03-01T10:00:15Z INFO request 15 served path=/api/items/15 status=200","2026-03-01T10:00:16Z INFO request 16 served path=/api/items/16 status=200","2026-03-01T10:00:17Z INFO request 17 served path=/api/items/17 status=200","2026-03-01T10:00:18Z INFO request 18 served path=/api/items/18 status=200","2026-03-01T10:00:19Z INFO request 19 served path=/api/items/19 status=200","2026-03-01T10:00:20Z INFO request 20 served path=/api/items/20 status=200","2026-03-01T10:00:21Z INFO request 21 served path=/api/items/21 status=200","2026-03-01T10:00:22Z INFO request 22 served path=/api/items/22 status=200","2026-03-01T10:00:23Z INFO request 23 served path=/api/items/0 status=200","2026-03-01T10:00:24Z INFO request 24 served path=/api/items/1 status=200","2026-03-01T10:00:25Z INFO request 25 served path=/api/items/2 status=200"],createdAt:"2026-01-01T00:00:00.000Z"}],inlineTokens:0,inlineBytes:0,totalDocumentTokens:6491,inlineThreshold:5000,cards:{log:@0e311898},decisions:[{documentId:"log",name:"app.log",format:"log",lines:160,estimatedTokens:6491,placement:"card",reason:"> 5,000 tok threshold (6,491 tok)"}]}
+@0e311898 = "--- Large file: app.log (document_id: log) ---\nlog \u00b7 11 KB \u00b7 160 lines \u00b7 ~6,491 tokens\nNOT in context. Use tools to search, read lines, or analyze whole.\nLevels: INFO:143 WARN:12 ERROR:5\nSpan: 2026-03-01T10:00:01Z -> 2026-03-01T10:02:40Z\nTop issues:\n  [ERROR x5 L29] ERROR payment failed for order <n> code=E<n>\n  [WARN x12 L13] WARN slow query took <n>ms on shard <n>\nPreview:\n  1| 2026-03-01T10:00:01Z INFO request 1 served path=/api/items/1 status=200\n  2| 2026-03-01T10:00:02Z INFO request 2 served path=/api/items/2 status=200\n  3| 2026-03-01T10:00:03Z INFO request 3 served path=/api/items/3 status=200\n  4| 2026-03-01T10:00:04Z INFO request 4 served path=/api/items/4 status=200\n  5| 2026-03-01T10:00:05Z INFO request 5 served path=/api/items/5 status=200\n  6| 2026-03-01T10:00:06Z INFO request 6 served path=/api/items/6 status=200\n  7| 2026-03-01T10:00:07Z INFO request 7 served path=/api/items/7 status=200\n  8| 2026-03-01T10:00:08Z INFO request 8 served path=/api/items/8 status=200\n--- End file card: app.log ---"
+@982b40b8 = {log:{documentId:"log",name:"app.log",totalLines:160,placement:"card",matchedLines:[],readLines:[],citedLines:[]}}
+@0f9efd90 = {turn:1,contextTokens:8192,systemTokens:271,inlineDocsTokens:0,docCardsTokens:523,historyTokens:8,activeToolsTokens:0,standInsTokens:0,totalSentTokens:802,freeTokens:7390,rawDocumentsTokens:6491,savingsPercent:88.2,tokenScale:1}
+@c7f685f2 = "You are a helpful, concise AI assistant. Reply in the same language as the user. For normal conversation, greetings, or general questions that do not need the attached files, reply directly without calling tools.\n\nLANGUAGE RULE: The user's latest message is in English. Reply ONLY in English for this turn (ignore languages used in earlier turns). Never reply in Chinese.\n\nLarge files (\"app.log\" id=log) use cards. Inspect them with tools:\n- search_document: mode='exact'|'regex' returns exact total_matching_lines; use group_by ('shape'|'hour'|'minute'|'day'|'capture') for counts; mode='keywords' ranks passages.\n- read_document: read exact line ranges (negative start_line tails last N lines).\n- get_document_overview: full outline, log/CSV profile, head & tail.\nCite evidence as (filename L123) or (filename L10-L20). Never guess unread lines.\nFor normal chat, greetings, math, coding, or general questions not requiring tools, answer directly in the user's language without calling tools."
+@7ff2a500 = [@517f9768]
+@517f9768 = {role:"user",parts:[{text:@0e311898},{text:"Read the log"}]}
+@2f2f32b0 = [{name:"search_document",description:"Search a file. mode='exact' or 'regex' counts every matching line in total_matching_lines (with auto-context boost when 1-3 matches). Pass group_by ('minute'|'hour'|'day'|'shape'|'capture') for grouped counts. mode='keywords' ranks passages with BM25. Use from_line/to_line or next_from_line to page, order='last' for trailing matches.",parameters:{type:"object",properties:{document_id:{type:"string",description:"The document_id from the file's card."},query:{type:"string",description:"Keywords, exact text, or JavaScript regex."},mode:{type:"string",enum:["keywords","exact","regex"],description:"Defaults to keywords."},max_results:{type:"integer",description:"Max matches/groups/passages to return."},context_lines:{type:"integer",description:"exact/regex only: context lines before/after (0-15)."},case_sensitive:{type:"boolean",description:"exact/regex only. Defaults to false."},whole_word:{type:"boolean",description:"exact only: Unicode-aware whole word match."},from_line:{type:"integer",description:"1-based start line (pass next_from_line to page)."},to_line:{type:"integer",description:"1-based end line."},order:{type:"string",enum:["first","last"],description:"'last' returns trailing matches."},group_by:{type:"string",enum:["capture","minute","hour","day","shape"],description:"exact/regex only: count by 'minute', 'hour', 'day', 'shape', or regex 'capture'."}},required:["document_id","query"]}},{name:"read_document",description:"Read numbered lines from a file. Supports negative start_line (e.g. -50) to tail the last N lines.",parameters:{type:"object",properties:{document_id:{type:"string",description:"The document_id from the file's card."},start_line:{type:"integer",description:"1-based start line, or negative (-N) to read the last N lines."},end_line:{type:"integer",description:"1-based inclusive end line."}},required:["document_id","start_line"]}},{name:"get_document_overview",description:"Get full outline (headings or code symbols), log/CSV profile, and first & last lines of a file.",parameters:{type:"object",properties:{document_id:{type:"string",description:"The document_id from the file's card."}},required:["document_id"]}}]
+@4403d7e0 = {id:"t1",turn:1,name:"read_document",args:{document_id:"log",start_line:1,end_line:3},describe:"Read app.log L1-3",summary:"lines 1-3",startedAt:1750000000007,durationMs:2,resultChars:293,resultTokens:146,result:@f71683be}
+@f71683be = {document:"app.log",lines:"1-3",total_lines:160,content:"1| 2026-03-01T10:00:01Z INFO request 1 served path=/api/items/1 status=200\n2| 2026-03-01T10:00:02Z INFO request 2 served path=/api/items/2 status=200\n3| 2026-03-01T10:00:03Z INFO request 3 served path=/api/items/3 status=200"}
+@3814f16e = {log:{documentId:"log",name:"app.log",totalLines:160,placement:"card",matchedLines:[],readLines:[[1,3]],citedLines:[]}}
+@f24d9583 = {turn:2,contextTokens:8192,systemTokens:271,inlineDocsTokens:0,docCardsTokens:523,historyTokens:8,activeToolsTokens:185,standInsTokens:0,totalSentTokens:987,freeTokens:7205,rawDocumentsTokens:6491,savingsPercent:85.4,tokenScale:1}
+@59c493ee = [@517f9768,@658723a4,@8962b9ac]
+@658723a4 = {role:"tools",calls:[{id:"t1",name:"read_document",args:{document_id:"log",start_line:1,end_line:3},source:"native"}],answers:[{call:{id:"t1",name:"read_document",args:{document_id:"log",start_line:1,end_line:3},source:"native"},result:@f71683be}]}
+@8962b9ac = {role:"user",parts:[{text:"Stop calling tools. Write your final answer now using only the evidence gathered above, citing lines like (filename L123). Say plainly what could not be found."}]}
+@adac0516 = {checked:1,supported:1,unchecked:0,unsupported:[],citations:[{document:"app.log",documentId:"log",from:2,to:2,form:"line",status:"supported"}]}
+@4547065e = {log:{documentId:"log",name:"app.log",totalLines:160,placement:"card",matchedLines:[],readLines:[[1,3]],citedLines:[[2,2]]}}
+@28ae275f = {contextTokens:8192,maxRequestBytes:2000000,inlineTokens:5000,reservedTokens:2048,mapChunkTokens:3500,maxMapChunks:20,toolResultCharacters:3200}
+@0d87a6ed = [{role:"tools",calls:[{id:"t1",name:"read_document",args:{document_id:"log",start_line:1,end_line:3},source:"native",result:@f71683be}]}]
+@c890b886 = [@4403d7e0]
+@5a82777e = [@0f9efd90,@f24d9583]
+@bac75e06 = {role:"user",parts:[{text:"Your previous reply contained no answer text. Write a concise, grounded answer in plain text with (filename L123) citations."}]}
+@4ad07cbc = {turn:2,contextTokens:8192,systemTokens:271,inlineDocsTokens:0,docCardsTokens:523,historyTokens:8,activeToolsTokens:120,standInsTokens:0,totalSentTokens:922,freeTokens:7270,rawDocumentsTokens:6491,savingsPercent:86.4,tokenScale:1}
+@67cfa24c = "Too many tool calls in one turn (limit NaN). Retry next turn."
+
+== maxTurns 2 beside limits.toolTurns 5, the final answer not streamed
+store.get "log"
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@9889c2c3,bypassHarness:false}
+e2 before=30e5086b {type:"coverage_update",timestamp:1750000000002,coverage:@982b40b8}
+e3 before=2ce1951f {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:2,phase:"tools"}
+e4 before=319651b9 {type:"token_budget",timestamp:1750000000004,snapshot:@0f9efd90}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@7ff2a500,tools:@2f2f32b0,toolChoice:"auto"}
+e5 before=9a40bf36 {type:"tool_call_start",timestamp:1750000000006,turn:1,callId:"t1",name:"read_document",args:{document_id:"log",start_line:1,end_line:3},describe:"Read app.log L1-3"}
+store.get "log"
+store.readLines "log" 1 3
+e6 before=3b94be6a changed=e2 {type:"tool_call_end",timestamp:1750000000009,step:@4403d7e0}
+e7 before=d01209fe {type:"coverage_update",timestamp:1750000000010,coverage:@3814f16e}
+e8 before=d890c6b7 {type:"turn_start",timestamp:1750000000011,turn:2,maxTurns:2,phase:"final"}
+e9 before=7a30fe66 {type:"token_budget",timestamp:1750000000012,snapshot:@f24d9583}
+send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@59c493ee,tools:@2f2f32b0,toolChoice:"none"}
+onText "Final (app.log L2)."
+e10 before=b62670a9 {type:"text_delta",timestamp:1750000000015,turn:2,delta:"Final (app.log L2)."}
+e11 before=41a1c1d5 changed=e2,e7 {type:"citations_verified",timestamp:1750000000016,report:@adac0516}
+e12 before=ce0a1c7b {type:"coverage_update",timestamp:1750000000017,coverage:@4547065e}
+e13 before=28c538f7 {type:"complete",timestamp:1750000000018,result:<result>}
+returned (the result of e13) {text:"Final (app.log L2).",answered:true,bypassed:false,plan:@9889c2c3,budget:@28ae275f,turns:2,finishReason:undefined,usage:{requests:2,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[{tool:"read_document",documentId:"log",document:"app.log",callId:"t1",lines:[[1,3]]}],citations:@adac0516,coverage:@4547065e,toolTurns:@0d87a6ed,steps:@c890b886,budgetSnapshots:@5a82777e,events:<e1..e13>,rawDocumentsTokens:6491,finalSentTokens:987,savingsPercent:85.4,tokenScale:1}
+e2 at the end {type:"coverage_update",timestamp:1750000000002,coverage:@4547065e}
+e7 at the end {type:"coverage_update",timestamp:1750000000010,coverage:@4547065e}
+same: result e13.result
+same: e1.plan result.plan
+same: e2.coverage.log e7.coverage.log e12.coverage.log result.coverage.log
+same: e4.snapshot result.budgetSnapshots[0]
+same: e5.args e6.step.args result.toolTurns[0].calls[0].args
+same: e6.step result.steps[0]
+same: e6.step.result result.toolTurns[0].calls[0].result
+same: e9.snapshot result.budgetSnapshots[1]
+same: e11.report result.citations
+counts: 2 requests, 13 events, 0 scripted replies left
+
+== maxTurns 2.9, the final answer streamed
+store.get "log"
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@9889c2c3,bypassHarness:false}
+e2 before=30e5086b {type:"coverage_update",timestamp:1750000000002,coverage:@982b40b8}
+e3 before=2ce1951f {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:2,phase:"tools"}
+e4 before=319651b9 {type:"token_budget",timestamp:1750000000004,snapshot:@0f9efd90}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@7ff2a500,tools:@2f2f32b0,toolChoice:"auto"}
+e5 before=9a40bf36 {type:"tool_call_start",timestamp:1750000000006,turn:1,callId:"t1",name:"read_document",args:{document_id:"log",start_line:1,end_line:3},describe:"Read app.log L1-3"}
+store.get "log"
+store.readLines "log" 1 3
+e6 before=3b94be6a changed=e2 {type:"tool_call_end",timestamp:1750000000009,step:@4403d7e0}
+e7 before=d01209fe {type:"coverage_update",timestamp:1750000000010,coverage:@3814f16e}
+e8 before=d890c6b7 {type:"turn_start",timestamp:1750000000011,turn:2,maxTurns:2,phase:"final"}
+e9 before=7a30fe66 {type:"token_budget",timestamp:1750000000012,snapshot:@f24d9583}
+send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@59c493ee,tools:@2f2f32b0,toolChoice:"none"}
+onText "Fin"
+e10 before=b62670a9 {type:"text_delta",timestamp:1750000000015,turn:2,delta:"Fin"}
+onText "al."
+e11 before=8df50e7c {type:"text_delta",timestamp:1750000000017,turn:2,delta:"al."}
+e12 before=d182bcd9 {type:"citations_verified",timestamp:1750000000018,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
+e13 before=73f62974 {type:"coverage_update",timestamp:1750000000019,coverage:@3814f16e}
+e14 before=fa54dd1a {type:"complete",timestamp:1750000000020,result:<result>}
+returned (the result of e14) {text:"Final.",answered:true,bypassed:false,plan:@9889c2c3,budget:@28ae275f,turns:2,finishReason:undefined,usage:{requests:2,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[{tool:"read_document",documentId:"log",document:"app.log",callId:"t1",lines:[[1,3]]}],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:@3814f16e,toolTurns:@0d87a6ed,steps:@c890b886,budgetSnapshots:@5a82777e,events:<e1..e14>,rawDocumentsTokens:6491,finalSentTokens:987,savingsPercent:85.4,tokenScale:1}
+e2 at the end {type:"coverage_update",timestamp:1750000000002,coverage:@3814f16e}
+same: result e14.result
+same: e1.plan result.plan
+same: e2.coverage.log e7.coverage.log e13.coverage.log result.coverage.log
+same: e4.snapshot result.budgetSnapshots[0]
+same: e5.args e6.step.args result.toolTurns[0].calls[0].args
+same: e6.step result.steps[0]
+same: e6.step.result result.toolTurns[0].calls[0].result
+same: e9.snapshot result.budgetSnapshots[1]
+same: e12.report result.citations
+counts: 2 requests, 14 events, 0 scripted replies left
+
+== maxTurns 1: the only turn is final, its call is never run
+store.get "log"
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@9889c2c3,bypassHarness:false}
+e2 before=30e5086b {type:"coverage_update",timestamp:1750000000002,coverage:@982b40b8}
+e3 before=2ce1951f {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:1,phase:"final"}
+e4 before=3e1b5c95 {type:"token_budget",timestamp:1750000000004,snapshot:@0f9efd90}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@7ff2a500,tools:@2f2f32b0,toolChoice:"none"}
+e5 before=6a07fb1a {type:"nudge_retry",timestamp:1750000000006,turn:1,reason:"no_text",attempt:1}
+e6 before=f535474e {type:"token_budget",timestamp:1750000000007,snapshot:@0f9efd90}
+send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:[@517f9768,@bac75e06],tools:@2f2f32b0,toolChoice:"none"}
+e7 before=8da3b7d6 {type:"citations_verified",timestamp:1750000000009,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
+e8 before=63e333a7 {type:"coverage_update",timestamp:1750000000010,coverage:@982b40b8}
+e9 before=98a59a2e {type:"complete",timestamp:1750000000011,result:<result>}
+returned (the result of e9) {text:"I could not look.",answered:true,bypassed:false,plan:@9889c2c3,budget:@28ae275f,turns:1,finishReason:undefined,usage:{requests:2,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:@982b40b8,toolTurns:[],steps:[],budgetSnapshots:[@0f9efd90,@0f9efd90],events:<e1..e9>,rawDocumentsTokens:6491,finalSentTokens:802,savingsPercent:88.2,tokenScale:1}
+same: result e9.result
+same: e1.plan result.plan
+same: e2.coverage.log e8.coverage.log result.coverage.log
+same: e4.snapshot result.budgetSnapshots[0]
+same: e6.snapshot result.budgetSnapshots[1]
+same: e7.report result.citations
+counts: 2 requests, 9 events, 0 scripted replies left
+
+== limits.toolTurns 2
+store.get "log"
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@9889c2c3,bypassHarness:false}
+e2 before=30e5086b {type:"coverage_update",timestamp:1750000000002,coverage:@982b40b8}
+e3 before=2ce1951f {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:2,phase:"tools"}
+e4 before=319651b9 {type:"token_budget",timestamp:1750000000004,snapshot:@0f9efd90}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@7ff2a500,tools:@2f2f32b0,toolChoice:"auto"}
+e5 before=9a40bf36 {type:"tool_call_start",timestamp:1750000000006,turn:1,callId:"t1",name:"read_document",args:{document_id:"log",start_line:1,end_line:3},describe:"Read app.log L1-3"}
+store.get "log"
+store.readLines "log" 1 3
+e6 before=3b94be6a changed=e2 {type:"tool_call_end",timestamp:1750000000009,step:@4403d7e0}
+e7 before=d01209fe {type:"coverage_update",timestamp:1750000000010,coverage:@3814f16e}
+e8 before=d890c6b7 {type:"turn_start",timestamp:1750000000011,turn:2,maxTurns:2,phase:"final"}
+e9 before=7a30fe66 {type:"token_budget",timestamp:1750000000012,snapshot:@f24d9583}
+send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@59c493ee,tools:@2f2f32b0,toolChoice:"none"}
+onText "Final (app.log L2)."
+e10 before=b62670a9 {type:"text_delta",timestamp:1750000000015,turn:2,delta:"Final (app.log L2)."}
+e11 before=41a1c1d5 changed=e2,e7 {type:"citations_verified",timestamp:1750000000016,report:@adac0516}
+e12 before=ce0a1c7b {type:"coverage_update",timestamp:1750000000017,coverage:@4547065e}
+e13 before=28c538f7 {type:"complete",timestamp:1750000000018,result:<result>}
+returned (the result of e13) {text:"Final (app.log L2).",answered:true,bypassed:false,plan:@9889c2c3,budget:@28ae275f,turns:2,finishReason:undefined,usage:{requests:2,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[{tool:"read_document",documentId:"log",document:"app.log",callId:"t1",lines:[[1,3]]}],citations:@adac0516,coverage:@4547065e,toolTurns:@0d87a6ed,steps:@c890b886,budgetSnapshots:@5a82777e,events:<e1..e13>,rawDocumentsTokens:6491,finalSentTokens:987,savingsPercent:85.4,tokenScale:1}
+e2 at the end {type:"coverage_update",timestamp:1750000000002,coverage:@4547065e}
+e7 at the end {type:"coverage_update",timestamp:1750000000010,coverage:@4547065e}
+same: result e13.result
+same: e1.plan result.plan
+same: e2.coverage.log e7.coverage.log e12.coverage.log result.coverage.log
+same: e4.snapshot result.budgetSnapshots[0]
+same: e5.args e6.step.args result.toolTurns[0].calls[0].args
+same: e6.step result.steps[0]
+same: e6.step.result result.toolTurns[0].calls[0].result
+same: e9.snapshot result.budgetSnapshots[1]
+same: e11.report result.citations
+counts: 2 requests, 13 events, 0 scripted replies left
+
+== maxTurns 0.4 counts as 1
+store.get "log"
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@9889c2c3,bypassHarness:false}
+e2 before=30e5086b {type:"coverage_update",timestamp:1750000000002,coverage:@982b40b8}
+e3 before=2ce1951f {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:1,phase:"final"}
+e4 before=3e1b5c95 {type:"token_budget",timestamp:1750000000004,snapshot:@0f9efd90}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@7ff2a500,tools:@2f2f32b0,toolChoice:"none"}
+onText "Only turn."
+e5 before=6a07fb1a {type:"text_delta",timestamp:1750000000007,turn:1,delta:"Only turn."}
+e6 before=87a248af {type:"citations_verified",timestamp:1750000000008,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
+e7 before=a69676c7 {type:"coverage_update",timestamp:1750000000009,coverage:@982b40b8}
+e8 before=5aca3034 {type:"complete",timestamp:1750000000010,result:<result>}
+returned (the result of e8) {text:"Only turn.",answered:true,bypassed:false,plan:@9889c2c3,budget:@28ae275f,turns:1,finishReason:undefined,usage:{requests:1,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:@982b40b8,toolTurns:[],steps:[],budgetSnapshots:[@0f9efd90],events:<e1..e8>,rawDocumentsTokens:6491,finalSentTokens:802,savingsPercent:88.2,tokenScale:1}
+same: result e8.result
+same: e1.plan result.plan
+same: e2.coverage.log e7.coverage.log result.coverage.log
+same: e4.snapshot result.budgetSnapshots[0]
+same: e6.report result.citations
+counts: 1 requests, 8 events, 0 scripted replies left
+
+== the final reply is a call written as text: a nudge, and the retried answer is not delivered
+store.get "log"
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@9889c2c3,bypassHarness:false}
+e2 before=30e5086b {type:"coverage_update",timestamp:1750000000002,coverage:@982b40b8}
+e3 before=2ce1951f {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:2,phase:"tools"}
+e4 before=319651b9 {type:"token_budget",timestamp:1750000000004,snapshot:@0f9efd90}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@7ff2a500,tools:@2f2f32b0,toolChoice:"auto"}
+e5 before=9a40bf36 {type:"tool_call_start",timestamp:1750000000006,turn:1,callId:"t1",name:"read_document",args:{document_id:"log",start_line:1,end_line:3},describe:"Read app.log L1-3"}
+store.get "log"
+store.readLines "log" 1 3
+e6 before=3b94be6a changed=e2 {type:"tool_call_end",timestamp:1750000000009,step:@4403d7e0}
+e7 before=d01209fe {type:"coverage_update",timestamp:1750000000010,coverage:@3814f16e}
+e8 before=d890c6b7 {type:"turn_start",timestamp:1750000000011,turn:2,maxTurns:2,phase:"final"}
+e9 before=7a30fe66 {type:"token_budget",timestamp:1750000000012,snapshot:@f24d9583}
+send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@59c493ee,tools:@2f2f32b0,toolChoice:"none"}
+e10 before=b62670a9 {type:"nudge_retry",timestamp:1750000000014,turn:2,reason:"no_text",attempt:1}
+e11 before=69c2d2bb {type:"token_budget",timestamp:1750000000015,snapshot:@f24d9583}
+send 3 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:[@517f9768,@658723a4,@8962b9ac,@bac75e06],tools:@2f2f32b0,toolChoice:"none"}
+e12 before=15bda0d3 {type:"citations_verified",timestamp:1750000000017,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
+e13 before=cadc981b {type:"coverage_update",timestamp:1750000000018,coverage:@3814f16e}
+e14 before=1249cc9a {type:"complete",timestamp:1750000000019,result:<result>}
+returned (the result of e14) {text:"Answer after the nudge.",answered:true,bypassed:false,plan:@9889c2c3,budget:@28ae275f,turns:2,finishReason:undefined,usage:{requests:3,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[{tool:"read_document",documentId:"log",document:"app.log",callId:"t1",lines:[[1,3]]}],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:@3814f16e,toolTurns:@0d87a6ed,steps:@c890b886,budgetSnapshots:[@0f9efd90,@f24d9583,@f24d9583],events:<e1..e14>,rawDocumentsTokens:6491,finalSentTokens:987,savingsPercent:85.4,tokenScale:1}
+e2 at the end {type:"coverage_update",timestamp:1750000000002,coverage:@3814f16e}
+same: result e14.result
+same: e1.plan result.plan
+same: e2.coverage.log e7.coverage.log e13.coverage.log result.coverage.log
+same: e4.snapshot result.budgetSnapshots[0]
+same: e5.args e6.step.args result.toolTurns[0].calls[0].args
+same: e6.step result.steps[0]
+same: e6.step.result result.toolTurns[0].calls[0].result
+same: e9.snapshot result.budgetSnapshots[1]
+same: e11.snapshot result.budgetSnapshots[2]
+same: e12.report result.citations
+counts: 3 requests, 14 events, 0 scripted replies left
+
+== the final reply has text and a call: the call is ignored
+store.get "log"
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@9889c2c3,bypassHarness:false}
+e2 before=30e5086b {type:"coverage_update",timestamp:1750000000002,coverage:@982b40b8}
+e3 before=2ce1951f {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:2,phase:"tools"}
+e4 before=319651b9 {type:"token_budget",timestamp:1750000000004,snapshot:@0f9efd90}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@7ff2a500,tools:@2f2f32b0,toolChoice:"auto"}
+e5 before=9a40bf36 {type:"tool_call_start",timestamp:1750000000006,turn:1,callId:"t1",name:"read_document",args:{document_id:"log",start_line:1,end_line:3},describe:"Read app.log L1-3"}
+store.get "log"
+store.readLines "log" 1 3
+e6 before=3b94be6a changed=e2 {type:"tool_call_end",timestamp:1750000000009,step:@4403d7e0}
+e7 before=d01209fe {type:"coverage_update",timestamp:1750000000010,coverage:@3814f16e}
+e8 before=d890c6b7 {type:"turn_start",timestamp:1750000000011,turn:2,maxTurns:2,phase:"final"}
+e9 before=7a30fe66 {type:"token_budget",timestamp:1750000000012,snapshot:@f24d9583}
+send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@59c493ee,tools:@2f2f32b0,toolChoice:"none"}
+onText "Final with call."
+e10 before=b62670a9 {type:"text_delta",timestamp:1750000000015,turn:2,delta:"Final with call."}
+e11 before=e761f893 {type:"citations_verified",timestamp:1750000000016,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
+e12 before=961c9f3c {type:"coverage_update",timestamp:1750000000017,coverage:@3814f16e}
+e13 before=fd50a398 {type:"complete",timestamp:1750000000018,result:<result>}
+returned (the result of e13) {text:"Final with call.",answered:true,bypassed:false,plan:@9889c2c3,budget:@28ae275f,turns:2,finishReason:"tool_calls",usage:{requests:2,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[{tool:"read_document",documentId:"log",document:"app.log",callId:"t1",lines:[[1,3]]}],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:@3814f16e,toolTurns:@0d87a6ed,steps:@c890b886,budgetSnapshots:@5a82777e,events:<e1..e13>,rawDocumentsTokens:6491,finalSentTokens:987,savingsPercent:85.4,tokenScale:1}
+e2 at the end {type:"coverage_update",timestamp:1750000000002,coverage:@3814f16e}
+same: result e13.result
+same: e1.plan result.plan
+same: e2.coverage.log e7.coverage.log e12.coverage.log result.coverage.log
+same: e4.snapshot result.budgetSnapshots[0]
+same: e5.args e6.step.args result.toolTurns[0].calls[0].args
+same: e6.step result.steps[0]
+same: e6.step.result result.toolTurns[0].calls[0].result
+same: e9.snapshot result.budgetSnapshots[1]
+same: e11.report result.citations
+counts: 2 requests, 13 events, 0 scripted replies left
+
+== maxTurns that is no number: no turn at all
+store.get "log"
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@9889c2c3,bypassHarness:false}
+e2 before=30e5086b {type:"coverage_update",timestamp:1750000000002,coverage:@982b40b8}
+e3 before=2ce1951f {type:"citations_verified",timestamp:1750000000003,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
+e4 before=1506f172 {type:"coverage_update",timestamp:1750000000004,coverage:@982b40b8}
+e5 before=37bb5efe {type:"complete",timestamp:1750000000005,result:<result>}
+returned (the result of e5) {text:"",answered:false,bypassed:false,plan:@9889c2c3,budget:@28ae275f,turns:0,finishReason:undefined,usage:{requests:0,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:@982b40b8,toolTurns:[],steps:[],budgetSnapshots:[],events:<e1..e5>,rawDocumentsTokens:6491,finalSentTokens:0,savingsPercent:0,tokenScale:1}
+same: result e5.result
+same: e1.plan result.plan
+same: e2.coverage.log e4.coverage.log result.coverage.log
+same: e3.report result.citations
+counts: 0 requests, 5 events, 0 scripted replies left
+
+== limits.callsPerTurn that is no number: no call runs
+store.get "log"
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@9889c2c3,bypassHarness:false}
+e2 before=30e5086b {type:"coverage_update",timestamp:1750000000002,coverage:@982b40b8}
+e3 before=2ce1951f {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
+e4 before=60752457 {type:"token_budget",timestamp:1750000000004,snapshot:@0f9efd90}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@7ff2a500,tools:@2f2f32b0,toolChoice:"auto"}
+e5 before=a1596680 {type:"coverage_update",timestamp:1750000000006,coverage:@982b40b8}
+e6 before=e7e17126 {type:"turn_start",timestamp:1750000000007,turn:2,maxTurns:8,phase:"tools"}
+e7 before=c7aefa8b {type:"token_budget",timestamp:1750000000008,snapshot:@4ad07cbc}
+send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:[@517f9768,{role:"tools",calls:[{id:"c1",name:"read_document",args:{document_id:"log",start_line:1,end_line:2},source:"native"},{id:"c2",name:"read_document",args:{document_id:"log",start_line:3,end_line:4},source:"native"}],answers:[{call:{id:"c1",name:"read_document",args:{document_id:"log",start_line:1,end_line:2},source:"native"},result:{error:@67cfa24c}},{call:{id:"c2",name:"read_document",args:{document_id:"log",start_line:3,end_line:4},source:"native"},result:{error:@67cfa24c}}]}],tools:@2f2f32b0,toolChoice:"auto"}
+onText "Nothing ran."
+e8 before=869b007c {type:"text_delta",timestamp:1750000000011,turn:2,delta:"Nothing ran."}
+e9 before=7bc3b902 {type:"citations_verified",timestamp:1750000000012,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
+e10 before=a653a423 {type:"coverage_update",timestamp:1750000000013,coverage:@982b40b8}
+e11 before=a6875a3d {type:"complete",timestamp:1750000000014,result:<result>}
+returned (the result of e11) {text:"Nothing ran.",answered:true,bypassed:false,plan:@9889c2c3,budget:@28ae275f,turns:2,finishReason:undefined,usage:{requests:2,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:@982b40b8,toolTurns:[{role:"tools",calls:[{id:"c1",name:"read_document",args:{document_id:"log",start_line:1,end_line:2},source:"native",result:{error:@67cfa24c}},{id:"c2",name:"read_document",args:{document_id:"log",start_line:3,end_line:4},source:"native",result:{error:@67cfa24c}}]}],steps:[],budgetSnapshots:[@0f9efd90,@4ad07cbc],events:<e1..e11>,rawDocumentsTokens:6491,finalSentTokens:922,savingsPercent:86.4,tokenScale:1}
+same: result e11.result
+same: e1.plan result.plan
+same: e2.coverage.log e5.coverage.log e10.coverage.log result.coverage.log
+same: e4.snapshot result.budgetSnapshots[0]
+same: e7.snapshot result.budgetSnapshots[1]
+same: e9.report result.citations
+counts: 2 requests, 11 events, 0 scripted replies left
+
+totals: 9 asks, 16 requests, 100 events

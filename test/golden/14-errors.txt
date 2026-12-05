@@ -1,0 +1,370 @@
+# 14-errors
+# Format: test/helpers/golden.ts. @id is an entry of the table; <...> is a marker.
+
+## table
+@9889c2c3 = {inline:[],searchable:[{id:"log",name:"app.log",mimeType:"text/plain",format:"log",bytes:11598,textBytes:11598,jsonBytes:11759,characters:11598,lines:160,estimatedTokens:6491,wrappedLines:0,outline:[],logProfile:{levels:{INFO:143,WARN:12,ERROR:5},firstTimestamp:"2026-03-01T10:00:01Z",lastTimestamp:"2026-03-01T10:02:40Z",topIssues:[{template:"ERROR payment failed for order <n> code=E<n>",level:"ERROR",count:5,firstLine:29,lastLine:145},{template:"WARN slow query took <n>ms on shard <n>",level:"WARN",count:12,firstLine:13,lastLine:156}]},previewLines:["2026-03-01T10:00:01Z INFO request 1 served path=/api/items/1 status=200","2026-03-01T10:00:02Z INFO request 2 served path=/api/items/2 status=200","2026-03-01T10:00:03Z INFO request 3 served path=/api/items/3 status=200","2026-03-01T10:00:04Z INFO request 4 served path=/api/items/4 status=200","2026-03-01T10:00:05Z INFO request 5 served path=/api/items/5 status=200","2026-03-01T10:00:06Z INFO request 6 served path=/api/items/6 status=200","2026-03-01T10:00:07Z INFO request 7 served path=/api/items/7 status=200","2026-03-01T10:00:08Z INFO request 8 served path=/api/items/8 status=200","2026-03-01T10:00:09Z INFO request 9 served path=/api/items/9 status=200","2026-03-01T10:00:10Z INFO request 10 served path=/api/items/10 status=200","2026-03-01T10:00:11Z INFO request 11 served path=/api/items/11 status=200","2026-03-01T10:00:12Z INFO request 12 served path=/api/items/12 status=200","2026-03-01T10:00:13Z WARN slow query took 113ms on shard 3","2026-03-01T10:00:14Z INFO request 14 served path=/api/items/14 status=200","2026-03-01T10:00:15Z INFO request 15 served path=/api/items/15 status=200","2026-03-01T10:00:16Z INFO request 16 served path=/api/items/16 status=200","2026-03-01T10:00:17Z INFO request 17 served path=/api/items/17 status=200","2026-03-01T10:00:18Z INFO request 18 served path=/api/items/18 status=200","2026-03-01T10:00:19Z INFO request 19 served path=/api/items/19 status=200","2026-03-01T10:00:20Z INFO request 20 served path=/api/items/20 status=200","2026-03-01T10:00:21Z INFO request 21 served path=/api/items/21 status=200","2026-03-01T10:00:22Z INFO request 22 served path=/api/items/22 status=200","2026-03-01T10:00:23Z INFO request 23 served path=/api/items/0 status=200","2026-03-01T10:00:24Z INFO request 24 served path=/api/items/1 status=200","2026-03-01T10:00:25Z INFO request 25 served path=/api/items/2 status=200"],createdAt:"2026-01-01T00:00:00.000Z"}],inlineTokens:0,inlineBytes:0,totalDocumentTokens:6491,inlineThreshold:5000,cards:{log:@0e311898},decisions:[{documentId:"log",name:"app.log",format:"log",lines:160,estimatedTokens:6491,placement:"card",reason:"> 5,000 tok threshold (6,491 tok)"}]}
+@0e311898 = "--- Large file: app.log (document_id: log) ---\nlog \u00b7 11 KB \u00b7 160 lines \u00b7 ~6,491 tokens\nNOT in context. Use tools to search, read lines, or analyze whole.\nLevels: INFO:143 WARN:12 ERROR:5\nSpan: 2026-03-01T10:00:01Z -> 2026-03-01T10:02:40Z\nTop issues:\n  [ERROR x5 L29] ERROR payment failed for order <n> code=E<n>\n  [WARN x12 L13] WARN slow query took <n>ms on shard <n>\nPreview:\n  1| 2026-03-01T10:00:01Z INFO request 1 served path=/api/items/1 status=200\n  2| 2026-03-01T10:00:02Z INFO request 2 served path=/api/items/2 status=200\n  3| 2026-03-01T10:00:03Z INFO request 3 served path=/api/items/3 status=200\n  4| 2026-03-01T10:00:04Z INFO request 4 served path=/api/items/4 status=200\n  5| 2026-03-01T10:00:05Z INFO request 5 served path=/api/items/5 status=200\n  6| 2026-03-01T10:00:06Z INFO request 6 served path=/api/items/6 status=200\n  7| 2026-03-01T10:00:07Z INFO request 7 served path=/api/items/7 status=200\n  8| 2026-03-01T10:00:08Z INFO request 8 served path=/api/items/8 status=200\n--- End file card: app.log ---"
+@982b40b8 = {log:{documentId:"log",name:"app.log",totalLines:160,placement:"card",matchedLines:[],readLines:[],citedLines:[]}}
+@0f9efd90 = {turn:1,contextTokens:8192,systemTokens:271,inlineDocsTokens:0,docCardsTokens:523,historyTokens:8,activeToolsTokens:0,standInsTokens:0,totalSentTokens:802,freeTokens:7390,rawDocumentsTokens:6491,savingsPercent:88.2,tokenScale:1}
+@c7f685f2 = "You are a helpful, concise AI assistant. Reply in the same language as the user. For normal conversation, greetings, or general questions that do not need the attached files, reply directly without calling tools.\n\nLANGUAGE RULE: The user's latest message is in English. Reply ONLY in English for this turn (ignore languages used in earlier turns). Never reply in Chinese.\n\nLarge files (\"app.log\" id=log) use cards. Inspect them with tools:\n- search_document: mode='exact'|'regex' returns exact total_matching_lines; use group_by ('shape'|'hour'|'minute'|'day'|'capture') for counts; mode='keywords' ranks passages.\n- read_document: read exact line ranges (negative start_line tails last N lines).\n- get_document_overview: full outline, log/CSV profile, head & tail.\nCite evidence as (filename L123) or (filename L10-L20). Never guess unread lines.\nFor normal chat, greetings, math, coding, or general questions not requiring tools, answer directly in the user's language without calling tools."
+@7ff2a500 = [@517f9768]
+@517f9768 = {role:"user",parts:[{text:@0e311898},{text:"Read the log"}]}
+@2f2f32b0 = [@f9592a96,@e020d82d,@02d7dee5]
+@f9592a96 = {name:"search_document",description:"Search a file. mode='exact' or 'regex' counts every matching line in total_matching_lines (with auto-context boost when 1-3 matches). Pass group_by ('minute'|'hour'|'day'|'shape'|'capture') for grouped counts. mode='keywords' ranks passages with BM25. Use from_line/to_line or next_from_line to page, order='last' for trailing matches.",parameters:{type:"object",properties:{document_id:{type:"string",description:"The document_id from the file's card."},query:{type:"string",description:"Keywords, exact text, or JavaScript regex."},mode:{type:"string",enum:["keywords","exact","regex"],description:"Defaults to keywords."},max_results:{type:"integer",description:"Max matches/groups/passages to return."},context_lines:{type:"integer",description:"exact/regex only: context lines before/after (0-15)."},case_sensitive:{type:"boolean",description:"exact/regex only. Defaults to false."},whole_word:{type:"boolean",description:"exact only: Unicode-aware whole word match."},from_line:{type:"integer",description:"1-based start line (pass next_from_line to page)."},to_line:{type:"integer",description:"1-based end line."},order:{type:"string",enum:["first","last"],description:"'last' returns trailing matches."},group_by:{type:"string",enum:["capture","minute","hour","day","shape"],description:"exact/regex only: count by 'minute', 'hour', 'day', 'shape', or regex 'capture'."}},required:["document_id","query"]}}
+@e020d82d = {name:"read_document",description:"Read numbered lines from a file. Supports negative start_line (e.g. -50) to tail the last N lines.",parameters:{type:"object",properties:{document_id:{type:"string",description:"The document_id from the file's card."},start_line:{type:"integer",description:"1-based start line, or negative (-N) to read the last N lines."},end_line:{type:"integer",description:"1-based inclusive end line."}},required:["document_id","start_line"]}}
+@02d7dee5 = {name:"get_document_overview",description:"Get full outline (headings or code symbols), log/CSV profile, and first & last lines of a file.",parameters:{type:"object",properties:{document_id:{type:"string",description:"The document_id from the file's card."}},required:["document_id"]}}
+@28ae275f = {contextTokens:8192,maxRequestBytes:2000000,inlineTokens:5000,reservedTokens:2048,mapChunkTokens:3500,maxMapChunks:20,toolResultCharacters:3200}
+@29e1af46 = [@0f9efd90]
+@d92347a5 = {id:"e1",turn:1,name:"read_document",args:{document_id:"log",start_line:1,end_line:3},describe:"Read app.log L1-3",summary:"lines 1-3",startedAt:1750000000009,durationMs:2,resultChars:293,resultTokens:146,result:@f71683be}
+@f71683be = {document:"app.log",lines:"1-3",total_lines:160,content:"1| 2026-03-01T10:00:01Z INFO request 1 served path=/api/items/1 status=200\n2| 2026-03-01T10:00:02Z INFO request 2 served path=/api/items/2 status=200\n3| 2026-03-01T10:00:03Z INFO request 3 served path=/api/items/3 status=200"}
+@3814f16e = {log:{documentId:"log",name:"app.log",totalLines:160,placement:"card",matchedLines:[],readLines:[[1,3]],citedLines:[]}}
+@f24d9583 = {turn:2,contextTokens:8192,systemTokens:271,inlineDocsTokens:0,docCardsTokens:523,historyTokens:8,activeToolsTokens:185,standInsTokens:0,totalSentTokens:987,freeTokens:7205,rawDocumentsTokens:6491,savingsPercent:85.4,tokenScale:1}
+@c479ed69 = [@517f9768,{role:"tools",calls:[{id:"e1",name:"read_document",args:{document_id:"log",start_line:1,end_line:3},source:"native"}],answers:[{call:{id:"e1",name:"read_document",args:{document_id:"log",start_line:1,end_line:3},source:"native"},result:@f71683be}]}]
+@2965dc6c = [{role:"tools",calls:[{id:"e1",name:"read_document",args:{document_id:"log",start_line:1,end_line:3},source:"native",result:@f71683be}]}]
+@0fa3b443 = {id:"e1",turn:1,name:"read_document",args:{document_id:"log",start_line:1,end_line:3},describe:"Read app.log L1-3",summary:"lines 1-3",startedAt:1750000000007,durationMs:2,resultChars:293,resultTokens:146,result:@f71683be}
+@8c4d2ff3 = [@0fa3b443]
+@8f9f3d9a = {turn:1,contextTokens:8192,systemTokens:280,inlineDocsTokens:0,docCardsTokens:523,historyTokens:8,activeToolsTokens:0,standInsTokens:0,totalSentTokens:811,freeTokens:7381,rawDocumentsTokens:6491,savingsPercent:88,tokenScale:1}
+@d3deb493 = "You are a helpful, concise AI assistant. Reply in the same language as the user. For normal conversation, greetings, or general questions that do not need the attached files, reply directly without calling tools.\n\nLANGUAGE RULE: The user's latest message is in English. Reply ONLY in English for this turn (ignore languages used in earlier turns). Never reply in Chinese.\n\nLarge files (\"app.log\" id=log) use cards. Inspect them with tools:\n- search_document: mode='exact'|'regex' returns exact total_matching_lines; use group_by ('shape'|'hour'|'minute'|'day'|'capture') for counts; mode='keywords' ranks passages.\n- read_document: read exact line ranges (negative start_line tails last N lines).\n- get_document_overview: full outline, log/CSV profile, head & tail.\n- exploder: Toy tool exploder.\nCite evidence as (filename L123) or (filename L10-L20). Never guess unread lines.\nFor normal chat, greetings, math, coding, or general questions not requiring tools, answer directly in the user's language without calling tools."
+@74aaa0b3 = [@f9592a96,@e020d82d,@02d7dee5,{name:"exploder",description:"Toy tool exploder.",parameters:{type:"object",properties:{text:{type:"string"}}}}]
+@a7767271 = {id:"x1",turn:1,name:"exploder",args:{},describe:"exploder",summary:"failed: tool exploded",startedAt:1750000000007,durationMs:1,resultChars:25,resultTokens:7,error:"tool exploded",result:{error:"tool exploded"}}
+@9012ad6a = {id:"x2",turn:1,name:"nope_tool",args:{},describe:"nope_tool",summary:"failed: Unknown tool: nope_tool",startedAt:1750000000010,durationMs:0,resultChars:35,resultTokens:10,error:"Unknown tool: nope_tool",result:{error:"Unknown tool: nope_tool"}}
+@eab5aa24 = {turn:2,contextTokens:8192,systemTokens:280,inlineDocsTokens:0,docCardsTokens:523,historyTokens:8,activeToolsTokens:56,standInsTokens:0,totalSentTokens:867,freeTokens:7325,rawDocumentsTokens:6491,savingsPercent:87.2,tokenScale:1}
+@98b5c42c = [@8f9f3d9a]
+
+== a streamed attempt fails with 503 while a < is held back; the retry streams from the start
+store.get "log"
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@9889c2c3,bypassHarness:false}
+e2 before=30e5086b {type:"coverage_update",timestamp:1750000000002,coverage:@982b40b8}
+e3 before=2ce1951f {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
+e4 before=60752457 {type:"token_budget",timestamp:1750000000004,snapshot:@0f9efd90}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@7ff2a500,tools:@2f2f32b0,toolChoice:"auto"}
+onThinking "thinking a"
+e5 before=a1596680 {type:"thinking_delta",timestamp:1750000000007,turn:1,delta:"thinking a"}
+onText "Hel"
+e6 before=5a048574 {type:"text_delta",timestamp:1750000000009,turn:1,delta:"Hel"}
+send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@7ff2a500,tools:@2f2f32b0,toolChoice:"auto"}
+onText "Hello "
+e7 before=66168fb1 {type:"text_delta",timestamp:1750000000012,turn:1,delta:"Hello "}
+onText "world."
+e8 before=534e5aa3 {type:"text_delta",timestamp:1750000000014,turn:1,delta:"world."}
+e9 before=48806375 {type:"citations_verified",timestamp:1750000000015,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
+e10 before=fc234613 {type:"coverage_update",timestamp:1750000000016,coverage:@982b40b8}
+e11 before=060dab4c {type:"complete",timestamp:1750000000017,result:<result>}
+returned (the result of e11) {text:"Hello world.",thinking:"thinking a",answered:true,bypassed:false,plan:@9889c2c3,budget:@28ae275f,turns:1,finishReason:undefined,usage:{requests:1,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:@982b40b8,toolTurns:[],steps:[],budgetSnapshots:@29e1af46,events:<e1..e11>,rawDocumentsTokens:6491,finalSentTokens:802,savingsPercent:88.2,tokenScale:1}
+same: result e11.result
+same: e1.plan result.plan
+same: e2.coverage.log e10.coverage.log result.coverage.log
+same: e4.snapshot result.budgetSnapshots[0]
+same: e9.report result.citations
+counts: 2 requests, 11 events, 0 scripted replies left
+
+== 401 on the first turn: rejects
+store.get "log"
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@9889c2c3,bypassHarness:false}
+e2 before=30e5086b {type:"coverage_update",timestamp:1750000000002,coverage:@982b40b8}
+e3 before=2ce1951f {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
+e4 before=60752457 {type:"token_budget",timestamp:1750000000004,snapshot:@0f9efd90}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@7ff2a500,tools:@2f2f32b0,toolChoice:"auto"}
+e5 before=a1596680 {type:"error",timestamp:1750000000006,message:"Invalid API key",kind:"auth",partial:<partial>}
+threw (the error of scripted reply 1) {name:"ModelRequestError",message:"Invalid API key",kind:"auth"}
+not returned (the partial of e5) {text:"",answered:false,bypassed:false,plan:@9889c2c3,budget:@28ae275f,turns:1,finishReason:undefined,usage:{requests:0,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:@982b40b8,toolTurns:[],steps:[],budgetSnapshots:[],events:<e1..e5>,rawDocumentsTokens:6491,finalSentTokens:0,savingsPercent:0,tokenScale:1}
+same: partial e5.partial
+same: e1.plan partial.plan
+same: e2.coverage.log partial.coverage.log
+counts: 1 requests, 5 events, 0 scripted replies left
+
+== 401 after a round: what was gathered is returned, with the thinking of both turns
+store.get "log"
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@9889c2c3,bypassHarness:false}
+e2 before=30e5086b {type:"coverage_update",timestamp:1750000000002,coverage:@982b40b8}
+e3 before=2ce1951f {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
+e4 before=60752457 {type:"token_budget",timestamp:1750000000004,snapshot:@0f9efd90}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@7ff2a500,tools:@2f2f32b0,toolChoice:"auto"}
+onThinking "plan"
+e5 before=a1596680 {type:"thinking_delta",timestamp:1750000000007,turn:1,delta:"plan"}
+e6 before=47d34780 {type:"tool_call_start",timestamp:1750000000008,turn:1,callId:"e1",name:"read_document",args:{document_id:"log",start_line:1,end_line:3},describe:"Read app.log L1-3"}
+store.get "log"
+store.readLines "log" 1 3
+e7 before=8a5d82e5 changed=e2 {type:"tool_call_end",timestamp:1750000000011,step:@d92347a5}
+e8 before=570731af {type:"coverage_update",timestamp:1750000000012,coverage:@3814f16e}
+e9 before=5d6ba200 {type:"turn_start",timestamp:1750000000013,turn:2,maxTurns:8,phase:"tools"}
+e10 before=670ad562 {type:"token_budget",timestamp:1750000000014,snapshot:@f24d9583}
+send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@c479ed69,tools:@2f2f32b0,toolChoice:"auto"}
+onThinking "more"
+e11 before=efcb2993 {type:"thinking_delta",timestamp:1750000000017,turn:2,delta:"more"}
+onText "par"
+e12 before=ffe4f3d7 {type:"text_delta",timestamp:1750000000019,turn:2,delta:"par"}
+e13 before=32d6fc90 {type:"error",timestamp:1750000000020,message:"Invalid API key",kind:"auth",partial:<partial>}
+returned (the partial of e13) {text:"",thinking:"planmore",answered:false,bypassed:false,plan:@9889c2c3,budget:@28ae275f,turns:2,finishReason:undefined,usage:{requests:1,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[{tool:"read_document",documentId:"log",document:"app.log",callId:"e1",lines:[[1,3]]}],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:@3814f16e,toolTurns:@2965dc6c,steps:[@d92347a5],budgetSnapshots:@29e1af46,events:<e1..e13>,rawDocumentsTokens:6491,finalSentTokens:802,savingsPercent:88.2,tokenScale:1}
+e2 at the end {type:"coverage_update",timestamp:1750000000002,coverage:@3814f16e}
+same: result e13.partial
+same: e1.plan result.plan
+same: e2.coverage.log e8.coverage.log result.coverage.log
+same: e4.snapshot result.budgetSnapshots[0]
+same: e6.args e7.step.args result.toolTurns[0].calls[0].args
+same: e7.step result.steps[0]
+same: e7.step.result result.toolTurns[0].calls[0].result
+counts: 2 requests, 13 events, 0 scripted replies left
+
+== 503 three times after a round: returned
+store.get "log"
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@9889c2c3,bypassHarness:false}
+e2 before=30e5086b {type:"coverage_update",timestamp:1750000000002,coverage:@982b40b8}
+e3 before=2ce1951f {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
+e4 before=60752457 {type:"token_budget",timestamp:1750000000004,snapshot:@0f9efd90}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@7ff2a500,tools:@2f2f32b0,toolChoice:"auto"}
+e5 before=a1596680 {type:"tool_call_start",timestamp:1750000000006,turn:1,callId:"e1",name:"read_document",args:{document_id:"log",start_line:1,end_line:3},describe:"Read app.log L1-3"}
+store.get "log"
+store.readLines "log" 1 3
+e6 before=07ed380b changed=e2 {type:"tool_call_end",timestamp:1750000000009,step:@0fa3b443}
+e7 before=791f07c8 {type:"coverage_update",timestamp:1750000000010,coverage:@3814f16e}
+e8 before=61e0f6f5 {type:"turn_start",timestamp:1750000000011,turn:2,maxTurns:8,phase:"tools"}
+e9 before=16105b09 {type:"token_budget",timestamp:1750000000012,snapshot:@f24d9583}
+send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@c479ed69,tools:@2f2f32b0,toolChoice:"auto"}
+send 3 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@c479ed69,tools:@2f2f32b0,toolChoice:"auto"}
+send 4 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@c479ed69,tools:@2f2f32b0,toolChoice:"auto"}
+e10 before=a2ac45e6 {type:"error",timestamp:1750000000016,message:"Upstream overloaded",kind:"server",partial:<partial>}
+returned (the partial of e10) {text:"",answered:false,bypassed:false,plan:@9889c2c3,budget:@28ae275f,turns:2,finishReason:undefined,usage:{requests:1,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[{tool:"read_document",documentId:"log",document:"app.log",callId:"e1",lines:[[1,3]]}],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:@3814f16e,toolTurns:@2965dc6c,steps:@8c4d2ff3,budgetSnapshots:@29e1af46,events:<e1..e10>,rawDocumentsTokens:6491,finalSentTokens:802,savingsPercent:88.2,tokenScale:1}
+e2 at the end {type:"coverage_update",timestamp:1750000000002,coverage:@3814f16e}
+same: result e10.partial
+same: e1.plan result.plan
+same: e2.coverage.log e7.coverage.log result.coverage.log
+same: e4.snapshot result.budgetSnapshots[0]
+same: e5.args e6.step.args result.toolTurns[0].calls[0].args
+same: e6.step result.steps[0]
+same: e6.step.result result.toolTurns[0].calls[0].result
+counts: 4 requests, 10 events, 0 scripted replies left
+
+== a plain Error after a round: rejects
+store.get "log"
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@9889c2c3,bypassHarness:false}
+e2 before=30e5086b {type:"coverage_update",timestamp:1750000000002,coverage:@982b40b8}
+e3 before=2ce1951f {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
+e4 before=60752457 {type:"token_budget",timestamp:1750000000004,snapshot:@0f9efd90}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@7ff2a500,tools:@2f2f32b0,toolChoice:"auto"}
+e5 before=a1596680 {type:"tool_call_start",timestamp:1750000000006,turn:1,callId:"e1",name:"read_document",args:{document_id:"log",start_line:1,end_line:3},describe:"Read app.log L1-3"}
+store.get "log"
+store.readLines "log" 1 3
+e6 before=07ed380b changed=e2 {type:"tool_call_end",timestamp:1750000000009,step:@0fa3b443}
+e7 before=791f07c8 {type:"coverage_update",timestamp:1750000000010,coverage:@3814f16e}
+e8 before=61e0f6f5 {type:"turn_start",timestamp:1750000000011,turn:2,maxTurns:8,phase:"tools"}
+e9 before=16105b09 {type:"token_budget",timestamp:1750000000012,snapshot:@f24d9583}
+send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@c479ed69,tools:@2f2f32b0,toolChoice:"auto"}
+e10 before=a2ac45e6 {type:"error",timestamp:1750000000014,message:"boom",kind:undefined,partial:<partial>}
+threw (the error of scripted reply 2) {name:"Error",message:"boom",kind:undefined}
+not returned (the partial of e10) {text:"",answered:false,bypassed:false,plan:@9889c2c3,budget:@28ae275f,turns:2,finishReason:undefined,usage:{requests:1,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[{tool:"read_document",documentId:"log",document:"app.log",callId:"e1",lines:[[1,3]]}],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:@3814f16e,toolTurns:@2965dc6c,steps:@8c4d2ff3,budgetSnapshots:@29e1af46,events:<e1..e10>,rawDocumentsTokens:6491,finalSentTokens:802,savingsPercent:88.2,tokenScale:1}
+e2 at the end {type:"coverage_update",timestamp:1750000000002,coverage:@3814f16e}
+same: partial e10.partial
+same: e1.plan partial.plan
+same: e2.coverage.log e7.coverage.log partial.coverage.log
+same: e4.snapshot partial.budgetSnapshots[0]
+same: e5.args e6.step.args partial.toolTurns[0].calls[0].args
+same: e6.step partial.steps[0]
+same: e6.step.result partial.toolTurns[0].calls[0].result
+counts: 2 requests, 10 events, 0 scripted replies left
+
+== an extra tool that throws and a tool nobody declared: error answers, the ask goes on
+store.get "log"
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@9889c2c3,bypassHarness:false}
+e2 before=30e5086b {type:"coverage_update",timestamp:1750000000002,coverage:@982b40b8}
+e3 before=2ce1951f {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
+e4 before=60752457 {type:"token_budget",timestamp:1750000000004,snapshot:@8f9f3d9a}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@d3deb493,messages:@7ff2a500,tools:@74aaa0b3,toolChoice:"auto"}
+e5 before=559e8f66 {type:"tool_call_start",timestamp:1750000000006,turn:1,callId:"x1",name:"exploder",args:{},describe:"exploder"}
+tool exploder.execute this=tool context=signal:undefined {}
+e6 before=47684ef2 {type:"tool_call_end",timestamp:1750000000008,step:@a7767271}
+e7 before=610b514a {type:"tool_call_start",timestamp:1750000000009,turn:1,callId:"x2",name:"nope_tool",args:{},describe:"nope_tool"}
+e8 before=cbcaf0e0 {type:"tool_call_end",timestamp:1750000000010,step:@9012ad6a}
+e9 before=94f5bd94 {type:"coverage_update",timestamp:1750000000011,coverage:@982b40b8}
+e10 before=8cf69d6a {type:"turn_start",timestamp:1750000000012,turn:2,maxTurns:8,phase:"tools"}
+e11 before=9025a7e5 {type:"token_budget",timestamp:1750000000013,snapshot:@eab5aa24}
+send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@d3deb493,messages:[@517f9768,{role:"tools",calls:[{id:"x1",name:"exploder",args:{},source:"native"},{id:"x2",name:"nope_tool",args:{},source:"native"}],answers:[{call:{id:"x1",name:"exploder",args:{},source:"native"},result:{error:"tool exploded"}},{call:{id:"x2",name:"nope_tool",args:{},source:"native"},result:{error:"Unknown tool: nope_tool"}}]}],tools:@74aaa0b3,toolChoice:"auto"}
+onText "Both failed."
+e12 before=8a5e617c {type:"text_delta",timestamp:1750000000016,turn:2,delta:"Both failed."}
+e13 before=08cffac5 {type:"citations_verified",timestamp:1750000000017,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
+e14 before=aa46116d {type:"coverage_update",timestamp:1750000000018,coverage:@982b40b8}
+e15 before=8de26854 {type:"complete",timestamp:1750000000019,result:<result>}
+returned (the result of e15) {text:"Both failed.",answered:true,bypassed:false,plan:@9889c2c3,budget:@28ae275f,turns:2,finishReason:undefined,usage:{requests:2,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:@982b40b8,toolTurns:[{role:"tools",calls:[{id:"x1",name:"exploder",args:{},source:"native",result:{error:"tool exploded"}},{id:"x2",name:"nope_tool",args:{},source:"native",result:{error:"Unknown tool: nope_tool"}}]}],steps:[@a7767271,@9012ad6a],budgetSnapshots:[@8f9f3d9a,@eab5aa24],events:<e1..e15>,rawDocumentsTokens:6491,finalSentTokens:867,savingsPercent:87.2,tokenScale:1}
+same: result e15.result
+same: e1.plan result.plan
+same: e2.coverage.log e9.coverage.log e14.coverage.log result.coverage.log
+same: e4.snapshot result.budgetSnapshots[0]
+same: e5.args e6.step.args result.toolTurns[0].calls[0].args
+same: e6.step result.steps[0]
+same: e6.step.result result.toolTurns[0].calls[0].result
+same: e7.args e8.step.args result.toolTurns[0].calls[1].args
+same: e8.step result.steps[1]
+same: e8.step.result result.toolTurns[0].calls[1].result
+same: e11.snapshot result.budgetSnapshots[1]
+same: e13.report result.citations
+counts: 2 requests, 15 events, 0 scripted replies left
+
+== an extra tool whose describe throws: rejects before the call starts
+store.get "log"
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@9889c2c3,bypassHarness:false}
+e2 before=30e5086b {type:"coverage_update",timestamp:1750000000002,coverage:@982b40b8}
+e3 before=2ce1951f {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
+e4 before=60752457 {type:"token_budget",timestamp:1750000000004,snapshot:@8f9f3d9a}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:"You are a helpful, concise AI assistant. Reply in the same language as the user. For normal conversation, greetings, or general questions that do not need the attached files, reply directly without calling tools.\n\nLANGUAGE RULE: The user's latest message is in English. Reply ONLY in English for this turn (ignore languages used in earlier turns). Never reply in Chinese.\n\nLarge files (\"app.log\" id=log) use cards. Inspect them with tools:\n- search_document: mode='exact'|'regex' returns exact total_matching_lines; use group_by ('shape'|'hour'|'minute'|'day'|'capture') for counts; mode='keywords' ranks passages.\n- read_document: read exact line ranges (negative start_line tails last N lines).\n- get_document_overview: full outline, log/CSV profile, head & tail.\n- unclear: Toy tool unclear.\nCite evidence as (filename L123) or (filename L10-L20). Never guess unread lines.\nFor normal chat, greetings, math, coding, or general questions not requiring tools, answer directly in the user's language without calling tools.",messages:@7ff2a500,tools:[@f9592a96,@e020d82d,@02d7dee5,{name:"unclear",description:"Toy tool unclear.",parameters:{type:"object",properties:{text:{type:"string"}}}}],toolChoice:"auto"}
+tool unclear.describe this=tool {}
+e5 before=559e8f66 {type:"error",timestamp:1750000000007,message:"describe exploded",kind:undefined,partial:<partial>}
+threw (another value) {name:"Error",message:"describe exploded",kind:undefined}
+not returned (the partial of e5) {text:"",answered:false,bypassed:false,plan:@9889c2c3,budget:@28ae275f,turns:1,finishReason:undefined,usage:{requests:1,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:@982b40b8,toolTurns:[],steps:[],budgetSnapshots:@98b5c42c,events:<e1..e5>,rawDocumentsTokens:6491,finalSentTokens:811,savingsPercent:88,tokenScale:1}
+same: partial e5.partial
+same: e1.plan partial.plan
+same: e2.coverage.log partial.coverage.log
+same: e4.snapshot partial.budgetSnapshots[0]
+counts: 1 requests, 5 events, 0 scripted replies left
+
+== 429 that names a wait, then the answer
+store.get "log"
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@9889c2c3,bypassHarness:false}
+e2 before=30e5086b {type:"coverage_update",timestamp:1750000000002,coverage:@982b40b8}
+e3 before=2ce1951f {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
+e4 before=60752457 {type:"token_budget",timestamp:1750000000004,snapshot:@0f9efd90}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@7ff2a500,tools:@2f2f32b0,toolChoice:"auto"}
+send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@7ff2a500,tools:@2f2f32b0,toolChoice:"auto"}
+onText "Fine."
+e5 before=a1596680 {type:"text_delta",timestamp:1750000000008,turn:1,delta:"Fine."}
+e6 before=1630a00d {type:"citations_verified",timestamp:1750000000009,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
+e7 before=b7784002 {type:"coverage_update",timestamp:1750000000010,coverage:@982b40b8}
+e8 before=316a915d {type:"complete",timestamp:1750000000011,result:<result>}
+returned (the result of e8) {text:"Fine.",answered:true,bypassed:false,plan:@9889c2c3,budget:@28ae275f,turns:1,finishReason:undefined,usage:{requests:1,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:@982b40b8,toolTurns:[],steps:[],budgetSnapshots:@29e1af46,events:<e1..e8>,rawDocumentsTokens:6491,finalSentTokens:802,savingsPercent:88.2,tokenScale:1}
+same: result e8.result
+same: e1.plan result.plan
+same: e2.coverage.log e7.coverage.log result.coverage.log
+same: e4.snapshot result.budgetSnapshots[0]
+same: e6.report result.citations
+counts: 2 requests, 8 events, 0 scripted replies left
+
+== a plain Error with kind timeout, three times: rejects
+store.get "log"
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@9889c2c3,bypassHarness:false}
+e2 before=30e5086b {type:"coverage_update",timestamp:1750000000002,coverage:@982b40b8}
+e3 before=2ce1951f {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
+e4 before=60752457 {type:"token_budget",timestamp:1750000000004,snapshot:@0f9efd90}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@7ff2a500,tools:@2f2f32b0,toolChoice:"auto"}
+send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@7ff2a500,tools:@2f2f32b0,toolChoice:"auto"}
+send 3 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@7ff2a500,tools:@2f2f32b0,toolChoice:"auto"}
+e5 before=a1596680 {type:"error",timestamp:1750000000008,message:"timed out",kind:"timeout",partial:<partial>}
+threw (the error of scripted reply 3) {name:"Error",message:"timed out",kind:"timeout"}
+not returned (the partial of e5) {text:"",answered:false,bypassed:false,plan:@9889c2c3,budget:@28ae275f,turns:1,finishReason:undefined,usage:{requests:0,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:@982b40b8,toolTurns:[],steps:[],budgetSnapshots:[],events:<e1..e5>,rawDocumentsTokens:6491,finalSentTokens:0,savingsPercent:0,tokenScale:1}
+same: partial e5.partial
+same: e1.plan partial.plan
+same: e2.coverage.log partial.coverage.log
+counts: 3 requests, 5 events, 0 scripted replies left
+
+== a thrown object that is no Error, with a kind, after a round: returned
+store.get "log"
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@9889c2c3,bypassHarness:false}
+e2 before=30e5086b {type:"coverage_update",timestamp:1750000000002,coverage:@982b40b8}
+e3 before=2ce1951f {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
+e4 before=60752457 {type:"token_budget",timestamp:1750000000004,snapshot:@0f9efd90}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@7ff2a500,tools:@2f2f32b0,toolChoice:"auto"}
+e5 before=a1596680 {type:"tool_call_start",timestamp:1750000000006,turn:1,callId:"e1",name:"read_document",args:{document_id:"log",start_line:1,end_line:3},describe:"Read app.log L1-3"}
+store.get "log"
+store.readLines "log" 1 3
+e6 before=07ed380b changed=e2 {type:"tool_call_end",timestamp:1750000000009,step:@0fa3b443}
+e7 before=791f07c8 {type:"coverage_update",timestamp:1750000000010,coverage:@3814f16e}
+e8 before=61e0f6f5 {type:"turn_start",timestamp:1750000000011,turn:2,maxTurns:8,phase:"tools"}
+e9 before=16105b09 {type:"token_budget",timestamp:1750000000012,snapshot:@f24d9583}
+send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@c479ed69,tools:@2f2f32b0,toolChoice:"auto"}
+e10 before=a2ac45e6 {type:"error",timestamp:1750000000014,message:"[object Object]",kind:"invalid",partial:<partial>}
+returned (the partial of e10) {text:"",answered:false,bypassed:false,plan:@9889c2c3,budget:@28ae275f,turns:2,finishReason:undefined,usage:{requests:1,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[{tool:"read_document",documentId:"log",document:"app.log",callId:"e1",lines:[[1,3]]}],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:@3814f16e,toolTurns:@2965dc6c,steps:@8c4d2ff3,budgetSnapshots:@29e1af46,events:<e1..e10>,rawDocumentsTokens:6491,finalSentTokens:802,savingsPercent:88.2,tokenScale:1}
+e2 at the end {type:"coverage_update",timestamp:1750000000002,coverage:@3814f16e}
+same: result e10.partial
+same: e1.plan result.plan
+same: e2.coverage.log e7.coverage.log result.coverage.log
+same: e4.snapshot result.budgetSnapshots[0]
+same: e5.args e6.step.args result.toolTurns[0].calls[0].args
+same: e6.step result.steps[0]
+same: e6.step.result result.toolTurns[0].calls[0].result
+counts: 2 requests, 10 events, 0 scripted replies left
+
+== an Error with status 418 only: its kind is worked out
+store.get "log"
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@9889c2c3,bypassHarness:false}
+e2 before=30e5086b {type:"coverage_update",timestamp:1750000000002,coverage:@982b40b8}
+e3 before=2ce1951f {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
+e4 before=60752457 {type:"token_budget",timestamp:1750000000004,snapshot:@0f9efd90}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@7ff2a500,tools:@2f2f32b0,toolChoice:"auto"}
+e5 before=a1596680 {type:"error",timestamp:1750000000006,message:"teapot",kind:"invalid",partial:<partial>}
+threw (the error of scripted reply 1) {name:"Error",message:"teapot",kind:undefined}
+not returned (the partial of e5) {text:"",answered:false,bypassed:false,plan:@9889c2c3,budget:@28ae275f,turns:1,finishReason:undefined,usage:{requests:0,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:@982b40b8,toolTurns:[],steps:[],budgetSnapshots:[],events:<e1..e5>,rawDocumentsTokens:6491,finalSentTokens:0,savingsPercent:0,tokenScale:1}
+same: partial e5.partial
+same: e1.plan partial.plan
+same: e2.coverage.log partial.coverage.log
+counts: 1 requests, 5 events, 0 scripted replies left
+
+== status 0 is retried
+store.get "log"
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@9889c2c3,bypassHarness:false}
+e2 before=30e5086b {type:"coverage_update",timestamp:1750000000002,coverage:@982b40b8}
+e3 before=2ce1951f {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
+e4 before=60752457 {type:"token_budget",timestamp:1750000000004,snapshot:@0f9efd90}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@7ff2a500,tools:@2f2f32b0,toolChoice:"auto"}
+send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@7ff2a500,tools:@2f2f32b0,toolChoice:"auto"}
+onText "Fine."
+e5 before=a1596680 {type:"text_delta",timestamp:1750000000008,turn:1,delta:"Fine."}
+e6 before=1630a00d {type:"citations_verified",timestamp:1750000000009,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
+e7 before=b7784002 {type:"coverage_update",timestamp:1750000000010,coverage:@982b40b8}
+e8 before=316a915d {type:"complete",timestamp:1750000000011,result:<result>}
+returned (the result of e8) {text:"Fine.",answered:true,bypassed:false,plan:@9889c2c3,budget:@28ae275f,turns:1,finishReason:undefined,usage:{requests:1,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:@982b40b8,toolTurns:[],steps:[],budgetSnapshots:@29e1af46,events:<e1..e8>,rawDocumentsTokens:6491,finalSentTokens:802,savingsPercent:88.2,tokenScale:1}
+same: result e8.result
+same: e1.plan result.plan
+same: e2.coverage.log e7.coverage.log result.coverage.log
+same: e4.snapshot result.budgetSnapshots[0]
+same: e6.report result.citations
+counts: 2 requests, 8 events, 0 scripted replies left
+
+== 402 after a round: not retried, returned
+store.get "log"
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@9889c2c3,bypassHarness:false}
+e2 before=30e5086b {type:"coverage_update",timestamp:1750000000002,coverage:@982b40b8}
+e3 before=2ce1951f {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
+e4 before=60752457 {type:"token_budget",timestamp:1750000000004,snapshot:@0f9efd90}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@7ff2a500,tools:@2f2f32b0,toolChoice:"auto"}
+e5 before=a1596680 {type:"tool_call_start",timestamp:1750000000006,turn:1,callId:"e1",name:"read_document",args:{document_id:"log",start_line:1,end_line:3},describe:"Read app.log L1-3"}
+store.get "log"
+store.readLines "log" 1 3
+e6 before=07ed380b changed=e2 {type:"tool_call_end",timestamp:1750000000009,step:@0fa3b443}
+e7 before=791f07c8 {type:"coverage_update",timestamp:1750000000010,coverage:@3814f16e}
+e8 before=61e0f6f5 {type:"turn_start",timestamp:1750000000011,turn:2,maxTurns:8,phase:"tools"}
+e9 before=16105b09 {type:"token_budget",timestamp:1750000000012,snapshot:@f24d9583}
+send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@c479ed69,tools:@2f2f32b0,toolChoice:"auto"}
+e10 before=a2ac45e6 {type:"error",timestamp:1750000000014,message:"Payment required",kind:"quota",partial:<partial>}
+returned (the partial of e10) {text:"",answered:false,bypassed:false,plan:@9889c2c3,budget:@28ae275f,turns:2,finishReason:undefined,usage:{requests:1,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[{tool:"read_document",documentId:"log",document:"app.log",callId:"e1",lines:[[1,3]]}],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:@3814f16e,toolTurns:@2965dc6c,steps:@8c4d2ff3,budgetSnapshots:@29e1af46,events:<e1..e10>,rawDocumentsTokens:6491,finalSentTokens:802,savingsPercent:88.2,tokenScale:1}
+e2 at the end {type:"coverage_update",timestamp:1750000000002,coverage:@3814f16e}
+same: result e10.partial
+same: e1.plan result.plan
+same: e2.coverage.log e7.coverage.log result.coverage.log
+same: e4.snapshot result.budgetSnapshots[0]
+same: e5.args e6.step.args result.toolTurns[0].calls[0].args
+same: e6.step result.steps[0]
+same: e6.step.result result.toolTurns[0].calls[0].result
+counts: 2 requests, 10 events, 0 scripted replies left
+
+== an extra tool that returns null: the loop fails after the call started
+store.get "log"
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@9889c2c3,bypassHarness:false}
+e2 before=30e5086b {type:"coverage_update",timestamp:1750000000002,coverage:@982b40b8}
+e3 before=2ce1951f {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
+e4 before=60752457 {type:"token_budget",timestamp:1750000000004,snapshot:@8f9f3d9a}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:"You are a helpful, concise AI assistant. Reply in the same language as the user. For normal conversation, greetings, or general questions that do not need the attached files, reply directly without calling tools.\n\nLANGUAGE RULE: The user's latest message is in English. Reply ONLY in English for this turn (ignore languages used in earlier turns). Never reply in Chinese.\n\nLarge files (\"app.log\" id=log) use cards. Inspect them with tools:\n- search_document: mode='exact'|'regex' returns exact total_matching_lines; use group_by ('shape'|'hour'|'minute'|'day'|'capture') for counts; mode='keywords' ranks passages.\n- read_document: read exact line ranges (negative start_line tails last N lines).\n- get_document_overview: full outline, log/CSV profile, head & tail.\n- nothing: Toy tool nothing.\nCite evidence as (filename L123) or (filename L10-L20). Never guess unread lines.\nFor normal chat, greetings, math, coding, or general questions not requiring tools, answer directly in the user's language without calling tools.",messages:@7ff2a500,tools:[@f9592a96,@e020d82d,@02d7dee5,{name:"nothing",description:"Toy tool nothing.",parameters:{type:"object",properties:{text:{type:"string"}}}}],toolChoice:"auto"}
+e5 before=559e8f66 {type:"tool_call_start",timestamp:1750000000006,turn:1,callId:"z1",name:"nothing",args:{},describe:"nothing"}
+tool nothing.execute this=tool context=signal:undefined {}
+e6 before=dd4ce81a {type:"error",timestamp:1750000000008,message:"<engine text>",kind:undefined,partial:<partial>}
+threw (another value) {name:"TypeError",message:"<engine text>",kind:undefined}
+not returned (the partial of e6) {text:"",answered:false,bypassed:false,plan:@9889c2c3,budget:@28ae275f,turns:1,finishReason:undefined,usage:{requests:1,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:@982b40b8,toolTurns:[],steps:[],budgetSnapshots:@98b5c42c,events:<e1..e6>,rawDocumentsTokens:6491,finalSentTokens:811,savingsPercent:88,tokenScale:1}
+same: partial e6.partial
+same: e1.plan partial.plan
+same: e2.coverage.log partial.coverage.log
+same: e4.snapshot partial.budgetSnapshots[0]
+counts: 1 requests, 6 events, 0 scripted replies left
+
+== a store that fails to load: rejects before any event
+store.get "log"
+threw (another value) {name:"Error",message:"store offline",kind:undefined}
+counts: 0 requests, 0 events, 0 scripted replies left
+
+totals: 15 asks, 27 requests, 121 events

@@ -1,0 +1,260 @@
+# rules-calls-and-results
+# Format: test/helpers/golden.ts. @id is an entry of the table; <...> is a marker.
+
+## table
+@924cc050 = "[\"search_document\",\"log\",\"ERROR\",\"keywords\",1,null,\"first\",null,false,false,null,null]"
+@b1441762 = "Not re-run: lines 5-10 are already shown in full (lines 1-40)."
+@30c35e88 = "Not re-run: this exact call already returned its full result above."
+@1e94676e = "Two regex searches in a row failed. Try mode=\"exact\" with a plain string or ID, or mode=\"keywords\"."
+@677690e4 = "This search failed twice in a row. Check arguments or answer from what you have."
+@4236f4ba = [{line:1,text:"match number 0"},{line:2,text:"match number 1"},{line:3,text:"match number 2"},{line:4,text:"match number 3"},{line:5,text:"match number 4"},{line:6,text:"match number 5"},{line:7,text:"match number 6"},{line:8,text:"match number 7"},{line:9,text:"match number 8"},{line:10,text:"match number 9"},{line:11,text:"match number 10"},{line:12,text:"match number 11"},{line:13,text:"match number 12"},{line:14,text:"match number 13"},{line:15,text:"match number 14"},{line:16,text:"match number 15"},{line:17,text:"match number 16"},{line:18,text:"match number 17"},{line:19,text:"match number 18"},{line:20,text:"match number 19"},{line:21,text:"match number 20"},{line:22,text:"match number 21"},{line:23,text:"match number 22"},{line:24,text:"match number 23"},{line:25,text:"match number 24"},{line:26,text:"match number 25"},{line:27,text:"match number 26"},{line:28,text:"match number 27"},{line:29,text:"match number 28"},{line:30,text:"match number 29"}]
+@131027dd = [{line:1,text:"match number 0"},{line:2,text:"match number 1"},{line:3,text:"match number 2"},{line:4,text:"match number 3"},{line:5,text:"match number 4"},{line:6,text:"match number 5"}]
+@484dd585 = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+@54f87b2d = "LANGUAGE RULE: Reply ONLY in the language of the user's latest message for this turn (ignore languages used in earlier turns). Never reply in Chinese and never repeat or echo the user's message."
+@ba672a70 = "LANGUAGE RULE: The user's latest message is in Hebrew (\u05e2\u05d1\u05e8\u05d9\u05ea). Reply ONLY in natural Hebrew (\u05e2\u05d1\u05e8\u05d9\u05ea) for this turn (ignore languages used in earlier turns). Never reply in Chinese and never repeat or echo the user's message. (Inside <think>, you may think briefly in English or Hebrew.)"
+
+== toolCallKey(name, args)
+search with only a query "search_document" {document_id:"log",query:"ERROR"}
+  -> @924cc050
+search with every argument "search_document" {document_id:"log",query:"ERROR",mode:"regex",from_line:5,to_line:90,order:"last",group_by:"hour",case_sensitive:true,whole_word:"1",context_lines:2,max_results:7}
+  -> "[\"search_document\",\"log\",\"ERROR\",\"regex\",5,90,\"last\",\"hour\",true,true,2,7]"
+search, flags as text and as a number "search_document" {document_id:"log",query:"ERROR",case_sensitive:" TRUE ",whole_word:1}
+  -> "[\"search_document\",\"log\",\"ERROR\",\"keywords\",1,null,\"first\",null,true,true,null,null]"
+search, flags that do not count "search_document" {document_id:"log",query:"ERROR",case_sensitive:"yes",whole_word:2}
+  -> @924cc050
+search, an unknown mode counts as keywords "search_document" {document_id:"log",query:"ERROR",mode:"fuzzy"}
+  -> @924cc050
+search, group_by none "search_document" {document_id:"log",query:"ERROR",group_by:"none"}
+  -> @924cc050
+search, an unknown group_by "search_document" {document_id:"log",query:"ERROR",group_by:"weekday"}
+  -> undefined
+search, a blank query "search_document" {document_id:"log",query:" "}
+  -> undefined
+search, a query that is no string "search_document" {document_id:"log",query:5}
+  -> undefined
+read "read_document" {document_id:"log",start_line:5,end_line:9}
+  -> "[\"read_document\",\"log\",5,9]"
+read, lines as text: another key than the numbers "read_document" {document_id:"log",start_line:"5",end_line:"9"}
+  -> "[\"read_document\",\"log\",\"5\",\"9\"]"
+read without lines "read_document" {document_id:"log"}
+  -> "[\"read_document\",\"log\",1,null]"
+overview: other arguments do not count "get_document_overview" {document_id:"log",extra:1}
+  -> "[\"get_document_overview\",\"log\"]"
+aggregate with nothing "aggregate_table" {document_id:"csv"}
+  -> "[\"aggregate_table\",\"csv\",{\"orderBy\":\"metric\",\"limit\":50}]"
+aggregate, arguments in loose forms "aggregate_table" {document_id:"csv",metrics:"count",group_by:["region",2],filters:{column:"region",op:"=",value:5},order_by:"key",limit:"3",header_rows:"2",table:" 1 "}
+  -> "[\"aggregate_table\",\"csv\",{\"table\":\" 1 \",\"filters\":[{\"column\":\"region\",\"op\":\"=\",\"value\":5}],\"groupBy\":[\"region\",\"2\"],\"metrics\":[\"count\"],\"orderBy\":\"key\",\"limit\":3,\"headerRows\":2}]"
+aggregate, filters with a text value, with no value and with a column number "aggregate_table" {document_id:"csv",filters:[{column:"region",op:"=",value:"north"},{column:4,op:"not_empty"},{column:"amount",op:">",value:null}]}
+  -> "[\"aggregate_table\",\"csv\",{\"filters\":[{\"column\":\"region\",\"op\":\"=\",\"value\":\"north\"},{\"column\":\"4\",\"op\":\"not_empty\"},{\"column\":\"amount\",\"op\":\">\"}],\"orderBy\":\"metric\",\"limit\":50}]"
+aggregate, a filter with an unknown op "aggregate_table" {document_id:"csv",filters:[{column:"region",op:"bogus"}]}
+  -> undefined
+aggregate, a filter that is null "aggregate_table" {document_id:"csv",filters:[null]}
+  -> undefined
+aggregate, metrics that are no strings "aggregate_table" {document_id:"csv",metrics:[{bad:true}]}
+  -> undefined
+analyze: no key "analyze_whole_document" {document_id:"log",task:"x"}
+  -> undefined
+another tool: no key "toy" {document_id:"log"}
+  -> undefined
+no document_id "read_document" {start_line:1}
+  -> undefined
+a document_id that is no string "read_document" {document_id:5}
+  -> undefined
+
+== alreadyShown(call, earlier)
+read inside what was shown {name:"read_document",args:{document_id:"log",start_line:5,end_line:10}} {call:{name:"read_document",args:{document_id:"log",start_line:1,end_line:40}},result:{document:"app.log",lines:"1-40",total_lines:160,content:"..."}}
+  -> {document:"app.log",lines:"5-10",already_shown:true,note:@b1441762}
+read that goes past what was shown {name:"read_document",args:{document_id:"log",start_line:30,end_line:60}} {call:{name:"read_document",args:{document_id:"log",start_line:1,end_line:40}},result:{document:"app.log",lines:"1-40",total_lines:160,content:"..."}}
+  -> undefined
+read that starts before what was shown {name:"read_document",args:{document_id:"log",start_line:140,end_line:155}} {call:{name:"read_document",args:{document_id:"log",start_line:150,end_line:160}},result:{document:"app.log",lines:"150-160",total_lines:160,content:"..."}}
+  -> undefined
+read of the last 3 lines when the end was shown {name:"read_document",args:{document_id:"log",start_line:-3}} {call:{name:"read_document",args:{document_id:"log",start_line:150,end_line:160}},result:{document:"app.log",lines:"150-160",total_lines:160,content:"..."}}
+  -> {document:"app.log",lines:"158-160",already_shown:true,note:"Not re-run: lines 158-160 are already shown in full (lines 150-160)."}
+read past the end of the file when the end was shown {name:"read_document",args:{document_id:"log",start_line:155,end_line:9999}} {call:{name:"read_document",args:{document_id:"log",start_line:150,end_line:160}},result:{document:"app.log",lines:"150-160",total_lines:160,content:"..."}}
+  -> {document:"app.log",lines:"155-160",already_shown:true,note:"Not re-run: lines 155-160 are already shown in full (lines 150-160)."}
+read that starts past the end of the file {name:"read_document",args:{document_id:"log",start_line:999}} {call:{name:"read_document",args:{document_id:"log",start_line:150,end_line:160}},result:{document:"app.log",lines:"150-160",total_lines:160,content:"..."}}
+  -> undefined
+read, lines as text {name:"read_document",args:{document_id:"log",start_line:"5",end_line:"10"}} {call:{name:"read_document",args:{document_id:"log",start_line:1,end_line:40}},result:{document:"app.log",lines:"1-40",total_lines:160,content:"..."}}
+  -> {document:"app.log",lines:"5-10",already_shown:true,note:@b1441762}
+read, a start that is no number counts as line 1 {name:"read_document",args:{document_id:"log",start_line:"x",end_line:10}} {call:{name:"read_document",args:{document_id:"log",start_line:1,end_line:40}},result:{document:"app.log",lines:"1-40",total_lines:160,content:"..."}}
+  -> {document:"app.log",lines:"1-10",already_shown:true,note:"Not re-run: lines 1-10 are already shown in full (lines 1-40)."}
+read of the last 8 lines with an end line given {name:"read_document",args:{document_id:"log",start_line:-8,end_line:155}} {call:{name:"read_document",args:{document_id:"log",start_line:150,end_line:160}},result:{document:"app.log",lines:"150-160",total_lines:160,content:"..."}}
+  -> {document:"app.log",lines:"153-155",already_shown:true,note:"Not re-run: lines 153-155 are already shown in full (lines 150-160)."}
+read, the earlier result has no document name {name:"read_document",args:{document_id:"log",start_line:5,end_line:10}} {call:{name:"read_document",args:{document_id:"log",start_line:1,end_line:40}},result:{lines:"1-40",total_lines:160}}
+  -> {lines:"5-10",already_shown:true,note:@b1441762}
+read, the earlier lines are no range {name:"read_document",args:{document_id:"log",start_line:5,end_line:10}} {call:{name:"read_document",args:{document_id:"log",start_line:1,end_line:40}},result:{document:"app.log",lines:"x",total_lines:160,content:"..."}}
+  -> undefined
+read, the earlier result has no total {name:"read_document",args:{document_id:"log",start_line:5,end_line:10}} {call:{name:"read_document",args:{document_id:"log",start_line:1,end_line:40}},result:{document:"app.log",lines:"1-40"}}
+  -> undefined
+another tool {name:"get_document_overview",args:{document_id:"log"}} {call:{name:"read_document",args:{document_id:"log",start_line:1,end_line:40}},result:{document:"app.log",lines:"1-40",total_lines:160,content:"..."}}
+  -> undefined
+another document {name:"read_document",args:{document_id:"csv",start_line:5}} {call:{name:"read_document",args:{document_id:"log",start_line:1,end_line:40}},result:{document:"app.log",lines:"1-40",total_lines:160,content:"..."}}
+  -> undefined
+the earlier result is a stand-in {name:"read_document",args:{document_id:"log",start_line:5,end_line:10}} {call:{name:"read_document",args:{document_id:"log",start_line:1,end_line:40}},result:{document:"app.log",lines:"1-40",total_lines:160,content:"...",dropped:true}}
+  -> undefined
+the earlier result is itself a pointer {name:"read_document",args:{document_id:"log",start_line:5,end_line:10}} {call:{name:"read_document",args:{document_id:"log",start_line:1,end_line:40}},result:{document:"app.log",lines:"1-40",total_lines:160,content:"...",already_shown:true}}
+  -> undefined
+the earlier result is an error {name:"read_document",args:{document_id:"log",start_line:5,end_line:10}} {call:{name:"read_document",args:{document_id:"log",start_line:1,end_line:40}},result:{document:"app.log",lines:"1-40",total_lines:160,content:"...",error:"failed"}}
+  -> undefined
+the earlier result is cut {name:"read_document",args:{document_id:"log",start_line:5,end_line:10}} {call:{name:"read_document",args:{document_id:"log",start_line:1,end_line:40}},result:{document:"app.log",lines:"1-40",total_lines:160,content:"...",truncated:true}}
+  -> undefined
+the earlier result is shortened, by its note {name:"read_document",args:{document_id:"log",start_line:5,end_line:10}} {call:{name:"read_document",args:{document_id:"log",start_line:1,end_line:40}},result:{document:"app.log",lines:"1-40",total_lines:160,content:"...",note:"Showing lines 1-33 to fit size limit. Continue from start_line 34."}}
+  -> undefined
+the earlier result is stopped early, by its note {name:"read_document",args:{document_id:"log",start_line:5,end_line:10}} {call:{name:"read_document",args:{document_id:"log",start_line:1,end_line:40}},result:{document:"app.log",lines:"1-40",total_lines:160,content:"...",note:"The scan stopped early."}}
+  -> undefined
+the earlier result has another note {name:"read_document",args:{document_id:"log",start_line:5,end_line:10}} {call:{name:"read_document",args:{document_id:"log",start_line:1,end_line:40}},result:{document:"app.log",lines:"1-40",total_lines:160,content:"...",note:"Tail of the file."}}
+  -> {document:"app.log",lines:"5-10",already_shown:true,note:@b1441762}
+the same search {name:"search_document",args:{document_id:"log",query:"ERROR",mode:"exact"}} {call:{name:"search_document",args:{document_id:"log",query:"ERROR",mode:"exact"}},result:{document:"app.log",mode:"exact",query:"ERROR",total_matching_lines:5,matches:[]}}
+  -> {document:"app.log",already_shown:true,note:@30c35e88}
+the same search, which stopped early by its flag {name:"search_document",args:{document_id:"log",query:"ERROR",mode:"exact"}} {call:{name:"search_document",args:{document_id:"log",query:"ERROR",mode:"exact"}},result:{document:"app.log",mode:"exact",query:"ERROR",total_matching_lines:5,matches:[],stopped_early:true}}
+  -> {document:"app.log",already_shown:true,note:@30c35e88}
+a search with another limit {name:"search_document",args:{document_id:"log",query:"ERROR",mode:"exact",max_results:3}} {call:{name:"search_document",args:{document_id:"log",query:"ERROR",mode:"exact"}},result:{document:"app.log",mode:"exact",query:"ERROR",total_matching_lines:5,matches:[]}}
+  -> undefined
+a search without a query {name:"search_document",args:{document_id:"log"}} {call:{name:"search_document",args:{document_id:"log"}},result:{document:"app.log",mode:"exact",query:"ERROR",total_matching_lines:5,matches:[]}}
+  -> undefined
+the same overview {name:"get_document_overview",args:{document_id:"log"}} {call:{name:"get_document_overview",args:{document_id:"log"}},result:{document:"app.log",lines:160}}
+  -> {document:"app.log",already_shown:true,note:@30c35e88}
+an aggregate that means the same in another form {name:"aggregate_table",args:{document_id:"csv",metrics:"count"}} {call:{name:"aggregate_table",args:{document_id:"csv",metrics:["count"],limit:50}},result:{document:"orders.csv",rows_matched:260}}
+  -> {document:"orders.csv",already_shown:true,note:@30c35e88}
+the same analyze {name:"analyze_whole_document",args:{document_id:"log",task:"x"}} {call:{name:"analyze_whole_document",args:{document_id:"log",task:"x"}},result:{answer:"a"}}
+  -> undefined
+the same call of another tool {name:"toy",args:{document_id:"log"}} {call:{name:"toy",args:{document_id:"log"}},result:{output:1}}
+  -> undefined
+
+== failureKind(call) and repeatedFailureHint(call)
+failureKind {name:"search_document",args:{mode:"regex"}}
+  -> "search_document|regex"
+repeatedFailureHint {name:"search_document",args:{mode:"regex"}}
+  -> @1e94676e
+failureKind {name:"search_document",args:{mode:"exact"}}
+  -> "search_document|exact"
+repeatedFailureHint {name:"search_document",args:{mode:"exact"}}
+  -> @677690e4
+failureKind {name:"search_document",args:{}}
+  -> "search_document|keywords"
+repeatedFailureHint {name:"search_document",args:{}}
+  -> @677690e4
+failureKind {name:"search_document",args:{mode:"fuzzy"}}
+  -> "search_document|keywords"
+repeatedFailureHint {name:"search_document",args:{mode:"fuzzy"}}
+  -> @677690e4
+failureKind {name:"read_document",args:{mode:"regex"}}
+  -> undefined
+repeatedFailureHint {name:"read_document",args:{mode:"regex"}}
+  -> @1e94676e
+failureKind {name:"toy",args:{}}
+  -> undefined
+repeatedFailureHint {name:"toy",args:{}}
+  -> @677690e4
+
+== fitAnswer(result, limit)
+under the limit: the same object {answer:"Short.",items:[1,2]} 200
+  -> {answer:"Short.",items:[1,2]}
+a long answer {answer:"word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",source:"toy"} 200
+  -> {answer:"word word word word word word word word word word word word word word word word word word word word word word word wo\u2026",source:"toy",answer_shortened:"Shortened to fit context budget."}
+an answer beside a field that alone is too long {answer:"Short.",blob:"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"} 200
+  -> {truncated:true,partial:"{\"answer\":\"\u2026\",\"blob\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",note:"Result cut to size limit. Request a narrower range."}
+items, with a note of their own {note:"All items.",items:[{at:0,text:"item number 0"},{at:1,text:"item number 1"},{at:2,text:"item number 2"},{at:3,text:"item number 3"},{at:4,text:"item number 4"},{at:5,text:"item number 5"},{at:6,text:"item number 6"},{at:7,text:"item number 7"},{at:8,text:"item number 8"},{at:9,text:"item number 9"},{at:10,text:"item number 10"},{at:11,text:"item number 11"},{at:12,text:"item number 12"},{at:13,text:"item number 13"},{at:14,text:"item number 14"},{at:15,text:"item number 15"},{at:16,text:"item number 16"},{at:17,text:"item number 17"},{at:18,text:"item number 18"},{at:19,text:"item number 19"},{at:20,text:"item number 20"},{at:21,text:"item number 21"},{at:22,text:"item number 22"},{at:23,text:"item number 23"},{at:24,text:"item number 24"},{at:25,text:"item number 25"},{at:26,text:"item number 26"},{at:27,text:"item number 27"},{at:28,text:"item number 28"},{at:29,text:"item number 29"}]} 300
+  -> {note:"All items. Showing 7 of 30 results to fit size limit.",items:[{at:0,text:"item number 0"},{at:1,text:"item number 1"},{at:2,text:"item number 2"},{at:3,text:"item number 3"},{at:4,text:"item number 4"},{at:5,text:"item number 5"},{at:6,text:"item number 6"}]}
+items of which not one fits {items:[{text:"tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt"},{text:"u"}]} 200
+  -> {truncated:true,partial:"{\"items\":[{\"text\":\"tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt",note:"Result cut to size limit. Request a narrower range."}
+items and matches: the items are the list that is shortened {matches:[{line:0},{line:1},{line:2}],items:[{at:0,text:"some text"},{at:1,text:"some text"},{at:2,text:"some text"},{at:3,text:"some text"},{at:4,text:"some text"},{at:5,text:"some text"},{at:6,text:"some text"},{at:7,text:"some text"},{at:8,text:"some text"},{at:9,text:"some text"},{at:10,text:"some text"},{at:11,text:"some text"},{at:12,text:"some text"},{at:13,text:"some text"},{at:14,text:"some text"},{at:15,text:"some text"},{at:16,text:"some text"},{at:17,text:"some text"},{at:18,text:"some text"},{at:19,text:"some text"}]} 300
+  -> {matches:[{line:0},{line:1},{line:2}],items:[{at:0,text:"some text"},{at:1,text:"some text"},{at:2,text:"some text"},{at:3,text:"some text"},{at:4,text:"some text"},{at:5,text:"some text"}],note:"Showing 6 of 20 results to fit size limit."}
+2 matches with lines around them: the outer lines go first {total_matching_lines:2,note:"Two.",matches:[{line:10,text:"match on line 10",before:["before 10.0 bbbbbbbbbbbbbbbbbbbb","before 10.1 bbbbbbbbbbbbbbbbbbbb","before 10.2 bbbbbbbbbbbbbbbbbbbb","before 10.3 bbbbbbbbbbbbbbbbbbbb"],after:["after 10.0 aaaaaaaaaaaaaaaaaaaa","after 10.1 aaaaaaaaaaaaaaaaaaaa","after 10.2 aaaaaaaaaaaaaaaaaaaa","after 10.3 aaaaaaaaaaaaaaaaaaaa"]},{line:50,text:"match on line 50",before:["before 50.0 bbbbbbbbbbbbbbbbbbbb","before 50.1 bbbbbbbbbbbbbbbbbbbb","before 50.2 bbbbbbbbbbbbbbbbbbbb","before 50.3 bbbbbbbbbbbbbbbbbbbb"],after:["after 50.0 aaaaaaaaaaaaaaaaaaaa","after 50.1 aaaaaaaaaaaaaaaaaaaa","after 50.2 aaaaaaaaaaaaaaaaaaaa","after 50.3 aaaaaaaaaaaaaaaaaaaa"]}]} 500
+  -> {total_matching_lines:2,note:"Two. Context lines trimmed to fit size limit.",matches:[{line:10,text:"match on line 10",before:["before 10.2 bbbbbbbbbbbbbbbbbbbb","before 10.3 bbbbbbbbbbbbbbbbbbbb"],after:["after 10.0 aaaaaaaaaaaaaaaaaaaa","after 10.1 aaaaaaaaaaaaaaaaaaaa"]},{line:50,text:"match on line 50",before:["before 50.2 bbbbbbbbbbbbbbbbbbbb","before 50.3 bbbbbbbbbbbbbbbbbbbb"],after:["after 50.0 aaaaaaaaaaaaaaaaaaaa","after 50.1 aaaaaaaaaaaaaaaaaaaa"]}]}
+30 matches: the last ones go, and a place to go on from is named {total_matching_lines:30,matches:@4236f4ba} 300
+  -> {total_matching_lines:30,matches:[{line:1,text:"match number 0"},{line:2,text:"match number 1"},{line:3,text:"match number 2"},{line:4,text:"match number 3"},{line:5,text:"match number 4"}],next_from_line:6,note:"Showing 5 of 30 results to fit size limit."}
+30 matches without a total {matches:@4236f4ba} 300
+  -> {matches:@131027dd,next_from_line:7,note:"Showing 6 of 30 results to fit size limit."}
+30 matches and a total of 3: no place to go on from {total_matching_lines:3,matches:@4236f4ba} 300
+  -> {total_matching_lines:3,matches:@131027dd,note:"Showing 6 of 30 results to fit size limit."}
+30 matches without line numbers: no place to go on from {matches:[{text:"match number 0"},{text:"match number 1"},{text:"match number 2"},{text:"match number 3"},{text:"match number 4"},{text:"match number 5"},{text:"match number 6"},{text:"match number 7"},{text:"match number 8"},{text:"match number 9"},{text:"match number 10"},{text:"match number 11"},{text:"match number 12"},{text:"match number 13"},{text:"match number 14"},{text:"match number 15"},{text:"match number 16"},{text:"match number 17"},{text:"match number 18"},{text:"match number 19"},{text:"match number 20"},{text:"match number 21"},{text:"match number 22"},{text:"match number 23"},{text:"match number 24"},{text:"match number 25"},{text:"match number 26"},{text:"match number 27"},{text:"match number 28"},{text:"match number 29"}]} 300
+  -> {matches:[{text:"match number 0"},{text:"match number 1"},{text:"match number 2"},{text:"match number 3"},{text:"match number 4"},{text:"match number 5"},{text:"match number 6"},{text:"match number 7"},{text:"match number 8"}],note:"Showing 9 of 30 results to fit size limit."}
+5 matches with lines around them: down to one match, then its lines {total_matching_lines:5,matches:[{line:10,text:"match on line 10",before:["before 10.0 bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","before 10.1 bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","before 10.2 bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","before 10.3 bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"],after:["after 10.0 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","after 10.1 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","after 10.2 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","after 10.3 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]},{line:20,text:"match on line 20",before:["before 20.0 bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","before 20.1 bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","before 20.2 bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","before 20.3 bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"],after:["after 20.0 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","after 20.1 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","after 20.2 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","after 20.3 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]},{line:30,text:"match on line 30",before:["before 30.0 bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","before 30.1 bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","before 30.2 bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","before 30.3 bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"],after:["after 30.0 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","after 30.1 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","after 30.2 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","after 30.3 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]},{line:40,text:"match on line 40",before:["before 40.0 bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","before 40.1 bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","before 40.2 bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","before 40.3 bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"],after:["after 40.0 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","after 40.1 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","after 40.2 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","after 40.3 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]},{line:50,text:"match on line 50",before:["before 50.0 bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","before 50.1 bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","before 50.2 bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","before 50.3 bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"],after:["after 50.0 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","after 50.1 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","after 50.2 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","after 50.3 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]}]} 300
+  -> {total_matching_lines:5,matches:[{line:10,text:"match on line 10",before:["before 10.3 bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"],after:["after 10.0 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]}],next_from_line:11,note:"Showing 1 of 5 results to fit size limit."}
+one match that is too long by itself {total_matching_lines:1,matches:[{line:1,text:"tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt"}]} 300
+  -> {truncated:true,partial:"{\"total_matching_lines\":1,\"matches\":[{\"line\":1,\"text\":\"ttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt",note:"Result cut to size limit. Request a narrower range."}
+no match and a field that is too long {matches:[],blob:"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"} 300
+  -> {truncated:true,partial:"{\"matches\":[],\"blob\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",note:"Result cut to size limit. Request a narrower range."}
+passages {passages:[{from:1,to:5,text:"passage number 0"},{from:11,to:15,text:"passage number 1"},{from:21,to:25,text:"passage number 2"},{from:31,to:35,text:"passage number 3"},{from:41,to:45,text:"passage number 4"},{from:51,to:55,text:"passage number 5"},{from:61,to:65,text:"passage number 6"},{from:71,to:75,text:"passage number 7"},{from:81,to:85,text:"passage number 8"},{from:91,to:95,text:"passage number 9"},{from:101,to:105,text:"passage number 10"},{from:111,to:115,text:"passage number 11"},{from:121,to:125,text:"passage number 12"},{from:131,to:135,text:"passage number 13"},{from:141,to:145,text:"passage number 14"},{from:151,to:155,text:"passage number 15"},{from:161,to:165,text:"passage number 16"},{from:171,to:175,text:"passage number 17"},{from:181,to:185,text:"passage number 18"},{from:191,to:195,text:"passage number 19"}]} 300
+  -> {passages:[{from:1,to:5,text:"passage number 0"},{from:11,to:15,text:"passage number 1"},{from:21,to:25,text:"passage number 2"},{from:31,to:35,text:"passage number 3"},{from:41,to:45,text:"passage number 4"}],note:"Showing 5 of 20 results to fit size limit."}
+groups {groups:[{key:"group 0",count:0},{key:"group 1",count:1},{key:"group 2",count:2},{key:"group 3",count:3},{key:"group 4",count:4},{key:"group 5",count:5},{key:"group 6",count:6},{key:"group 7",count:7},{key:"group 8",count:8},{key:"group 9",count:9},{key:"group 10",count:10},{key:"group 11",count:11},{key:"group 12",count:12},{key:"group 13",count:13},{key:"group 14",count:14},{key:"group 15",count:15},{key:"group 16",count:16},{key:"group 17",count:17},{key:"group 18",count:18},{key:"group 19",count:19},{key:"group 20",count:20},{key:"group 21",count:21},{key:"group 22",count:22},{key:"group 23",count:23},{key:"group 24",count:24},{key:"group 25",count:25},{key:"group 26",count:26},{key:"group 27",count:27},{key:"group 28",count:28},{key:"group 29",count:29},{key:"group 30",count:30},{key:"group 31",count:31},{key:"group 32",count:32},{key:"group 33",count:33},{key:"group 34",count:34},{key:"group 35",count:35},{key:"group 36",count:36},{key:"group 37",count:37},{key:"group 38",count:38},{key:"group 39",count:39}]} 300
+  -> {groups:[{key:"group 0",count:0},{key:"group 1",count:1},{key:"group 2",count:2},{key:"group 3",count:3},{key:"group 4",count:4},{key:"group 5",count:5},{key:"group 6",count:6},{key:"group 7",count:7}],note:"Showing 8 of 40 results to fit size limit."}
+no list and no answer {blob:@484dd585} 300
+  -> {truncated:true,partial:"{\"blob\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",note:"Result cut to size limit. Request a narrower range."}
+a limit of 120: cut once, to 98 characters, which with its note is longer than the limit {blob:@484dd585} 120
+  -> {truncated:true,partial:"{\"blob\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",note:"Result cut to size limit. Request a narrower range."}
+
+== toolResultSummary(result)
+summary of {error:"No such column."}
+  -> "failed: No such column."
+summary of {error:404}
+  -> "ok"
+summary of {total_matching_lines:1}
+  -> "1 match"
+summary of {total_matching_lines:2}
+  -> "2 matchs"
+summary of {total_matching_lines:1234,total_groups:1}
+  -> "1,234 matchs in 1 group"
+summary of {total_matching_lines:0,total_groups:3}
+  -> "0 matchs in 3 groups"
+summary of {passages:[1]}
+  -> "1 passage"
+summary of {passages:[1,2]}
+  -> "2 passages"
+summary of {rows_matched:1}
+  -> "1 row"
+summary of {rows_matched:12345,total_groups:2}
+  -> "12,345 rows, 2 groups"
+summary of {total_items:1}
+  -> "1 item"
+summary of {total_items:50}
+  -> "50 items"
+summary of {parts_read:1}
+  -> "1 parts"
+summary of {parts_read:3}
+  -> "3 parts"
+summary of {lines:"5-9"}
+  -> "lines 5-9"
+summary of {lines:160}
+  -> "ok"
+summary of {output:null}
+  -> "executed"
+summary of {value:1}
+  -> "ok"
+summary of {total_matching_lines:2,passages:[1],rows_matched:3,total_items:4,parts_read:5,lines:"1-2",output:1}
+  -> "2 matchs"
+
+== detectLanguageDirective(text)
+empty ""
+  -> ""
+blank "  \n "
+  -> ""
+English "How many errors are there?"
+  -> "LANGUAGE RULE: The user's latest message is in English. Reply ONLY in English for this turn (ignore languages used in earlier turns). Never reply in Chinese."
+accented Latin "\u00bfQu\u00e9 tal est\u00e1?"
+  -> @54f87b2d
+Hebrew "\u05de\u05d4 \u05e0\u05e9\u05de\u05e2"
+  -> @ba672a70
+Hebrew with English "\u05de\u05d4 \u05d6\u05d4 README"
+  -> @ba672a70
+Arabic "\u0645\u0631\u062d\u0628\u0627"
+  -> "LANGUAGE RULE: The user's latest message is in Arabic (\u0627\u0644\u0639\u0631\u0628\u064a\u0629). Reply ONLY in natural Arabic (\u0627\u0644\u0639\u0631\u0628\u064a\u0629) for this turn (ignore languages used in earlier turns). Never reply in Chinese and never repeat or echo the user's message. (Inside <think>, you may think briefly in English or Arabic.)"
+Persian "\u0686\u0637\u0648\u0631\u06cc"
+  -> @54f87b2d
+Russian "\u041f\u0440\u0438\u0432\u0435\u0442"
+  -> "LANGUAGE RULE: The user's latest message is in Russian (\u0440\u0443\u0441\u0441\u043a\u0438\u0439). Reply ONLY in natural Russian (\u0440\u0443\u0441\u0441\u043a\u0438\u0439) for this turn (ignore languages used in earlier turns). Never reply in Chinese and never repeat or echo the user's message. (Inside <think>, you may think briefly in English or Russian.)"
+Ukrainian "\u041f\u0440\u0438\u0432\u0456\u0442"
+  -> @54f87b2d
+Chinese "\u4f60\u597d\u5417"
+  -> ""
+Japanese "\u3053\u3093\u306b\u3061\u306f"
+  -> ""
+Korean "\uc548\ub155\ud558\uc138\uc694"
+  -> ""
+Chinese with English "\u4f60\u597d README"
+  -> ""
+Greek "\u03b3\u03b5\u03b9\u03b1"
+  -> ""
+digits "12345"
+  -> ""

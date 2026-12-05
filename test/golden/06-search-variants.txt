@@ -1,0 +1,191 @@
+# 06-search-variants
+# Format: test/helpers/golden.ts. @id is an entry of the table; <...> is a marker.
+
+## table
+@9889c2c3 = {inline:[],searchable:[{id:"log",name:"app.log",mimeType:"text/plain",format:"log",bytes:11598,textBytes:11598,jsonBytes:11759,characters:11598,lines:160,estimatedTokens:6491,wrappedLines:0,outline:[],logProfile:{levels:{INFO:143,WARN:12,ERROR:5},firstTimestamp:"2026-03-01T10:00:01Z",lastTimestamp:"2026-03-01T10:02:40Z",topIssues:[{template:"ERROR payment failed for order <n> code=E<n>",level:"ERROR",count:5,firstLine:29,lastLine:145},{template:"WARN slow query took <n>ms on shard <n>",level:"WARN",count:12,firstLine:13,lastLine:156}]},previewLines:["2026-03-01T10:00:01Z INFO request 1 served path=/api/items/1 status=200","2026-03-01T10:00:02Z INFO request 2 served path=/api/items/2 status=200","2026-03-01T10:00:03Z INFO request 3 served path=/api/items/3 status=200","2026-03-01T10:00:04Z INFO request 4 served path=/api/items/4 status=200","2026-03-01T10:00:05Z INFO request 5 served path=/api/items/5 status=200","2026-03-01T10:00:06Z INFO request 6 served path=/api/items/6 status=200","2026-03-01T10:00:07Z INFO request 7 served path=/api/items/7 status=200","2026-03-01T10:00:08Z INFO request 8 served path=/api/items/8 status=200","2026-03-01T10:00:09Z INFO request 9 served path=/api/items/9 status=200","2026-03-01T10:00:10Z INFO request 10 served path=/api/items/10 status=200","2026-03-01T10:00:11Z INFO request 11 served path=/api/items/11 status=200","2026-03-01T10:00:12Z INFO request 12 served path=/api/items/12 status=200","2026-03-01T10:00:13Z WARN slow query took 113ms on shard 3","2026-03-01T10:00:14Z INFO request 14 served path=/api/items/14 status=200","2026-03-01T10:00:15Z INFO request 15 served path=/api/items/15 status=200","2026-03-01T10:00:16Z INFO request 16 served path=/api/items/16 status=200","2026-03-01T10:00:17Z INFO request 17 served path=/api/items/17 status=200","2026-03-01T10:00:18Z INFO request 18 served path=/api/items/18 status=200","2026-03-01T10:00:19Z INFO request 19 served path=/api/items/19 status=200","2026-03-01T10:00:20Z INFO request 20 served path=/api/items/20 status=200","2026-03-01T10:00:21Z INFO request 21 served path=/api/items/21 status=200","2026-03-01T10:00:22Z INFO request 22 served path=/api/items/22 status=200","2026-03-01T10:00:23Z INFO request 23 served path=/api/items/0 status=200","2026-03-01T10:00:24Z INFO request 24 served path=/api/items/1 status=200","2026-03-01T10:00:25Z INFO request 25 served path=/api/items/2 status=200"],createdAt:"2026-01-01T00:00:00.000Z"}],inlineTokens:0,inlineBytes:0,totalDocumentTokens:6491,inlineThreshold:5000,cards:{log:@0e311898},decisions:[{documentId:"log",name:"app.log",format:"log",lines:160,estimatedTokens:6491,placement:"card",reason:"> 5,000 tok threshold (6,491 tok)"}]}
+@0e311898 = "--- Large file: app.log (document_id: log) ---\nlog \u00b7 11 KB \u00b7 160 lines \u00b7 ~6,491 tokens\nNOT in context. Use tools to search, read lines, or analyze whole.\nLevels: INFO:143 WARN:12 ERROR:5\nSpan: 2026-03-01T10:00:01Z -> 2026-03-01T10:02:40Z\nTop issues:\n  [ERROR x5 L29] ERROR payment failed for order <n> code=E<n>\n  [WARN x12 L13] WARN slow query took <n>ms on shard <n>\nPreview:\n  1| 2026-03-01T10:00:01Z INFO request 1 served path=/api/items/1 status=200\n  2| 2026-03-01T10:00:02Z INFO request 2 served path=/api/items/2 status=200\n  3| 2026-03-01T10:00:03Z INFO request 3 served path=/api/items/3 status=200\n  4| 2026-03-01T10:00:04Z INFO request 4 served path=/api/items/4 status=200\n  5| 2026-03-01T10:00:05Z INFO request 5 served path=/api/items/5 status=200\n  6| 2026-03-01T10:00:06Z INFO request 6 served path=/api/items/6 status=200\n  7| 2026-03-01T10:00:07Z INFO request 7 served path=/api/items/7 status=200\n  8| 2026-03-01T10:00:08Z INFO request 8 served path=/api/items/8 status=200\n--- End file card: app.log ---"
+@0bac60d1 = {turn:1,contextTokens:8192,systemTokens:271,inlineDocsTokens:0,docCardsTokens:523,historyTokens:7,activeToolsTokens:0,standInsTokens:0,totalSentTokens:801,freeTokens:7391,rawDocumentsTokens:6491,savingsPercent:88.2,tokenScale:1}
+@c7f685f2 = "You are a helpful, concise AI assistant. Reply in the same language as the user. For normal conversation, greetings, or general questions that do not need the attached files, reply directly without calling tools.\n\nLANGUAGE RULE: The user's latest message is in English. Reply ONLY in English for this turn (ignore languages used in earlier turns). Never reply in Chinese.\n\nLarge files (\"app.log\" id=log) use cards. Inspect them with tools:\n- search_document: mode='exact'|'regex' returns exact total_matching_lines; use group_by ('shape'|'hour'|'minute'|'day'|'capture') for counts; mode='keywords' ranks passages.\n- read_document: read exact line ranges (negative start_line tails last N lines).\n- get_document_overview: full outline, log/CSV profile, head & tail.\nCite evidence as (filename L123) or (filename L10-L20). Never guess unread lines.\nFor normal chat, greetings, math, coding, or general questions not requiring tools, answer directly in the user's language without calling tools."
+@68003087 = {role:"user",parts:[{text:@0e311898},{text:"Count failures"}]}
+@2f2f32b0 = [{name:"search_document",description:"Search a file. mode='exact' or 'regex' counts every matching line in total_matching_lines (with auto-context boost when 1-3 matches). Pass group_by ('minute'|'hour'|'day'|'shape'|'capture') for grouped counts. mode='keywords' ranks passages with BM25. Use from_line/to_line or next_from_line to page, order='last' for trailing matches.",parameters:{type:"object",properties:{document_id:{type:"string",description:"The document_id from the file's card."},query:{type:"string",description:"Keywords, exact text, or JavaScript regex."},mode:{type:"string",enum:["keywords","exact","regex"],description:"Defaults to keywords."},max_results:{type:"integer",description:"Max matches/groups/passages to return."},context_lines:{type:"integer",description:"exact/regex only: context lines before/after (0-15)."},case_sensitive:{type:"boolean",description:"exact/regex only. Defaults to false."},whole_word:{type:"boolean",description:"exact only: Unicode-aware whole word match."},from_line:{type:"integer",description:"1-based start line (pass next_from_line to page)."},to_line:{type:"integer",description:"1-based end line."},order:{type:"string",enum:["first","last"],description:"'last' returns trailing matches."},group_by:{type:"string",enum:["capture","minute","hour","day","shape"],description:"exact/regex only: count by 'minute', 'hour', 'day', 'shape', or regex 'capture'."}},required:["document_id","query"]}},{name:"read_document",description:"Read numbered lines from a file. Supports negative start_line (e.g. -50) to tail the last N lines.",parameters:{type:"object",properties:{document_id:{type:"string",description:"The document_id from the file's card."},start_line:{type:"integer",description:"1-based start line, or negative (-N) to read the last N lines."},end_line:{type:"integer",description:"1-based inclusive end line."}},required:["document_id","start_line"]}},{name:"get_document_overview",description:"Get full outline (headings or code symbols), log/CSV profile, and first & last lines of a file.",parameters:{type:"object",properties:{document_id:{type:"string",description:"The document_id from the file's card."}},required:["document_id"]}}]
+@c09a9fce = {id:"s1",turn:1,name:"search_document",args:{document_id:"log",query:"slow query shard"},describe:"Search app.log (keywords) for \"slow query shard\"",summary:"1 passage",startedAt:1750000000007,durationMs:1,resultChars:1784,resultTokens:958,result:@9d54bbbe}
+@9d54bbbe = {document:"app.log",mode:"keywords",query:"slow query shard",passages:[{from:22,to:42,score:0.23,text:"22| 2026-03-01T10:00:22Z INFO request 22 served path=/api/items/22 status=200\n23| 2026-03-01T10:00:23Z INFO request 23 served path=/api/items/0 status=200\n24| 2026-03-01T10:00:24Z INFO request 24 served path=/api/items/1 status=200\n25| 2026-03-01T10:00:25Z INFO request 25 served path=/api/items/2 status=200\n26| 2026-03-01T10:00:26Z WARN slow query took 126ms on shard 1\n27| 2026-03-01T10:00:27Z INFO request 27 served path=/api/items/4 status=200\n28| 2026-03-01T10:00:28Z INFO request 28 served path=/api/items/5 status=200\n29| 2026-03-01T10:00:29Z ERROR payment failed for order 1029 code=E1\n30| 2026-03-01T10:00:30Z INFO request 30 served path=/api/items/7 status=200\n31| 2026-03-01T10:00:31Z INFO request 31 served path=/api/items/8 status=200\n32| 2026-03-01T10:00:32Z INFO request 32 served path=/api/items/9 status=200\n33| 2026-03-01T10:00:33Z INFO request 33 served path=/api/items/10 status=200\n34| 2026-03-01T10:00:34Z INFO request 34 served path=/api/items/11 status=200\n35| 2026-03-01T10:00:35Z INFO request 35 served path=/api/items/12 status=200\n36| 2026-03-01T10:00:36Z INFO request 36 served path=/api/items/13 status=200\n37| 2026-03-01T10:00:37Z INFO request 37 served path=/api/items/14 status=200\n38| 2026-03-01T10:00:38Z INFO request 38 served path=/api/items/15 status=200\n39| 2026-03-01T10:00:39Z WARN slow query took 139ms on shard 4\n40| 2026-03-01T10:00:40Z INFO request 40 served path=/api/items/17 status=200\n41| 2026-03-01T10:00:41Z INFO request 41 served path=/api/items/18 status=200\n42| 2026-03-01T10:00:42Z INFO request 42 served path=/api/items/19 status=200"}],note:"Showing 1 of 5 results to fit size limit."}
+@98322441 = {id:"s2",turn:1,name:"search_document",args:{document_id:"log",query:"payment failed",mode:"regex",group_by:"hour"},describe:"Search app.log (regex) for \"payment failed\"",summary:"5 matchs in 1 group",startedAt:1750000000010,durationMs:1,resultChars:202,resultTokens:75,result:@3ab4a013}
+@3ab4a013 = {document:"app.log",mode:"regex",query:"payment failed",group_by:"hour",total_matching_lines:5,total_groups:1,groups:[{key:"2026-03-01 10:00",count:5,first_line:29,last_line:145}]}
+@0d68ace0 = {document_id:"log",query:"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",mode:"regex"}
+@79614f63 = "Search app.log (regex) for \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\""
+@3517abea = {id:"s3",turn:1,name:"search_document",args:@0d68ace0,describe:@79614f63,summary:"failed: Regex is longer than 300 characters.",startedAt:1750000000013,durationMs:1,resultChars:48,resultTokens:14,error:"Regex is longer than 300 characters.",result:{error:"Regex is longer than 300 characters."}}
+@8ae092c2 = {id:"s4",turn:1,name:"search_document",args:{document_id:"log",query:"(a+)+b",mode:"regex"},describe:"Search app.log (regex) for \"(a+)+b\"",summary:"failed: Regex has a nested quantifier like (a+)+, which can hang on large files. Simplify it.",startedAt:1750000000016,durationMs:1,resultChars:210,resultTokens:53,error:@a0e704d5,result:@a3816ccd}
+@a0e704d5 = "Regex has a nested quantifier like (a+)+, which can hang on large files. Simplify it."
+@a3816ccd = {error:@a0e704d5,hint:"Two regex searches in a row failed. Try mode=\"exact\" with a plain string or ID, or mode=\"keywords\"."}
+@0b6ae10b = {id:"s5",turn:1,name:"read_document",args:{document_id:"nope",start_line:1,end_line:2},describe:"Read nope L1-2",summary:"failed: Unknown document_id \"nope\". Valid document_ids: log (\"app.log\").",startedAt:1750000000019,durationMs:0,resultChars:80,resultTokens:22,error:@097f4380,result:{error:@097f4380}}
+@097f4380 = "Unknown document_id \"nope\". Valid document_ids: log (\"app.log\")."
+@de0f1c08 = {id:"s6",turn:1,name:"search_document",args:{document_id:"log",query:""},describe:"Search app.log (keywords) for \"\"",summary:"failed: query is required.",startedAt:1750000000021,durationMs:1,resultChars:30,resultTokens:8,error:"query is required.",result:{error:"query is required."}}
+@e855318f = {id:"s7",turn:1,name:"search_document",args:{document_id:"log",query:"",mode:"exact"},describe:"Search app.log (exact) for \"\"",summary:"failed: query is required.",startedAt:1750000000024,durationMs:1,resultChars:30,resultTokens:8,error:"query is required.",result:{error:"query is required."}}
+@18caa900 = {id:"s8",turn:1,name:"search_document",args:{document_id:"log",query:" ",mode:"exact"},describe:"Search app.log (exact) for \" \"",summary:"failed: query is required.",startedAt:1750000000027,durationMs:1,resultChars:120,resultTokens:29,error:"query is required.",result:@abfdd314}
+@abfdd314 = {error:"query is required.",hint:@677690e4}
+@677690e4 = "This search failed twice in a row. Check arguments or answer from what you have."
+@ddd2ad27 = {turn:2,contextTokens:8192,systemTokens:271,inlineDocsTokens:0,docCardsTokens:523,historyTokens:7,activeToolsTokens:1592,standInsTokens:0,totalSentTokens:2393,freeTokens:5799,rawDocumentsTokens:6491,savingsPercent:64.6,tokenScale:1}
+@8433c109 = {role:"tools",calls:[{id:"s1",name:"search_document",args:{document_id:"log",query:"slow query shard"},source:"native"},@c2d7f0d4,@b3f39cc9,@572f97f8,{id:"s5",name:"read_document",args:{document_id:"nope",start_line:1,end_line:2},source:"native"},{id:"s6",name:"search_document",args:{document_id:"log",query:""},source:"native"},{id:"s7",name:"search_document",args:{document_id:"log",query:"",mode:"exact"},source:"native"},{id:"s8",name:"search_document",args:{document_id:"log",query:" ",mode:"exact"},source:"native"}],answers:[{call:{id:"s1",name:"search_document",args:{document_id:"log",query:"slow query shard"},source:"native"},result:@9d54bbbe},{call:@c2d7f0d4,result:@3ab4a013},{call:@b3f39cc9,result:{error:"Regex is longer than 300 characters."}},{call:@572f97f8,result:@a3816ccd},{call:{id:"s5",name:"read_document",args:{document_id:"nope",start_line:1,end_line:2},source:"native"},result:{error:@097f4380}},{call:{id:"s6",name:"search_document",args:{document_id:"log",query:""},source:"native"},result:{error:"query is required."}},{call:{id:"s7",name:"search_document",args:{document_id:"log",query:"",mode:"exact"},source:"native"},result:{error:"query is required."}},{call:{id:"s8",name:"search_document",args:{document_id:"log",query:" ",mode:"exact"},source:"native"},result:@abfdd314}]}
+@c2d7f0d4 = {id:"s2",name:"search_document",args:{document_id:"log",query:"payment failed",mode:"regex",group_by:"hour"},source:"native"}
+@b3f39cc9 = {id:"s3",name:"search_document",args:@0d68ace0,source:"native"}
+@572f97f8 = {id:"s4",name:"search_document",args:{document_id:"log",query:"(a+)+b",mode:"regex"},source:"native"}
+@11ff0c54 = {id:"s9",turn:2,name:"search_document",args:{document_id:"log",query:"ERROR",mode:"exact",from_line:9999},describe:"Search app.log (exact) for \"ERROR\"",summary:"failed: from_line 9999 is past the end of app.log (160 lines).",startedAt:1750000000034,durationMs:1,resultChars:177,resultTokens:52,error:"from_line 9999 is past the end of app.log (160 lines).",result:@87f2b4a7}
+@87f2b4a7 = {document:"app.log",error:"from_line 9999 is past the end of app.log (160 lines).",hint:@677690e4}
+@2fc49cba = {id:"s10",turn:2,name:"read_document",args:{document_id:"log",start_line:9999},describe:"Read app.log L9999",summary:"failed: start_line 9999 is past the end of app.log, which has 160 lines.",startedAt:1750000000037,durationMs:1,resultChars:115,resultTokens:42,error:@2cf61061,result:@fc6aeb40}
+@2cf61061 = "start_line 9999 is past the end of app.log, which has 160 lines."
+@fc6aeb40 = {document:"app.log",error:@2cf61061,total_lines:160}
+@973c9cfe = {id:"s11",turn:2,name:"search_document",args:{document_id:"log",query:"ERROR",mode:"exact",group_by:"weekday"},describe:"Search app.log (exact) for \"ERROR\"",summary:@61ecd535,startedAt:1750000000040,durationMs:1,resultChars:90,resultTokens:26,error:@51ee1c88,result:{error:@51ee1c88}}
+@61ecd535 = "failed: group_by must be one of \"capture\", \"minute\", \"hour\", \"day\", \"shape\"."
+@51ee1c88 = "group_by must be one of \"capture\", \"minute\", \"hour\", \"day\", \"shape\"."
+@700db7ab = {id:"s12",turn:2,name:"search_document",args:{document_id:"log",query:"ERROR",mode:"exact",group_by:"weekday"},describe:"Search app.log (exact) for \"ERROR\"",summary:@61ecd535,startedAt:1750000000043,durationMs:1,resultChars:180,resultTokens:47,error:@51ee1c88,result:@e3401e96}
+@e3401e96 = {error:@51ee1c88,hint:@677690e4}
+@7b166448 = {id:"s13",turn:2,name:"search_document",args:{document_id:"log",query:"order (\\d+)",mode:"regex",group_by:"capture",max_results:3},describe:"Search app.log (regex) for \"order (\\\\d+)\"",summary:"5 matchs in 5 groups",startedAt:1750000000046,durationMs:1,resultChars:334,resultTokens:122,result:@556a5cb8}
+@556a5cb8 = {document:"app.log",mode:"regex",query:"order (\\d+)",group_by:"capture",total_matching_lines:5,total_groups:5,note:"Showing 3 of 5 groups.",groups:[{key:"1029",count:1,first_line:29,last_line:29},{key:"1058",count:1,first_line:58,last_line:58},{key:"1087",count:1,first_line:87,last_line:87}]}
+@caee796b = {document_id:"log",query:"WARN",mode:"exact",order:"last",max_results:2,case_sensitive:"true",whole_word:1}
+@b1a9e2ca = {id:"s14",turn:2,name:"search_document",args:@caee796b,describe:"Search app.log (exact) for \"WARN\"",summary:"12 matchs",startedAt:1750000000049,durationMs:1,resultChars:346,resultTokens:154,result:@ef3e7332}
+@ef3e7332 = {document:"app.log",mode:"exact",query:"WARN",total_matching_lines:12,first_match:{line:13,text:"2026-03-01T10:00:13Z WARN slow query took 113ms on shard 3"},matches:[{line:143,text:"2026-03-01T10:02:23Z WARN slow query took 243ms on shard 3"},{line:156,text:"2026-03-01T10:02:36Z WARN slow query took 256ms on shard 1"}]}
+@3a21aef5 = {id:"s15",turn:2,name:"search_document",args:{document_id:"log",query:"payment",mode:"exact",group_by:"capture"},describe:"Search app.log (exact) for \"payment\"",summary:"failed: group_by \"capture\" requires mode \"regex\" with a capture group, e.g. PAY-(\\d+).",startedAt:1750000000052,durationMs:1,resultChars:95,resultTokens:28,error:@9881ca4b,result:{error:@9881ca4b}}
+@9881ca4b = "group_by \"capture\" requires mode \"regex\" with a capture group, e.g. PAY-(\\d+)."
+@eae8cda1 = {id:"s16",turn:2,name:"search_document",args:{document_id:"log",query:"took",mode:"exact",group_by:"shape",from_line:"10",to_line:"120"},describe:"Search app.log (exact) for \"took\"",summary:"9 matchs in 1 group",startedAt:1750000000055,durationMs:1,resultChars:216,resultTokens:72,result:@0c9276a4}
+@0c9276a4 = {document:"app.log",mode:"exact",query:"took",group_by:"shape",total_matching_lines:9,total_groups:1,groups:[{key:"WARN slow query took <n>ms on shard <n>",count:9,first_line:13,last_line:117}]}
+@dfe70367 = {turn:3,contextTokens:8192,systemTokens:271,inlineDocsTokens:0,docCardsTokens:523,historyTokens:7,activeToolsTokens:2499,standInsTokens:0,totalSentTokens:3300,freeTokens:4892,rawDocumentsTokens:6491,savingsPercent:51.2,tokenScale:1}
+@ef9354b8 = {id:"s9",name:"search_document",args:{document_id:"log",query:"ERROR",mode:"exact",from_line:9999},source:"native"}
+@4f8cba0b = {id:"s11",name:"search_document",args:{document_id:"log",query:"ERROR",mode:"exact",group_by:"weekday"},source:"native"}
+@c54d1c26 = {id:"s12",name:"search_document",args:{document_id:"log",query:"ERROR",mode:"exact",group_by:"weekday"},source:"native"}
+@51fce6e7 = {id:"s13",name:"search_document",args:{document_id:"log",query:"order (\\d+)",mode:"regex",group_by:"capture",max_results:3},source:"native"}
+@e5278738 = {id:"s14",name:"search_document",args:@caee796b,source:"native"}
+@7e4a9fb3 = {id:"s15",name:"search_document",args:{document_id:"log",query:"payment",mode:"exact",group_by:"capture"},source:"native"}
+@e562ff4f = {id:"s16",name:"search_document",args:{document_id:"log",query:"took",mode:"exact",group_by:"shape",from_line:"10",to_line:"120"},source:"native"}
+@2c699440 = {checked:1,supported:1,unchecked:0,unsupported:[],citations:[{document:"app.log",documentId:"log",from:29,to:29,form:"line",status:"supported"}]}
+@31209f5a = {log:{documentId:"log",name:"app.log",totalLines:160,placement:"card",matchedLines:[[22,42],[143,143],[156,156]],readLines:[],citedLines:[[29,29]]}}
+
+== keywords, grouped counts, failures in a row
+store.get "log"
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@9889c2c3,bypassHarness:false}
+e2 before=30e5086b {type:"coverage_update",timestamp:1750000000002,coverage:{log:{documentId:"log",name:"app.log",totalLines:160,placement:"card",matchedLines:[],readLines:[],citedLines:[]}}}
+e3 before=2ce1951f {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
+e4 before=60752457 {type:"token_budget",timestamp:1750000000004,snapshot:@0bac60d1}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:[@68003087],tools:@2f2f32b0,toolChoice:"auto"}
+e5 before=646a2717 {type:"tool_call_start",timestamp:1750000000006,turn:1,callId:"s1",name:"search_document",args:{document_id:"log",query:"slow query shard"},describe:"Search app.log (keywords) for \"slow query shard\""}
+store.get "log"
+e6 before=6b66d4f6 changed=e2 {type:"tool_call_end",timestamp:1750000000008,step:@c09a9fce}
+e7 before=8e4bbaef {type:"tool_call_start",timestamp:1750000000009,turn:1,callId:"s2",name:"search_document",args:{document_id:"log",query:"payment failed",mode:"regex",group_by:"hour"},describe:"Search app.log (regex) for \"payment failed\""}
+store.get "log"
+e8 before=8e832d5a {type:"tool_call_end",timestamp:1750000000011,step:@98322441}
+e9 before=48f573b2 {type:"tool_call_start",timestamp:1750000000012,turn:1,callId:"s3",name:"search_document",args:@0d68ace0,describe:@79614f63}
+store.get "log"
+e10 before=3cff0ae9 {type:"tool_call_end",timestamp:1750000000014,step:@3517abea}
+e11 before=adcaab05 {type:"tool_call_start",timestamp:1750000000015,turn:1,callId:"s4",name:"search_document",args:{document_id:"log",query:"(a+)+b",mode:"regex"},describe:"Search app.log (regex) for \"(a+)+b\""}
+store.get "log"
+e12 before=6b896024 {type:"tool_call_end",timestamp:1750000000017,step:@8ae092c2}
+e13 before=f016201f {type:"tool_call_start",timestamp:1750000000018,turn:1,callId:"s5",name:"read_document",args:{document_id:"nope",start_line:1,end_line:2},describe:"Read nope L1-2"}
+e14 before=83db7486 {type:"tool_call_end",timestamp:1750000000019,step:@0b6ae10b}
+e15 before=cfb0ee1a {type:"tool_call_start",timestamp:1750000000020,turn:1,callId:"s6",name:"search_document",args:{document_id:"log",query:""},describe:"Search app.log (keywords) for \"\""}
+store.get "log"
+e16 before=9a068958 {type:"tool_call_end",timestamp:1750000000022,step:@de0f1c08}
+e17 before=3f07d9cd {type:"tool_call_start",timestamp:1750000000023,turn:1,callId:"s7",name:"search_document",args:{document_id:"log",query:"",mode:"exact"},describe:"Search app.log (exact) for \"\""}
+store.get "log"
+e18 before=15bf3060 {type:"tool_call_end",timestamp:1750000000025,step:@e855318f}
+e19 before=e320d98d {type:"tool_call_start",timestamp:1750000000026,turn:1,callId:"s8",name:"search_document",args:{document_id:"log",query:" ",mode:"exact"},describe:"Search app.log (exact) for \" \""}
+store.get "log"
+e20 before=0f3fd202 {type:"tool_call_end",timestamp:1750000000028,step:@18caa900}
+e21 before=186f6f3d {type:"coverage_update",timestamp:1750000000029,coverage:{log:{documentId:"log",name:"app.log",totalLines:160,placement:"card",matchedLines:[[22,42]],readLines:[],citedLines:[]}}}
+e22 before=3f3f1b32 {type:"turn_start",timestamp:1750000000030,turn:2,maxTurns:8,phase:"tools"}
+e23 before=82b6ec45 {type:"token_budget",timestamp:1750000000031,snapshot:@ddd2ad27}
+send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:[@68003087,@8433c109],tools:@2f2f32b0,toolChoice:"auto"}
+e24 before=626ebe4f {type:"tool_call_start",timestamp:1750000000033,turn:2,callId:"s9",name:"search_document",args:{document_id:"log",query:"ERROR",mode:"exact",from_line:9999},describe:"Search app.log (exact) for \"ERROR\""}
+store.get "log"
+e25 before=e9f51b31 {type:"tool_call_end",timestamp:1750000000035,step:@11ff0c54}
+e26 before=bcfa3bde {type:"tool_call_start",timestamp:1750000000036,turn:2,callId:"s10",name:"read_document",args:{document_id:"log",start_line:9999},describe:"Read app.log L9999"}
+store.get "log"
+e27 before=866c78b4 {type:"tool_call_end",timestamp:1750000000038,step:@2fc49cba}
+e28 before=65750878 {type:"tool_call_start",timestamp:1750000000039,turn:2,callId:"s11",name:"search_document",args:{document_id:"log",query:"ERROR",mode:"exact",group_by:"weekday"},describe:"Search app.log (exact) for \"ERROR\""}
+store.get "log"
+e29 before=4733c3f9 {type:"tool_call_end",timestamp:1750000000041,step:@973c9cfe}
+e30 before=48cecb5d {type:"tool_call_start",timestamp:1750000000042,turn:2,callId:"s12",name:"search_document",args:{document_id:"log",query:"ERROR",mode:"exact",group_by:"weekday"},describe:"Search app.log (exact) for \"ERROR\""}
+store.get "log"
+e31 before=3158d795 {type:"tool_call_end",timestamp:1750000000044,step:@700db7ab}
+e32 before=11451d0d {type:"tool_call_start",timestamp:1750000000045,turn:2,callId:"s13",name:"search_document",args:{document_id:"log",query:"order (\\d+)",mode:"regex",group_by:"capture",max_results:3},describe:"Search app.log (regex) for \"order (\\\\d+)\""}
+store.get "log"
+e33 before=ffecff3d {type:"tool_call_end",timestamp:1750000000047,step:@7b166448}
+e34 before=31c9858b {type:"tool_call_start",timestamp:1750000000048,turn:2,callId:"s14",name:"search_document",args:@caee796b,describe:"Search app.log (exact) for \"WARN\""}
+store.get "log"
+e35 before=74b5ec67 changed=e2,e21 {type:"tool_call_end",timestamp:1750000000050,step:@b1a9e2ca}
+e36 before=b8cdbb3b {type:"tool_call_start",timestamp:1750000000051,turn:2,callId:"s15",name:"search_document",args:{document_id:"log",query:"payment",mode:"exact",group_by:"capture"},describe:"Search app.log (exact) for \"payment\""}
+store.get "log"
+e37 before=8569f566 {type:"tool_call_end",timestamp:1750000000053,step:@3a21aef5}
+e38 before=604d7180 {type:"tool_call_start",timestamp:1750000000054,turn:2,callId:"s16",name:"search_document",args:{document_id:"log",query:"took",mode:"exact",group_by:"shape",from_line:"10",to_line:"120"},describe:"Search app.log (exact) for \"took\""}
+store.get "log"
+e39 before=7d6a535f {type:"tool_call_end",timestamp:1750000000056,step:@eae8cda1}
+e40 before=af41fbb8 {type:"coverage_update",timestamp:1750000000057,coverage:{log:{documentId:"log",name:"app.log",totalLines:160,placement:"card",matchedLines:[[22,42],[143,143],[156,156]],readLines:[],citedLines:[]}}}
+e41 before=1688dc56 {type:"turn_start",timestamp:1750000000058,turn:3,maxTurns:8,phase:"tools"}
+e42 before=59c9cc48 {type:"token_budget",timestamp:1750000000059,snapshot:@dfe70367}
+send 3 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:[@68003087,@8433c109,{role:"tools",calls:[@ef9354b8,{id:"s10",name:"read_document",args:{document_id:"log",start_line:9999},source:"native"},@4f8cba0b,@c54d1c26,@51fce6e7,@e5278738,@7e4a9fb3,@e562ff4f],answers:[{call:@ef9354b8,result:@87f2b4a7},{call:{id:"s10",name:"read_document",args:{document_id:"log",start_line:9999},source:"native"},result:@fc6aeb40},{call:@4f8cba0b,result:{error:@51ee1c88}},{call:@c54d1c26,result:@e3401e96},{call:@51fce6e7,result:@556a5cb8},{call:@e5278738,result:@ef3e7332},{call:@7e4a9fb3,result:{error:@9881ca4b}},{call:@e562ff4f,result:@0c9276a4}]}],tools:@2f2f32b0,toolChoice:"auto"}
+onText "Five payments failed (app.log L29)."
+e43 before=ce91ec68 {type:"text_delta",timestamp:1750000000062,turn:3,delta:"Five payments failed (app.log L29)."}
+e44 before=4af1ee96 changed=e2,e21,e40 {type:"citations_verified",timestamp:1750000000063,report:@2c699440}
+e45 before=a8bc5440 {type:"coverage_update",timestamp:1750000000064,coverage:@31209f5a}
+e46 before=108ba310 {type:"complete",timestamp:1750000000065,result:<result>}
+returned (the result of e46) {text:"Five payments failed (app.log L29).",answered:true,bypassed:false,plan:@9889c2c3,budget:{contextTokens:8192,maxRequestBytes:2000000,inlineTokens:5000,reservedTokens:2048,mapChunkTokens:3500,maxMapChunks:20,toolResultCharacters:3200},turns:3,finishReason:undefined,usage:{requests:3,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[{tool:"search_document",documentId:"log",document:"app.log",callId:"s1",lines:[[22,42]],query:"slow query shard",mode:"keywords"},{tool:"search_document",documentId:"log",document:"app.log",callId:"s2",query:"payment failed",mode:"regex",totalMatchingLines:5},{tool:"search_document",documentId:"log",document:"app.log",callId:"s13",query:"order (\\d+)",mode:"regex",totalMatchingLines:5},{tool:"search_document",documentId:"log",document:"app.log",callId:"s14",lines:[[143,143],[156,156]],query:"WARN",mode:"exact",totalMatchingLines:12},{tool:"search_document",documentId:"log",document:"app.log",callId:"s16",query:"took",mode:"exact",totalMatchingLines:9}],citations:@2c699440,coverage:@31209f5a,toolTurns:[{role:"tools",calls:[{id:"s1",name:"search_document",args:{document_id:"log",query:"slow query shard"},source:"native",result:@9d54bbbe},{id:"s2",name:"search_document",args:{document_id:"log",query:"payment failed",mode:"regex",group_by:"hour"},source:"native",result:@3ab4a013},{id:"s3",name:"search_document",args:@0d68ace0,source:"native",result:{error:"Regex is longer than 300 characters."}},{id:"s4",name:"search_document",args:{document_id:"log",query:"(a+)+b",mode:"regex"},source:"native",result:@a3816ccd},{id:"s5",name:"read_document",args:{document_id:"nope",start_line:1,end_line:2},source:"native",result:{error:@097f4380}},{id:"s6",name:"search_document",args:{document_id:"log",query:""},source:"native",result:{error:"query is required."}},{id:"s7",name:"search_document",args:{document_id:"log",query:"",mode:"exact"},source:"native",result:{error:"query is required."}},{id:"s8",name:"search_document",args:{document_id:"log",query:" ",mode:"exact"},source:"native",result:@abfdd314}]},{role:"tools",calls:[{id:"s9",name:"search_document",args:{document_id:"log",query:"ERROR",mode:"exact",from_line:9999},source:"native",result:@87f2b4a7},{id:"s10",name:"read_document",args:{document_id:"log",start_line:9999},source:"native",result:@fc6aeb40},{id:"s11",name:"search_document",args:{document_id:"log",query:"ERROR",mode:"exact",group_by:"weekday"},source:"native",result:{error:@51ee1c88}},{id:"s12",name:"search_document",args:{document_id:"log",query:"ERROR",mode:"exact",group_by:"weekday"},source:"native",result:@e3401e96},{id:"s13",name:"search_document",args:{document_id:"log",query:"order (\\d+)",mode:"regex",group_by:"capture",max_results:3},source:"native",result:@556a5cb8},{id:"s14",name:"search_document",args:@caee796b,source:"native",result:@ef3e7332},{id:"s15",name:"search_document",args:{document_id:"log",query:"payment",mode:"exact",group_by:"capture"},source:"native",result:{error:@9881ca4b}},{id:"s16",name:"search_document",args:{document_id:"log",query:"took",mode:"exact",group_by:"shape",from_line:"10",to_line:"120"},source:"native",result:@0c9276a4}]}],steps:[@c09a9fce,@98322441,@3517abea,@8ae092c2,@0b6ae10b,@de0f1c08,@e855318f,@18caa900,@11ff0c54,@2fc49cba,@973c9cfe,@700db7ab,@7b166448,@b1a9e2ca,@3a21aef5,@eae8cda1],budgetSnapshots:[@0bac60d1,@ddd2ad27,@dfe70367],events:<e1..e46>,rawDocumentsTokens:6491,finalSentTokens:3300,savingsPercent:51.2,tokenScale:1}
+e2 at the end {type:"coverage_update",timestamp:1750000000002,coverage:@31209f5a}
+e21 at the end {type:"coverage_update",timestamp:1750000000029,coverage:@31209f5a}
+e40 at the end {type:"coverage_update",timestamp:1750000000057,coverage:@31209f5a}
+same: result e46.result
+same: e1.plan result.plan
+same: e2.coverage.log e21.coverage.log e40.coverage.log e45.coverage.log result.coverage.log
+same: e4.snapshot result.budgetSnapshots[0]
+same: e5.args e6.step.args result.toolTurns[0].calls[0].args
+same: e6.step result.steps[0]
+same: e6.step.result result.toolTurns[0].calls[0].result
+same: e7.args e8.step.args result.toolTurns[0].calls[1].args
+same: e8.step result.steps[1]
+same: e8.step.result result.toolTurns[0].calls[1].result
+same: e9.args e10.step.args result.toolTurns[0].calls[2].args
+same: e10.step result.steps[2]
+same: e10.step.result result.toolTurns[0].calls[2].result
+same: e11.args e12.step.args result.toolTurns[0].calls[3].args
+same: e12.step result.steps[3]
+same: e12.step.result result.toolTurns[0].calls[3].result
+same: e13.args e14.step.args result.toolTurns[0].calls[4].args
+same: e14.step result.steps[4]
+same: e14.step.result result.toolTurns[0].calls[4].result
+same: e15.args e16.step.args result.toolTurns[0].calls[5].args
+same: e16.step result.steps[5]
+same: e16.step.result result.toolTurns[0].calls[5].result
+same: e17.args e18.step.args result.toolTurns[0].calls[6].args
+same: e18.step result.steps[6]
+same: e18.step.result result.toolTurns[0].calls[6].result
+same: e19.args e20.step.args result.toolTurns[0].calls[7].args
+same: e20.step result.steps[7]
+same: e20.step.result result.toolTurns[0].calls[7].result
+same: e23.snapshot result.budgetSnapshots[1]
+same: e24.args e25.step.args result.toolTurns[1].calls[0].args
+same: e25.step result.steps[8]
+same: e25.step.result result.toolTurns[1].calls[0].result
+same: e26.args e27.step.args result.toolTurns[1].calls[1].args
+same: e27.step result.steps[9]
+same: e27.step.result result.toolTurns[1].calls[1].result
+same: e28.args e29.step.args result.toolTurns[1].calls[2].args
+same: e29.step result.steps[10]
+same: e29.step.result result.toolTurns[1].calls[2].result
+same: e30.args e31.step.args result.toolTurns[1].calls[3].args
+same: e31.step result.steps[11]
+same: e31.step.result result.toolTurns[1].calls[3].result
+same: e32.args e33.step.args result.toolTurns[1].calls[4].args
+same: e33.step result.steps[12]
+same: e33.step.result result.toolTurns[1].calls[4].result
+same: e34.args e35.step.args result.toolTurns[1].calls[5].args
+same: e35.step result.steps[13]
+same: e35.step.result result.toolTurns[1].calls[5].result
+same: e36.args e37.step.args result.toolTurns[1].calls[6].args
+same: e37.step result.steps[14]
+same: e37.step.result result.toolTurns[1].calls[6].result
+same: e38.args e39.step.args result.toolTurns[1].calls[7].args
+same: e39.step result.steps[15]
+same: e39.step.result result.toolTurns[1].calls[7].result
+same: e42.snapshot result.budgetSnapshots[2]
+same: e44.report result.citations
+counts: 3 requests, 46 events, 0 scripted replies left
+
+totals: 1 asks, 3 requests, 46 events

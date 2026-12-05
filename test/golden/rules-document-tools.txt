@@ -1,0 +1,353 @@
+# rules-document-tools
+# Format: test/helpers/golden.ts. @id is an entry of the table; <...> is a marker.
+
+## table
+@1bda8ef9 = "1| wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+@90c74fe9 = [{line:29,text:"2026-03-01T10:00:29Z ERROR payment failed for order 1029 code=E1",before:["28| 2026-03-01T10:00:28Z INFO request 28 served path=/api/items/5 status=200"],after:["30| 2026-03-01T10:00:30Z INFO request 30 served path=/api/items/7 status=200"]}]
+@7c6a8b3c = "5| Step 1 of procedure 1: verify the checklist item 1.1 and record the outcome in the shared register before moving on."
+@38ccd127 = "6| Step 2 of procedure 1: verify the checklist item 1.2 and record the outcome in the shared register before moving on."
+@3ba6784c = "243| Step 5 of procedure 20: verify the checklist item 20.5 and record the outcome in the shared register before moving on."
+@ec33cc1b = "244| Step 6 of procedure 20: verify the checklist item 20.6 and record the outcome in the shared register before moving on."
+@fb1d905a = "245| Step 7 of procedure 20: verify the checklist item 20.7 and record the outcome in the shared register before moving on."
+@1c0c77f1 = "246| Step 8 of procedure 20: verify the checklist item 20.8 and record the outcome in the shared register before moving on."
+@9ff01140 = "247| Step 9 of procedure 20: verify the checklist item 20.9 and record the outcome in the shared register before moving on."
+@47a3c995 = ["L1 Operations handbook","L3   Section 1: procedure 1","L21   Section 2: procedure 2","L33   Section 3: procedure 3","L45   Section 4: procedure 4","L57   Section 5: procedure 5","L69   Section 6: procedure 6","L81   Section 7: procedure 7"]
+@7b72d4f6 = [@1c0c77f1,@9ff01140]
+@58194fc3 = "{\"document\":\"app.log\",\"format\":\"log\",\"size\":\"11 KB\",\"lines\":160,\"estimated_tokens\":6491,\"log_profile\":{\"levels\":{\"INFO\":143,\"WARN\":12,\"ERROR\":5},\"firstTimestamp\":\"2026-03-01T10:00:01Z\",\"lastTimestamp\":\"2026-03-01T10:02:40Z\",\"topIssues\":[]},\"head\":[\"1| 2026-03-01T10:00:01Z INFO request 1 served path=/api/items/1 status=200\",\"2| 2026-03"
+@40add843 = "Whole-document read limit (0) reached for short.log. Use search_document or read_document."
+
+== declarations for every combination of options
+hasSearchable=undefined documentIds=0 hasTables=undefined generate=false wholeReads=undefined extraTools=undefined: (none)
+hasSearchable=undefined documentIds=0 hasTables=undefined generate=false wholeReads=undefined extraTools=1: echo
+hasSearchable=undefined documentIds=0 hasTables=undefined generate=false wholeReads=false extraTools=undefined: (none)
+hasSearchable=undefined documentIds=0 hasTables=undefined generate=false wholeReads=false extraTools=1: echo
+hasSearchable=undefined documentIds=0 hasTables=undefined generate=false wholeReads=true extraTools=undefined: (none)
+hasSearchable=undefined documentIds=0 hasTables=undefined generate=false wholeReads=true extraTools=1: echo
+hasSearchable=undefined documentIds=0 hasTables=undefined generate=true wholeReads=undefined extraTools=undefined: (none)
+hasSearchable=undefined documentIds=0 hasTables=undefined generate=true wholeReads=undefined extraTools=1: echo
+hasSearchable=undefined documentIds=0 hasTables=undefined generate=true wholeReads=false extraTools=undefined: (none)
+hasSearchable=undefined documentIds=0 hasTables=undefined generate=true wholeReads=false extraTools=1: echo
+hasSearchable=undefined documentIds=0 hasTables=undefined generate=true wholeReads=true extraTools=undefined: (none)
+hasSearchable=undefined documentIds=0 hasTables=undefined generate=true wholeReads=true extraTools=1: echo
+hasSearchable=undefined documentIds=0 hasTables=true generate=false wholeReads=undefined extraTools=undefined: aggregate_table
+hasSearchable=undefined documentIds=0 hasTables=true generate=false wholeReads=undefined extraTools=1: aggregate_table echo
+hasSearchable=undefined documentIds=0 hasTables=true generate=false wholeReads=false extraTools=undefined: aggregate_table
+hasSearchable=undefined documentIds=0 hasTables=true generate=false wholeReads=false extraTools=1: aggregate_table echo
+hasSearchable=undefined documentIds=0 hasTables=true generate=false wholeReads=true extraTools=undefined: aggregate_table
+hasSearchable=undefined documentIds=0 hasTables=true generate=false wholeReads=true extraTools=1: aggregate_table echo
+hasSearchable=undefined documentIds=0 hasTables=true generate=true wholeReads=undefined extraTools=undefined: aggregate_table
+hasSearchable=undefined documentIds=0 hasTables=true generate=true wholeReads=undefined extraTools=1: aggregate_table echo
+hasSearchable=undefined documentIds=0 hasTables=true generate=true wholeReads=false extraTools=undefined: aggregate_table
+hasSearchable=undefined documentIds=0 hasTables=true generate=true wholeReads=false extraTools=1: aggregate_table echo
+hasSearchable=undefined documentIds=0 hasTables=true generate=true wholeReads=true extraTools=undefined: aggregate_table
+hasSearchable=undefined documentIds=0 hasTables=true generate=true wholeReads=true extraTools=1: aggregate_table echo
+hasSearchable=undefined documentIds=1 hasTables=undefined generate=false wholeReads=undefined extraTools=undefined: search_document read_document get_document_overview
+hasSearchable=undefined documentIds=1 hasTables=undefined generate=false wholeReads=undefined extraTools=1: search_document read_document get_document_overview echo
+hasSearchable=undefined documentIds=1 hasTables=undefined generate=false wholeReads=false extraTools=undefined: search_document read_document get_document_overview
+hasSearchable=undefined documentIds=1 hasTables=undefined generate=false wholeReads=false extraTools=1: search_document read_document get_document_overview echo
+hasSearchable=undefined documentIds=1 hasTables=undefined generate=false wholeReads=true extraTools=undefined: search_document read_document get_document_overview
+hasSearchable=undefined documentIds=1 hasTables=undefined generate=false wholeReads=true extraTools=1: search_document read_document get_document_overview echo
+hasSearchable=undefined documentIds=1 hasTables=undefined generate=true wholeReads=undefined extraTools=undefined: search_document read_document get_document_overview analyze_whole_document
+hasSearchable=undefined documentIds=1 hasTables=undefined generate=true wholeReads=undefined extraTools=1: search_document read_document get_document_overview analyze_whole_document echo
+hasSearchable=undefined documentIds=1 hasTables=undefined generate=true wholeReads=false extraTools=undefined: search_document read_document get_document_overview
+hasSearchable=undefined documentIds=1 hasTables=undefined generate=true wholeReads=false extraTools=1: search_document read_document get_document_overview echo
+hasSearchable=undefined documentIds=1 hasTables=undefined generate=true wholeReads=true extraTools=undefined: search_document read_document get_document_overview analyze_whole_document
+hasSearchable=undefined documentIds=1 hasTables=undefined generate=true wholeReads=true extraTools=1: search_document read_document get_document_overview analyze_whole_document echo
+hasSearchable=undefined documentIds=1 hasTables=true generate=false wholeReads=undefined extraTools=undefined: search_document read_document get_document_overview aggregate_table
+hasSearchable=undefined documentIds=1 hasTables=true generate=false wholeReads=undefined extraTools=1: search_document read_document get_document_overview aggregate_table echo
+hasSearchable=undefined documentIds=1 hasTables=true generate=false wholeReads=false extraTools=undefined: search_document read_document get_document_overview aggregate_table
+hasSearchable=undefined documentIds=1 hasTables=true generate=false wholeReads=false extraTools=1: search_document read_document get_document_overview aggregate_table echo
+hasSearchable=undefined documentIds=1 hasTables=true generate=false wholeReads=true extraTools=undefined: search_document read_document get_document_overview aggregate_table
+hasSearchable=undefined documentIds=1 hasTables=true generate=false wholeReads=true extraTools=1: search_document read_document get_document_overview aggregate_table echo
+hasSearchable=undefined documentIds=1 hasTables=true generate=true wholeReads=undefined extraTools=undefined: search_document read_document get_document_overview aggregate_table analyze_whole_document
+hasSearchable=undefined documentIds=1 hasTables=true generate=true wholeReads=undefined extraTools=1: search_document read_document get_document_overview aggregate_table analyze_whole_document echo
+hasSearchable=undefined documentIds=1 hasTables=true generate=true wholeReads=false extraTools=undefined: search_document read_document get_document_overview aggregate_table
+hasSearchable=undefined documentIds=1 hasTables=true generate=true wholeReads=false extraTools=1: search_document read_document get_document_overview aggregate_table echo
+hasSearchable=undefined documentIds=1 hasTables=true generate=true wholeReads=true extraTools=undefined: search_document read_document get_document_overview aggregate_table analyze_whole_document
+hasSearchable=undefined documentIds=1 hasTables=true generate=true wholeReads=true extraTools=1: search_document read_document get_document_overview aggregate_table analyze_whole_document echo
+hasSearchable=true documentIds=0 hasTables=undefined generate=false wholeReads=undefined extraTools=undefined: search_document read_document get_document_overview
+hasSearchable=true documentIds=0 hasTables=undefined generate=false wholeReads=undefined extraTools=1: search_document read_document get_document_overview echo
+hasSearchable=true documentIds=0 hasTables=undefined generate=false wholeReads=false extraTools=undefined: search_document read_document get_document_overview
+hasSearchable=true documentIds=0 hasTables=undefined generate=false wholeReads=false extraTools=1: search_document read_document get_document_overview echo
+hasSearchable=true documentIds=0 hasTables=undefined generate=false wholeReads=true extraTools=undefined: search_document read_document get_document_overview
+hasSearchable=true documentIds=0 hasTables=undefined generate=false wholeReads=true extraTools=1: search_document read_document get_document_overview echo
+hasSearchable=true documentIds=0 hasTables=undefined generate=true wholeReads=undefined extraTools=undefined: search_document read_document get_document_overview analyze_whole_document
+hasSearchable=true documentIds=0 hasTables=undefined generate=true wholeReads=undefined extraTools=1: search_document read_document get_document_overview analyze_whole_document echo
+hasSearchable=true documentIds=0 hasTables=undefined generate=true wholeReads=false extraTools=undefined: search_document read_document get_document_overview
+hasSearchable=true documentIds=0 hasTables=undefined generate=true wholeReads=false extraTools=1: search_document read_document get_document_overview echo
+hasSearchable=true documentIds=0 hasTables=undefined generate=true wholeReads=true extraTools=undefined: search_document read_document get_document_overview analyze_whole_document
+hasSearchable=true documentIds=0 hasTables=undefined generate=true wholeReads=true extraTools=1: search_document read_document get_document_overview analyze_whole_document echo
+hasSearchable=true documentIds=0 hasTables=true generate=false wholeReads=undefined extraTools=undefined: search_document read_document get_document_overview aggregate_table
+hasSearchable=true documentIds=0 hasTables=true generate=false wholeReads=undefined extraTools=1: search_document read_document get_document_overview aggregate_table echo
+hasSearchable=true documentIds=0 hasTables=true generate=false wholeReads=false extraTools=undefined: search_document read_document get_document_overview aggregate_table
+hasSearchable=true documentIds=0 hasTables=true generate=false wholeReads=false extraTools=1: search_document read_document get_document_overview aggregate_table echo
+hasSearchable=true documentIds=0 hasTables=true generate=false wholeReads=true extraTools=undefined: search_document read_document get_document_overview aggregate_table
+hasSearchable=true documentIds=0 hasTables=true generate=false wholeReads=true extraTools=1: search_document read_document get_document_overview aggregate_table echo
+hasSearchable=true documentIds=0 hasTables=true generate=true wholeReads=undefined extraTools=undefined: search_document read_document get_document_overview aggregate_table analyze_whole_document
+hasSearchable=true documentIds=0 hasTables=true generate=true wholeReads=undefined extraTools=1: search_document read_document get_document_overview aggregate_table analyze_whole_document echo
+hasSearchable=true documentIds=0 hasTables=true generate=true wholeReads=false extraTools=undefined: search_document read_document get_document_overview aggregate_table
+hasSearchable=true documentIds=0 hasTables=true generate=true wholeReads=false extraTools=1: search_document read_document get_document_overview aggregate_table echo
+hasSearchable=true documentIds=0 hasTables=true generate=true wholeReads=true extraTools=undefined: search_document read_document get_document_overview aggregate_table analyze_whole_document
+hasSearchable=true documentIds=0 hasTables=true generate=true wholeReads=true extraTools=1: search_document read_document get_document_overview aggregate_table analyze_whole_document echo
+hasSearchable=true documentIds=1 hasTables=undefined generate=false wholeReads=undefined extraTools=undefined: search_document read_document get_document_overview
+hasSearchable=true documentIds=1 hasTables=undefined generate=false wholeReads=undefined extraTools=1: search_document read_document get_document_overview echo
+hasSearchable=true documentIds=1 hasTables=undefined generate=false wholeReads=false extraTools=undefined: search_document read_document get_document_overview
+hasSearchable=true documentIds=1 hasTables=undefined generate=false wholeReads=false extraTools=1: search_document read_document get_document_overview echo
+hasSearchable=true documentIds=1 hasTables=undefined generate=false wholeReads=true extraTools=undefined: search_document read_document get_document_overview
+hasSearchable=true documentIds=1 hasTables=undefined generate=false wholeReads=true extraTools=1: search_document read_document get_document_overview echo
+hasSearchable=true documentIds=1 hasTables=undefined generate=true wholeReads=undefined extraTools=undefined: search_document read_document get_document_overview analyze_whole_document
+hasSearchable=true documentIds=1 hasTables=undefined generate=true wholeReads=undefined extraTools=1: search_document read_document get_document_overview analyze_whole_document echo
+hasSearchable=true documentIds=1 hasTables=undefined generate=true wholeReads=false extraTools=undefined: search_document read_document get_document_overview
+hasSearchable=true documentIds=1 hasTables=undefined generate=true wholeReads=false extraTools=1: search_document read_document get_document_overview echo
+hasSearchable=true documentIds=1 hasTables=undefined generate=true wholeReads=true extraTools=undefined: search_document read_document get_document_overview analyze_whole_document
+hasSearchable=true documentIds=1 hasTables=undefined generate=true wholeReads=true extraTools=1: search_document read_document get_document_overview analyze_whole_document echo
+hasSearchable=true documentIds=1 hasTables=true generate=false wholeReads=undefined extraTools=undefined: search_document read_document get_document_overview aggregate_table
+hasSearchable=true documentIds=1 hasTables=true generate=false wholeReads=undefined extraTools=1: search_document read_document get_document_overview aggregate_table echo
+hasSearchable=true documentIds=1 hasTables=true generate=false wholeReads=false extraTools=undefined: search_document read_document get_document_overview aggregate_table
+hasSearchable=true documentIds=1 hasTables=true generate=false wholeReads=false extraTools=1: search_document read_document get_document_overview aggregate_table echo
+hasSearchable=true documentIds=1 hasTables=true generate=false wholeReads=true extraTools=undefined: search_document read_document get_document_overview aggregate_table
+hasSearchable=true documentIds=1 hasTables=true generate=false wholeReads=true extraTools=1: search_document read_document get_document_overview aggregate_table echo
+hasSearchable=true documentIds=1 hasTables=true generate=true wholeReads=undefined extraTools=undefined: search_document read_document get_document_overview aggregate_table analyze_whole_document
+hasSearchable=true documentIds=1 hasTables=true generate=true wholeReads=undefined extraTools=1: search_document read_document get_document_overview aggregate_table analyze_whole_document echo
+hasSearchable=true documentIds=1 hasTables=true generate=true wholeReads=false extraTools=undefined: search_document read_document get_document_overview aggregate_table
+hasSearchable=true documentIds=1 hasTables=true generate=true wholeReads=false extraTools=1: search_document read_document get_document_overview aggregate_table echo
+hasSearchable=true documentIds=1 hasTables=true generate=true wholeReads=true extraTools=undefined: search_document read_document get_document_overview aggregate_table analyze_whole_document
+hasSearchable=true documentIds=1 hasTables=true generate=true wholeReads=true extraTools=1: search_document read_document get_document_overview aggregate_table analyze_whole_document echo
+hasSearchable=false documentIds=0 hasTables=undefined generate=false wholeReads=undefined extraTools=undefined: (none)
+hasSearchable=false documentIds=0 hasTables=undefined generate=false wholeReads=undefined extraTools=1: echo
+hasSearchable=false documentIds=0 hasTables=undefined generate=false wholeReads=false extraTools=undefined: (none)
+hasSearchable=false documentIds=0 hasTables=undefined generate=false wholeReads=false extraTools=1: echo
+hasSearchable=false documentIds=0 hasTables=undefined generate=false wholeReads=true extraTools=undefined: (none)
+hasSearchable=false documentIds=0 hasTables=undefined generate=false wholeReads=true extraTools=1: echo
+hasSearchable=false documentIds=0 hasTables=undefined generate=true wholeReads=undefined extraTools=undefined: (none)
+hasSearchable=false documentIds=0 hasTables=undefined generate=true wholeReads=undefined extraTools=1: echo
+hasSearchable=false documentIds=0 hasTables=undefined generate=true wholeReads=false extraTools=undefined: (none)
+hasSearchable=false documentIds=0 hasTables=undefined generate=true wholeReads=false extraTools=1: echo
+hasSearchable=false documentIds=0 hasTables=undefined generate=true wholeReads=true extraTools=undefined: (none)
+hasSearchable=false documentIds=0 hasTables=undefined generate=true wholeReads=true extraTools=1: echo
+hasSearchable=false documentIds=0 hasTables=true generate=false wholeReads=undefined extraTools=undefined: aggregate_table
+hasSearchable=false documentIds=0 hasTables=true generate=false wholeReads=undefined extraTools=1: aggregate_table echo
+hasSearchable=false documentIds=0 hasTables=true generate=false wholeReads=false extraTools=undefined: aggregate_table
+hasSearchable=false documentIds=0 hasTables=true generate=false wholeReads=false extraTools=1: aggregate_table echo
+hasSearchable=false documentIds=0 hasTables=true generate=false wholeReads=true extraTools=undefined: aggregate_table
+hasSearchable=false documentIds=0 hasTables=true generate=false wholeReads=true extraTools=1: aggregate_table echo
+hasSearchable=false documentIds=0 hasTables=true generate=true wholeReads=undefined extraTools=undefined: aggregate_table
+hasSearchable=false documentIds=0 hasTables=true generate=true wholeReads=undefined extraTools=1: aggregate_table echo
+hasSearchable=false documentIds=0 hasTables=true generate=true wholeReads=false extraTools=undefined: aggregate_table
+hasSearchable=false documentIds=0 hasTables=true generate=true wholeReads=false extraTools=1: aggregate_table echo
+hasSearchable=false documentIds=0 hasTables=true generate=true wholeReads=true extraTools=undefined: aggregate_table
+hasSearchable=false documentIds=0 hasTables=true generate=true wholeReads=true extraTools=1: aggregate_table echo
+hasSearchable=false documentIds=1 hasTables=undefined generate=false wholeReads=undefined extraTools=undefined: (none)
+hasSearchable=false documentIds=1 hasTables=undefined generate=false wholeReads=undefined extraTools=1: echo
+hasSearchable=false documentIds=1 hasTables=undefined generate=false wholeReads=false extraTools=undefined: (none)
+hasSearchable=false documentIds=1 hasTables=undefined generate=false wholeReads=false extraTools=1: echo
+hasSearchable=false documentIds=1 hasTables=undefined generate=false wholeReads=true extraTools=undefined: (none)
+hasSearchable=false documentIds=1 hasTables=undefined generate=false wholeReads=true extraTools=1: echo
+hasSearchable=false documentIds=1 hasTables=undefined generate=true wholeReads=undefined extraTools=undefined: (none)
+hasSearchable=false documentIds=1 hasTables=undefined generate=true wholeReads=undefined extraTools=1: echo
+hasSearchable=false documentIds=1 hasTables=undefined generate=true wholeReads=false extraTools=undefined: (none)
+hasSearchable=false documentIds=1 hasTables=undefined generate=true wholeReads=false extraTools=1: echo
+hasSearchable=false documentIds=1 hasTables=undefined generate=true wholeReads=true extraTools=undefined: (none)
+hasSearchable=false documentIds=1 hasTables=undefined generate=true wholeReads=true extraTools=1: echo
+hasSearchable=false documentIds=1 hasTables=true generate=false wholeReads=undefined extraTools=undefined: aggregate_table
+hasSearchable=false documentIds=1 hasTables=true generate=false wholeReads=undefined extraTools=1: aggregate_table echo
+hasSearchable=false documentIds=1 hasTables=true generate=false wholeReads=false extraTools=undefined: aggregate_table
+hasSearchable=false documentIds=1 hasTables=true generate=false wholeReads=false extraTools=1: aggregate_table echo
+hasSearchable=false documentIds=1 hasTables=true generate=false wholeReads=true extraTools=undefined: aggregate_table
+hasSearchable=false documentIds=1 hasTables=true generate=false wholeReads=true extraTools=1: aggregate_table echo
+hasSearchable=false documentIds=1 hasTables=true generate=true wholeReads=undefined extraTools=undefined: aggregate_table
+hasSearchable=false documentIds=1 hasTables=true generate=true wholeReads=undefined extraTools=1: aggregate_table echo
+hasSearchable=false documentIds=1 hasTables=true generate=true wholeReads=false extraTools=undefined: aggregate_table
+hasSearchable=false documentIds=1 hasTables=true generate=true wholeReads=false extraTools=1: aggregate_table echo
+hasSearchable=false documentIds=1 hasTables=true generate=true wholeReads=true extraTools=undefined: aggregate_table
+hasSearchable=false documentIds=1 hasTables=true generate=true wholeReads=true extraTools=1: aggregate_table echo
+
+== has(name)
+search_document: true
+read_document: true
+get_document_overview: true
+aggregate_table: true
+analyze_whole_document: true
+echo: true
+nope: false
+
+== describe(name, args)
+describe "read_document" {document_id:"log",start_line:5,end_line:9}
+  -> "Read log L5-9"
+describe "search_document" {document_id:"log",query:"ERROR",mode:"regex"}
+  -> "Search log (regex) for \"ERROR\""
+describe "search_document" {document_id:"log"}
+  -> "Search log (keywords) for \"\""
+describe "get_document_overview" {document_id:"log"}
+  -> "Overview of log"
+describe "aggregate_table" {document_id:"csv"}
+  -> "Aggregate csv"
+describe "analyze_whole_document" {document_id:"log"}
+  -> "Analyze whole log"
+describe "read_document" {}
+  -> "Read L1"
+describe "read_document" {document_id:5,start_line:-3}
+  -> "Read L-3"
+describe "read_document" {document_id:"unknown",end_line:9}
+  -> "Read unknown L1-9"
+describe "echo" {text:"hello"}
+  -> "Echo hello"
+describe "nope" {}
+  -> "nope"
+describe "multi\nline\ttool" {}
+  -> "multi line tool"
+
+== execute(name, args, limits)
+read "read_document" {document_id:"log",start_line:28,end_line:30}
+  -> {document:"app.log",lines:"28-30",total_lines:160,content:"28| 2026-03-01T10:00:28Z INFO request 28 served path=/api/items/5 status=200\n29| 2026-03-01T10:00:29Z ERROR payment failed for order 1029 code=E1\n30| 2026-03-01T10:00:30Z INFO request 30 served path=/api/items/7 status=200"}
+the file name is known from now on "read_document" {document_id:"log"}
+  -> "Read app.log L1"
+read, the last 2 lines "read_document" {document_id:"log",start_line:-2}
+  -> {document:"app.log",lines:"159-160",total_lines:160,tailed:true,content:"159| 2026-03-01T10:02:39Z INFO request 159 served path=/api/items/21 status=200\n160| 2026-03-01T10:02:40Z INFO request 160 served path=/api/items/22 status=200"}
+read, a limit of 100 characters counts as 500 "read_document" {document_id:"log",start_line:1,end_line:40} {maxResultCharacters:100}
+  -> {document:"app.log",lines:"1-4",total_lines:160,content:"1| 2026-03-01T10:00:01Z INFO request 1 served path=/api/items/1 status=200\n2| 2026-03-01T10:00:02Z INFO request 2 served path=/api/items/2 status=200\n3| 2026-03-01T10:00:03Z INFO request 3 served path=/api/items/3 status=200\n4| 2026-03-01T10:00:04Z INFO request 4 served path=/api/items/4 status=200",note:"Showing lines 1-4 to fit size limit. Continue from start_line 5."}
+read, a limit above the budget's counts as the budget's "read_document" {document_id:"log",start_line:1,end_line:60} {maxResultCharacters:1000000000}
+  -> {document:"app.log",lines:"1-33",total_lines:160,content:"1| 2026-03-01T10:00:01Z INFO request 1 served path=/api/items/1 status=200\n2| 2026-03-01T10:00:02Z INFO request 2 served path=/api/items/2 status=200\n3| 2026-03-01T10:00:03Z INFO request 3 served path=/api/items/3 status=200\n4| 2026-03-01T10:00:04Z INFO request 4 served path=/api/items/4 status=200\n5| 2026-03-01T10:00:05Z INFO request 5 served path=/api/items/5 status=200\n6| 2026-03-01T10:00:06Z INFO request 6 served path=/api/items/6 status=200\n7| 2026-03-01T10:00:07Z INFO request 7 served path=/api/items/7 status=200\n8| 2026-03-01T10:00:08Z INFO request 8 served path=/api/items/8 status=200\n9| 2026-03-01T10:00:09Z INFO request 9 served path=/api/items/9 status=200\n10| 2026-03-01T10:00:10Z INFO request 10 served path=/api/items/10 status=200\n11| 2026-03-01T10:00:11Z INFO request 11 served path=/api/items/11 status=200\n12| 2026-03-01T10:00:12Z INFO request 12 served path=/api/items/12 status=200\n13| 2026-03-01T10:00:13Z WARN slow query took 113ms on shard 3\n14| 2026-03-01T10:00:14Z INFO request 14 served path=/api/items/14 status=200\n15| 2026-03-01T10:00:15Z INFO request 15 served path=/api/items/15 status=200\n16| 2026-03-01T10:00:16Z INFO request 16 served path=/api/items/16 status=200\n17| 2026-03-01T10:00:17Z INFO request 17 served path=/api/items/17 status=200\n18| 2026-03-01T10:00:18Z INFO request 18 served path=/api/items/18 status=200\n19| 2026-03-01T10:00:19Z INFO request 19 served path=/api/items/19 status=200\n20| 2026-03-01T10:00:20Z INFO request 20 served path=/api/items/20 status=200\n21| 2026-03-01T10:00:21Z INFO request 21 served path=/api/items/21 status=200\n22| 2026-03-01T10:00:22Z INFO request 22 served path=/api/items/22 status=200\n23| 2026-03-01T10:00:23Z INFO request 23 served path=/api/items/0 status=200\n24| 2026-03-01T10:00:24Z INFO request 24 served path=/api/items/1 status=200\n25| 2026-03-01T10:00:25Z INFO request 25 served path=/api/items/2 status=200\n26| 2026-03-01T10:00:26Z WARN slow query took 126ms on shard 1\n27| 2026-03-01T10:00:27Z INFO request 27 served path=/api/items/4 status=200\n28| 2026-03-01T10:00:28Z INFO request 28 served path=/api/items/5 status=200\n29| 2026-03-01T10:00:29Z ERROR payment failed for order 1029 code=E1\n30| 2026-03-01T10:00:30Z INFO request 30 served path=/api/items/7 status=200\n31| 2026-03-01T10:00:31Z INFO request 31 served path=/api/items/8 status=200\n32| 2026-03-01T10:00:32Z INFO request 32 served path=/api/items/9 status=200\n33| 2026-03-01T10:00:33Z INFO request 33 served path=/api/items/10 status=200",note:"Showing lines 1-33 to fit size limit. Continue from start_line 34."}
+read, a limit that is no number "read_document" {document_id:"log",start_line:1,end_line:2} {maxResultCharacters:NaN}
+  -> {document:"app.log",lines:"1-2",total_lines:160,content:"1| 2026-03-01T10:00:01Z INFO request 1 served path=/api/items/1 status=200\n2| 2026-03-01T10:00:02Z INFO request 2 served path=/api/items/2 status=200"}
+read, one line that is too long: cut inside the line, without a note "read_document" {document_id:"wide",start_line:1,end_line:1} {maxResultCharacters:500}
+  -> {document:"wide.txt",lines:"1-1",total_lines:2,content:@1bda8ef9}
+read, two lines of which the first is too long: lines says 1-2 "read_document" {document_id:"wide",start_line:1,end_line:2} {maxResultCharacters:500}
+  -> {document:"wide.txt",lines:"1-2",total_lines:2,content:@1bda8ef9}
+read, two lines of which only the first fits: one line alone is never tried "read_document" {document_id:"pair",start_line:1,end_line:2} {maxResultCharacters:500}
+  -> {document:"pair.txt",lines:"1-2",total_lines:2,content:"1| aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}
+read, a document that says it has no lines "read_document" {document_id:"hollow",start_line:1}
+  -> {document:"hollow.txt",lines:"0-0",total_lines:0,content:""}
+read past the end "read_document" {document_id:"log",start_line:999}
+  -> {document:"app.log",error:"start_line 999 is past the end of app.log, which has 160 lines.",total_lines:160}
+search, keywords "search_document" {document_id:"log",query:"payment failed",max_results:1}
+  -> {document:"app.log",mode:"keywords",query:"payment failed",passages:[{from:22,to:42,score:2.45,text:"22| 2026-03-01T10:00:22Z INFO request 22 served path=/api/items/22 status=200\n23| 2026-03-01T10:00:23Z INFO request 23 served path=/api/items/0 status=200\n24| 2026-03-01T10:00:24Z INFO request 24 served path=/api/items/1 status=200\n25| 2026-03-01T10:00:25Z INFO request 25 served path=/api/items/2 status=200\n26| 2026-03-01T10:00:26Z WARN slow query took 126ms on shard 1\n27| 2026-03-01T10:00:27Z INFO request 27 served path=/api/items/4 status=200\n28| 2026-03-01T10:00:28Z INFO request 28 served path=/api/items/5 status=200\n29| 2026-03-01T10:00:29Z ERROR payment failed for order 1029 code=E1\n30| 2026-03-01T10:00:30Z INFO request 30 served path=/api/items/7 status=200\n31| 2026-03-01T10:00:31Z INFO request 31 served path=/api/items/8 status=200\n32| 2026-03-01T10:00:32Z INFO request 32 served path=/api/items/9 status=200\n33| 2026-03-01T10:00:33Z INFO request 33 served path=/api/items/10 status=200\n34| 2026-03-01T10:00:34Z INFO request 34 served path=/api/items/11 status=200\n35| 2026-03-01T10:00:35Z INFO request 35 served path=/api/items/12 status=200\n36| 2026-03-01T10:00:36Z INFO request 36 served path=/api/items/13 status=200\n37| 2026-03-01T10:00:37Z INFO request 37 served path=/api/items/14 status=200\n38| 2026-03-01T10:00:38Z INFO request 38 served path=/api/items/15 status=200\n39| 2026-03-01T10:00:39Z WARN slow query took 139ms on shard 4\n40| 2026-03-01T10:00:40Z INFO request 40 served path=/api/items/17 status=200\n41| 2026-03-01T10:00:41Z INFO request 41 served path=/api/items/18 status=200\n42| 2026-03-01T10:00:42Z INFO request 42 served path=/api/items/19 status=200"}]}
+search, keywords, under a limit of 500: the one passage does not fit "search_document" {document_id:"log",query:"payment failed",max_results:1} {maxResultCharacters:500}
+  -> {truncated:true,partial:"{\"document\":\"app.log\",\"mode\":\"keywords\",\"query\":\"payment failed\",\"passages\":[{\"from\":22,\"to\":42,\"score\":2.45,\"text\":\"22| 2026-03-01T10:00:22Z INFO request 22 served path=/api/items/22 status=200\\n23| 2026-03-01T10:00:23Z INFO request 23 served path=/api/items/0 status=200\\n24| 2026-03-01T10:00:24Z INFO request 24 served path=/api/item",note:"Result cut to size limit. Request a narrower range."}
+search, 50 matches under a limit of 500 "search_document" {document_id:"log",query:"INFO",mode:"exact",max_results:50} {maxResultCharacters:500}
+  -> {document:"app.log",mode:"exact",query:"INFO",total_matching_lines:143,next_from_line:3,last_match:{line:160,text:"2026-03-01T10:02:40Z INFO request 160 served path=/api/items/22 status=200"},matches:[{line:1,text:"2026-03-01T10:00:01Z INFO request 1 served path=/api/items/1 status=200"},{line:2,text:"2026-03-01T10:00:02Z INFO request 2 served path=/api/items/2 status=200"}],note:"Showing 2 of 50 results to fit size limit."}
+search, one match with its lines around it under a limit of 500 "search_document" {document_id:"log",query:"order 1029",mode:"exact"} {maxResultCharacters:500}
+  -> {document:"app.log",mode:"exact",query:"order 1029",total_matching_lines:1,auto_context_boosted:true,effective_context_lines:15,matches:@90c74fe9,note:"Context lines trimmed to fit size limit."}
+search, grouped counts under a limit of 500 "search_document" {document_id:"log",query:"took (\\d+)ms",mode:"regex",group_by:"capture"} {maxResultCharacters:500}
+  -> {document:"app.log",mode:"regex",query:"took (\\d+)ms",group_by:"capture",total_matching_lines:12,total_groups:12,note:"Showing 5 of 12 groups to fit size limit.",groups:[{key:"113",count:1,first_line:13,last_line:13},{key:"126",count:1,first_line:26,last_line:26},{key:"139",count:1,first_line:39,last_line:39},{key:"152",count:1,first_line:52,last_line:52},{key:"165",count:1,first_line:65,last_line:65}]}
+search, counts by minute, one group asked for: the largest, not the first "search_document" {document_id:"log",query:"2026-03",mode:"exact",group_by:"minute",max_results:1}
+  -> {document:"app.log",mode:"exact",query:"2026-03",group_by:"minute",total_matching_lines:160,total_groups:3,note:"Showing 1 of 3 groups.",groups:[{key:"2026-03-01 10:01",count:60,first_line:60,last_line:119}]}
+search, counts by minute: in the order of the file, not of the counts "search_document" {document_id:"log",query:"2026-03",mode:"exact",group_by:"minute",from_line:100}
+  -> {document:"app.log",mode:"exact",query:"2026-03",group_by:"minute",total_matching_lines:61,total_groups:2,groups:[{key:"2026-03-01 10:01",count:20,first_line:100,last_line:119},{key:"2026-03-01 10:02",count:41,first_line:120,last_line:160}]}
+search, matching lines that have no group "search_document" {document_id:"log",query:"ERROR|took (\\d+)ms",mode:"regex",group_by:"capture",max_results:2}
+  -> {document:"app.log",mode:"regex",query:"ERROR|took (\\d+)ms",group_by:"capture",total_matching_lines:17,total_groups:12,lines_without_group:5,note:"Showing 2 of 12 groups.",groups:[{key:"113",count:1,first_line:13,last_line:13},{key:"126",count:1,first_line:26,last_line:26}]}
+search, more than 10,000 groups: the rest is counted together "search_document" {document_id:"keys",query:"key (\\d+)",mode:"regex",group_by:"capture",max_results:2}
+  -> {document:"keys.csv",mode:"regex",query:"key (\\d+)",group_by:"capture",total_matching_lines:10001,total_groups:10000,other_count:1,note:"Showing 2 of 10000 groups.",groups:[{key:"1",count:1,first_line:2,last_line:2},{key:"2",count:1,first_line:3,last_line:3}]}
+search, the scan runs out of time at line 256 of 261 "search_document" {document_id:"csv",query:"gadget",mode:"exact",max_results:1}
+  -> {document:"orders.csv",mode:"exact",query:"gadget",total_matching_lines:85,stopped_early:true,next_from_line:3,matches:[{line:2,text:"1,south,gadget,7,2026-02-11"}]}
+search with counts, the scan runs out of time "search_document" {document_id:"csv",query:"gadget",mode:"exact",group_by:"shape",max_results:1}
+  -> {document:"orders.csv",mode:"exact",query:"gadget",group_by:"shape",total_matching_lines:85,stopped_early:true,total_groups:4,note:"Showing 1 of 4 groups.",groups:[{key:"<n>,south,gadget,<n>,<n>-<n>-<n>",count:22,first_line:2,last_line:254}]}
+search, a regex that does not compile "search_document" {document_id:"log",query:"(",mode:"regex"}
+  -> {error:"Invalid regex: <engine text>"}
+overview of headings under a limit of 3200 "get_document_overview" {document_id:"md"} {maxResultCharacters:3200}
+  -> {document:"handbook.md",format:"markdown",size:"21 KB",lines:247,estimated_tokens:6091,outline:["L1 Operations handbook","L3   Section 1: procedure 1","L21   Section 2: procedure 2","L33   Section 3: procedure 3","L45   Section 4: procedure 4","L57   Section 5: procedure 5","L69   Section 6: procedure 6","L81   Section 7: procedure 7","L93   Section 8: procedure 8","L105   Section 9: procedure 9","L117   Section 10: procedure 10","L129   Section 11: procedure 11","L141   Section 12: procedure 12","L153   Section 13: procedure 13","L165   Section 14: procedure 14","L177   Section 15: procedure 15","L189   Section 16: procedure 16","L201   Section 17: procedure 17","L213   Section 18: procedure 18","L225   Section 19: procedure 19","L237   Section 20: procedure 20"],head:["1| # Operations handbook","2| ","3| ## Section 1: procedure 1","4| ",@7c6a8b3c,@38ccd127,"7| Step 3 of procedure 1: verify the checklist item 1.3 and record the outcome in the shared register before moving on.","8| Step 4 of procedure 1: verify the checklist item 1.4 and record the outcome in the shared register before moving on.","9| Step 5 of procedure 1: verify the checklist item 1.5 and record the outcome in the shared register before moving on.","10| Step 6 of procedure 1: verify the checklist item 1.6 and record the outcome in the shared register before moving on.","11| Step 7 of procedure 1: verify the checklist item 1.7 and record the outcome in the shared register before moving on.","12| Step 8 of procedure 1: verify the checklist item 1.8 and record the outcome in the shared register before moving on."],tail:["240| Step 2 of procedure 20: verify the checklist item 20.2 and record the outcome in the shared register before moving on.","241| Step 3 of procedure 20: verify the checklist item 20.3 and record the outcome in the shared register before moving on.","242| Step 4 of procedure 20: verify the checklist item 20.4 and record the outcome in the shared register before moving on.",@3ba6784c,@ec33cc1b,@fb1d905a,@1c0c77f1,@9ff01140]}
+overview of headings under a limit of 1500 "get_document_overview" {document_id:"md"} {maxResultCharacters:1500}
+  -> {document:"handbook.md",format:"markdown",size:"21 KB",lines:247,estimated_tokens:6091,outline:@47a3c995,head:["1| # Operations handbook","2| ","3| ## Section 1: procedure 1","4| ",@7c6a8b3c,@38ccd127],tail:[@3ba6784c,@ec33cc1b,@fb1d905a,@1c0c77f1,@9ff01140]}
+overview of headings under a limit of 900 "get_document_overview" {document_id:"md"} {maxResultCharacters:900}
+  -> {document:"handbook.md",format:"markdown",size:"21 KB",lines:247,estimated_tokens:6091,outline:@47a3c995,head:["1| # Operations handbook","2| ","3| ## Section 1: procedure 1"],tail:@7b72d4f6}
+overview of headings under a limit of 500 "get_document_overview" {document_id:"md"} {maxResultCharacters:500}
+  -> {document:"handbook.md",format:"markdown",size:"21 KB",lines:247,estimated_tokens:6091,head:["1| # Operations handbook","2| ","3| ## Section 1: procedure 1"],tail:@7b72d4f6}
+overview of a log under a limit of 500 "get_document_overview" {document_id:"log"} {maxResultCharacters:500}
+  -> {truncated:true,partial:@58194fc3,note:"Result cut to size limit. Request a narrower range."}
+overview of a table under a limit of 500 "get_document_overview" {document_id:"csv"} {maxResultCharacters:500}
+  -> {document:"orders.csv",format:"csv",size:"8 KB",lines:261,estimated_tokens:6009,csv_profile:{separator:",",rowCount:260,columnCount:5,columns:[]},head:["1| id,region,product,amount,date","2| 1,south,gadget,7,2026-02-11"],tail:["260| 259,west,gadget,63,2026-08-19","261| 260,north,gizmo,70,2026-09-10"]}
+aggregate under a limit of 500 "aggregate_table" {document_id:"csv",metrics:["count"],group_by:["region","product"]} {maxResultCharacters:500}
+  -> {document:"orders.csv",table:"CSV (orders.csv)",columns:["id","region","product","amount","date"],header_line:1,rows_read:260,rows_matched:260,total_groups:12,groups:[{key:{region:"south",product:"gadget"},count:22,values:{count:22},lines:[2,14,26]},{key:{region:"east",product:"gizmo"},count:22,values:{count:22},lines:[3,15,27]}],note:"Showing 2 of 12 results to fit size limit."}
+aggregate, 2 groups asked for of 4: no note says so "aggregate_table" {document_id:"csv",group_by:"region",limit:2}
+  -> {document:"orders.csv",table:"CSV (orders.csv)",columns:["id","region","product","amount","date"],header_line:1,rows_read:260,rows_matched:260,total_groups:4,groups:[{key:{region:"south"},count:65,values:{count:65},lines:[2,6,10]},{key:{region:"east"},count:65,values:{count:65},lines:[3,7,11]}]}
+aggregate, more than 10,000 groups: the rows of the rest are counted together "aggregate_table" {document_id:"keys",group_by:"name",limit:1}
+  -> {document:"keys.csv",table:"CSV (keys.csv)",columns:["name","value"],header_line:1,rows_read:10001,rows_matched:10001,total_groups:10000,groups:[{key:{name:"key 1"},count:1,values:{count:1},lines:[2]}],other_rows:1}
+aggregate, a sum over a column of words "aggregate_table" {document_id:"csv",metrics:["sum:region"]}
+  -> {document:"orders.csv",table:"CSV (orders.csv)",columns:["id","region","product","amount","date"],header_line:1,rows_read:260,rows_matched:260,total_groups:1,groups:[{key:{},count:260,values:{"sum:region":null},lines:[2,3,4]}],non_numeric_skipped:{"sum:region":260}}
+aggregate, a filter without a column "aggregate_table" {document_id:"csv",filters:[{op:"="}]}
+  -> {error:"Each filter needs a column."}
+analyze: the answer is cut to fit 12,000 characters, not the 500 asked for "analyze_whole_document" {document_id:"short",task:"Summarize the errors"} {maxResultCharacters:500}
+  -> {document:"short.log",answer:<11853 times A and an ellipsis>,parts_read:3,relevant_parts:1,lines_considered:40,answer_shortened:"Shortened to fit context budget."} as JSON: 12000 characters
+analyze, items; one label given as text "analyze_whole_document" {document_id:"short",task:"Summarize the errors",output:"items",labels:" warn "}
+  -> {document:"short.log",total_items:1,counts_by_label:{warn:1},items:[{line:13,label:"warn",quote:"slow query took"}],unverified_items:0,parts_read:3,lines_considered:40}
+analyze, a filter that is text is not used "analyze_whole_document" {document_id:"short",task:"Summarize the errors",output:"items",lines_matching:"WARN"}
+  -> {document:"short.log",total_items:1,counts_by_label:{warn:1},items:[{line:13,label:"warn",quote:"slow query took"}],unverified_items:0,parts_read:3,lines_considered:40}
+analyze, a filter with a blank query is not used "analyze_whole_document" {document_id:"short",task:"Summarize the errors",output:"items",lines_matching:{query:" "}}
+  -> {document:"short.log",total_items:1,counts_by_label:{warn:1},items:[{line:13,label:"warn",quote:"slow query took"}],unverified_items:0,parts_read:3,lines_considered:40}
+analyze, a filter by keywords: the lines of the passages "analyze_whole_document" {document_id:"short",task:"Summarize the errors",output:"items",lines_matching:{query:"payment failed",mode:"keywords",context_lines:0}}
+  -> {document:"short.log",total_items:0,items:[],unverified_items:0,parts_read:2,lines_considered:19}
+analyze, a filter with lines around given as text: 2 lines around "analyze_whole_document" {document_id:"short",task:"Summarize the errors",output:"items",lines_matching:{query:"ERROR",context_lines:"9"}}
+  -> {document:"short.log",total_items:0,items:[],unverified_items:0,parts_read:1,lines_considered:5}
+analyze, a filter with 99 lines around: 15 "analyze_whole_document" {document_id:"short",task:"Summarize the errors",output:"items",lines_matching:{query:"ERROR",context_lines:99}}
+  -> {document:"short.log",total_items:0,items:[],unverified_items:0,parts_read:2,lines_considered:27}
+analyze, a filter with 1.5 lines around: 1 "analyze_whole_document" {document_id:"short",task:"Summarize the errors",output:"items",lines_matching:{query:"ERROR",context_lines:1.5}}
+  -> {document:"short.log",total_items:0,items:[],unverified_items:0,parts_read:1,lines_considered:3}
+analyze, a filter with an unknown mode: exact "analyze_whole_document" {document_id:"short",task:"Summarize the errors",output:"items",lines_matching:{query:"payment failed",mode:"fuzzy"}}
+  -> {document:"short.log",total_items:0,items:[],unverified_items:0,parts_read:1,lines_considered:5}
+analyze, a filter that matches nothing "analyze_whole_document" {document_id:"short",task:"Summarize the errors",lines_matching:{query:"no such text"}}
+  -> {document:"short.log",answer:"No lines matched the filter in short.log.",parts_read:0,relevant_parts:0,lines_considered:0}
+analyze, items, a filter that matches nothing "analyze_whole_document" {document_id:"short",task:"Summarize the errors",output:"items",lines_matching:{query:"no such text"}}
+  -> {document:"short.log",total_items:0,items:[],unverified_items:0,parts_read:0,lines_considered:0}
+analyze, more parts than requests left "analyze_whole_document" {document_id:"short",task:"Summarize the errors"} {maxRequests:2}
+  -> {error:"Reading short.log requires 3 requests, exceeding remaining limit (2)."}
+analyze, requests left for the parts but not for the answer "analyze_whole_document" {document_id:"short",task:"Summarize the errors"} {maxRequests:3}
+  -> {document:"short.log",answer:"### Lines 17-32\nA payment failed (L29).",parts_read:3,relevant_parts:1,lines_considered:40}
+analyze, a label of 41 characters "analyze_whole_document" {document_id:"short",task:"Summarize the errors",labels:["lllllllllllllllllllllllllllllllllllllllll"]}
+  -> {error:"labels takes up to 12 labels, each <= 40 chars."}
+analyze, labels that are no strings "analyze_whole_document" {document_id:"short",task:"Summarize the errors",labels:[{bad:true}]}
+  -> {error:"labels must be a list of strings."}
+analyze, no task "analyze_whole_document" {document_id:"short"}
+  -> {error:"task is required."}
+analyze, an unknown document "analyze_whole_document" {document_id:"nope",task:"x"}
+  -> {error:"Unknown document_id \"nope\". Valid document_ids: log (\"app.log\"), csv (\"orders.csv\"), md (\"handbook.md\"), short (\"short.log\"), wide (\"wide.txt\"), pair (\"pair.txt\"), keys (\"keys.csv\"), hollow (\"hollow.txt\")."}
+usage reports from generateText: 23, each {inputTokens:10,outputTokens:2}
+an extra tool "echo" {text:"hello"}
+  -> {output:"echo:hello"}
+an unknown tool "nope" {}
+  -> {error:"Unknown tool: nope"}
+document_id with spaces around it "read_document" {document_id:" log ",start_line:1,end_line:1}
+  -> {document:"app.log",lines:"1-1",total_lines:160,content:"1| 2026-03-01T10:00:01Z INFO request 1 served path=/api/items/1 status=200"}
+a document that is not attached "read_document" {document_id:"notes",start_line:1}
+  -> {error:"Unknown document_id \"notes\". Valid document_ids: log (\"app.log\"), csv (\"orders.csv\"), md (\"handbook.md\"), short (\"short.log\"), wide (\"wide.txt\"), pair (\"pair.txt\"), keys (\"keys.csv\"), hollow (\"hollow.txt\")."}
+
+== maxWholeDocumentReads
+undefined: 2 of 4 whole reads run; the last gives {document:"short.log",error:"Whole-document read limit (2) reached for short.log. Use search_document or read_document."}
+0: 0 of 4 whole reads run; the last gives {document:"short.log",error:@40add843}
+-1: 0 of 4 whole reads run; the last gives {document:"short.log",error:@40add843}
+1.9: 1 of 4 whole reads run; the last gives {document:"short.log",error:"Whole-document read limit (1) reached for short.log. Use search_document or read_document."}
+NaN: 4 of 4 whole reads run; the last gives {document:"short.log",answer:"No lines matched the filter in short.log.",parts_read:0,relevant_parts:0,lines_considered:0}
+
+== names and the list of valid documents
+a name given at the start is used at once "read_document" {document_id:"doc1"}
+  -> "Read one.txt L1"
+17 documents and an unknown one asked for: the first 15 are listed "read_document" {document_id:"nope"}
+  -> {error:"Unknown document_id \"nope\". Valid document_ids: doc1 (\"one.txt\"), doc2, doc3, doc4, doc5, doc6, doc7, doc8, doc9, doc10, doc11, doc12, doc13, doc14, doc15."}
+
+== extra tools
+declared: search_document read_document get_document_overview thrower text_thrower too_much half_pairs nothing read_document twin twin
+throws an Error "thrower" {}
+  -> {error:"tool exploded"}
+throws text "text_thrower" {}
+  -> {error:"only text"}
+returns too much "too_much" {}
+  -> {answer:"long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long\u2026",answer_shortened:"Shortened to fit context budget."}
+returns half pairs: the result is cut first and they are replaced after "half_pairs" {}
+  -> {truncated:true,partial:"{\"text\":\"\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud",note:"Result cut to size limit. Request a narrower range."}
+returns undefined "nothing" {}
+  -> {error:"<engine text>"}
+named like a file tool: it runs in place of the file tool "read_document" {document_id:"log",start_line:1}
+  -> {output:"from the extra tool",args:{document_id:"log",start_line:1}}
+two with one name: the last one runs "twin" {}
+  -> {output:"second"}
+two with one name: the last one has no describe "twin" {}
+  -> "twin"
+named like a file tool, without a describe: the file tool's words "read_document" {document_id:"log",start_line:1}
+  -> "Read log L1"
+analyze without a generate "analyze_whole_document" {document_id:"log",task:"x"}
+  -> {error:"analyze_whole_document is unavailable: model adapter does not implement generateText."}
+
+== a store whose documents carry no line starts
+overview of a log under a limit of 500: as with line starts "get_document_overview" {document_id:"log"} {maxResultCharacters:500}
+  -> {truncated:true,partial:@58194fc3,note:"Result cut to size limit. Request a narrower range."}
+search, one match with its lines around it: as with line starts "search_document" {document_id:"log",query:"order 1029",mode:"exact"} {maxResultCharacters:500}
+  -> {document:"app.log",mode:"exact",query:"order 1029",total_matching_lines:1,auto_context_boosted:true,effective_context_lines:15,matches:@90c74fe9,note:"Context lines trimmed to fit size limit."}

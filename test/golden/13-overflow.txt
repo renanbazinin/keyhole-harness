@@ -1,0 +1,431 @@
+# 13-overflow
+# Format: test/helpers/golden.ts. @id is an entry of the table; <...> is a marker.
+
+## table
+@9889c2c3 = {inline:[],searchable:[{id:"log",name:"app.log",mimeType:"text/plain",format:"log",bytes:11598,textBytes:11598,jsonBytes:11759,characters:11598,lines:160,estimatedTokens:6491,wrappedLines:0,outline:[],logProfile:{levels:{INFO:143,WARN:12,ERROR:5},firstTimestamp:"2026-03-01T10:00:01Z",lastTimestamp:"2026-03-01T10:02:40Z",topIssues:[{template:"ERROR payment failed for order <n> code=E<n>",level:"ERROR",count:5,firstLine:29,lastLine:145},{template:"WARN slow query took <n>ms on shard <n>",level:"WARN",count:12,firstLine:13,lastLine:156}]},previewLines:["2026-03-01T10:00:01Z INFO request 1 served path=/api/items/1 status=200","2026-03-01T10:00:02Z INFO request 2 served path=/api/items/2 status=200","2026-03-01T10:00:03Z INFO request 3 served path=/api/items/3 status=200","2026-03-01T10:00:04Z INFO request 4 served path=/api/items/4 status=200","2026-03-01T10:00:05Z INFO request 5 served path=/api/items/5 status=200","2026-03-01T10:00:06Z INFO request 6 served path=/api/items/6 status=200","2026-03-01T10:00:07Z INFO request 7 served path=/api/items/7 status=200","2026-03-01T10:00:08Z INFO request 8 served path=/api/items/8 status=200","2026-03-01T10:00:09Z INFO request 9 served path=/api/items/9 status=200","2026-03-01T10:00:10Z INFO request 10 served path=/api/items/10 status=200","2026-03-01T10:00:11Z INFO request 11 served path=/api/items/11 status=200","2026-03-01T10:00:12Z INFO request 12 served path=/api/items/12 status=200","2026-03-01T10:00:13Z WARN slow query took 113ms on shard 3","2026-03-01T10:00:14Z INFO request 14 served path=/api/items/14 status=200","2026-03-01T10:00:15Z INFO request 15 served path=/api/items/15 status=200","2026-03-01T10:00:16Z INFO request 16 served path=/api/items/16 status=200","2026-03-01T10:00:17Z INFO request 17 served path=/api/items/17 status=200","2026-03-01T10:00:18Z INFO request 18 served path=/api/items/18 status=200","2026-03-01T10:00:19Z INFO request 19 served path=/api/items/19 status=200","2026-03-01T10:00:20Z INFO request 20 served path=/api/items/20 status=200","2026-03-01T10:00:21Z INFO request 21 served path=/api/items/21 status=200","2026-03-01T10:00:22Z INFO request 22 served path=/api/items/22 status=200","2026-03-01T10:00:23Z INFO request 23 served path=/api/items/0 status=200","2026-03-01T10:00:24Z INFO request 24 served path=/api/items/1 status=200","2026-03-01T10:00:25Z INFO request 25 served path=/api/items/2 status=200"],createdAt:"2026-01-01T00:00:00.000Z"}],inlineTokens:0,inlineBytes:0,totalDocumentTokens:6491,inlineThreshold:5000,cards:{log:@0e311898},decisions:[{documentId:"log",name:"app.log",format:"log",lines:160,estimatedTokens:6491,placement:"card",reason:"> 5,000 tok threshold (6,491 tok)"}]}
+@0e311898 = "--- Large file: app.log (document_id: log) ---\nlog \u00b7 11 KB \u00b7 160 lines \u00b7 ~6,491 tokens\nNOT in context. Use tools to search, read lines, or analyze whole.\nLevels: INFO:143 WARN:12 ERROR:5\nSpan: 2026-03-01T10:00:01Z -> 2026-03-01T10:02:40Z\nTop issues:\n  [ERROR x5 L29] ERROR payment failed for order <n> code=E<n>\n  [WARN x12 L13] WARN slow query took <n>ms on shard <n>\nPreview:\n  1| 2026-03-01T10:00:01Z INFO request 1 served path=/api/items/1 status=200\n  2| 2026-03-01T10:00:02Z INFO request 2 served path=/api/items/2 status=200\n  3| 2026-03-01T10:00:03Z INFO request 3 served path=/api/items/3 status=200\n  4| 2026-03-01T10:00:04Z INFO request 4 served path=/api/items/4 status=200\n  5| 2026-03-01T10:00:05Z INFO request 5 served path=/api/items/5 status=200\n  6| 2026-03-01T10:00:06Z INFO request 6 served path=/api/items/6 status=200\n  7| 2026-03-01T10:00:07Z INFO request 7 served path=/api/items/7 status=200\n  8| 2026-03-01T10:00:08Z INFO request 8 served path=/api/items/8 status=200\n--- End file card: app.log ---"
+@982b40b8 = {log:{documentId:"log",name:"app.log",totalLines:160,placement:"card",matchedLines:[],readLines:[],citedLines:[]}}
+@0f9efd90 = {turn:1,contextTokens:8192,systemTokens:271,inlineDocsTokens:0,docCardsTokens:523,historyTokens:8,activeToolsTokens:0,standInsTokens:0,totalSentTokens:802,freeTokens:7390,rawDocumentsTokens:6491,savingsPercent:88.2,tokenScale:1}
+@c7f685f2 = "You are a helpful, concise AI assistant. Reply in the same language as the user. For normal conversation, greetings, or general questions that do not need the attached files, reply directly without calling tools.\n\nLANGUAGE RULE: The user's latest message is in English. Reply ONLY in English for this turn (ignore languages used in earlier turns). Never reply in Chinese.\n\nLarge files (\"app.log\" id=log) use cards. Inspect them with tools:\n- search_document: mode='exact'|'regex' returns exact total_matching_lines; use group_by ('shape'|'hour'|'minute'|'day'|'capture') for counts; mode='keywords' ranks passages.\n- read_document: read exact line ranges (negative start_line tails last N lines).\n- get_document_overview: full outline, log/CSV profile, head & tail.\nCite evidence as (filename L123) or (filename L10-L20). Never guess unread lines.\nFor normal chat, greetings, math, coding, or general questions not requiring tools, answer directly in the user's language without calling tools."
+@7ff2a500 = [@517f9768]
+@517f9768 = {role:"user",parts:[{text:@0e311898},{text:"Read the log"}]}
+@2f2f32b0 = [{name:"search_document",description:"Search a file. mode='exact' or 'regex' counts every matching line in total_matching_lines (with auto-context boost when 1-3 matches). Pass group_by ('minute'|'hour'|'day'|'shape'|'capture') for grouped counts. mode='keywords' ranks passages with BM25. Use from_line/to_line or next_from_line to page, order='last' for trailing matches.",parameters:{type:"object",properties:{document_id:{type:"string",description:"The document_id from the file's card."},query:{type:"string",description:"Keywords, exact text, or JavaScript regex."},mode:{type:"string",enum:["keywords","exact","regex"],description:"Defaults to keywords."},max_results:{type:"integer",description:"Max matches/groups/passages to return."},context_lines:{type:"integer",description:"exact/regex only: context lines before/after (0-15)."},case_sensitive:{type:"boolean",description:"exact/regex only. Defaults to false."},whole_word:{type:"boolean",description:"exact only: Unicode-aware whole word match."},from_line:{type:"integer",description:"1-based start line (pass next_from_line to page)."},to_line:{type:"integer",description:"1-based end line."},order:{type:"string",enum:["first","last"],description:"'last' returns trailing matches."},group_by:{type:"string",enum:["capture","minute","hour","day","shape"],description:"exact/regex only: count by 'minute', 'hour', 'day', 'shape', or regex 'capture'."}},required:["document_id","query"]}},{name:"read_document",description:"Read numbered lines from a file. Supports negative start_line (e.g. -50) to tail the last N lines.",parameters:{type:"object",properties:{document_id:{type:"string",description:"The document_id from the file's card."},start_line:{type:"integer",description:"1-based start line, or negative (-N) to read the last N lines."},end_line:{type:"integer",description:"1-based inclusive end line."}},required:["document_id","start_line"]}},{name:"get_document_overview",description:"Get full outline (headings or code symbols), log/CSV profile, and first & last lines of a file.",parameters:{type:"object",properties:{document_id:{type:"string",description:"The document_id from the file's card."}},required:["document_id"]}}]
+@d3bf9d62 = {id:"o1",turn:1,name:"read_document",args:{document_id:"log",start_line:1,end_line:40},describe:"Read app.log L1-40",summary:"lines 1-40",startedAt:1750000000007,durationMs:2,resultChars:3137,resultTokens:1739,result:@49c95505}
+@49c95505 = {document:"app.log",lines:"1-40",total_lines:160,content:"1| 2026-03-01T10:00:01Z INFO request 1 served path=/api/items/1 status=200\n2| 2026-03-01T10:00:02Z INFO request 2 served path=/api/items/2 status=200\n3| 2026-03-01T10:00:03Z INFO request 3 served path=/api/items/3 status=200\n4| 2026-03-01T10:00:04Z INFO request 4 served path=/api/items/4 status=200\n5| 2026-03-01T10:00:05Z INFO request 5 served path=/api/items/5 status=200\n6| 2026-03-01T10:00:06Z INFO request 6 served path=/api/items/6 status=200\n7| 2026-03-01T10:00:07Z INFO request 7 served path=/api/items/7 status=200\n8| 2026-03-01T10:00:08Z INFO request 8 served path=/api/items/8 status=200\n9| 2026-03-01T10:00:09Z INFO request 9 served path=/api/items/9 status=200\n10| 2026-03-01T10:00:10Z INFO request 10 served path=/api/items/10 status=200\n11| 2026-03-01T10:00:11Z INFO request 11 served path=/api/items/11 status=200\n12| 2026-03-01T10:00:12Z INFO request 12 served path=/api/items/12 status=200\n13| 2026-03-01T10:00:13Z WARN slow query took 113ms on shard 3\n14| 2026-03-01T10:00:14Z INFO request 14 served path=/api/items/14 status=200\n15| 2026-03-01T10:00:15Z INFO request 15 served path=/api/items/15 status=200\n16| 2026-03-01T10:00:16Z INFO request 16 served path=/api/items/16 status=200\n17| 2026-03-01T10:00:17Z INFO request 17 served path=/api/items/17 status=200\n18| 2026-03-01T10:00:18Z INFO request 18 served path=/api/items/18 status=200\n19| 2026-03-01T10:00:19Z INFO request 19 served path=/api/items/19 status=200\n20| 2026-03-01T10:00:20Z INFO request 20 served path=/api/items/20 status=200\n21| 2026-03-01T10:00:21Z INFO request 21 served path=/api/items/21 status=200\n22| 2026-03-01T10:00:22Z INFO request 22 served path=/api/items/22 status=200\n23| 2026-03-01T10:00:23Z INFO request 23 served path=/api/items/0 status=200\n24| 2026-03-01T10:00:24Z INFO request 24 served path=/api/items/1 status=200\n25| 2026-03-01T10:00:25Z INFO request 25 served path=/api/items/2 status=200\n26| 2026-03-01T10:00:26Z WARN slow query took 126ms on shard 1\n27| 2026-03-01T10:00:27Z INFO request 27 served path=/api/items/4 status=200\n28| 2026-03-01T10:00:28Z INFO request 28 served path=/api/items/5 status=200\n29| 2026-03-01T10:00:29Z ERROR payment failed for order 1029 code=E1\n30| 2026-03-01T10:00:30Z INFO request 30 served path=/api/items/7 status=200\n31| 2026-03-01T10:00:31Z INFO request 31 served path=/api/items/8 status=200\n32| 2026-03-01T10:00:32Z INFO request 32 served path=/api/items/9 status=200\n33| 2026-03-01T10:00:33Z INFO request 33 served path=/api/items/10 status=200\n34| 2026-03-01T10:00:34Z INFO request 34 served path=/api/items/11 status=200\n35| 2026-03-01T10:00:35Z INFO request 35 served path=/api/items/12 status=200\n36| 2026-03-01T10:00:36Z INFO request 36 served path=/api/items/13 status=200\n37| 2026-03-01T10:00:37Z INFO request 37 served path=/api/items/14 status=200\n38| 2026-03-01T10:00:38Z INFO request 38 served path=/api/items/15 status=200\n39| 2026-03-01T10:00:39Z WARN slow query took 139ms on shard 4\n40| 2026-03-01T10:00:40Z INFO request 40 served path=/api/items/17 status=200"}
+@fe995591 = {log:{documentId:"log",name:"app.log",totalLines:160,placement:"card",matchedLines:[],readLines:[[1,40]],citedLines:[]}}
+@36431e51 = {turn:2,contextTokens:8192,systemTokens:271,inlineDocsTokens:0,docCardsTokens:523,historyTokens:8,activeToolsTokens:1779,standInsTokens:0,totalSentTokens:2581,freeTokens:5611,rawDocumentsTokens:6491,savingsPercent:61.9,tokenScale:1}
+@1143284d = [@517f9768,@bfa9d710]
+@bfa9d710 = {role:"tools",calls:[{id:"o1",name:"read_document",args:{document_id:"log",start_line:1,end_line:40},source:"native"}],answers:[{call:{id:"o1",name:"read_document",args:{document_id:"log",start_line:1,end_line:40},source:"native"},result:@49c95505}],raw:{provider:"turn1"}}
+@01c132a6 = {id:"o2",turn:2,name:"read_document",args:{document_id:"log",start_line:41,end_line:80},describe:"Read app.log L41-80",summary:"lines 41-80",startedAt:1750000000015,durationMs:2,resultChars:3155,resultTokens:1758,result:@4c20d119}
+@4c20d119 = {document:"app.log",lines:"41-80",total_lines:160,content:"41| 2026-03-01T10:00:41Z INFO request 41 served path=/api/items/18 status=200\n42| 2026-03-01T10:00:42Z INFO request 42 served path=/api/items/19 status=200\n43| 2026-03-01T10:00:43Z INFO request 43 served path=/api/items/20 status=200\n44| 2026-03-01T10:00:44Z INFO request 44 served path=/api/items/21 status=200\n45| 2026-03-01T10:00:45Z INFO request 45 served path=/api/items/22 status=200\n46| 2026-03-01T10:00:46Z INFO request 46 served path=/api/items/0 status=200\n47| 2026-03-01T10:00:47Z INFO request 47 served path=/api/items/1 status=200\n48| 2026-03-01T10:00:48Z INFO request 48 served path=/api/items/2 status=200\n49| 2026-03-01T10:00:49Z INFO request 49 served path=/api/items/3 status=200\n50| 2026-03-01T10:00:50Z INFO request 50 served path=/api/items/4 status=200\n51| 2026-03-01T10:00:51Z INFO request 51 served path=/api/items/5 status=200\n52| 2026-03-01T10:00:52Z WARN slow query took 152ms on shard 2\n53| 2026-03-01T10:00:53Z INFO request 53 served path=/api/items/7 status=200\n54| 2026-03-01T10:00:54Z INFO request 54 served path=/api/items/8 status=200\n55| 2026-03-01T10:00:55Z INFO request 55 served path=/api/items/9 status=200\n56| 2026-03-01T10:00:56Z INFO request 56 served path=/api/items/10 status=200\n57| 2026-03-01T10:00:57Z INFO request 57 served path=/api/items/11 status=200\n58| 2026-03-01T10:00:58Z ERROR payment failed for order 1058 code=E2\n59| 2026-03-01T10:00:59Z INFO request 59 served path=/api/items/13 status=200\n60| 2026-03-01T10:01:00Z INFO request 60 served path=/api/items/14 status=200\n61| 2026-03-01T10:01:01Z INFO request 61 served path=/api/items/15 status=200\n62| 2026-03-01T10:01:02Z INFO request 62 served path=/api/items/16 status=200\n63| 2026-03-01T10:01:03Z INFO request 63 served path=/api/items/17 status=200\n64| 2026-03-01T10:01:04Z INFO request 64 served path=/api/items/18 status=200\n65| 2026-03-01T10:01:05Z WARN slow query took 165ms on shard 0\n66| 2026-03-01T10:01:06Z INFO request 66 served path=/api/items/20 status=200\n67| 2026-03-01T10:01:07Z INFO request 67 served path=/api/items/21 status=200\n68| 2026-03-01T10:01:08Z INFO request 68 served path=/api/items/22 status=200\n69| 2026-03-01T10:01:09Z INFO request 69 served path=/api/items/0 status=200\n70| 2026-03-01T10:01:10Z INFO request 70 served path=/api/items/1 status=200\n71| 2026-03-01T10:01:11Z INFO request 71 served path=/api/items/2 status=200\n72| 2026-03-01T10:01:12Z INFO request 72 served path=/api/items/3 status=200\n73| 2026-03-01T10:01:13Z INFO request 73 served path=/api/items/4 status=200\n74| 2026-03-01T10:01:14Z INFO request 74 served path=/api/items/5 status=200\n75| 2026-03-01T10:01:15Z INFO request 75 served path=/api/items/6 status=200\n76| 2026-03-01T10:01:16Z INFO request 76 served path=/api/items/7 status=200\n77| 2026-03-01T10:01:17Z INFO request 77 served path=/api/items/8 status=200\n78| 2026-03-01T10:01:18Z WARN slow query took 178ms on shard 3\n79| 2026-03-01T10:01:19Z INFO request 79 served path=/api/items/10 status=200\n80| 2026-03-01T10:01:20Z INFO request 80 served path=/api/items/11 status=200"}
+@ecc06e35 = {log:{documentId:"log",name:"app.log",totalLines:160,placement:"card",matchedLines:[],readLines:[[1,80]],citedLines:[]}}
+@13178d2b = {role:"tools",calls:[{id:"o2",name:"read_document",args:{document_id:"log",start_line:41,end_line:80},source:"native"}],answers:[{call:{id:"o2",name:"read_document",args:{document_id:"log",start_line:41,end_line:80},source:"native"},result:@4c20d119}],raw:{provider:"turn2"}}
+@05bf8417 = "Context overflow: reduced keepFullRounds to 1 and re-masked history."
+@35ed7b5c = {turn:3,contextTokens:8192,systemTokens:271,inlineDocsTokens:0,docCardsTokens:523,historyTokens:8,activeToolsTokens:1831,standInsTokens:57,totalSentTokens:2690,freeTokens:5502,rawDocumentsTokens:6491,savingsPercent:60.3,tokenScale:1}
+@37a8ac7f = {role:"tools",calls:[{id:"o1",name:"read_document",args:{document_id:"log",start_line:1,end_line:40},source:"native"}],answers:[{call:{id:"o1",name:"read_document",args:{document_id:"log",start_line:1,end_line:40},source:"native"},result:{document:"app.log",dropped:true,lines:"1-40",total_lines:160,note:@9d58ca71}}]}
+@9d58ca71 = "Masked stand-in: lines were shown earlier. Re-read with read_document if needed."
+@28ae275f = {contextTokens:8192,maxRequestBytes:2000000,inlineTokens:5000,reservedTokens:2048,mapChunkTokens:3500,maxMapChunks:20,toolResultCharacters:3200}
+@2b904772 = {role:"tools",calls:[{id:"o1",name:"read_document",args:{document_id:"log",start_line:1,end_line:40},source:"native",result:@49c95505}]}
+@995dd838 = "Context overflow: reduced keepFullRounds to 0 and re-masked history."
+@a3b201dc = {turn:2,contextTokens:8192,systemTokens:271,inlineDocsTokens:0,docCardsTokens:523,historyTokens:8,activeToolsTokens:32,standInsTokens:57,totalSentTokens:891,freeTokens:7301,rawDocumentsTokens:6491,savingsPercent:86.8,tokenScale:1}
+@2110e274 = [@517f9768,@37a8ac7f]
+@664e05af = {turn:2,contextTokens:8192,systemTokens:271,inlineDocsTokens:0,docCardsTokens:523,historyTokens:8,activeToolsTokens:32,standInsTokens:36,totalSentTokens:870,freeTokens:7322,rawDocumentsTokens:6491,savingsPercent:87.1,tokenScale:1}
+@e5e0a197 = {dropped:true,note:@9d58ca71}
+@704736cf = {id:"o2",turn:2,name:"read_document",args:{document_id:"log",start_line:43,end_line:44},describe:"Read app.log L43-44",summary:"lines 43-44",startedAt:1750000000023,durationMs:2,resultChars:225,resultTokens:113,result:@67211fde}
+@67211fde = {document:"app.log",lines:"43-44",total_lines:160,content:"43| 2026-03-01T10:00:43Z INFO request 43 served path=/api/items/20 status=200\n44| 2026-03-01T10:00:44Z INFO request 44 served path=/api/items/21 status=200"}
+@1dc46610 = {log:{documentId:"log",name:"app.log",totalLines:160,placement:"card",matchedLines:[],readLines:[[1,40],[43,44]],citedLines:[]}}
+@9f074cb3 = {turn:3,contextTokens:8192,systemTokens:271,inlineDocsTokens:0,docCardsTokens:523,historyTokens:8,activeToolsTokens:186,standInsTokens:57,totalSentTokens:1045,freeTokens:7147,rawDocumentsTokens:6491,savingsPercent:84.6,tokenScale:1}
+@e20523df = "maximum context length is 8192 tokens, input token count is 9000"
+@7ea8bb90 = [@2b904772]
+@ffc299d6 = [@d3bf9d62]
+@29e1af46 = [@0f9efd90]
+@cc47878b = {id:"o1",turn:1,name:"read_document",args:{document_id:"log",start_line:1,end_line:2},describe:"Read app.log L1-2",summary:"lines 1-2",startedAt:1750000000007,durationMs:2,resultChars:217,resultTokens:105,result:@10738496}
+@10738496 = {document:"app.log",lines:"1-2",total_lines:160,content:"1| 2026-03-01T10:00:01Z INFO request 1 served path=/api/items/1 status=200\n2| 2026-03-01T10:00:02Z INFO request 2 served path=/api/items/2 status=200"}
+@728ea175 = {log:{documentId:"log",name:"app.log",totalLines:160,placement:"card",matchedLines:[],readLines:[[1,2]],citedLines:[]}}
+@2621ac3b = {turn:2,contextTokens:8192,systemTokens:271,inlineDocsTokens:0,docCardsTokens:523,historyTokens:8,activeToolsTokens:144,standInsTokens:0,totalSentTokens:946,freeTokens:7246,rawDocumentsTokens:6491,savingsPercent:86,tokenScale:1}
+@52811c30 = [@517f9768,@2b33d157]
+@2b33d157 = {role:"tools",calls:[{id:"o1",name:"read_document",args:{document_id:"log",start_line:1,end_line:2},source:"native"}],answers:[{call:{id:"o1",name:"read_document",args:{document_id:"log",start_line:1,end_line:2},source:"native"},result:@10738496}],raw:{provider:"turn1"}}
+@2015c59b = {role:"tools",calls:[{id:"o1",name:"read_document",args:{document_id:"log",start_line:1,end_line:2},source:"native",result:@10738496}]}
+@110224c5 = {id:"o2",turn:2,name:"read_document",args:{document_id:"log",start_line:100,end_line:140},describe:"Read app.log L100-140",summary:"lines 100-129",startedAt:1750000000015,durationMs:2,resultChars:2527,resultTokens:1417,result:@f90c512e}
+@f90c512e = {document:"app.log",lines:"100-129",total_lines:160,content:"100| 2026-03-01T10:01:40Z INFO request 100 served path=/api/items/8 status=200\n101| 2026-03-01T10:01:41Z INFO request 101 served path=/api/items/9 status=200\n102| 2026-03-01T10:01:42Z INFO request 102 served path=/api/items/10 status=200\n103| 2026-03-01T10:01:43Z INFO request 103 served path=/api/items/11 status=200\n104| 2026-03-01T10:01:44Z WARN slow query took 204ms on shard 4\n105| 2026-03-01T10:01:45Z INFO request 105 served path=/api/items/13 status=200\n106| 2026-03-01T10:01:46Z INFO request 106 served path=/api/items/14 status=200\n107| 2026-03-01T10:01:47Z INFO request 107 served path=/api/items/15 status=200\n108| 2026-03-01T10:01:48Z INFO request 108 served path=/api/items/16 status=200\n109| 2026-03-01T10:01:49Z INFO request 109 served path=/api/items/17 status=200\n110| 2026-03-01T10:01:50Z INFO request 110 served path=/api/items/18 status=200\n111| 2026-03-01T10:01:51Z INFO request 111 served path=/api/items/19 status=200\n112| 2026-03-01T10:01:52Z INFO request 112 served path=/api/items/20 status=200\n113| 2026-03-01T10:01:53Z INFO request 113 served path=/api/items/21 status=200\n114| 2026-03-01T10:01:54Z INFO request 114 served path=/api/items/22 status=200\n115| 2026-03-01T10:01:55Z INFO request 115 served path=/api/items/0 status=200\n116| 2026-03-01T10:01:56Z ERROR payment failed for order 1116 code=E4\n117| 2026-03-01T10:01:57Z WARN slow query took 217ms on shard 2\n118| 2026-03-01T10:01:58Z INFO request 118 served path=/api/items/3 status=200\n119| 2026-03-01T10:01:59Z INFO request 119 served path=/api/items/4 status=200\n120| 2026-03-01T10:02:00Z INFO request 120 served path=/api/items/5 status=200\n121| 2026-03-01T10:02:01Z INFO request 121 served path=/api/items/6 status=200\n122| 2026-03-01T10:02:02Z INFO request 122 served path=/api/items/7 status=200\n123| 2026-03-01T10:02:03Z INFO request 123 served path=/api/items/8 status=200\n124| 2026-03-01T10:02:04Z INFO request 124 served path=/api/items/9 status=200\n125| 2026-03-01T10:02:05Z INFO request 125 served path=/api/items/10 status=200\n126| 2026-03-01T10:02:06Z INFO request 126 served path=/api/items/11 status=200\n127| 2026-03-01T10:02:07Z INFO request 127 served path=/api/items/12 status=200\n128| 2026-03-01T10:02:08Z INFO request 128 served path=/api/items/13 status=200\n129| 2026-03-01T10:02:09Z INFO request 129 served path=/api/items/14 status=200",note:"Showing lines 100-129 to fit size limit. Continue from start_line 130."}
+@dfaa85f5 = {turn:3,contextTokens:8192,systemTokens:271,inlineDocsTokens:0,docCardsTokens:523,historyTokens:8,activeToolsTokens:1604,standInsTokens:0,totalSentTokens:2406,freeTokens:5786,rawDocumentsTokens:6491,savingsPercent:64.5,tokenScale:1}
+@849737cf = [{id:"o2",name:"read_document",args:{document_id:"log",start_line:100,end_line:140},source:"native"}]
+@0022b1b2 = {id:"o3",turn:3,name:"read_document",args:{document_id:"log",start_line:150,end_line:151},describe:"Read app.log L150-151",summary:"lines 150-151",startedAt:1750000000023,durationMs:2,resultChars:231,resultTokens:119,result:@76833cec}
+@76833cec = {document:"app.log",lines:"150-151",total_lines:160,content:"150| 2026-03-01T10:02:30Z INFO request 150 served path=/api/items/12 status=200\n151| 2026-03-01T10:02:31Z INFO request 151 served path=/api/items/13 status=200"}
+@aca9812f = {log:{documentId:"log",name:"app.log",totalLines:160,placement:"card",matchedLines:[],readLines:[[1,2],[100,129],[150,151]],citedLines:[]}}
+@2ad624c6 = {turn:4,contextTokens:8192,systemTokens:271,inlineDocsTokens:0,docCardsTokens:523,historyTokens:8,activeToolsTokens:341,standInsTokens:60,totalSentTokens:1203,freeTokens:6989,rawDocumentsTokens:6491,savingsPercent:82.2,tokenScale:1}
+@c625008a = [@517f9768,@2b33d157,{role:"tools",calls:@849737cf,answers:[{call:{id:"o2",name:"read_document",args:{document_id:"log",start_line:100,end_line:140},source:"native"},result:{document:"app.log",dropped:true,lines:"100-129",total_lines:160,note:@9d58ca71}}]},{role:"tools",calls:@b03a149d,answers:@3f511861,raw:{provider:"turn3"}}]
+@b03a149d = [{id:"o3",name:"read_document",args:{document_id:"log",start_line:150,end_line:151},source:"native"}]
+@3f511861 = [{call:{id:"o3",name:"read_document",args:{document_id:"log",start_line:150,end_line:151},source:"native"},result:@76833cec}]
+@30687b7a = {turn:4,contextTokens:8192,systemTokens:271,inlineDocsTokens:0,docCardsTokens:523,historyTokens:8,activeToolsTokens:341,standInsTokens:36,totalSentTokens:1179,freeTokens:7013,rawDocumentsTokens:6491,savingsPercent:82.6,tokenScale:1}
+@f86a374b = {inline:[],searchable:[],inlineTokens:0,inlineBytes:0,totalDocumentTokens:0,inlineThreshold:5000,cards:{},decisions:[]}
+@47d5f914 = {turn:1,contextTokens:8192,systemTokens:90,inlineDocsTokens:0,docCardsTokens:0,historyTokens:6,activeToolsTokens:0,standInsTokens:0,totalSentTokens:96,freeTokens:8096,rawDocumentsTokens:0,savingsPercent:0,tokenScale:1}
+@c7a0354a = "You are a helpful, concise AI assistant. Reply in the same language as the user. For normal conversation, greetings, or general questions that do not need the attached files, reply directly without calling tools.\n\nLANGUAGE RULE: The user's latest message is in English. Reply ONLY in English for this turn (ignore languages used in earlier turns). Never reply in Chinese."
+@bf9afcd6 = [{role:"user",parts:[{text:"Hello"}]},{role:"user",parts:[{text:"Your previous reply contained no answer text. Write a concise, grounded answer in plain text with (filename L123) citations."}]}]
+
+== two rounds, an overflow, an answer: keepFullRounds 2 to 1
+store.get "log"
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@9889c2c3,bypassHarness:false}
+e2 before=30e5086b {type:"coverage_update",timestamp:1750000000002,coverage:@982b40b8}
+e3 before=2ce1951f {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
+e4 before=60752457 {type:"token_budget",timestamp:1750000000004,snapshot:@0f9efd90}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@7ff2a500,tools:@2f2f32b0,toolChoice:"auto"}
+e5 before=a1596680 {type:"tool_call_start",timestamp:1750000000006,turn:1,callId:"o1",name:"read_document",args:{document_id:"log",start_line:1,end_line:40},describe:"Read app.log L1-40"}
+store.get "log"
+store.readLines "log" 1 40
+e6 before=ec7f8122 changed=e2 {type:"tool_call_end",timestamp:1750000000009,step:@d3bf9d62}
+e7 before=0ff22b1e {type:"coverage_update",timestamp:1750000000010,coverage:@fe995591}
+e8 before=89069d5a {type:"turn_start",timestamp:1750000000011,turn:2,maxTurns:8,phase:"tools"}
+e9 before=1ddabf2e {type:"token_budget",timestamp:1750000000012,snapshot:@36431e51}
+send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@1143284d,tools:@2f2f32b0,toolChoice:"auto"}
+e10 before=12aae50b {type:"tool_call_start",timestamp:1750000000014,turn:2,callId:"o2",name:"read_document",args:{document_id:"log",start_line:41,end_line:80},describe:"Read app.log L41-80"}
+store.get "log"
+store.readLines "log" 41 80
+e11 before=6fa042f1 changed=e2,e7 {type:"tool_call_end",timestamp:1750000000017,step:@01c132a6}
+e12 before=dd5fd31c {type:"coverage_update",timestamp:1750000000018,coverage:@ecc06e35}
+e13 before=09e89e80 {type:"turn_start",timestamp:1750000000019,turn:3,maxTurns:8,phase:"tools"}
+e14 before=b3210437 {type:"token_budget",timestamp:1750000000020,snapshot:{turn:3,contextTokens:8192,systemTokens:271,inlineDocsTokens:0,docCardsTokens:523,historyTokens:8,activeToolsTokens:3578,standInsTokens:0,totalSentTokens:4380,freeTokens:3812,rawDocumentsTokens:6491,savingsPercent:35.3,tokenScale:1}}
+send 3 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:[@517f9768,@bfa9d710,@13178d2b],tools:@2f2f32b0,toolChoice:"auto"}
+e15 before=1ec7ad38 {type:"overflow_recovery",timestamp:1750000000022,turn:3,strategy:"mask_rounds",details:@05bf8417,newKeepFullRounds:1}
+e16 before=211a075a {type:"masking_applied",timestamp:1750000000023,turn:3,roundsMasked:1,tokensFreed:1690,keepFullRounds:1}
+e17 before=56dd0fcd {type:"token_budget",timestamp:1750000000024,snapshot:@35ed7b5c}
+send 4 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:[@517f9768,@37a8ac7f,@13178d2b],tools:@2f2f32b0,toolChoice:"auto"}
+onText "Done."
+e18 before=fb34aa1a {type:"text_delta",timestamp:1750000000027,turn:3,delta:"Done."}
+e19 before=7ef962ae {type:"citations_verified",timestamp:1750000000028,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
+e20 before=1f30871a {type:"coverage_update",timestamp:1750000000029,coverage:@ecc06e35}
+e21 before=bc444f7e {type:"complete",timestamp:1750000000030,result:<result>}
+returned (the result of e21) {text:"Done.",answered:true,bypassed:false,plan:@9889c2c3,budget:@28ae275f,turns:3,finishReason:undefined,usage:{requests:3,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[{tool:"read_document",documentId:"log",document:"app.log",callId:"o1",lines:[[1,40]]},{tool:"read_document",documentId:"log",document:"app.log",callId:"o2",lines:[[41,80]]}],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:@ecc06e35,toolTurns:[@2b904772,{role:"tools",calls:[{id:"o2",name:"read_document",args:{document_id:"log",start_line:41,end_line:80},source:"native",result:@4c20d119}]}],steps:[@d3bf9d62,@01c132a6],budgetSnapshots:[@0f9efd90,@36431e51,@35ed7b5c],events:<e1..e21>,rawDocumentsTokens:6491,finalSentTokens:2690,savingsPercent:60.3,tokenScale:1}
+e2 at the end {type:"coverage_update",timestamp:1750000000002,coverage:@ecc06e35}
+e7 at the end {type:"coverage_update",timestamp:1750000000010,coverage:@ecc06e35}
+same: result e21.result
+same: e1.plan result.plan
+same: e2.coverage.log e7.coverage.log e12.coverage.log e20.coverage.log result.coverage.log
+same: e4.snapshot result.budgetSnapshots[0]
+same: e5.args e6.step.args result.toolTurns[0].calls[0].args
+same: e6.step result.steps[0]
+same: e6.step.result result.toolTurns[0].calls[0].result
+same: e9.snapshot result.budgetSnapshots[1]
+same: e10.args e11.step.args result.toolTurns[1].calls[0].args
+same: e11.step result.steps[1]
+same: e11.step.result result.toolTurns[1].calls[0].result
+same: e17.snapshot result.budgetSnapshots[2]
+same: e19.report result.citations
+counts: 4 requests, 21 events, 0 scripted replies left
+
+== keepFullRounds 1, one round, two overflows: 1 to 0, then the results are halved; the next turn starts from the whole results
+store.get "log"
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@9889c2c3,bypassHarness:false}
+e2 before=30e5086b {type:"coverage_update",timestamp:1750000000002,coverage:@982b40b8}
+e3 before=2ce1951f {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
+e4 before=60752457 {type:"token_budget",timestamp:1750000000004,snapshot:@0f9efd90}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@7ff2a500,tools:@2f2f32b0,toolChoice:"auto"}
+e5 before=a1596680 {type:"tool_call_start",timestamp:1750000000006,turn:1,callId:"o1",name:"read_document",args:{document_id:"log",start_line:1,end_line:40},describe:"Read app.log L1-40"}
+store.get "log"
+store.readLines "log" 1 40
+e6 before=ec7f8122 changed=e2 {type:"tool_call_end",timestamp:1750000000009,step:@d3bf9d62}
+e7 before=0ff22b1e {type:"coverage_update",timestamp:1750000000010,coverage:@fe995591}
+e8 before=89069d5a {type:"turn_start",timestamp:1750000000011,turn:2,maxTurns:8,phase:"tools"}
+e9 before=1ddabf2e {type:"token_budget",timestamp:1750000000012,snapshot:@36431e51}
+send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@1143284d,tools:@2f2f32b0,toolChoice:"auto"}
+e10 before=12aae50b {type:"overflow_recovery",timestamp:1750000000014,turn:2,strategy:"mask_rounds",details:@995dd838,newKeepFullRounds:0}
+e11 before=a904ecc1 {type:"masking_applied",timestamp:1750000000015,turn:2,roundsMasked:1,tokensFreed:1690,keepFullRounds:0}
+e12 before=93e2ddf5 {type:"token_budget",timestamp:1750000000016,snapshot:@a3b201dc}
+send 3 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@2110e274,tools:@2f2f32b0,toolChoice:"auto"}
+e13 before=b7ebcf73 {type:"overflow_recovery",timestamp:1750000000018,turn:2,strategy:"shrink_results",details:"Context overflow: halved active tool result payloads."}
+e14 before=b4874332 {type:"masking_applied",timestamp:1750000000019,turn:2,roundsMasked:1,tokensFreed:691,keepFullRounds:0}
+e15 before=fb535102 {type:"token_budget",timestamp:1750000000020,snapshot:@664e05af}
+send 4 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:[@517f9768,{role:"tools",calls:[{id:"o1",name:"read_document",args:{document_id:"log",start_line:1,end_line:40},source:"native"}],answers:[{call:{id:"o1",name:"read_document",args:{document_id:"log",start_line:1,end_line:40},source:"native"},result:@e5e0a197}]}],tools:@2f2f32b0,toolChoice:"auto"}
+e16 before=a652fe5a {type:"tool_call_start",timestamp:1750000000022,turn:2,callId:"o2",name:"read_document",args:{document_id:"log",start_line:43,end_line:44},describe:"Read app.log L43-44"}
+store.get "log"
+store.readLines "log" 43 44
+e17 before=c82a8869 changed=e2,e7 {type:"tool_call_end",timestamp:1750000000025,step:@704736cf}
+e18 before=437afd7c {type:"coverage_update",timestamp:1750000000026,coverage:@1dc46610}
+e19 before=09b5311c {type:"turn_start",timestamp:1750000000027,turn:3,maxTurns:8,phase:"tools"}
+e20 before=9a46812c {type:"masking_applied",timestamp:1750000000028,turn:3,roundsMasked:1,tokensFreed:1690,keepFullRounds:0}
+e21 before=a0e2c5ad {type:"token_budget",timestamp:1750000000029,snapshot:@9f074cb3}
+send 5 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:[@517f9768,@37a8ac7f,{role:"tools",calls:[{id:"o2",name:"read_document",args:{document_id:"log",start_line:43,end_line:44},source:"native"}],answers:[{call:{id:"o2",name:"read_document",args:{document_id:"log",start_line:43,end_line:44},source:"native"},result:@67211fde}],raw:{provider:"turn2"}}],tools:@2f2f32b0,toolChoice:"auto"}
+onText "Done."
+e22 before=81460d5c {type:"text_delta",timestamp:1750000000032,turn:3,delta:"Done."}
+e23 before=6daa5f96 {type:"citations_verified",timestamp:1750000000033,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
+e24 before=3c6d6cee {type:"coverage_update",timestamp:1750000000034,coverage:@1dc46610}
+e25 before=2f6df91f {type:"complete",timestamp:1750000000035,result:<result>}
+returned (the result of e25) {text:"Done.",answered:true,bypassed:false,plan:@9889c2c3,budget:@28ae275f,turns:3,finishReason:undefined,usage:{requests:3,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[{tool:"read_document",documentId:"log",document:"app.log",callId:"o1",lines:[[1,40]]},{tool:"read_document",documentId:"log",document:"app.log",callId:"o2",lines:[[43,44]]}],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:@1dc46610,toolTurns:[@2b904772,{role:"tools",calls:[{id:"o2",name:"read_document",args:{document_id:"log",start_line:43,end_line:44},source:"native",result:@67211fde}]}],steps:[@d3bf9d62,@704736cf],budgetSnapshots:[@0f9efd90,@664e05af,@9f074cb3],events:<e1..e25>,rawDocumentsTokens:6491,finalSentTokens:1045,savingsPercent:84.6,tokenScale:1}
+e2 at the end {type:"coverage_update",timestamp:1750000000002,coverage:@1dc46610}
+e7 at the end {type:"coverage_update",timestamp:1750000000010,coverage:@1dc46610}
+same: result e25.result
+same: e1.plan result.plan
+same: e2.coverage.log e7.coverage.log e18.coverage.log e24.coverage.log result.coverage.log
+same: e4.snapshot result.budgetSnapshots[0]
+same: e5.args e6.step.args result.toolTurns[0].calls[0].args
+same: e6.step result.steps[0]
+same: e6.step.result result.toolTurns[0].calls[0].result
+same: e15.snapshot result.budgetSnapshots[1]
+same: e16.args e17.step.args result.toolTurns[1].calls[0].args
+same: e17.step result.steps[1]
+same: e17.step.result result.toolTurns[1].calls[0].result
+same: e21.snapshot result.budgetSnapshots[2]
+same: e23.report result.citations
+counts: 5 requests, 25 events, 0 scripted replies left
+
+== one round, three overflows: the first retry is the same request; what was gathered is returned
+store.get "log"
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@9889c2c3,bypassHarness:false}
+e2 before=30e5086b {type:"coverage_update",timestamp:1750000000002,coverage:@982b40b8}
+e3 before=2ce1951f {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
+e4 before=60752457 {type:"token_budget",timestamp:1750000000004,snapshot:@0f9efd90}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@7ff2a500,tools:@2f2f32b0,toolChoice:"auto"}
+e5 before=a1596680 {type:"tool_call_start",timestamp:1750000000006,turn:1,callId:"o1",name:"read_document",args:{document_id:"log",start_line:1,end_line:40},describe:"Read app.log L1-40"}
+store.get "log"
+store.readLines "log" 1 40
+e6 before=ec7f8122 changed=e2 {type:"tool_call_end",timestamp:1750000000009,step:@d3bf9d62}
+e7 before=0ff22b1e {type:"coverage_update",timestamp:1750000000010,coverage:@fe995591}
+e8 before=89069d5a {type:"turn_start",timestamp:1750000000011,turn:2,maxTurns:8,phase:"tools"}
+e9 before=1ddabf2e {type:"token_budget",timestamp:1750000000012,snapshot:@36431e51}
+send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@1143284d,tools:@2f2f32b0,toolChoice:"auto"}
+e10 before=12aae50b {type:"overflow_recovery",timestamp:1750000000014,turn:2,strategy:"mask_rounds",details:@05bf8417,newKeepFullRounds:1}
+e11 before=ab39f601 {type:"token_budget",timestamp:1750000000015,snapshot:@36431e51}
+send 3 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@1143284d,tools:@2f2f32b0,toolChoice:"auto"}
+e12 before=bd6bb33f {type:"overflow_recovery",timestamp:1750000000017,turn:2,strategy:"mask_rounds",details:@995dd838,newKeepFullRounds:0}
+e13 before=0da46d4c {type:"masking_applied",timestamp:1750000000018,turn:2,roundsMasked:1,tokensFreed:1690,keepFullRounds:0}
+e14 before=ca73a6fb {type:"token_budget",timestamp:1750000000019,snapshot:@a3b201dc}
+send 4 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@2110e274,tools:@2f2f32b0,toolChoice:"auto"}
+e15 before=3c1e6cf6 {type:"error",timestamp:1750000000021,message:@e20523df,kind:"context_overflow",partial:<partial>}
+returned (the partial of e15) {text:"",answered:false,bypassed:false,plan:@9889c2c3,budget:@28ae275f,turns:2,finishReason:undefined,usage:{requests:1,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[{tool:"read_document",documentId:"log",document:"app.log",callId:"o1",lines:[[1,40]]}],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:@fe995591,toolTurns:@7ea8bb90,steps:@ffc299d6,budgetSnapshots:@29e1af46,events:<e1..e15>,rawDocumentsTokens:6491,finalSentTokens:802,savingsPercent:88.2,tokenScale:1}
+e2 at the end {type:"coverage_update",timestamp:1750000000002,coverage:@fe995591}
+same: result e15.partial
+same: e1.plan result.plan
+same: e2.coverage.log e7.coverage.log result.coverage.log
+same: e4.snapshot result.budgetSnapshots[0]
+same: e5.args e6.step.args result.toolTurns[0].calls[0].args
+same: e6.step result.steps[0]
+same: e6.step.result result.toolTurns[0].calls[0].result
+counts: 4 requests, 15 events, 0 scripted replies left
+
+== three overflows on the first turn: rejects
+store.get "log"
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@9889c2c3,bypassHarness:false}
+e2 before=30e5086b {type:"coverage_update",timestamp:1750000000002,coverage:@982b40b8}
+e3 before=2ce1951f {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
+e4 before=60752457 {type:"token_budget",timestamp:1750000000004,snapshot:@0f9efd90}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@7ff2a500,tools:@2f2f32b0,toolChoice:"auto"}
+e5 before=a1596680 {type:"overflow_recovery",timestamp:1750000000006,turn:1,strategy:"mask_rounds",details:@05bf8417,newKeepFullRounds:1}
+e6 before=95f6d192 {type:"token_budget",timestamp:1750000000007,snapshot:@0f9efd90}
+send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@7ff2a500,tools:@2f2f32b0,toolChoice:"auto"}
+e7 before=3afa6b92 {type:"overflow_recovery",timestamp:1750000000009,turn:1,strategy:"mask_rounds",details:@995dd838,newKeepFullRounds:0}
+e8 before=3b1b8859 {type:"token_budget",timestamp:1750000000010,snapshot:@0f9efd90}
+send 3 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@7ff2a500,tools:@2f2f32b0,toolChoice:"auto"}
+e9 before=ff5700d1 {type:"error",timestamp:1750000000012,message:@e20523df,kind:"context_overflow",partial:<partial>}
+threw (the error of scripted reply 3) {name:"ModelRequestError",message:@e20523df,kind:"context_overflow"}
+not returned (the partial of e9) {text:"",answered:false,bypassed:false,plan:@9889c2c3,budget:@28ae275f,turns:1,finishReason:undefined,usage:{requests:0,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:@982b40b8,toolTurns:[],steps:[],budgetSnapshots:[],events:<e1..e9>,rawDocumentsTokens:6491,finalSentTokens:0,savingsPercent:0,tokenScale:1}
+same: partial e9.partial
+same: e1.plan partial.plan
+same: e2.coverage.log partial.coverage.log
+counts: 3 requests, 9 events, 0 scripted replies left
+
+== keepFullRounds 0 and a small result: nothing to halve, one failed send
+store.get "log"
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@9889c2c3,bypassHarness:false}
+e2 before=30e5086b {type:"coverage_update",timestamp:1750000000002,coverage:@982b40b8}
+e3 before=2ce1951f {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
+e4 before=60752457 {type:"token_budget",timestamp:1750000000004,snapshot:@0f9efd90}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@7ff2a500,tools:@2f2f32b0,toolChoice:"auto"}
+e5 before=a1596680 {type:"tool_call_start",timestamp:1750000000006,turn:1,callId:"o1",name:"read_document",args:{document_id:"log",start_line:1,end_line:2},describe:"Read app.log L1-2"}
+store.get "log"
+store.readLines "log" 1 2
+e6 before=21d9fed0 changed=e2 {type:"tool_call_end",timestamp:1750000000009,step:@cc47878b}
+e7 before=27843955 {type:"coverage_update",timestamp:1750000000010,coverage:@728ea175}
+e8 before=ec45f2c1 {type:"turn_start",timestamp:1750000000011,turn:2,maxTurns:8,phase:"tools"}
+e9 before=76905965 {type:"token_budget",timestamp:1750000000012,snapshot:@2621ac3b}
+send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@52811c30,tools:@2f2f32b0,toolChoice:"auto"}
+e10 before=23aabaa6 {type:"error",timestamp:1750000000014,message:@e20523df,kind:"context_overflow",partial:<partial>}
+returned (the partial of e10) {text:"",answered:false,bypassed:false,plan:@9889c2c3,budget:@28ae275f,turns:2,finishReason:undefined,usage:{requests:1,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[{tool:"read_document",documentId:"log",document:"app.log",callId:"o1",lines:[[1,2]]}],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:@728ea175,toolTurns:[@2015c59b],steps:[@cc47878b],budgetSnapshots:@29e1af46,events:<e1..e10>,rawDocumentsTokens:6491,finalSentTokens:802,savingsPercent:88.2,tokenScale:1}
+e2 at the end {type:"coverage_update",timestamp:1750000000002,coverage:@728ea175}
+same: result e10.partial
+same: e1.plan result.plan
+same: e2.coverage.log e7.coverage.log result.coverage.log
+same: e4.snapshot result.budgetSnapshots[0]
+same: e5.args e6.step.args result.toolTurns[0].calls[0].args
+same: e6.step result.steps[0]
+same: e6.step.result result.toolTurns[0].calls[0].result
+counts: 2 requests, 10 events, 0 scripted replies left
+
+== keepFullRounds 1, three rounds with raw, two overflows: the round after a halved one loses raw
+store.get "log"
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@9889c2c3,bypassHarness:false}
+e2 before=30e5086b {type:"coverage_update",timestamp:1750000000002,coverage:@982b40b8}
+e3 before=2ce1951f {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
+e4 before=60752457 {type:"token_budget",timestamp:1750000000004,snapshot:@0f9efd90}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@7ff2a500,tools:@2f2f32b0,toolChoice:"auto"}
+e5 before=a1596680 {type:"tool_call_start",timestamp:1750000000006,turn:1,callId:"o1",name:"read_document",args:{document_id:"log",start_line:1,end_line:2},describe:"Read app.log L1-2"}
+store.get "log"
+store.readLines "log" 1 2
+e6 before=21d9fed0 changed=e2 {type:"tool_call_end",timestamp:1750000000009,step:@cc47878b}
+e7 before=27843955 {type:"coverage_update",timestamp:1750000000010,coverage:@728ea175}
+e8 before=ec45f2c1 {type:"turn_start",timestamp:1750000000011,turn:2,maxTurns:8,phase:"tools"}
+e9 before=76905965 {type:"token_budget",timestamp:1750000000012,snapshot:@2621ac3b}
+send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@52811c30,tools:@2f2f32b0,toolChoice:"auto"}
+e10 before=23aabaa6 {type:"tool_call_start",timestamp:1750000000014,turn:2,callId:"o2",name:"read_document",args:{document_id:"log",start_line:100,end_line:140},describe:"Read app.log L100-140"}
+store.get "log"
+store.readLines "log" 100 140
+e11 before=3e45ba56 changed=e2,e7 {type:"tool_call_end",timestamp:1750000000017,step:@110224c5}
+e12 before=0deea574 {type:"coverage_update",timestamp:1750000000018,coverage:{log:{documentId:"log",name:"app.log",totalLines:160,placement:"card",matchedLines:[],readLines:[[1,2],[100,129]],citedLines:[]}}}
+e13 before=f01218bd {type:"turn_start",timestamp:1750000000019,turn:3,maxTurns:8,phase:"tools"}
+e14 before=27c62d86 {type:"token_budget",timestamp:1750000000020,snapshot:@dfaa85f5}
+send 3 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:[@517f9768,@2b33d157,{role:"tools",calls:@849737cf,answers:[{call:{id:"o2",name:"read_document",args:{document_id:"log",start_line:100,end_line:140},source:"native"},result:@f90c512e}],raw:{provider:"turn2"}}],tools:@2f2f32b0,toolChoice:"auto"}
+e15 before=c0b711d8 {type:"tool_call_start",timestamp:1750000000022,turn:3,callId:"o3",name:"read_document",args:{document_id:"log",start_line:150,end_line:151},describe:"Read app.log L150-151"}
+store.get "log"
+store.readLines "log" 150 151
+e16 before=a1afdc00 changed=e2,e7,e12 {type:"tool_call_end",timestamp:1750000000025,step:@0022b1b2}
+e17 before=5298c0ac {type:"coverage_update",timestamp:1750000000026,coverage:@aca9812f}
+e18 before=074bb51b {type:"turn_start",timestamp:1750000000027,turn:4,maxTurns:8,phase:"tools"}
+e19 before=36c7a5b6 {type:"masking_applied",timestamp:1750000000028,turn:4,roundsMasked:1,tokensFreed:1365,keepFullRounds:1}
+e20 before=37b91788 {type:"token_budget",timestamp:1750000000029,snapshot:@2ad624c6}
+send 4 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@c625008a,tools:@2f2f32b0,toolChoice:"auto"}
+e21 before=577cab9e {type:"overflow_recovery",timestamp:1750000000031,turn:4,strategy:"mask_rounds",details:@995dd838,newKeepFullRounds:0}
+e22 before=d991da93 {type:"masking_applied",timestamp:1750000000032,turn:4,roundsMasked:1,tokensFreed:1365,keepFullRounds:0}
+e23 before=10217a63 {type:"token_budget",timestamp:1750000000033,snapshot:@2ad624c6}
+send 5 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@c625008a,tools:@2f2f32b0,toolChoice:"auto"}
+e24 before=1b9221bc {type:"overflow_recovery",timestamp:1750000000035,turn:4,strategy:"shrink_results",details:"Context overflow: halved active tool result payloads."}
+e25 before=5db3036e {type:"masking_applied",timestamp:1750000000036,turn:4,roundsMasked:1,tokensFreed:581,keepFullRounds:0}
+e26 before=ef8acd4b {type:"token_budget",timestamp:1750000000037,snapshot:@30687b7a}
+send 6 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:[@517f9768,@2b33d157,{role:"tools",calls:@849737cf,answers:[{call:{id:"o2",name:"read_document",args:{document_id:"log",start_line:100,end_line:140},source:"native"},result:@e5e0a197}]},{role:"tools",calls:@b03a149d,answers:@3f511861}],tools:@2f2f32b0,toolChoice:"auto"}
+onText "Done."
+e27 before=f45cdcc4 {type:"text_delta",timestamp:1750000000040,turn:4,delta:"Done."}
+e28 before=6b36f1c4 {type:"citations_verified",timestamp:1750000000041,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
+e29 before=a33bb7c5 {type:"coverage_update",timestamp:1750000000042,coverage:@aca9812f}
+e30 before=3f07b8a8 {type:"complete",timestamp:1750000000043,result:<result>}
+returned (the result of e30) {text:"Done.",answered:true,bypassed:false,plan:@9889c2c3,budget:@28ae275f,turns:4,finishReason:undefined,usage:{requests:4,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[{tool:"read_document",documentId:"log",document:"app.log",callId:"o1",lines:[[1,2]]},{tool:"read_document",documentId:"log",document:"app.log",callId:"o2",lines:[[100,129]]},{tool:"read_document",documentId:"log",document:"app.log",callId:"o3",lines:[[150,151]]}],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:@aca9812f,toolTurns:[@2015c59b,{role:"tools",calls:[{id:"o2",name:"read_document",args:{document_id:"log",start_line:100,end_line:140},source:"native",result:@f90c512e}]},{role:"tools",calls:[{id:"o3",name:"read_document",args:{document_id:"log",start_line:150,end_line:151},source:"native",result:@76833cec}]}],steps:[@cc47878b,@110224c5,@0022b1b2],budgetSnapshots:[@0f9efd90,@2621ac3b,@dfaa85f5,@30687b7a],events:<e1..e30>,rawDocumentsTokens:6491,finalSentTokens:1179,savingsPercent:82.6,tokenScale:1}
+e2 at the end {type:"coverage_update",timestamp:1750000000002,coverage:@aca9812f}
+e7 at the end {type:"coverage_update",timestamp:1750000000010,coverage:@aca9812f}
+e12 at the end {type:"coverage_update",timestamp:1750000000018,coverage:@aca9812f}
+same: result e30.result
+same: e1.plan result.plan
+same: e2.coverage.log e7.coverage.log e12.coverage.log e17.coverage.log e29.coverage.log result.coverage.log
+same: e4.snapshot result.budgetSnapshots[0]
+same: e5.args e6.step.args result.toolTurns[0].calls[0].args
+same: e6.step result.steps[0]
+same: e6.step.result result.toolTurns[0].calls[0].result
+same: e9.snapshot result.budgetSnapshots[1]
+same: e10.args e11.step.args result.toolTurns[1].calls[0].args
+same: e11.step result.steps[1]
+same: e11.step.result result.toolTurns[1].calls[0].result
+same: e14.snapshot result.budgetSnapshots[2]
+same: e15.args e16.step.args result.toolTurns[2].calls[0].args
+same: e16.step result.steps[2]
+same: e16.step.result result.toolTurns[2].calls[0].result
+same: e26.snapshot result.budgetSnapshots[3]
+same: e28.report result.citations
+counts: 6 requests, 30 events, 0 scripted replies left
+
+== keepFullRounds 5: 5 to 1 to 0
+store.get "log"
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@9889c2c3,bypassHarness:false}
+e2 before=30e5086b {type:"coverage_update",timestamp:1750000000002,coverage:@982b40b8}
+e3 before=2ce1951f {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
+e4 before=60752457 {type:"token_budget",timestamp:1750000000004,snapshot:@0f9efd90}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@7ff2a500,tools:@2f2f32b0,toolChoice:"auto"}
+e5 before=a1596680 {type:"tool_call_start",timestamp:1750000000006,turn:1,callId:"o1",name:"read_document",args:{document_id:"log",start_line:1,end_line:40},describe:"Read app.log L1-40"}
+store.get "log"
+store.readLines "log" 1 40
+e6 before=ec7f8122 changed=e2 {type:"tool_call_end",timestamp:1750000000009,step:@d3bf9d62}
+e7 before=0ff22b1e {type:"coverage_update",timestamp:1750000000010,coverage:@fe995591}
+e8 before=89069d5a {type:"turn_start",timestamp:1750000000011,turn:2,maxTurns:8,phase:"tools"}
+e9 before=1ddabf2e {type:"token_budget",timestamp:1750000000012,snapshot:@36431e51}
+send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@1143284d,tools:@2f2f32b0,toolChoice:"auto"}
+e10 before=12aae50b {type:"overflow_recovery",timestamp:1750000000014,turn:2,strategy:"mask_rounds",details:@05bf8417,newKeepFullRounds:1}
+e11 before=ab39f601 {type:"token_budget",timestamp:1750000000015,snapshot:@36431e51}
+send 3 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@1143284d,tools:@2f2f32b0,toolChoice:"auto"}
+e12 before=bd6bb33f {type:"overflow_recovery",timestamp:1750000000017,turn:2,strategy:"mask_rounds",details:@995dd838,newKeepFullRounds:0}
+e13 before=0da46d4c {type:"masking_applied",timestamp:1750000000018,turn:2,roundsMasked:1,tokensFreed:1690,keepFullRounds:0}
+e14 before=ca73a6fb {type:"token_budget",timestamp:1750000000019,snapshot:@a3b201dc}
+send 4 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@2110e274,tools:@2f2f32b0,toolChoice:"auto"}
+onText "Done."
+e15 before=3c1e6cf6 {type:"text_delta",timestamp:1750000000022,turn:2,delta:"Done."}
+e16 before=cc1d6e04 {type:"citations_verified",timestamp:1750000000023,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
+e17 before=adf465a1 {type:"coverage_update",timestamp:1750000000024,coverage:@fe995591}
+e18 before=c4bec476 {type:"complete",timestamp:1750000000025,result:<result>}
+returned (the result of e18) {text:"Done.",answered:true,bypassed:false,plan:@9889c2c3,budget:@28ae275f,turns:2,finishReason:undefined,usage:{requests:2,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[{tool:"read_document",documentId:"log",document:"app.log",callId:"o1",lines:[[1,40]]}],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:@fe995591,toolTurns:@7ea8bb90,steps:@ffc299d6,budgetSnapshots:[@0f9efd90,@a3b201dc],events:<e1..e18>,rawDocumentsTokens:6491,finalSentTokens:891,savingsPercent:86.8,tokenScale:1}
+e2 at the end {type:"coverage_update",timestamp:1750000000002,coverage:@fe995591}
+same: result e18.result
+same: e1.plan result.plan
+same: e2.coverage.log e7.coverage.log e17.coverage.log result.coverage.log
+same: e4.snapshot result.budgetSnapshots[0]
+same: e5.args e6.step.args result.toolTurns[0].calls[0].args
+same: e6.step result.steps[0]
+same: e6.step.result result.toolTurns[0].calls[0].result
+same: e14.snapshot result.budgetSnapshots[1]
+same: e16.report result.citations
+counts: 4 requests, 18 events, 0 scripted replies left
+
+== a plain Error worded like an overflow
+store.get "log"
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@9889c2c3,bypassHarness:false}
+e2 before=30e5086b {type:"coverage_update",timestamp:1750000000002,coverage:@982b40b8}
+e3 before=2ce1951f {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
+e4 before=60752457 {type:"token_budget",timestamp:1750000000004,snapshot:@0f9efd90}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@7ff2a500,tools:@2f2f32b0,toolChoice:"auto"}
+e5 before=a1596680 {type:"tool_call_start",timestamp:1750000000006,turn:1,callId:"o1",name:"read_document",args:{document_id:"log",start_line:1,end_line:40},describe:"Read app.log L1-40"}
+store.get "log"
+store.readLines "log" 1 40
+e6 before=ec7f8122 changed=e2 {type:"tool_call_end",timestamp:1750000000009,step:@d3bf9d62}
+e7 before=0ff22b1e {type:"coverage_update",timestamp:1750000000010,coverage:@fe995591}
+e8 before=89069d5a {type:"turn_start",timestamp:1750000000011,turn:2,maxTurns:8,phase:"tools"}
+e9 before=1ddabf2e {type:"token_budget",timestamp:1750000000012,snapshot:@36431e51}
+send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@1143284d,tools:@2f2f32b0,toolChoice:"auto"}
+e10 before=12aae50b {type:"overflow_recovery",timestamp:1750000000014,turn:2,strategy:"mask_rounds",details:@05bf8417,newKeepFullRounds:1}
+e11 before=ab39f601 {type:"token_budget",timestamp:1750000000015,snapshot:@36431e51}
+send 3 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@1143284d,tools:@2f2f32b0,toolChoice:"auto"}
+onText "Done."
+e12 before=bd6bb33f {type:"text_delta",timestamp:1750000000018,turn:2,delta:"Done."}
+e13 before=8fa6665e {type:"citations_verified",timestamp:1750000000019,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
+e14 before=026b4c02 {type:"coverage_update",timestamp:1750000000020,coverage:@fe995591}
+e15 before=c5c033ff {type:"complete",timestamp:1750000000021,result:<result>}
+returned (the result of e15) {text:"Done.",answered:true,bypassed:false,plan:@9889c2c3,budget:@28ae275f,turns:2,finishReason:undefined,usage:{requests:2,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[{tool:"read_document",documentId:"log",document:"app.log",callId:"o1",lines:[[1,40]]}],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:@fe995591,toolTurns:@7ea8bb90,steps:@ffc299d6,budgetSnapshots:[@0f9efd90,@36431e51],events:<e1..e15>,rawDocumentsTokens:6491,finalSentTokens:2581,savingsPercent:61.9,tokenScale:1}
+e2 at the end {type:"coverage_update",timestamp:1750000000002,coverage:@fe995591}
+same: result e15.result
+same: e1.plan result.plan
+same: e2.coverage.log e7.coverage.log e14.coverage.log result.coverage.log
+same: e4.snapshot result.budgetSnapshots[0]
+same: e5.args e6.step.args result.toolTurns[0].calls[0].args
+same: e6.step result.steps[0]
+same: e6.step.result result.toolTurns[0].calls[0].result
+same: e11.snapshot result.budgetSnapshots[1]
+same: e13.report result.citations
+counts: 3 requests, 15 events, 0 scripted replies left
+
+== an overflow on the retry after a nudge: the nudge is sent again
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000000,plan:@f86a374b,bypassHarness:false}
+e2 before=d8d46ff7 {type:"coverage_update",timestamp:1750000000001,coverage:{}}
+e3 before=bde3ef0d {type:"turn_start",timestamp:1750000000002,turn:1,maxTurns:8,phase:"final"}
+e4 before=d1a1accb {type:"token_budget",timestamp:1750000000003,snapshot:@47d5f914}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7a0354a,messages:[{role:"user",parts:[{text:"Hello"}]}],tools:undefined,toolChoice:undefined}
+e5 before=8dacc7d7 {type:"nudge_retry",timestamp:1750000000005,turn:1,reason:"no_text",attempt:1}
+e6 before=ad236836 {type:"token_budget",timestamp:1750000000006,snapshot:@47d5f914}
+send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7a0354a,messages:@bf9afcd6,tools:undefined,toolChoice:undefined}
+e7 before=ceb65e2b {type:"overflow_recovery",timestamp:1750000000008,turn:1,strategy:"mask_rounds",details:@05bf8417,newKeepFullRounds:1}
+e8 before=262cba23 {type:"token_budget",timestamp:1750000000009,snapshot:@47d5f914}
+send 3 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7a0354a,messages:@bf9afcd6,tools:undefined,toolChoice:undefined}
+e9 before=87a0e319 {type:"citations_verified",timestamp:1750000000011,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
+e10 before=b76d254b {type:"coverage_update",timestamp:1750000000012,coverage:{}}
+e11 before=1a4622e9 {type:"complete",timestamp:1750000000013,result:<result>}
+returned (the result of e11) {text:"Answer.",answered:true,bypassed:false,plan:@f86a374b,budget:@28ae275f,turns:1,finishReason:undefined,usage:{requests:2,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:{},toolTurns:[],steps:[],budgetSnapshots:[@47d5f914,@47d5f914],events:<e1..e11>,rawDocumentsTokens:0,finalSentTokens:96,savingsPercent:0,tokenScale:1}
+same: result e11.result
+same: e1.plan result.plan
+same: e4.snapshot result.budgetSnapshots[0]
+same: e8.snapshot result.budgetSnapshots[1]
+same: e9.report result.citations
+counts: 3 requests, 11 events, 0 scripted replies left
+
+== bypassHarness: an overflow is not recovered
+store.get "log"
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@9889c2c3,bypassHarness:true}
+e2 before=170a078c {type:"turn_start",timestamp:1750000000002,turn:1,maxTurns:1,phase:"final"}
+e3 before=034d9fa7 {type:"token_budget",timestamp:1750000000003,snapshot:{turn:1,contextTokens:8192,systemTokens:57,inlineDocsTokens:6501,docCardsTokens:0,historyTokens:8,activeToolsTokens:0,standInsTokens:0,totalSentTokens:6566,freeTokens:1626,rawDocumentsTokens:6491,savingsPercent:0,tokenScale:1}}
+e4 before=831ae4a2 {type:"coverage_update",timestamp:1750000000004,coverage:{log:{documentId:"log",name:"app.log",totalLines:160,placement:"card",matchedLines:[],readLines:[[1,160]],citedLines:[]}}}
+send 1 keys=system,messages hooks=signal:undefined,onText:function,onThinking:function this=model {system:"Answer the user's question based on the attached document text.\n\nLANGUAGE RULE: The user's latest message is in English. Reply ONLY in English for this turn (ignore languages used in earlier turns). Never reply in Chinese.",messages:[{role:"user",parts:[{text:"--- Raw file: app.log ---\n2026-03-01T10:00:01Z INFO request 1 served path=/api/items/1 status=200\n2026-03-01T10:00:02Z INFO request 2 served path=/api/items/2 status=200\n2026-03-01T10:00:03Z INFO request 3 served path=/api/items/3 status=200\n2026-03-01T10:00:04Z INFO request 4 served path=/api/items/4 status=200\n2026-03-01T10:00:05Z INFO request 5 served path=/api/items/5 status=200\n2026-03-01T10:00:06Z INFO request 6 served path=/api/items/6 status=200\n2026-03-01T10:00:07Z INFO request 7 served path=/api/items/7 status=200\n2026-03-01T10:00:08Z INFO request 8 served path=/api/items/8 status=200\n2026-03-01T10:00:09Z INFO request 9 served path=/api/items/9 status=200\n2026-03-01T10:00:10Z INFO request 10 served path=/api/items/10 status=200\n2026-03-01T10:00:11Z INFO request 11 served path=/api/items/11 status=200\n2026-03-01T10:00:12Z INFO request 12 served path=/api/items/12 status=200\n2026-03-01T10:00:13Z WARN slow query took 113ms on shard 3\n2026-03-01T10:00:14Z INFO request 14 served path=/api/items/14 status=200\n2026-03-01T10:00:15Z INFO request 15 served path=/api/items/15 status=200\n2026-03-01T10:00:16Z INFO request 16 served path=/api/items/16 status=200\n2026-03-01T10:00:17Z INFO request 17 served path=/api/items/17 status=200\n2026-03-01T10:00:18Z INFO request 18 served path=/api/items/18 status=200\n2026-03-01T10:00:19Z INFO request 19 served path=/api/items/19 status=200\n2026-03-01T10:00:20Z INFO request 20 served path=/api/items/20 status=200\n2026-03-01T10:00:21Z INFO request 21 served path=/api/items/21 status=200\n2026-03-01T10:00:22Z INFO request 22 served path=/api/items/22 status=200\n2026-03-01T10:00:23Z INFO request 23 served path=/api/items/0 status=200\n2026-03-01T10:00:24Z INFO request 24 served path=/api/items/1 status=200\n2026-03-01T10:00:25Z INFO request 25 served path=/api/items/2 status=200\n2026-03-01T10:00:26Z WARN slow query took 126ms on shard 1\n2026-03-01T10:00:27Z INFO request 27 served path=/api/items/4 status=200\n2026-03-01T10:00:28Z INFO request 28 served path=/api/items/5 status=200\n2026-03-01T10:00:29Z ERROR payment failed for order 1029 code=E1\n2026-03-01T10:00:30Z INFO request 30 served path=/api/items/7 status=200\n2026-03-01T10:00:31Z INFO request 31 served path=/api/items/8 status=200\n2026-03-01T10:00:32Z INFO request 32 served path=/api/items/9 status=200\n2026-03-01T10:00:33Z INFO request 33 served path=/api/items/10 status=200\n2026-03-01T10:00:34Z INFO request 34 served path=/api/items/11 status=200\n2026-03-01T10:00:35Z INFO request 35 served path=/api/items/12 status=200\n2026-03-01T10:00:36Z INFO request 36 served path=/api/items/13 status=200\n2026-03-01T10:00:37Z INFO request 37 served path=/api/items/14 status=200\n2026-03-01T10:00:38Z INFO request 38 served path=/api/items/15 status=200\n2026-03-01T10:00:39Z WARN slow query took 139ms on shard 4\n2026-03-01T10:00:40Z INFO request 40 served path=/api/items/17 status=200\n2026-03-01T10:00:41Z INFO request 41 served path=/api/items/18 status=200\n2026-03-01T10:00:42Z INFO request 42 served path=/api/items/19 status=200\n2026-03-01T10:00:43Z INFO request 43 served path=/api/items/20 status=200\n2026-03-01T10:00:44Z INFO request 44 served path=/api/items/21 status=200\n2026-03-01T10:00:45Z INFO request 45 served path=/api/items/22 status=200\n2026-03-01T10:00:46Z INFO request 46 served path=/api/items/0 status=200\n2026-03-01T10:00:47Z INFO request 47 served path=/api/items/1 status=200\n2026-03-01T10:00:48Z INFO request 48 served path=/api/items/2 status=200\n2026-03-01T10:00:49Z INFO request 49 served path=/api/items/3 status=200\n2026-03-01T10:00:50Z INFO request 50 served path=/api/items/4 status=200\n2026-03-01T10:00:51Z INFO request 51 served path=/api/items/5 status=200\n2026-03-01T10:00:52Z WARN slow query took 152ms on shard 2\n2026-03-01T10:00:53Z INFO request 53 served path=/api/items/7 status=200\n2026-03-01T10:00:54Z INFO request 54 served path=/api/items/8 status=200\n2026-03-01T10:00:55Z INFO request 55 served path=/api/items/9 status=200\n2026-03-01T10:00:56Z INFO request 56 served path=/api/items/10 status=200\n2026-03-01T10:00:57Z INFO request 57 served path=/api/items/11 status=200\n2026-03-01T10:00:58Z ERROR payment failed for order 1058 code=E2\n2026-03-01T10:00:59Z INFO request 59 served path=/api/items/13 status=200\n2026-03-01T10:01:00Z INFO request 60 served path=/api/items/14 status=200\n2026-03-01T10:01:01Z INFO request 61 served path=/api/items/15 status=200\n2026-03-01T10:01:02Z INFO request 62 served path=/api/items/16 status=200\n2026-03-01T10:01:03Z INFO request 63 served path=/api/items/17 status=200\n2026-03-01T10:01:04Z INFO request 64 served path=/api/items/18 status=200\n2026-03-01T10:01:05Z WARN slow query took 165ms on shard 0\n2026-03-01T10:01:06Z INFO request 66 served path=/api/items/20 status=200\n2026-03-01T10:01:07Z INFO request 67 served path=/api/items/21 status=200\n2026-03-01T10:01:08Z INFO request 68 served path=/api/items/22 status=200\n2026-03-01T10:01:09Z INFO request 69 served path=/api/items/0 status=200\n2026-03-01T10:01:10Z INFO request 70 served path=/api/items/1 status=200\n2026-03-01T10:01:11Z INFO request 71 served path=/api/items/2 status=200\n2026-03-01T10:01:12Z INFO request 72 served path=/api/items/3 status=200\n2026-03-01T10:01:13Z INFO request 73 served path=/api/items/4 status=200\n2026-03-01T10:01:14Z INFO request 74 served path=/api/items/5 status=200\n2026-03-01T10:01:15Z INFO request 75 served path=/api/items/6 status=200\n2026-03-01T10:01:16Z INFO request 76 served path=/api/items/7 status=200\n2026-03-01T10:01:17Z INFO request 77 served path=/api/items/8 status=200\n2026-03-01T10:01:18Z WARN slow query took 178ms on shard 3\n2026-03-01T10:01:19Z INFO request 79 served path=/api/items/10 status=200\n2026-03-01T10:01:20Z INFO request 80 served path=/api/items/11 status=200\n2026-03-01T10:01:21Z INFO request 81 served path=/api/items/12 status=200\n2026-03-01T10:01:22Z INFO request 82 served path=/api/items/13 status=200\n2026-03-01T10:01:23Z INFO request 83 served path=/api/items/14 status=200\n2026-03-01T10:01:24Z INFO request 84 served path=/api/items/15 status=200\n2026-03-01T10:01:25Z INFO request 85 served path=/api/items/16 status=200\n2026-03-01T10:01:26Z INFO request 86 served path=/api/items/17 status=200\n2026-03-01T10:01:27Z ERROR payment failed for order 1087 code=E3\n2026-03-01T10:01:28Z INFO request 88 served path=/api/items/19 status=200\n2026-03-01T10:01:29Z INFO request 89 served path=/api/items/20 status=200\n2026-03-01T10:01:30Z INFO request 90 served path=/api/items/21 status=200\n2026-03-01T10:01:31Z WARN slow query took 191ms on shard 1\n2026-03-01T10:01:32Z INFO request 92 served path=/api/items/0 status=200\n2026-03-01T10:01:33Z INFO request 93 served path=/api/items/1 status=200\n2026-03-01T10:01:34Z INFO request 94 served path=/api/items/2 status=200\n2026-03-01T10:01:35Z INFO request 95 served path=/api/items/3 status=200\n2026-03-01T10:01:36Z INFO request 96 served path=/api/items/4 status=200\n2026-03-01T10:01:37Z INFO request 97 served path=/api/items/5 status=200\n2026-03-01T10:01:38Z INFO request 98 served path=/api/items/6 status=200\n2026-03-01T10:01:39Z INFO request 99 served path=/api/items/7 status=200\n2026-03-01T10:01:40Z INFO request 100 served path=/api/items/8 status=200\n2026-03-01T10:01:41Z INFO request 101 served path=/api/items/9 status=200\n2026-03-01T10:01:42Z INFO request 102 served path=/api/items/10 status=200\n2026-03-01T10:01:43Z INFO request 103 served path=/api/items/11 status=200\n2026-03-01T10:01:44Z WARN slow query took 204ms on shard 4\n2026-03-01T10:01:45Z INFO request 105 served path=/api/items/13 status=200\n2026-03-01T10:01:46Z INFO request 106 served path=/api/items/14 status=200\n2026-03-01T10:01:47Z INFO request 107 served path=/api/items/15 status=200\n2026-03-01T10:01:48Z INFO request 108 served path=/api/items/16 status=200\n2026-03-01T10:01:49Z INFO request 109 served path=/api/items/17 status=200\n2026-03-01T10:01:50Z INFO request 110 served path=/api/items/18 status=200\n2026-03-01T10:01:51Z INFO request 111 served path=/api/items/19 status=200\n2026-03-01T10:01:52Z INFO request 112 served path=/api/items/20 status=200\n2026-03-01T10:01:53Z INFO request 113 served path=/api/items/21 status=200\n2026-03-01T10:01:54Z INFO request 114 served path=/api/items/22 status=200\n2026-03-01T10:01:55Z INFO request 115 served path=/api/items/0 status=200\n2026-03-01T10:01:56Z ERROR payment failed for order 1116 code=E4\n2026-03-01T10:01:57Z WARN slow query took 217ms on shard 2\n2026-03-01T10:01:58Z INFO request 118 served path=/api/items/3 status=200\n2026-03-01T10:01:59Z INFO request 119 served path=/api/items/4 status=200\n2026-03-01T10:02:00Z INFO request 120 served path=/api/items/5 status=200\n2026-03-01T10:02:01Z INFO request 121 served path=/api/items/6 status=200\n2026-03-01T10:02:02Z INFO request 122 served path=/api/items/7 status=200\n2026-03-01T10:02:03Z INFO request 123 served path=/api/items/8 status=200\n2026-03-01T10:02:04Z INFO request 124 served path=/api/items/9 status=200\n2026-03-01T10:02:05Z INFO request 125 served path=/api/items/10 status=200\n2026-03-01T10:02:06Z INFO request 126 served path=/api/items/11 status=200\n2026-03-01T10:02:07Z INFO request 127 served path=/api/items/12 status=200\n2026-03-01T10:02:08Z INFO request 128 served path=/api/items/13 status=200\n2026-03-01T10:02:09Z INFO request 129 served path=/api/items/14 status=200\n2026-03-01T10:02:10Z WARN slow query took 230ms on shard 0\n2026-03-01T10:02:11Z INFO request 131 served path=/api/items/16 status=200\n2026-03-01T10:02:12Z INFO request 132 served path=/api/items/17 status=200\n2026-03-01T10:02:13Z INFO request 133 served path=/api/items/18 status=200\n2026-03-01T10:02:14Z INFO request 134 served path=/api/items/19 status=200\n2026-03-01T10:02:15Z INFO request 135 served path=/api/items/20 status=200\n2026-03-01T10:02:16Z INFO request 136 served path=/api/items/21 status=200\n2026-03-01T10:02:17Z INFO request 137 served path=/api/items/22 status=200\n2026-03-01T10:02:18Z INFO request 138 served path=/api/items/0 status=200\n2026-03-01T10:02:19Z INFO request 139 served path=/api/items/1 status=200\n2026-03-01T10:02:20Z INFO request 140 served path=/api/items/2 status=200\n2026-03-01T10:02:21Z INFO request 141 served path=/api/items/3 status=200\n2026-03-01T10:02:22Z INFO request 142 served path=/api/items/4 status=200\n2026-03-01T10:02:23Z WARN slow query took 243ms on shard 3\n2026-03-01T10:02:24Z INFO request 144 served path=/api/items/6 status=200\n2026-03-01T10:02:25Z ERROR payment failed for order 1145 code=E5\n2026-03-01T10:02:26Z INFO request 146 served path=/api/items/8 status=200\n2026-03-01T10:02:27Z INFO request 147 served path=/api/items/9 status=200\n2026-03-01T10:02:28Z INFO request 148 served path=/api/items/10 status=200\n2026-03-01T10:02:29Z INFO request 149 served path=/api/items/11 status=200\n2026-03-01T10:02:30Z INFO request 150 served path=/api/items/12 status=200\n2026-03-01T10:02:31Z INFO request 151 served path=/api/items/13 status=200\n2026-03-01T10:02:32Z INFO request 152 served path=/api/items/14 status=200\n2026-03-01T10:02:33Z INFO request 153 served path=/api/items/15 status=200\n2026-03-01T10:02:34Z INFO request 154 served path=/api/items/16 status=200\n2026-03-01T10:02:35Z INFO request 155 served path=/api/items/17 status=200\n2026-03-01T10:02:36Z WARN slow query took 256ms on shard 1\n2026-03-01T10:02:37Z INFO request 157 served path=/api/items/19 status=200\n2026-03-01T10:02:38Z INFO request 158 served path=/api/items/20 status=200\n2026-03-01T10:02:39Z INFO request 159 served path=/api/items/21 status=200\n2026-03-01T10:02:40Z INFO request 160 served path=/api/items/22 status=200"},{text:"Read the log"}]}]}
+e5 before=186de332 {type:"error",timestamp:1750000000006,message:@e20523df,kind:"context_overflow"}
+threw (the error of scripted reply 1) {name:"ModelRequestError",message:@e20523df,kind:"context_overflow"}
+counts: 1 requests, 5 events, 0 scripted replies left
+
+totals: 10 asks, 35 requests, 159 events

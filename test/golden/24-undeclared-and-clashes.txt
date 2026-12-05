@@ -1,0 +1,398 @@
+# 24-undeclared-and-clashes
+# Format: test/helpers/golden.ts. @id is an entry of the table; <...> is a marker.
+
+## table
+@463b97d7 = {inline:[{id:"sales",name:"sales.csv",mimeType:"text/csv",format:"csv",bytes:46,textBytes:46,jsonBytes:52,characters:46,lines:5,estimatedTokens:26,wrappedLines:0,outline:[],csvProfile:@4354fe58,previewLines:["region,amount","north,10","south,20","north,5","east,7"],createdAt:"2026-01-01T00:00:00.000Z"}],searchable:[],inlineTokens:39,inlineBytes:77,totalDocumentTokens:26,inlineThreshold:5000,cards:{sales:@3b46b3c6},decisions:[{documentId:"sales",name:"sales.csv",format:"csv",lines:5,estimatedTokens:26,placement:"inline",reason:"<= 5,000 tok threshold (26 tok)"}]}
+@4354fe58 = {separator:",",rowCount:4,columnCount:2,columns:[{name:"region",type:"string",nonEmpty:4,distinctEstimate:3,samples:["north","south","east"]},{name:"amount",type:"number",nonEmpty:4,distinctEstimate:4,samples:["10","20","5"],min:5,max:20}]}
+@3b46b3c6 = "--- Attached file [mark 869c16b7]: \"sales.csv\" (csv, 5 lines; document_id sales; ends at mark 869c16b7) ---\n1| region,amount\n2| north,10\n3| south,20\n4| north,5\n5| east,7\n--- End attached file [mark 869c16b7] ---"
+@b75aeb06 = {turn:1,contextTokens:8192,systemTokens:184,inlineDocsTokens:102,docCardsTokens:0,historyTokens:11,activeToolsTokens:0,standInsTokens:0,totalSentTokens:297,freeTokens:7895,rawDocumentsTokens:26,savingsPercent:0,tokenScale:1}
+@558f4726 = "You are a helpful, concise AI assistant. Reply in the same language as the user. For normal conversation, greetings, or general questions that do not need the attached files, reply directly without calling tools.\n\nLANGUAGE RULE: The user's latest message is in English. Reply ONLY in English for this turn (ignore languages used in earlier turns). Never reply in Chinese.\n\n- aggregate_table: use for exact counts, sums, averages, and grouping over inline tables/CSVs.\nCite evidence as (filename L123) or (filename L10-L20). Never guess unread lines.\nFor normal chat, greetings, math, coding, or general questions not requiring tools, answer directly in the user's language without calling tools."
+@d29a9ef2 = {role:"user",parts:[{text:@3b46b3c6},{text:"What is in the table?"}]}
+@74b38d0a = [{name:"aggregate_table",description:"Compute exact count, sum:col, avg:col, min:col, max:col, count_distinct:col over CSV/TSV or Markdown tables, with filters, group_by, and order_by.",parameters:{type:"object",properties:{document_id:{type:"string",description:"The document_id from the file's card."},table:{type:"string",description:"Table number (1-based). Defaults to 1."},metrics:{type:"array",items:{type:"string"},description:"e.g. ['count', 'sum:revenue', 'avg:units']."},group_by:{type:"array",items:{type:"string"},description:"Up to 3 columns (supports date:year, date:month, date:day)."},filters:{type:"array",items:{type:"object",properties:{column:{type:"string"},op:{type:"string",enum:["=","!=",">",">=","<","<=","contains","not_contains","starts_with","empty","not_empty"]},value:{type:"string"}},required:["column","op"]}},order_by:{type:"string",enum:["metric","key"]},limit:{type:"integer"},header_rows:{type:"integer"}},required:["document_id"]}}]
+@a1c800e9 = {id:"u1",turn:1,name:"read_document",args:{document_id:"sales",start_line:1,end_line:3},describe:"Read sales.csv L1-3",summary:"lines 1-3",startedAt:1750000000007,durationMs:2,resultChars:109,resultTokens:43,result:@3c2420fb}
+@3c2420fb = {document:"sales.csv",lines:"1-3",total_lines:5,content:"1| region,amount\n2| north,10\n3| south,20"}
+@d0a7c807 = {id:"u2",turn:1,name:"search_document",args:{document_id:"sales",query:"north",mode:"exact"},describe:"Search sales.csv (exact) for \"north\"",summary:"2 matchs",startedAt:1750000000011,durationMs:1,resultChars:365,resultTokens:121,result:@c9019be8}
+@c9019be8 = {document:"sales.csv",mode:"exact",query:"north",total_matching_lines:2,auto_context_boosted:true,effective_context_lines:10,matches:[{line:2,text:"north,10",before:["1| region,amount"],after:["3| south,20","4| north,5","5| east,7"]},{line:4,text:"north,5",before:["1| region,amount","2| north,10","3| south,20"],after:["5| east,7"]}]}
+@dd2f8696 = {id:"u3",turn:1,name:"get_document_overview",args:{document_id:"sales"},describe:"Overview of sales.csv",summary:"ok",startedAt:1750000000014,durationMs:1,resultChars:453,resultTokens:145,result:@3b88a068}
+@3b88a068 = {document:"sales.csv",format:"csv",size:"46 B",lines:5,estimated_tokens:26,csv_profile:@4354fe58,head:["1| region,amount","2| north,10","3| south,20","4| north,5","5| east,7"]}
+@fd2a8882 = {id:"u4",turn:1,name:"analyze_whole_document",args:{document_id:"sales",task:"Sum it up"},describe:"Analyze whole sales.csv",summary:"failed: analyze_whole_document is unavailable: model adapter does not implement generateText.",startedAt:1750000000017,durationMs:0,resultChars:97,resultTokens:23,error:@f3df6864,result:{error:@f3df6864}}
+@f3df6864 = "analyze_whole_document is unavailable: model adapter does not implement generateText."
+@21c3f0e7 = {turn:2,contextTokens:8192,systemTokens:184,inlineDocsTokens:102,docCardsTokens:0,historyTokens:11,activeToolsTokens:470,standInsTokens:0,totalSentTokens:767,freeTokens:7425,rawDocumentsTokens:26,savingsPercent:0,tokenScale:1}
+@fa4f9b2f = {id:"u2",name:"search_document",args:{document_id:"sales",query:"north",mode:"exact"},source:"native"}
+@3033a40d = {checked:1,supported:1,unchecked:0,unsupported:[],citations:[{document:"sales.csv",documentId:"sales",from:2,to:2,form:"line",status:"supported"}]}
+@3b25db8a = {sales:{documentId:"sales",name:"sales.csv",totalLines:5,placement:"inline",matchedLines:[[1,5]],readLines:[[1,5]],citedLines:[[2,2]]}}
+@28ae275f = {contextTokens:8192,maxRequestBytes:2000000,inlineTokens:5000,reservedTokens:2048,mapChunkTokens:3500,maxMapChunks:20,toolResultCharacters:3200}
+@f86a374b = {inline:[],searchable:[],inlineTokens:0,inlineBytes:0,totalDocumentTokens:0,inlineThreshold:5000,cards:{},decisions:[]}
+@4ac4614b = {turn:1,contextTokens:8192,systemTokens:153,inlineDocsTokens:0,docCardsTokens:0,historyTokens:6,activeToolsTokens:0,standInsTokens:0,totalSentTokens:159,freeTokens:8033,rawDocumentsTokens:0,savingsPercent:0,tokenScale:1}
+@9810d1fc = "You are a helpful, concise AI assistant. Reply in the same language as the user. For normal conversation, greetings, or general questions that do not need the attached files, reply directly without calling tools.\n\nLANGUAGE RULE: The user's latest message is in English. Reply ONLY in English for this turn (ignore languages used in earlier turns). Never reply in Chinese.\n\nOptional tools (use only if computation or execution is needed):\n- echo: Toy tool echo.\nFor normal chat, greetings, math, coding, or general questions not requiring tools, answer directly in the user's language without calling tools."
+@0ae1afba = [{name:"echo",description:"Toy tool echo.",parameters:{type:"object",properties:{text:{type:"string"}}}}]
+@c89feb7c = {id:"n1",turn:1,name:"search_document",args:{document_id:"ghost",query:"x"},describe:"Search ghost (keywords) for \"x\"",summary:"failed: Unknown document_id \"ghost\". No files are attached.",startedAt:1750000000006,durationMs:0,resultChars:65,resultTokens:17,error:"Unknown document_id \"ghost\". No files are attached.",result:{error:"Unknown document_id \"ghost\". No files are attached."}}
+@e34af681 = {id:"n2",turn:1,name:"read_document",args:{document_id:"ghost",start_line:1,end_line:2},describe:"Read ghost L1-2",summary:"failed: Unknown document_id \"ghost\". No files are attached.",startedAt:1750000000008,durationMs:0,resultChars:65,resultTokens:17,error:"Unknown document_id \"ghost\". No files are attached.",result:{error:"Unknown document_id \"ghost\". No files are attached."}}
+@c3147940 = {id:"n3",turn:1,name:"aggregate_table",args:{document_id:"ghost"},describe:"Aggregate ghost",summary:"failed: Unknown document_id \"ghost\". No files are attached.",startedAt:1750000000010,durationMs:0,resultChars:65,resultTokens:17,error:"Unknown document_id \"ghost\". No files are attached.",result:{error:"Unknown document_id \"ghost\". No files are attached."}}
+@a37fc2aa = {turn:2,contextTokens:8192,systemTokens:153,inlineDocsTokens:0,docCardsTokens:0,historyTokens:6,activeToolsTokens:148,standInsTokens:0,totalSentTokens:307,freeTokens:7885,rawDocumentsTokens:0,savingsPercent:0,tokenScale:1}
+@9889c2c3 = {inline:[],searchable:[{id:"log",name:"app.log",mimeType:"text/plain",format:"log",bytes:11598,textBytes:11598,jsonBytes:11759,characters:11598,lines:160,estimatedTokens:6491,wrappedLines:0,outline:[],logProfile:{levels:{INFO:143,WARN:12,ERROR:5},firstTimestamp:"2026-03-01T10:00:01Z",lastTimestamp:"2026-03-01T10:02:40Z",topIssues:[{template:"ERROR payment failed for order <n> code=E<n>",level:"ERROR",count:5,firstLine:29,lastLine:145},{template:"WARN slow query took <n>ms on shard <n>",level:"WARN",count:12,firstLine:13,lastLine:156}]},previewLines:["2026-03-01T10:00:01Z INFO request 1 served path=/api/items/1 status=200","2026-03-01T10:00:02Z INFO request 2 served path=/api/items/2 status=200","2026-03-01T10:00:03Z INFO request 3 served path=/api/items/3 status=200","2026-03-01T10:00:04Z INFO request 4 served path=/api/items/4 status=200","2026-03-01T10:00:05Z INFO request 5 served path=/api/items/5 status=200","2026-03-01T10:00:06Z INFO request 6 served path=/api/items/6 status=200","2026-03-01T10:00:07Z INFO request 7 served path=/api/items/7 status=200","2026-03-01T10:00:08Z INFO request 8 served path=/api/items/8 status=200","2026-03-01T10:00:09Z INFO request 9 served path=/api/items/9 status=200","2026-03-01T10:00:10Z INFO request 10 served path=/api/items/10 status=200","2026-03-01T10:00:11Z INFO request 11 served path=/api/items/11 status=200","2026-03-01T10:00:12Z INFO request 12 served path=/api/items/12 status=200","2026-03-01T10:00:13Z WARN slow query took 113ms on shard 3","2026-03-01T10:00:14Z INFO request 14 served path=/api/items/14 status=200","2026-03-01T10:00:15Z INFO request 15 served path=/api/items/15 status=200","2026-03-01T10:00:16Z INFO request 16 served path=/api/items/16 status=200","2026-03-01T10:00:17Z INFO request 17 served path=/api/items/17 status=200","2026-03-01T10:00:18Z INFO request 18 served path=/api/items/18 status=200","2026-03-01T10:00:19Z INFO request 19 served path=/api/items/19 status=200","2026-03-01T10:00:20Z INFO request 20 served path=/api/items/20 status=200","2026-03-01T10:00:21Z INFO request 21 served path=/api/items/21 status=200","2026-03-01T10:00:22Z INFO request 22 served path=/api/items/22 status=200","2026-03-01T10:00:23Z INFO request 23 served path=/api/items/0 status=200","2026-03-01T10:00:24Z INFO request 24 served path=/api/items/1 status=200","2026-03-01T10:00:25Z INFO request 25 served path=/api/items/2 status=200"],createdAt:"2026-01-01T00:00:00.000Z"}],inlineTokens:0,inlineBytes:0,totalDocumentTokens:6491,inlineThreshold:5000,cards:{log:@0e311898},decisions:[{documentId:"log",name:"app.log",format:"log",lines:160,estimatedTokens:6491,placement:"card",reason:"> 5,000 tok threshold (6,491 tok)"}]}
+@0e311898 = "--- Large file: app.log (document_id: log) ---\nlog \u00b7 11 KB \u00b7 160 lines \u00b7 ~6,491 tokens\nNOT in context. Use tools to search, read lines, or analyze whole.\nLevels: INFO:143 WARN:12 ERROR:5\nSpan: 2026-03-01T10:00:01Z -> 2026-03-01T10:02:40Z\nTop issues:\n  [ERROR x5 L29] ERROR payment failed for order <n> code=E<n>\n  [WARN x12 L13] WARN slow query took <n>ms on shard <n>\nPreview:\n  1| 2026-03-01T10:00:01Z INFO request 1 served path=/api/items/1 status=200\n  2| 2026-03-01T10:00:02Z INFO request 2 served path=/api/items/2 status=200\n  3| 2026-03-01T10:00:03Z INFO request 3 served path=/api/items/3 status=200\n  4| 2026-03-01T10:00:04Z INFO request 4 served path=/api/items/4 status=200\n  5| 2026-03-01T10:00:05Z INFO request 5 served path=/api/items/5 status=200\n  6| 2026-03-01T10:00:06Z INFO request 6 served path=/api/items/6 status=200\n  7| 2026-03-01T10:00:07Z INFO request 7 served path=/api/items/7 status=200\n  8| 2026-03-01T10:00:08Z INFO request 8 served path=/api/items/8 status=200\n--- End file card: app.log ---"
+@982b40b8 = {log:{documentId:"log",name:"app.log",totalLines:160,placement:"card",matchedLines:[],readLines:[],citedLines:[]}}
+@fe0369c4 = {turn:1,contextTokens:8192,systemTokens:302,inlineDocsTokens:0,docCardsTokens:523,historyTokens:6,activeToolsTokens:0,standInsTokens:0,totalSentTokens:831,freeTokens:7361,rawDocumentsTokens:6491,savingsPercent:87.8,tokenScale:1}
+@e3f96bdd = "You are a helpful, concise AI assistant. Reply in the same language as the user. For normal conversation, greetings, or general questions that do not need the attached files, reply directly without calling tools.\n\nLANGUAGE RULE: The user's latest message is in English. Reply ONLY in English for this turn (ignore languages used in earlier turns). Never reply in Chinese.\n\nLarge files (\"app.log\" id=log) use cards. Inspect them with tools:\n- search_document: mode='exact'|'regex' returns exact total_matching_lines; use group_by ('shape'|'hour'|'minute'|'day'|'capture') for counts; mode='keywords' ranks passages.\n- read_document: read exact line ranges (negative start_line tails last N lines).\n- get_document_overview: full outline, log/CSV profile, head & tail.\n- read_document: Toy tool read_document.\n- twin: Toy tool twin.\n- twin: Toy tool twin.\nCite evidence as (filename L123) or (filename L10-L20). Never guess unread lines.\nFor normal chat, greetings, math, coding, or general questions not requiring tools, answer directly in the user's language without calling tools."
+@4d73ffb3 = [@2e8d3115]
+@2e8d3115 = {role:"user",parts:[@94536573,{text:"Read"}]}
+@94536573 = {text:@0e311898}
+@510e215b = [@f9592a96,@e020d82d,@02d7dee5,{name:"read_document",description:"Toy tool read_document.",parameters:{type:"object",properties:{text:{type:"string"}}}},@2ad732be,@2ad732be]
+@f9592a96 = {name:"search_document",description:"Search a file. mode='exact' or 'regex' counts every matching line in total_matching_lines (with auto-context boost when 1-3 matches). Pass group_by ('minute'|'hour'|'day'|'shape'|'capture') for grouped counts. mode='keywords' ranks passages with BM25. Use from_line/to_line or next_from_line to page, order='last' for trailing matches.",parameters:{type:"object",properties:{document_id:{type:"string",description:"The document_id from the file's card."},query:{type:"string",description:"Keywords, exact text, or JavaScript regex."},mode:{type:"string",enum:["keywords","exact","regex"],description:"Defaults to keywords."},max_results:{type:"integer",description:"Max matches/groups/passages to return."},context_lines:{type:"integer",description:"exact/regex only: context lines before/after (0-15)."},case_sensitive:{type:"boolean",description:"exact/regex only. Defaults to false."},whole_word:{type:"boolean",description:"exact only: Unicode-aware whole word match."},from_line:{type:"integer",description:"1-based start line (pass next_from_line to page)."},to_line:{type:"integer",description:"1-based end line."},order:{type:"string",enum:["first","last"],description:"'last' returns trailing matches."},group_by:{type:"string",enum:["capture","minute","hour","day","shape"],description:"exact/regex only: count by 'minute', 'hour', 'day', 'shape', or regex 'capture'."}},required:["document_id","query"]}}
+@e020d82d = {name:"read_document",description:"Read numbered lines from a file. Supports negative start_line (e.g. -50) to tail the last N lines.",parameters:{type:"object",properties:{document_id:{type:"string",description:"The document_id from the file's card."},start_line:{type:"integer",description:"1-based start line, or negative (-N) to read the last N lines."},end_line:{type:"integer",description:"1-based inclusive end line."}},required:["document_id","start_line"]}}
+@02d7dee5 = {name:"get_document_overview",description:"Get full outline (headings or code symbols), log/CSV profile, and first & last lines of a file.",parameters:{type:"object",properties:{document_id:{type:"string",description:"The document_id from the file's card."}},required:["document_id"]}}
+@2ad732be = {name:"twin",description:"Toy tool twin.",parameters:{type:"object",properties:{text:{type:"string"}}}}
+@1a81d4db = {id:"k1",turn:1,name:"read_document",args:{document_id:"log",start_line:1,end_line:2},describe:"Extra read",summary:"executed",startedAt:1750000000008,durationMs:1,resultChars:32,resultTokens:9,result:{output:"from the extra tool"}}
+@25be892b = {id:"k2",turn:1,name:"twin",args:{},describe:"twin",summary:"executed",startedAt:1750000000011,durationMs:1,resultChars:19,resultTokens:5,result:{output:"second"}}
+@7f40b017 = {turn:2,contextTokens:8192,systemTokens:302,inlineDocsTokens:0,docCardsTokens:523,historyTokens:6,activeToolsTokens:71,standInsTokens:0,totalSentTokens:902,freeTokens:7290,rawDocumentsTokens:6491,savingsPercent:86.7,tokenScale:1}
+@be8269b9 = {role:"tools",calls:[{id:"k1",name:"read_document",args:{document_id:"log",start_line:1,end_line:2},source:"native"},{id:"k2",name:"twin",args:{},source:"native"}],answers:[{call:{id:"k1",name:"read_document",args:{document_id:"log",start_line:1,end_line:2},source:"native"},result:{output:"from the extra tool"}},{call:{id:"k2",name:"twin",args:{},source:"native"},result:{output:"second"}}]}
+@4dd9b1d0 = {id:"k3",turn:2,name:"read_document",args:{document_id:"log",start_line:1,end_line:2},describe:"Extra read",summary:"executed",startedAt:1750000000019,durationMs:1,resultChars:32,resultTokens:9,result:{output:"from the extra tool"}}
+@45b3ba7e = {id:"k4",turn:2,name:"twin",args:{},describe:"twin",summary:"executed",startedAt:1750000000022,durationMs:1,resultChars:19,resultTokens:5,result:{output:"second"}}
+@9c9a6fbb = {turn:3,contextTokens:8192,systemTokens:302,inlineDocsTokens:0,docCardsTokens:523,historyTokens:6,activeToolsTokens:142,standInsTokens:0,totalSentTokens:973,freeTokens:7219,rawDocumentsTokens:6491,savingsPercent:85.7,tokenScale:1}
+@452f190a = {turn:1,contextTokens:8192,systemTokens:280,inlineDocsTokens:0,docCardsTokens:523,historyTokens:6,activeToolsTokens:0,standInsTokens:0,totalSentTokens:809,freeTokens:7383,rawDocumentsTokens:6491,savingsPercent:88.1,tokenScale:1}
+@b480ef39 = "You are a helpful, concise AI assistant. Reply in the same language as the user. For normal conversation, greetings, or general questions that do not need the attached files, reply directly without calling tools.\n\nLANGUAGE RULE: The user's latest message is in English. Reply ONLY in English for this turn (ignore languages used in earlier turns). Never reply in Chinese.\n\nLarge files (\"app.log\" id=log) use cards. Inspect them with tools:\n- search_document: mode='exact'|'regex' returns exact total_matching_lines; use group_by ('shape'|'hour'|'minute'|'day'|'capture') for counts; mode='keywords' ranks passages.\n- read_document: read exact line ranges (negative start_line tails last N lines).\n- get_document_overview: full outline, log/CSV profile, head & tail.\n- refuser: Toy tool refuser.\nCite evidence as (filename L123) or (filename L10-L20). Never guess unread lines.\nFor normal chat, greetings, math, coding, or general questions not requiring tools, answer directly in the user's language without calling tools."
+@aa22ec3d = {role:"user",parts:[@94536573,{text:"Search"}]}
+@fe95e9ab = [@f9592a96,@e020d82d,@02d7dee5,{name:"refuser",description:"Toy tool refuser.",parameters:{type:"object",properties:{text:{type:"string"}}}}]
+@4c057ae1 = {id:"f1",turn:1,name:"search_document",args:{document_id:"log",query:"(a+)+b",mode:"regex"},describe:"Search app.log (regex) for \"(a+)+b\"",summary:@f7b19c72,startedAt:1750000000007,durationMs:1,resultChars:97,resultTokens:24,error:@a0e704d5,result:{error:@a0e704d5}}
+@f7b19c72 = "failed: Regex has a nested quantifier like (a+)+, which can hang on large files. Simplify it."
+@a0e704d5 = "Regex has a nested quantifier like (a+)+, which can hang on large files. Simplify it."
+@a99df241 = {id:"f2",turn:1,name:"refuser",args:{},describe:"refuser",summary:"failed: the tool said no",startedAt:1750000000010,durationMs:1,resultChars:28,resultTokens:9,error:"the tool said no",result:{error:"the tool said no"}}
+@b436bece = {id:"f3",turn:1,name:"search_document",args:{document_id:"log",query:"(a+)+b",mode:"regex"},describe:"Search app.log (regex) for \"(a+)+b\"",summary:@f7b19c72,startedAt:1750000000013,durationMs:1,resultChars:97,resultTokens:24,error:@a0e704d5,result:{error:@a0e704d5}}
+@94841179 = {id:"f4",turn:1,name:"search_document",args:{document_id:"log",query:"(b+)+c",mode:"regex"},describe:"Search app.log (regex) for \"(b+)+c\"",summary:@f7b19c72,startedAt:1750000000016,durationMs:1,resultChars:210,resultTokens:53,error:@a0e704d5,result:@a3816ccd}
+@a3816ccd = {error:@a0e704d5,hint:"Two regex searches in a row failed. Try mode=\"exact\" with a plain string or ID, or mode=\"keywords\"."}
+@6bf1cbad = {id:"f5",turn:1,name:"refuser",args:{},describe:"refuser",summary:"failed: the tool said no",startedAt:1750000000019,durationMs:1,resultChars:28,resultTokens:9,error:"the tool said no",result:{error:"the tool said no"}}
+@dc1f808a = {id:"f6",turn:1,name:"refuser",args:{},describe:"refuser",summary:"failed: the tool said no",startedAt:1750000000022,durationMs:1,resultChars:28,resultTokens:9,error:"the tool said no",result:{error:"the tool said no"}}
+@62814e16 = {turn:2,contextTokens:8192,systemTokens:280,inlineDocsTokens:0,docCardsTokens:523,historyTokens:6,activeToolsTokens:296,standInsTokens:0,totalSentTokens:1105,freeTokens:7087,rawDocumentsTokens:6491,savingsPercent:83.7,tokenScale:1}
+@97338abe = {id:"f1",name:"search_document",args:{document_id:"log",query:"(a+)+b",mode:"regex"},source:"native"}
+@f4f85e70 = {id:"f3",name:"search_document",args:{document_id:"log",query:"(a+)+b",mode:"regex"},source:"native"}
+@c181180b = {id:"f4",name:"search_document",args:{document_id:"log",query:"(b+)+c",mode:"regex"},source:"native"}
+@f6c7bb00 = {turn:1,contextTokens:8192,systemTokens:196,inlineDocsTokens:0,docCardsTokens:0,historyTokens:6,activeToolsTokens:0,standInsTokens:0,totalSentTokens:202,freeTokens:7990,rawDocumentsTokens:0,savingsPercent:0,tokenScale:1}
+@6cb73fb3 = "You are a helpful, concise AI assistant. Reply in the same language as the user. For normal conversation, greetings, or general questions that do not need the attached files, reply directly without calling tools.\n\nLANGUAGE RULE: The user's latest message is in English. Reply ONLY in English for this turn (ignore languages used in earlier turns). Never reply in Chinese.\n\nOptional tools (use only if computation or execution is needed):\n- long_failure: Toy tool long_failure.\n- long_throw: Toy tool long_throw.\n- odd_error: Toy tool odd_error.\n- list_result: Toy tool list_result.\nFor normal chat, greetings, math, coding, or general questions not requiring tools, answer directly in the user's language without calling tools."
+@2f1940c1 = [{name:"long_failure",description:"Toy tool long_failure.",parameters:{type:"object",properties:{text:{type:"string"}}}},{name:"long_throw",description:"Toy tool long_throw.",parameters:{type:"object",properties:{text:{type:"string"}}}},{name:"odd_error",description:"Toy tool odd_error.",parameters:{type:"object",properties:{text:{type:"string"}}}},{name:"list_result",description:"Toy tool list_result.",parameters:{type:"object",properties:{text:{type:"string"}}}}]
+@6f7a929f = {id:"j1",turn:1,name:"long_failure",args:{},describe:"long_failure",summary:"ok",startedAt:1750000000006,durationMs:1,resultChars:555,resultTokens:165,result:@ea160e91}
+@ea160e91 = {truncated:true,partial:"{\"ok\":false,\"error\":\"it failed\",\"logs\":[\"log line 0\",\"log line 1\",\"log line 2\",\"log line 3\",\"log line 4\",\"log line 5\",\"log line 6\",\"log line 7\",\"log line 8\",\"log line 9\",\"log line 10\",\"log line 11\",\"log line 12\",\"log line 13\",\"log line 14\",\"log line 15\",\"log line 16\",\"log line 17\",\"log line 18\",\"log line 19\",\"log line 20\",\"log line 21\",\"log line 22\",\"log line 23\",\"log line 24\",\"log line 25\",\"log lin",note:"Result cut to size limit. Request a narrower range."}
+@dc2a6f6a = {id:"j2",turn:1,name:"long_throw",args:{},describe:"long_throw",summary:"failed: thrown: zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",startedAt:1750000000009,durationMs:1,resultChars:720,resultTokens:350,error:@c0c82889,result:@d44fda71}
+@c0c82889 = "thrown: zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+@d44fda71 = {error:@c0c82889}
+@9ea8ee78 = {id:"j3",turn:1,name:"odd_error",args:{},describe:"odd_error",summary:"ok",startedAt:1750000000012,durationMs:1,resultChars:13,resultTokens:7,result:{error:404}}
+@3e477618 = {id:"j4",turn:1,name:"list_result",args:{},describe:"list_result",summary:"ok",startedAt:1750000000015,durationMs:1,resultChars:12,resultTokens:5,result:["a","list"]}
+@3c7a1ea9 = {turn:2,contextTokens:8192,systemTokens:196,inlineDocsTokens:0,docCardsTokens:0,historyTokens:6,activeToolsTokens:608,standInsTokens:0,totalSentTokens:810,freeTokens:7382,rawDocumentsTokens:0,savingsPercent:0,tokenScale:1}
+@58131739 = "You are a helpful, concise AI assistant. Reply in the same language as the user. For normal conversation, greetings, or general questions that do not need the attached files, reply directly without calling tools.\n\nLANGUAGE RULE: The user's latest message is in English. Reply ONLY in English for this turn (ignore languages used in earlier turns). Never reply in Chinese.\n\nLarge files (\"app.log\" id=log) use cards. Inspect them with tools:\n- search_document: mode='exact'|'regex' returns exact total_matching_lines; use group_by ('shape'|'hour'|'minute'|'day'|'capture') for counts; mode='keywords' ranks passages.\n- read_document: read exact line ranges (negative start_line tails last N lines).\n- get_document_overview: full outline, log/CSV profile, head & tail.\n- remover: Toy tool remover.\nCite evidence as (filename L123) or (filename L10-L20). Never guess unread lines.\nFor normal chat, greetings, math, coding, or general questions not requiring tools, answer directly in the user's language without calling tools."
+@db645b8b = [@f9592a96,@e020d82d,@02d7dee5,{name:"remover",description:"Toy tool remover.",parameters:{type:"object",properties:{text:{type:"string"}}}}]
+@b6ea87e6 = {id:"d1",turn:1,name:"read_document",args:{document_id:"log",start_line:1,end_line:2},describe:"Read app.log L1-2",summary:"lines 1-2",startedAt:1750000000007,durationMs:2,resultChars:217,resultTokens:105,result:@10738496}
+@10738496 = {document:"app.log",lines:"1-2",total_lines:160,content:"1| 2026-03-01T10:00:01Z INFO request 1 served path=/api/items/1 status=200\n2| 2026-03-01T10:00:02Z INFO request 2 served path=/api/items/2 status=200"}
+@0662ab77 = {id:"d2",turn:1,name:"remover",args:{},describe:"remover",summary:"executed",startedAt:1750000000011,durationMs:2,resultChars:20,resultTokens:5,result:{output:"removed"}}
+@8d3532b1 = {id:"d3",turn:1,name:"read_document",args:{document_id:"log",start_line:3,end_line:4},describe:"Read app.log L3-4",summary:"failed: Document log is no longer in the store.",startedAt:1750000000015,durationMs:1,resultChars:51,resultTokens:13,error:"Document log is no longer in the store.",result:{error:"Document log is no longer in the store."}}
+@a1e53bc2 = {id:"d4",turn:1,name:"read_document",args:{document_id:"log",start_line:1,end_line:2},describe:"Read app.log L1-2",summary:"lines 1-2",startedAt:1750000000018,durationMs:0,resultChars:149,resultTokens:52,deduped:true,sameAsToolTurn:1,result:@e504f573}
+@e504f573 = {document:"app.log",lines:"1-2",already_shown:true,note:"Not re-run: lines 1-2 are already shown in full (lines 1-2).",same_as_tool_turn:1}
+@728ea175 = {log:{documentId:"log",name:"app.log",totalLines:160,placement:"card",matchedLines:[],readLines:[[1,2]],citedLines:[]}}
+@ade7b1db = {turn:2,contextTokens:8192,systemTokens:280,inlineDocsTokens:0,docCardsTokens:523,historyTokens:6,activeToolsTokens:311,standInsTokens:0,totalSentTokens:1120,freeTokens:7072,rawDocumentsTokens:6491,savingsPercent:83.5,tokenScale:1}
+
+== a small csv only: aggregate_table alone is declared, the other document tools run all the same
+store.get "sales"
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@463b97d7,bypassHarness:false}
+e2 before=d57348c2 {type:"coverage_update",timestamp:1750000000002,coverage:{sales:{documentId:"sales",name:"sales.csv",totalLines:5,placement:"inline",matchedLines:[],readLines:[[1,5]],citedLines:[]}}}
+e3 before=6cf03a46 {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
+e4 before=791ac302 {type:"token_budget",timestamp:1750000000004,snapshot:@b75aeb06}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@558f4726,messages:[@d29a9ef2],tools:@74b38d0a,toolChoice:"auto"}
+e5 before=0b333397 {type:"tool_call_start",timestamp:1750000000006,turn:1,callId:"u1",name:"read_document",args:{document_id:"sales",start_line:1,end_line:3},describe:"Read sales.csv L1-3"}
+store.get "sales"
+store.readLines "sales" 1 3
+e6 before=bc96564d {type:"tool_call_end",timestamp:1750000000009,step:@a1c800e9}
+e7 before=679f7f48 {type:"tool_call_start",timestamp:1750000000010,turn:1,callId:"u2",name:"search_document",args:{document_id:"sales",query:"north",mode:"exact"},describe:"Search sales.csv (exact) for \"north\""}
+store.get "sales"
+e8 before=04212bc1 changed=e2 {type:"tool_call_end",timestamp:1750000000012,step:@d0a7c807}
+e9 before=d93bde04 {type:"tool_call_start",timestamp:1750000000013,turn:1,callId:"u3",name:"get_document_overview",args:{document_id:"sales"},describe:"Overview of sales.csv"}
+store.get "sales"
+e10 before=bd6661cc {type:"tool_call_end",timestamp:1750000000015,step:@dd2f8696}
+e11 before=12bd8733 {type:"tool_call_start",timestamp:1750000000016,turn:1,callId:"u4",name:"analyze_whole_document",args:{document_id:"sales",task:"Sum it up"},describe:"Analyze whole sales.csv"}
+e12 before=f8a5636e {type:"tool_call_end",timestamp:1750000000017,step:@fd2a8882}
+e13 before=9bfe738f {type:"coverage_update",timestamp:1750000000018,coverage:{sales:{documentId:"sales",name:"sales.csv",totalLines:5,placement:"inline",matchedLines:[[1,5]],readLines:[[1,5]],citedLines:[]}}}
+e14 before=93a87a60 {type:"turn_start",timestamp:1750000000019,turn:2,maxTurns:8,phase:"tools"}
+e15 before=ccb04534 {type:"token_budget",timestamp:1750000000020,snapshot:@21c3f0e7}
+send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@558f4726,messages:[@d29a9ef2,{role:"tools",calls:[{id:"u1",name:"read_document",args:{document_id:"sales",start_line:1,end_line:3},source:"native"},@fa4f9b2f,{id:"u3",name:"get_document_overview",args:{document_id:"sales"},source:"native"},{id:"u4",name:"analyze_whole_document",args:{document_id:"sales",task:"Sum it up"},source:"native"}],answers:[{call:{id:"u1",name:"read_document",args:{document_id:"sales",start_line:1,end_line:3},source:"native"},result:@3c2420fb},{call:@fa4f9b2f,result:@c9019be8},{call:{id:"u3",name:"get_document_overview",args:{document_id:"sales"},source:"native"},result:@3b88a068},{call:{id:"u4",name:"analyze_whole_document",args:{document_id:"sales",task:"Sum it up"},source:"native"},result:{error:@f3df6864}}]}],tools:@74b38d0a,toolChoice:"auto"}
+onText "North appears twice (sales.csv L2)."
+e16 before=ee45ce68 {type:"text_delta",timestamp:1750000000023,turn:2,delta:"North appears twice (sales.csv L2)."}
+e17 before=6ce34df1 changed=e2,e13 {type:"citations_verified",timestamp:1750000000024,report:@3033a40d}
+e18 before=1143aa6b {type:"coverage_update",timestamp:1750000000025,coverage:@3b25db8a}
+e19 before=c61a11f6 {type:"complete",timestamp:1750000000026,result:<result>}
+returned (the result of e19) {text:"North appears twice (sales.csv L2).",answered:true,bypassed:false,plan:@463b97d7,budget:@28ae275f,turns:2,finishReason:undefined,usage:{requests:2,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[{tool:"inline",documentId:"sales",document:"sales.csv",lines:[[1,5]],whole:true},{tool:"read_document",documentId:"sales",document:"sales.csv",callId:"u1",lines:[[1,3]]},{tool:"search_document",documentId:"sales",document:"sales.csv",callId:"u2",lines:[[1,5]],query:"north",mode:"exact",totalMatchingLines:2},{tool:"get_document_overview",documentId:"sales",document:"sales.csv",callId:"u3",lines:[[1,5]]}],citations:@3033a40d,coverage:@3b25db8a,toolTurns:[{role:"tools",calls:[{id:"u1",name:"read_document",args:{document_id:"sales",start_line:1,end_line:3},source:"native",result:@3c2420fb},{id:"u2",name:"search_document",args:{document_id:"sales",query:"north",mode:"exact"},source:"native",result:@c9019be8},{id:"u3",name:"get_document_overview",args:{document_id:"sales"},source:"native",result:@3b88a068},{id:"u4",name:"analyze_whole_document",args:{document_id:"sales",task:"Sum it up"},source:"native",result:{error:@f3df6864}}]}],steps:[@a1c800e9,@d0a7c807,@dd2f8696,@fd2a8882],budgetSnapshots:[@b75aeb06,@21c3f0e7],events:<e1..e19>,rawDocumentsTokens:26,finalSentTokens:767,savingsPercent:0,tokenScale:1}
+e2 at the end {type:"coverage_update",timestamp:1750000000002,coverage:@3b25db8a}
+e13 at the end {type:"coverage_update",timestamp:1750000000018,coverage:@3b25db8a}
+same: result e19.result
+same: e1.plan result.plan
+same: e1.plan.inline[0].csvProfile.columns[0] e10.step.result.csv_profile.columns[0]
+same: e1.plan.inline[0].csvProfile.columns[1] e10.step.result.csv_profile.columns[1]
+same: e2.coverage.sales e13.coverage.sales e18.coverage.sales result.coverage.sales
+same: e4.snapshot result.budgetSnapshots[0]
+same: e5.args e6.step.args result.toolTurns[0].calls[0].args
+same: e6.step result.steps[0]
+same: e6.step.result result.toolTurns[0].calls[0].result
+same: e7.args e8.step.args result.toolTurns[0].calls[1].args
+same: e8.step result.steps[1]
+same: e8.step.result result.toolTurns[0].calls[1].result
+same: e9.args e10.step.args result.toolTurns[0].calls[2].args
+same: e10.step result.steps[2]
+same: e10.step.result result.toolTurns[0].calls[2].result
+same: e11.args e12.step.args result.toolTurns[0].calls[3].args
+same: e12.step result.steps[3]
+same: e12.step.result result.toolTurns[0].calls[3].result
+same: e15.snapshot result.budgetSnapshots[1]
+same: e17.report result.citations
+counts: 2 requests, 19 events, 0 scripted replies left
+
+== no file and one extra tool: the document tools answer that no files are attached
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000000,plan:@f86a374b,bypassHarness:false}
+e2 before=d8d46ff7 {type:"coverage_update",timestamp:1750000000001,coverage:{}}
+e3 before=bde3ef0d {type:"turn_start",timestamp:1750000000002,turn:1,maxTurns:8,phase:"tools"}
+e4 before=690818e0 {type:"token_budget",timestamp:1750000000003,snapshot:@4ac4614b}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@9810d1fc,messages:[{role:"user",parts:[{text:"Search"}]}],tools:@0ae1afba,toolChoice:"auto"}
+e5 before=39d4c93d {type:"tool_call_start",timestamp:1750000000005,turn:1,callId:"n1",name:"search_document",args:{document_id:"ghost",query:"x"},describe:"Search ghost (keywords) for \"x\""}
+e6 before=f3941ccd {type:"tool_call_end",timestamp:1750000000006,step:@c89feb7c}
+e7 before=d173b700 {type:"tool_call_start",timestamp:1750000000007,turn:1,callId:"n2",name:"read_document",args:{document_id:"ghost",start_line:1,end_line:2},describe:"Read ghost L1-2"}
+e8 before=dce51085 {type:"tool_call_end",timestamp:1750000000008,step:@e34af681}
+e9 before=07514167 {type:"tool_call_start",timestamp:1750000000009,turn:1,callId:"n3",name:"aggregate_table",args:{document_id:"ghost"},describe:"Aggregate ghost"}
+e10 before=f3857892 {type:"tool_call_end",timestamp:1750000000010,step:@c3147940}
+e11 before=0dbc0bf4 {type:"coverage_update",timestamp:1750000000011,coverage:{}}
+e12 before=6a5d4a43 {type:"turn_start",timestamp:1750000000012,turn:2,maxTurns:8,phase:"tools"}
+e13 before=30f200cc {type:"token_budget",timestamp:1750000000013,snapshot:@a37fc2aa}
+send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@9810d1fc,messages:[{role:"user",parts:[{text:"Search"}]},{role:"tools",calls:[{id:"n1",name:"search_document",args:{document_id:"ghost",query:"x"},source:"native"},{id:"n2",name:"read_document",args:{document_id:"ghost",start_line:1,end_line:2},source:"native"},{id:"n3",name:"aggregate_table",args:{document_id:"ghost"},source:"native"}],answers:[{call:{id:"n1",name:"search_document",args:{document_id:"ghost",query:"x"},source:"native"},result:{error:"Unknown document_id \"ghost\". No files are attached."}},{call:{id:"n2",name:"read_document",args:{document_id:"ghost",start_line:1,end_line:2},source:"native"},result:{error:"Unknown document_id \"ghost\". No files are attached."}},{call:{id:"n3",name:"aggregate_table",args:{document_id:"ghost"},source:"native"},result:{error:"Unknown document_id \"ghost\". No files are attached."}}]}],tools:@0ae1afba,toolChoice:"auto"}
+onText "There are no files."
+e14 before=5bc6c8c5 {type:"text_delta",timestamp:1750000000016,turn:2,delta:"There are no files."}
+e15 before=2f250aea {type:"citations_verified",timestamp:1750000000017,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
+e16 before=0fe28348 {type:"coverage_update",timestamp:1750000000018,coverage:{}}
+e17 before=89b5a2ce {type:"complete",timestamp:1750000000019,result:<result>}
+returned (the result of e17) {text:"There are no files.",answered:true,bypassed:false,plan:@f86a374b,budget:@28ae275f,turns:2,finishReason:undefined,usage:{requests:2,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:{},toolTurns:[{role:"tools",calls:[{id:"n1",name:"search_document",args:{document_id:"ghost",query:"x"},source:"native",result:{error:"Unknown document_id \"ghost\". No files are attached."}},{id:"n2",name:"read_document",args:{document_id:"ghost",start_line:1,end_line:2},source:"native",result:{error:"Unknown document_id \"ghost\". No files are attached."}},{id:"n3",name:"aggregate_table",args:{document_id:"ghost"},source:"native",result:{error:"Unknown document_id \"ghost\". No files are attached."}}]}],steps:[@c89feb7c,@e34af681,@c3147940],budgetSnapshots:[@4ac4614b,@a37fc2aa],events:<e1..e17>,rawDocumentsTokens:0,finalSentTokens:307,savingsPercent:0,tokenScale:1}
+same: result e17.result
+same: e1.plan result.plan
+same: e4.snapshot result.budgetSnapshots[0]
+same: e5.args e6.step.args result.toolTurns[0].calls[0].args
+same: e6.step result.steps[0]
+same: e6.step.result result.toolTurns[0].calls[0].result
+same: e7.args e8.step.args result.toolTurns[0].calls[1].args
+same: e8.step result.steps[1]
+same: e8.step.result result.toolTurns[0].calls[1].result
+same: e9.args e10.step.args result.toolTurns[0].calls[2].args
+same: e10.step result.steps[2]
+same: e10.step.result result.toolTurns[0].calls[2].result
+same: e13.snapshot result.budgetSnapshots[1]
+same: e15.report result.citations
+counts: 2 requests, 17 events, 0 scripted replies left
+
+== an extra tool named like a document tool wins; of two extra tools with one name the last one runs
+store.get "log"
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@9889c2c3,bypassHarness:false}
+e2 before=30e5086b {type:"coverage_update",timestamp:1750000000002,coverage:@982b40b8}
+e3 before=2ce1951f {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
+e4 before=60752457 {type:"token_budget",timestamp:1750000000004,snapshot:@fe0369c4}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@e3f96bdd,messages:@4d73ffb3,tools:@510e215b,toolChoice:"auto"}
+tool read_document.describe this=tool {document_id:"log",start_line:1,end_line:2}
+e5 before=adda41ec {type:"tool_call_start",timestamp:1750000000007,turn:1,callId:"k1",name:"read_document",args:{document_id:"log",start_line:1,end_line:2},describe:"Extra read"}
+tool read_document.execute this=tool context=signal:undefined {document_id:"log",start_line:1,end_line:2}
+e6 before=a8ac72c3 {type:"tool_call_end",timestamp:1750000000009,step:@1a81d4db}
+e7 before=7a4aef30 {type:"tool_call_start",timestamp:1750000000010,turn:1,callId:"k2",name:"twin",args:{},describe:"twin"}
+tool twin.execute this=tool context=signal:undefined {}
+e8 before=335e7599 {type:"tool_call_end",timestamp:1750000000012,step:@25be892b}
+e9 before=9d4a946e {type:"coverage_update",timestamp:1750000000013,coverage:@982b40b8}
+e10 before=4076fba6 {type:"turn_start",timestamp:1750000000014,turn:2,maxTurns:8,phase:"tools"}
+e11 before=64c9b73b {type:"token_budget",timestamp:1750000000015,snapshot:@7f40b017}
+send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@e3f96bdd,messages:[@2e8d3115,@be8269b9],tools:@510e215b,toolChoice:"auto"}
+tool read_document.describe this=tool {document_id:"log",start_line:1,end_line:2}
+e12 before=12e1f8a1 {type:"tool_call_start",timestamp:1750000000018,turn:2,callId:"k3",name:"read_document",args:{document_id:"log",start_line:1,end_line:2},describe:"Extra read"}
+tool read_document.execute this=tool context=signal:undefined {document_id:"log",start_line:1,end_line:2}
+e13 before=2fc40b9f {type:"tool_call_end",timestamp:1750000000020,step:@4dd9b1d0}
+e14 before=131fce92 {type:"tool_call_start",timestamp:1750000000021,turn:2,callId:"k4",name:"twin",args:{},describe:"twin"}
+tool twin.execute this=tool context=signal:undefined {}
+e15 before=ce426bb6 {type:"tool_call_end",timestamp:1750000000023,step:@45b3ba7e}
+e16 before=19768d16 {type:"coverage_update",timestamp:1750000000024,coverage:@982b40b8}
+e17 before=5aabcdcc {type:"turn_start",timestamp:1750000000025,turn:3,maxTurns:8,phase:"tools"}
+e18 before=4359d306 {type:"token_budget",timestamp:1750000000026,snapshot:@9c9a6fbb}
+send 3 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@e3f96bdd,messages:[@2e8d3115,@be8269b9,{role:"tools",calls:[{id:"k3",name:"read_document",args:{document_id:"log",start_line:1,end_line:2},source:"native"},{id:"k4",name:"twin",args:{},source:"native"}],answers:[{call:{id:"k3",name:"read_document",args:{document_id:"log",start_line:1,end_line:2},source:"native"},result:{output:"from the extra tool"}},{call:{id:"k4",name:"twin",args:{},source:"native"},result:{output:"second"}}]}],tools:@510e215b,toolChoice:"auto"}
+onText "Done."
+e19 before=f582815c {type:"text_delta",timestamp:1750000000029,turn:3,delta:"Done."}
+e20 before=386eecba {type:"citations_verified",timestamp:1750000000030,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
+e21 before=5ea30287 {type:"coverage_update",timestamp:1750000000031,coverage:@982b40b8}
+e22 before=43bb4fcd {type:"complete",timestamp:1750000000032,result:<result>}
+returned (the result of e22) {text:"Done.",answered:true,bypassed:false,plan:@9889c2c3,budget:@28ae275f,turns:3,finishReason:undefined,usage:{requests:3,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[{tool:"read_document",documentId:"log",callId:"k1"},{tool:"read_document",documentId:"log",callId:"k3"}],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:@982b40b8,toolTurns:[{role:"tools",calls:[{id:"k1",name:"read_document",args:{document_id:"log",start_line:1,end_line:2},source:"native",result:{output:"from the extra tool"}},{id:"k2",name:"twin",args:{},source:"native",result:{output:"second"}}]},{role:"tools",calls:[{id:"k3",name:"read_document",args:{document_id:"log",start_line:1,end_line:2},source:"native",result:{output:"from the extra tool"}},{id:"k4",name:"twin",args:{},source:"native",result:{output:"second"}}]}],steps:[@1a81d4db,@25be892b,@4dd9b1d0,@45b3ba7e],budgetSnapshots:[@fe0369c4,@7f40b017,@9c9a6fbb],events:<e1..e22>,rawDocumentsTokens:6491,finalSentTokens:973,savingsPercent:85.7,tokenScale:1}
+same: result e22.result
+same: e1.plan result.plan
+same: e2.coverage.log e9.coverage.log e16.coverage.log e21.coverage.log result.coverage.log
+same: e4.snapshot result.budgetSnapshots[0]
+same: e5.args e6.step.args result.toolTurns[0].calls[0].args
+same: e6.step result.steps[0]
+same: e6.step.result result.toolTurns[0].calls[0].result
+same: e7.args e8.step.args result.toolTurns[0].calls[1].args
+same: e8.step result.steps[1]
+same: e8.step.result result.toolTurns[0].calls[1].result
+same: e11.snapshot result.budgetSnapshots[1]
+same: e12.args e13.step.args result.toolTurns[1].calls[0].args
+same: e13.step result.steps[2]
+same: e13.step.result result.toolTurns[1].calls[0].result
+same: e14.args e15.step.args result.toolTurns[1].calls[1].args
+same: e15.step result.steps[3]
+same: e15.step.result result.toolTurns[1].calls[1].result
+same: e18.snapshot result.budgetSnapshots[2]
+same: e20.report result.citations
+counts: 3 requests, 22 events, 0 scripted replies left
+
+== a failing extra tool between two failing regex searches: no hint, then one
+store.get "log"
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@9889c2c3,bypassHarness:false}
+e2 before=30e5086b {type:"coverage_update",timestamp:1750000000002,coverage:@982b40b8}
+e3 before=2ce1951f {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
+e4 before=60752457 {type:"token_budget",timestamp:1750000000004,snapshot:@452f190a}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@b480ef39,messages:[@aa22ec3d],tools:@fe95e9ab,toolChoice:"auto"}
+e5 before=a92e9e2a {type:"tool_call_start",timestamp:1750000000006,turn:1,callId:"f1",name:"search_document",args:{document_id:"log",query:"(a+)+b",mode:"regex"},describe:"Search app.log (regex) for \"(a+)+b\""}
+store.get "log"
+e6 before=39a2d663 {type:"tool_call_end",timestamp:1750000000008,step:@4c057ae1}
+e7 before=e41b06a5 {type:"tool_call_start",timestamp:1750000000009,turn:1,callId:"f2",name:"refuser",args:{},describe:"refuser"}
+tool refuser.execute this=tool context=signal:undefined {}
+e8 before=c9df60f7 {type:"tool_call_end",timestamp:1750000000011,step:@a99df241}
+e9 before=96348d99 {type:"tool_call_start",timestamp:1750000000012,turn:1,callId:"f3",name:"search_document",args:{document_id:"log",query:"(a+)+b",mode:"regex"},describe:"Search app.log (regex) for \"(a+)+b\""}
+store.get "log"
+e10 before=2065d98b {type:"tool_call_end",timestamp:1750000000014,step:@b436bece}
+e11 before=9a0276d7 {type:"tool_call_start",timestamp:1750000000015,turn:1,callId:"f4",name:"search_document",args:{document_id:"log",query:"(b+)+c",mode:"regex"},describe:"Search app.log (regex) for \"(b+)+c\""}
+store.get "log"
+e12 before=ab982045 {type:"tool_call_end",timestamp:1750000000017,step:@94841179}
+e13 before=29296d25 {type:"tool_call_start",timestamp:1750000000018,turn:1,callId:"f5",name:"refuser",args:{},describe:"refuser"}
+tool refuser.execute this=tool context=signal:undefined {}
+e14 before=deba00c8 {type:"tool_call_end",timestamp:1750000000020,step:@6bf1cbad}
+e15 before=8e568516 {type:"tool_call_start",timestamp:1750000000021,turn:1,callId:"f6",name:"refuser",args:{},describe:"refuser"}
+tool refuser.execute this=tool context=signal:undefined {}
+e16 before=6ca2ddea {type:"tool_call_end",timestamp:1750000000023,step:@dc1f808a}
+e17 before=5317717c {type:"coverage_update",timestamp:1750000000024,coverage:@982b40b8}
+e18 before=82c42536 {type:"turn_start",timestamp:1750000000025,turn:2,maxTurns:8,phase:"tools"}
+e19 before=328d9607 {type:"token_budget",timestamp:1750000000026,snapshot:@62814e16}
+send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@b480ef39,messages:[@aa22ec3d,{role:"tools",calls:[@97338abe,{id:"f2",name:"refuser",args:{},source:"native"},@f4f85e70,@c181180b,{id:"f5",name:"refuser",args:{},source:"native"},{id:"f6",name:"refuser",args:{},source:"native"}],answers:[{call:@97338abe,result:{error:@a0e704d5}},{call:{id:"f2",name:"refuser",args:{},source:"native"},result:{error:"the tool said no"}},{call:@f4f85e70,result:{error:@a0e704d5}},{call:@c181180b,result:@a3816ccd},{call:{id:"f5",name:"refuser",args:{},source:"native"},result:{error:"the tool said no"}},{call:{id:"f6",name:"refuser",args:{},source:"native"},result:{error:"the tool said no"}}]}],tools:@fe95e9ab,toolChoice:"auto"}
+onText "Done."
+e20 before=4a007ce4 {type:"text_delta",timestamp:1750000000029,turn:2,delta:"Done."}
+e21 before=724e4e7f {type:"citations_verified",timestamp:1750000000030,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
+e22 before=f87bdcc4 {type:"coverage_update",timestamp:1750000000031,coverage:@982b40b8}
+e23 before=f7394fc0 {type:"complete",timestamp:1750000000032,result:<result>}
+returned (the result of e23) {text:"Done.",answered:true,bypassed:false,plan:@9889c2c3,budget:@28ae275f,turns:2,finishReason:undefined,usage:{requests:2,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:@982b40b8,toolTurns:[{role:"tools",calls:[{id:"f1",name:"search_document",args:{document_id:"log",query:"(a+)+b",mode:"regex"},source:"native",result:{error:@a0e704d5}},{id:"f2",name:"refuser",args:{},source:"native",result:{error:"the tool said no"}},{id:"f3",name:"search_document",args:{document_id:"log",query:"(a+)+b",mode:"regex"},source:"native",result:{error:@a0e704d5}},{id:"f4",name:"search_document",args:{document_id:"log",query:"(b+)+c",mode:"regex"},source:"native",result:@a3816ccd},{id:"f5",name:"refuser",args:{},source:"native",result:{error:"the tool said no"}},{id:"f6",name:"refuser",args:{},source:"native",result:{error:"the tool said no"}}]}],steps:[@4c057ae1,@a99df241,@b436bece,@94841179,@6bf1cbad,@dc1f808a],budgetSnapshots:[@452f190a,@62814e16],events:<e1..e23>,rawDocumentsTokens:6491,finalSentTokens:1105,savingsPercent:83.7,tokenScale:1}
+same: result e23.result
+same: e1.plan result.plan
+same: e2.coverage.log e17.coverage.log e22.coverage.log result.coverage.log
+same: e4.snapshot result.budgetSnapshots[0]
+same: e5.args e6.step.args result.toolTurns[0].calls[0].args
+same: e6.step result.steps[0]
+same: e6.step.result result.toolTurns[0].calls[0].result
+same: e7.args e8.step.args result.toolTurns[0].calls[1].args
+same: e8.step result.steps[1]
+same: e8.step.result result.toolTurns[0].calls[1].result
+same: e9.args e10.step.args result.toolTurns[0].calls[2].args
+same: e10.step result.steps[2]
+same: e10.step.result result.toolTurns[0].calls[2].result
+same: e11.args e12.step.args result.toolTurns[0].calls[3].args
+same: e12.step result.steps[3]
+same: e12.step.result result.toolTurns[0].calls[3].result
+same: e13.args e14.step.args result.toolTurns[0].calls[4].args
+same: e14.step result.steps[4]
+same: e14.step.result result.toolTurns[0].calls[4].result
+same: e15.args e16.step.args result.toolTurns[0].calls[5].args
+same: e16.step result.steps[5]
+same: e16.step.result result.toolTurns[0].calls[5].result
+same: e19.snapshot result.budgetSnapshots[1]
+same: e21.report result.citations
+counts: 2 requests, 23 events, 0 scripted replies left
+
+== results of extra tools: a long failing one loses its error key, a long thrown message is kept, an error that is no string
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000000,plan:@f86a374b,bypassHarness:false}
+e2 before=d8d46ff7 {type:"coverage_update",timestamp:1750000000001,coverage:{}}
+e3 before=bde3ef0d {type:"turn_start",timestamp:1750000000002,turn:1,maxTurns:8,phase:"tools"}
+e4 before=690818e0 {type:"token_budget",timestamp:1750000000003,snapshot:@f6c7bb00}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@6cb73fb3,messages:[{role:"user",parts:[{text:"Run"}]}],tools:@2f1940c1,toolChoice:"auto"}
+e5 before=d8655c18 {type:"tool_call_start",timestamp:1750000000005,turn:1,callId:"j1",name:"long_failure",args:{},describe:"long_failure"}
+tool long_failure.execute this=tool context=signal:undefined {}
+e6 before=f67a1a9f {type:"tool_call_end",timestamp:1750000000007,step:@6f7a929f}
+e7 before=8dc8bfc6 {type:"tool_call_start",timestamp:1750000000008,turn:1,callId:"j2",name:"long_throw",args:{},describe:"long_throw"}
+tool long_throw.execute this=tool context=signal:undefined {}
+e8 before=08bba683 {type:"tool_call_end",timestamp:1750000000010,step:@dc2a6f6a}
+e9 before=e0030b43 {type:"tool_call_start",timestamp:1750000000011,turn:1,callId:"j3",name:"odd_error",args:{},describe:"odd_error"}
+tool odd_error.execute this=tool context=signal:undefined {}
+e10 before=e933b24b {type:"tool_call_end",timestamp:1750000000013,step:@9ea8ee78}
+e11 before=b1d124ac {type:"tool_call_start",timestamp:1750000000014,turn:1,callId:"j4",name:"list_result",args:{},describe:"list_result"}
+tool list_result.execute this=tool context=signal:undefined {}
+e12 before=e89bdc5e {type:"tool_call_end",timestamp:1750000000016,step:@3e477618}
+e13 before=e6329130 {type:"coverage_update",timestamp:1750000000017,coverage:{}}
+e14 before=237b8101 {type:"turn_start",timestamp:1750000000018,turn:2,maxTurns:8,phase:"tools"}
+e15 before=3c9d9570 {type:"token_budget",timestamp:1750000000019,snapshot:@3c7a1ea9}
+send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@6cb73fb3,messages:[{role:"user",parts:[{text:"Run"}]},{role:"tools",calls:[{id:"j1",name:"long_failure",args:{},source:"native"},{id:"j2",name:"long_throw",args:{},source:"native"},{id:"j3",name:"odd_error",args:{},source:"native"},{id:"j4",name:"list_result",args:{},source:"native"}],answers:[{call:{id:"j1",name:"long_failure",args:{},source:"native"},result:@ea160e91},{call:{id:"j2",name:"long_throw",args:{},source:"native"},result:@d44fda71},{call:{id:"j3",name:"odd_error",args:{},source:"native"},result:{error:404}},{call:{id:"j4",name:"list_result",args:{},source:"native"},result:["a","list"]}]}],tools:@2f1940c1,toolChoice:"auto"}
+onText "Done."
+e16 before=abd0437e {type:"text_delta",timestamp:1750000000022,turn:2,delta:"Done."}
+e17 before=e1035efc {type:"citations_verified",timestamp:1750000000023,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
+e18 before=99d942d9 {type:"coverage_update",timestamp:1750000000024,coverage:{}}
+e19 before=eec98968 {type:"complete",timestamp:1750000000025,result:<result>}
+returned (the result of e19) {text:"Done.",answered:true,bypassed:false,plan:@f86a374b,budget:{contextTokens:8192,maxRequestBytes:2000000,inlineTokens:5000,reservedTokens:2048,mapChunkTokens:3500,maxMapChunks:20,toolResultCharacters:600},turns:2,finishReason:undefined,usage:{requests:2,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:{},toolTurns:[{role:"tools",calls:[{id:"j1",name:"long_failure",args:{},source:"native",result:@ea160e91},{id:"j2",name:"long_throw",args:{},source:"native",result:@d44fda71},{id:"j3",name:"odd_error",args:{},source:"native",result:{error:404}},{id:"j4",name:"list_result",args:{},source:"native",result:["a","list"]}]}],steps:[@6f7a929f,@dc2a6f6a,@9ea8ee78,@3e477618],budgetSnapshots:[@f6c7bb00,@3c7a1ea9],events:<e1..e19>,rawDocumentsTokens:0,finalSentTokens:810,savingsPercent:0,tokenScale:1}
+same: result e19.result
+same: e1.plan result.plan
+same: e4.snapshot result.budgetSnapshots[0]
+same: e5.args e6.step.args result.toolTurns[0].calls[0].args
+same: e6.step result.steps[0]
+same: e6.step.result result.toolTurns[0].calls[0].result
+same: e7.args e8.step.args result.toolTurns[0].calls[1].args
+same: e8.step result.steps[1]
+same: e8.step.result result.toolTurns[0].calls[1].result
+same: e9.args e10.step.args result.toolTurns[0].calls[2].args
+same: e10.step result.steps[2]
+same: e10.step.result result.toolTurns[0].calls[2].result
+same: e11.args e12.step.args result.toolTurns[0].calls[3].args
+same: e12.step result.steps[3]
+same: e12.step.result result.toolTurns[0].calls[3].result
+same: e15.snapshot result.budgetSnapshots[1]
+same: e17.report result.citations
+counts: 2 requests, 19 events, 0 scripted replies left
+
+== the file is deleted from the store during the ask
+store.get "log"
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@9889c2c3,bypassHarness:false}
+e2 before=30e5086b {type:"coverage_update",timestamp:1750000000002,coverage:@982b40b8}
+e3 before=2ce1951f {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
+e4 before=60752457 {type:"token_budget",timestamp:1750000000004,snapshot:@452f190a}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@58131739,messages:@4d73ffb3,tools:@db645b8b,toolChoice:"auto"}
+e5 before=a92e9e2a {type:"tool_call_start",timestamp:1750000000006,turn:1,callId:"d1",name:"read_document",args:{document_id:"log",start_line:1,end_line:2},describe:"Read app.log L1-2"}
+store.get "log"
+store.readLines "log" 1 2
+e6 before=8be32b2f changed=e2 {type:"tool_call_end",timestamp:1750000000009,step:@b6ea87e6}
+e7 before=5d5af877 {type:"tool_call_start",timestamp:1750000000010,turn:1,callId:"d2",name:"remover",args:{},describe:"remover"}
+tool remover.execute this=tool context=signal:undefined {}
+the file was in the store: true
+e8 before=bf2ed6f5 {type:"tool_call_end",timestamp:1750000000013,step:@0662ab77}
+e9 before=8cd91e1b {type:"tool_call_start",timestamp:1750000000014,turn:1,callId:"d3",name:"read_document",args:{document_id:"log",start_line:3,end_line:4},describe:"Read app.log L3-4"}
+store.get "log"
+e10 before=4b8b8526 {type:"tool_call_end",timestamp:1750000000016,step:@8d3532b1}
+e11 before=5ac512c7 {type:"tool_call_start",timestamp:1750000000017,turn:1,callId:"d4",name:"read_document",args:{document_id:"log",start_line:1,end_line:2},describe:"Read app.log L1-2"}
+e12 before=bad41112 {type:"tool_call_end",timestamp:1750000000018,step:@a1e53bc2}
+e13 before=5a93e0f6 {type:"coverage_update",timestamp:1750000000019,coverage:@728ea175}
+e14 before=4ff697c1 {type:"turn_start",timestamp:1750000000020,turn:2,maxTurns:8,phase:"tools"}
+e15 before=2abca5bd {type:"token_budget",timestamp:1750000000021,snapshot:@ade7b1db}
+send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@58131739,messages:[@2e8d3115,{role:"tools",calls:[{id:"d1",name:"read_document",args:{document_id:"log",start_line:1,end_line:2},source:"native"},{id:"d2",name:"remover",args:{},source:"native"},{id:"d3",name:"read_document",args:{document_id:"log",start_line:3,end_line:4},source:"native"},{id:"d4",name:"read_document",args:{document_id:"log",start_line:1,end_line:2},source:"native"}],answers:[{call:{id:"d1",name:"read_document",args:{document_id:"log",start_line:1,end_line:2},source:"native"},result:@10738496},{call:{id:"d2",name:"remover",args:{},source:"native"},result:{output:"removed"}},{call:{id:"d3",name:"read_document",args:{document_id:"log",start_line:3,end_line:4},source:"native"},result:{error:"Document log is no longer in the store."}},{call:{id:"d4",name:"read_document",args:{document_id:"log",start_line:1,end_line:2},source:"native"},result:@e504f573}]}],tools:@db645b8b,toolChoice:"auto"}
+onText "Done."
+e16 before=2c91123c {type:"text_delta",timestamp:1750000000024,turn:2,delta:"Done."}
+e17 before=4d9e5454 {type:"citations_verified",timestamp:1750000000025,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
+e18 before=abb5228b {type:"coverage_update",timestamp:1750000000026,coverage:@728ea175}
+e19 before=96600b6e {type:"complete",timestamp:1750000000027,result:<result>}
+returned (the result of e19) {text:"Done.",answered:true,bypassed:false,plan:@9889c2c3,budget:@28ae275f,turns:2,finishReason:undefined,usage:{requests:2,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[{tool:"read_document",documentId:"log",document:"app.log",callId:"d1",lines:[[1,2]]},{tool:"read_document",documentId:"log",document:"app.log",callId:"d4",lines:[[1,2]]}],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:@728ea175,toolTurns:[{role:"tools",calls:[{id:"d1",name:"read_document",args:{document_id:"log",start_line:1,end_line:2},source:"native",result:@10738496},{id:"d2",name:"remover",args:{},source:"native",result:{output:"removed"}},{id:"d3",name:"read_document",args:{document_id:"log",start_line:3,end_line:4},source:"native",result:{error:"Document log is no longer in the store."}},{id:"d4",name:"read_document",args:{document_id:"log",start_line:1,end_line:2},source:"native",result:@e504f573,deduped:true}]}],steps:[@b6ea87e6,@0662ab77,@8d3532b1,@a1e53bc2],budgetSnapshots:[@452f190a,@ade7b1db],events:<e1..e19>,rawDocumentsTokens:6491,finalSentTokens:1120,savingsPercent:83.5,tokenScale:1}
+e2 at the end {type:"coverage_update",timestamp:1750000000002,coverage:@728ea175}
+same: result e19.result
+same: e1.plan result.plan
+same: e2.coverage.log e13.coverage.log e18.coverage.log result.coverage.log
+same: e4.snapshot result.budgetSnapshots[0]
+same: e5.args e6.step.args result.toolTurns[0].calls[0].args
+same: e6.step result.steps[0]
+same: e6.step.result result.toolTurns[0].calls[0].result
+same: e7.args e8.step.args result.toolTurns[0].calls[1].args
+same: e8.step result.steps[1]
+same: e8.step.result result.toolTurns[0].calls[1].result
+same: e9.args e10.step.args result.toolTurns[0].calls[2].args
+same: e10.step result.steps[2]
+same: e10.step.result result.toolTurns[0].calls[2].result
+same: e11.args e12.step.args result.toolTurns[0].calls[3].args
+same: e12.step result.steps[3]
+same: e12.step.result result.toolTurns[0].calls[3].result
+same: e15.snapshot result.budgetSnapshots[1]
+same: e17.report result.citations
+counts: 2 requests, 19 events, 0 scripted replies left
+
+totals: 6 asks, 13 requests, 119 events

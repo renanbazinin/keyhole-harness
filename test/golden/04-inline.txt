@@ -1,0 +1,210 @@
+# 04-inline
+# Format: test/helpers/golden.ts. @id is an entry of the table; <...> is a marker.
+
+## table
+@3a06696e = {inline:@12b6ecaf,searchable:[],inlineTokens:61,inlineBytes:160,totalDocumentTokens:45,inlineThreshold:5000,cards:@668da0bb,decisions:[@1e34e035]}
+@12b6ecaf = [@7ad35bad]
+@7ad35bad = {id:"notes",name:"notes.txt",mimeType:"text/plain",format:"text",bytes:123,textBytes:123,jsonBytes:130,characters:123,lines:6,estimatedTokens:45,wrappedLines:0,outline:[],previewLines:["Project notes","The launch is on Friday.","Budget approved: 12,000 USD.","Owner: Dana.","Risk: vendor delay.","Next review on Monday."],createdAt:"2026-01-01T00:00:00.000Z"}
+@668da0bb = {notes:@1668ad8e}
+@1668ad8e = "--- Attached file [mark 83815eca]: \"notes.txt\" (text, 6 lines; ends at mark 83815eca) ---\n1| Project notes\n2| The launch is on Friday.\n3| Budget approved: 12,000 USD.\n4| Owner: Dana.\n5| Risk: vendor delay.\n6| Next review on Monday.\n--- End attached file [mark 83815eca] ---"
+@1e34e035 = {documentId:"notes",name:"notes.txt",format:"text",lines:6,estimatedTokens:45,placement:"inline",reason:"<= 5,000 tok threshold (45 tok)"}
+@b19c56ab = {notes:@33915782}
+@33915782 = {documentId:"notes",name:"notes.txt",totalLines:6,placement:"inline",matchedLines:[],readLines:[[1,6]],citedLines:[]}
+@de6f0102 = {turn:1,contextTokens:8192,systemTokens:90,inlineDocsTokens:111,docCardsTokens:0,historyTokens:10,activeToolsTokens:0,standInsTokens:0,totalSentTokens:211,freeTokens:7981,rawDocumentsTokens:45,savingsPercent:0,tokenScale:1}
+@c7a0354a = "You are a helpful, concise AI assistant. Reply in the same language as the user. For normal conversation, greetings, or general questions that do not need the attached files, reply directly without calling tools.\n\nLANGUAGE RULE: The user's latest message is in English. Reply ONLY in English for this turn (ignore languages used in earlier turns). Never reply in Chinese."
+@e20cc6d2 = [{role:"user",parts:[{text:@1668ad8e},{text:"When is the launch?"}]}]
+@5487da7f = "The launch is on Friday (notes.txt L2). Budget in line 3. Also (notes.txt L40)."
+@81fe4d45 = {checked:3,supported:2,unchecked:0,unsupported:[{document:"notes.txt",line:40}],citations:[{document:"notes.txt",documentId:"notes",from:2,to:2,form:"line",status:"supported"},{document:"notes.txt",documentId:"notes",from:3,to:3,form:"line",status:"supported"},{document:"notes.txt",documentId:"notes",from:40,to:40,form:"line",status:"unsupported"}]}
+@6cff669a = {notes:{documentId:"notes",name:"notes.txt",totalLines:6,placement:"inline",matchedLines:[],readLines:[[1,6]],citedLines:[[2,3]]}}
+@28ae275f = {contextTokens:8192,maxRequestBytes:2000000,inlineTokens:5000,reservedTokens:2048,mapChunkTokens:3500,maxMapChunks:20,toolResultCharacters:3200}
+@463b97d7 = {inline:[{id:"sales",name:"sales.csv",mimeType:"text/csv",format:"csv",bytes:46,textBytes:46,jsonBytes:52,characters:46,lines:5,estimatedTokens:26,wrappedLines:0,outline:[],csvProfile:{separator:",",rowCount:4,columnCount:2,columns:[{name:"region",type:"string",nonEmpty:4,distinctEstimate:3,samples:["north","south","east"]},{name:"amount",type:"number",nonEmpty:4,distinctEstimate:4,samples:["10","20","5"],min:5,max:20}]},previewLines:["region,amount","north,10","south,20","north,5","east,7"],createdAt:"2026-01-01T00:00:00.000Z"}],searchable:[],inlineTokens:39,inlineBytes:77,totalDocumentTokens:26,inlineThreshold:5000,cards:{sales:@3b46b3c6},decisions:[{documentId:"sales",name:"sales.csv",format:"csv",lines:5,estimatedTokens:26,placement:"inline",reason:"<= 5,000 tok threshold (26 tok)"}]}
+@3b46b3c6 = "--- Attached file [mark 869c16b7]: \"sales.csv\" (csv, 5 lines; document_id sales; ends at mark 869c16b7) ---\n1| region,amount\n2| north,10\n3| south,20\n4| north,5\n5| east,7\n--- End attached file [mark 869c16b7] ---"
+@089c6a90 = {sales:{documentId:"sales",name:"sales.csv",totalLines:5,placement:"inline",matchedLines:[],readLines:[[1,5]],citedLines:[]}}
+@8ace8865 = {turn:1,contextTokens:8192,systemTokens:184,inlineDocsTokens:102,docCardsTokens:0,historyTokens:9,activeToolsTokens:0,standInsTokens:0,totalSentTokens:295,freeTokens:7897,rawDocumentsTokens:26,savingsPercent:0,tokenScale:1}
+@558f4726 = "You are a helpful, concise AI assistant. Reply in the same language as the user. For normal conversation, greetings, or general questions that do not need the attached files, reply directly without calling tools.\n\nLANGUAGE RULE: The user's latest message is in English. Reply ONLY in English for this turn (ignore languages used in earlier turns). Never reply in Chinese.\n\n- aggregate_table: use for exact counts, sums, averages, and grouping over inline tables/CSVs.\nCite evidence as (filename L123) or (filename L10-L20). Never guess unread lines.\nFor normal chat, greetings, math, coding, or general questions not requiring tools, answer directly in the user's language without calling tools."
+@186569c5 = {role:"user",parts:[{text:@3b46b3c6},{text:"Total per region?"}]}
+@74b38d0a = [{name:"aggregate_table",description:"Compute exact count, sum:col, avg:col, min:col, max:col, count_distinct:col over CSV/TSV or Markdown tables, with filters, group_by, and order_by.",parameters:{type:"object",properties:{document_id:{type:"string",description:"The document_id from the file's card."},table:{type:"string",description:"Table number (1-based). Defaults to 1."},metrics:{type:"array",items:{type:"string"},description:"e.g. ['count', 'sum:revenue', 'avg:units']."},group_by:{type:"array",items:{type:"string"},description:"Up to 3 columns (supports date:year, date:month, date:day)."},filters:{type:"array",items:{type:"object",properties:{column:{type:"string"},op:{type:"string",enum:["=","!=",">",">=","<","<=","contains","not_contains","starts_with","empty","not_empty"]},value:{type:"string"}},required:["column","op"]}},order_by:{type:"string",enum:["metric","key"]},limit:{type:"integer"},header_rows:{type:"integer"}},required:["document_id"]}}]
+@c8652e42 = {id:"a1",turn:1,name:"aggregate_table",args:{document_id:"sales",metrics:["sum:amount"],group_by:["region"]},describe:"Aggregate sales.csv",summary:"4 rows, 3 groups",startedAt:1750000000007,durationMs:1,resultChars:383,resultTokens:115,result:@892c58ab}
+@892c58ab = {document:"sales.csv",table:"CSV (sales.csv)",columns:["region","amount"],header_line:1,rows_read:4,rows_matched:4,total_groups:3,groups:[{key:{region:"south"},count:1,values:{"sum:amount":20},lines:[3]},{key:{region:"north"},count:2,values:{"sum:amount":15},lines:[2,4]},{key:{region:"east"},count:1,values:{"sum:amount":7},lines:[5]}]}
+@4191574f = {turn:2,contextTokens:8192,systemTokens:184,inlineDocsTokens:102,docCardsTokens:0,historyTokens:9,activeToolsTokens:154,standInsTokens:0,totalSentTokens:449,freeTokens:7743,rawDocumentsTokens:26,savingsPercent:0,tokenScale:1}
+@3cdc0d4e = {id:"a1",name:"aggregate_table",args:{document_id:"sales",metrics:["sum:amount"],group_by:["region"]},source:"native"}
+@c952e887 = {checked:2,supported:2,unchecked:0,unsupported:[],citations:[{document:"sales.csv",documentId:"sales",from:2,to:2,form:"line",status:"supported"},{document:"sales.csv",documentId:"sales",from:3,to:3,form:"row",status:"supported"}]}
+@09977363 = {sales:{documentId:"sales",name:"sales.csv",totalLines:5,placement:"inline",matchedLines:[],readLines:[[1,5]],citedLines:[[2,3]]}}
+@c7e93e9f = {inline:[{id:"memo",name:"memo.md",mimeType:"text/markdown",format:"markdown",bytes:82,textBytes:82,jsonBytes:90,characters:82,lines:7,estimatedTokens:42,wrappedLines:0,outline:[{line:1,level:1,title:"Memo",kind:"heading"}],previewLines:["# Memo","","| team | tickets |","| --- | --- |","| alpha | 12 |","| beta | 7 |","| alpha | 3 |"],createdAt:"2026-01-01T00:00:00.000Z"}],searchable:[],inlineTokens:61,inlineBytes:125,totalDocumentTokens:42,inlineThreshold:5000,cards:{memo:@6538b545},decisions:[{documentId:"memo",name:"memo.md",format:"markdown",lines:7,estimatedTokens:42,placement:"inline",reason:"<= 5,000 tok threshold (42 tok)"}]}
+@6538b545 = "--- Attached file [mark 9fe72543]: \"memo.md\" (markdown, 7 lines; ends at mark 9fe72543) ---\n1| # Memo\n2| \n3| | team | tickets |\n4| | --- | --- |\n5| | alpha | 12 |\n6| | beta | 7 |\n7| | alpha | 3 |\n--- End attached file [mark 9fe72543] ---"
+@b3172287 = {memo:{documentId:"memo",name:"memo.md",totalLines:7,placement:"inline",matchedLines:[],readLines:[[1,7]],citedLines:[]}}
+@81dac080 = {turn:1,contextTokens:8192,systemTokens:184,inlineDocsTokens:115,docCardsTokens:0,historyTokens:9,activeToolsTokens:0,standInsTokens:0,totalSentTokens:308,freeTokens:7884,rawDocumentsTokens:42,savingsPercent:0,tokenScale:1}
+@358224ce = {role:"user",parts:[{text:@6538b545},{text:"Tickets per team?"}]}
+@963b2564 = {id:"m1",turn:1,name:"aggregate_table",args:{document_id:"memo",metrics:["sum:tickets"],group_by:["team"]},describe:"Aggregate memo.md",summary:"3 rows, 2 groups",startedAt:1750000000007,durationMs:1,resultChars:294,resultTokens:90,result:@17f8abb3}
+@17f8abb3 = {document:"memo.md",table:"Table 1",columns:["team","tickets"],header_line:3,rows_read:3,rows_matched:3,total_groups:2,groups:[{key:{team:"alpha"},count:2,values:{"sum:tickets":15},lines:[5,7]},{key:{team:"beta"},count:1,values:{"sum:tickets":7},lines:[6]}]}
+@c1328713 = {turn:2,contextTokens:8192,systemTokens:184,inlineDocsTokens:115,docCardsTokens:0,historyTokens:9,activeToolsTokens:129,standInsTokens:0,totalSentTokens:437,freeTokens:7755,rawDocumentsTokens:42,savingsPercent:0,tokenScale:1}
+@956a19fe = {id:"m1",name:"aggregate_table",args:{document_id:"memo",metrics:["sum:tickets"],group_by:["team"]},source:"native"}
+@c6fa1862 = {checked:1,supported:1,unchecked:0,unsupported:[],citations:[{document:"memo.md",documentId:"memo",from:5,to:5,form:"line",status:"supported"}]}
+@ecec58e1 = {memo:{documentId:"memo",name:"memo.md",totalLines:7,placement:"inline",matchedLines:[],readLines:[[1,7]],citedLines:[[5,5]]}}
+@b97f74fa = {inline:[{id:"empty",name:"empty.txt",mimeType:"text/plain",format:"text",bytes:0,textBytes:0,jsonBytes:2,characters:0,lines:1,estimatedTokens:0,wrappedLines:0,outline:[],previewLines:[],createdAt:"2026-01-01T00:00:00.000Z"},@7ad35bad],searchable:[],inlineTokens:64,inlineBytes:167,totalDocumentTokens:45,inlineThreshold:5000,cards:{empty:"--- Attached file [mark 18a7beee]: \"empty.txt\" (text, 1 line; ends at mark 18a7beee) ---\n\n--- End attached file [mark 18a7beee] ---",notes:@1668ad8e},decisions:[{documentId:"empty",name:"empty.txt",format:"text",lines:1,estimatedTokens:0,placement:"inline",reason:"<= 5,000 tok threshold (0 tok)"},@1e34e035]}
+@653b36cf = {turn:1,contextTokens:8192,systemTokens:90,inlineDocsTokens:167,docCardsTokens:0,historyTokens:11,activeToolsTokens:0,standInsTokens:0,totalSentTokens:268,freeTokens:7924,rawDocumentsTokens:45,savingsPercent:0,tokenScale:1}
+@e35446d1 = {checked:2,supported:2,unchecked:0,unsupported:[],citations:[{document:"empty.txt",documentId:"empty",from:1,to:1,form:"line",status:"supported"},{document:"notes.txt",documentId:"notes",from:4,to:4,form:"line",status:"supported"}]}
+@8eee081b = {notes:{documentId:"notes",name:"notes.txt",totalLines:6,placement:"inline",matchedLines:[],readLines:[[1,6]],citedLines:[[4,4]]},empty:{documentId:"empty",name:"empty.txt",totalLines:1,placement:"inline",matchedLines:[],readLines:[[1,1]],citedLines:[[1,1]]}}
+@a6d9159e = {inline:@12b6ecaf,searchable:[],inlineTokens:61,inlineBytes:160,totalDocumentTokens:45,inlineThreshold:90,cards:@668da0bb,decisions:[{documentId:"notes",name:"notes.txt",format:"text",lines:6,estimatedTokens:45,placement:"inline",reason:"<= 90 tok threshold (45 tok)"}]}
+@ba08af46 = {turn:1,contextTokens:120,systemTokens:90,inlineDocsTokens:111,docCardsTokens:0,historyTokens:10,activeToolsTokens:0,standInsTokens:0,totalSentTokens:211,freeTokens:0,rawDocumentsTokens:45,savingsPercent:0,tokenScale:1}
+@70f5031b = {checked:1,supported:1,unchecked:0,unsupported:[],citations:[{document:"notes.txt",documentId:"notes",from:2,to:2,form:"line",status:"supported"}]}
+@fc51dafd = {notes:{documentId:"notes",name:"notes.txt",totalLines:6,placement:"inline",matchedLines:[],readLines:[[1,6]],citedLines:[[2,2]]}}
+@b0a226cc = {inline:[{id:"hollow",name:"hollow.txt",mimeType:"text/plain",format:"text",bytes:0,textBytes:0,jsonBytes:2,characters:0,lines:0,estimatedTokens:0,wrappedLines:0,outline:[],previewLines:[],createdAt:"2026-01-01T00:00:00.000Z"}],searchable:[],inlineTokens:3,inlineBytes:7,totalDocumentTokens:0,inlineThreshold:5000,cards:{hollow:@5b61039a},decisions:[{documentId:"hollow",name:"hollow.txt",format:"text",lines:0,estimatedTokens:0,placement:"inline",reason:"<= 5,000 tok threshold (0 tok)"}]}
+@5b61039a = "--- Attached file [mark 79247b1e]: \"hollow.txt\" (text, 0 lines; ends at mark 79247b1e) ---\n\n--- End attached file [mark 79247b1e] ---"
+@dd6272bd = {turn:1,contextTokens:8192,systemTokens:90,inlineDocsTokens:62,docCardsTokens:0,historyTokens:11,activeToolsTokens:0,standInsTokens:0,totalSentTokens:163,freeTokens:8029,rawDocumentsTokens:0,savingsPercent:0,tokenScale:1}
+@c27a8667 = {checked:1,supported:1,unchecked:0,unsupported:[],citations:[{document:"hollow.txt",documentId:"hollow",from:1,to:1,form:"line",status:"supported"}]}
+@49a3d896 = {hollow:{documentId:"hollow",name:"hollow.txt",totalLines:0,placement:"inline",matchedLines:[],readLines:[],citedLines:[[1,1]]}}
+
+== a text file
+store.get "notes"
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@3a06696e,bypassHarness:false}
+e2 before=6aaff217 {type:"coverage_update",timestamp:1750000000002,coverage:@b19c56ab}
+e3 before=945514c8 {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"final"}
+e4 before=368f9d4f {type:"token_budget",timestamp:1750000000004,snapshot:@de6f0102}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7a0354a,messages:@e20cc6d2,tools:undefined,toolChoice:undefined}
+onText @5487da7f
+e5 before=f7dda718 {type:"text_delta",timestamp:1750000000007,turn:1,delta:@5487da7f}
+e6 before=475a5e59 changed=e2 {type:"citations_verified",timestamp:1750000000008,report:@81fe4d45}
+e7 before=8f76f873 {type:"coverage_update",timestamp:1750000000009,coverage:@6cff669a}
+e8 before=0676be0c {type:"complete",timestamp:1750000000010,result:<result>}
+returned (the result of e8) {text:@5487da7f,answered:true,bypassed:false,plan:@3a06696e,budget:@28ae275f,turns:1,finishReason:undefined,usage:{requests:1,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[{tool:"inline",documentId:"notes",document:"notes.txt",lines:[[1,6]],whole:true}],citations:@81fe4d45,coverage:@6cff669a,toolTurns:[],steps:[],budgetSnapshots:[@de6f0102],events:<e1..e8>,rawDocumentsTokens:45,finalSentTokens:211,savingsPercent:0,tokenScale:1}
+e2 at the end {type:"coverage_update",timestamp:1750000000002,coverage:@6cff669a}
+same: result e8.result
+same: e1.plan result.plan
+same: e2.coverage.notes e7.coverage.notes result.coverage.notes
+same: e4.snapshot result.budgetSnapshots[0]
+same: e6.report result.citations
+counts: 1 requests, 8 events, 0 scripted replies left
+
+== a csv file: aggregate_table is offered
+store.get "sales"
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@463b97d7,bypassHarness:false}
+e2 before=d57348c2 {type:"coverage_update",timestamp:1750000000002,coverage:@089c6a90}
+e3 before=6cf03a46 {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
+e4 before=791ac302 {type:"token_budget",timestamp:1750000000004,snapshot:@8ace8865}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@558f4726,messages:[@186569c5],tools:@74b38d0a,toolChoice:"auto"}
+e5 before=2028b2ca {type:"tool_call_start",timestamp:1750000000006,turn:1,callId:"a1",name:"aggregate_table",args:{document_id:"sales",metrics:["sum:amount"],group_by:["region"]},describe:"Aggregate sales.csv"}
+store.get "sales"
+e6 before=dbc8e4a0 {type:"tool_call_end",timestamp:1750000000008,step:@c8652e42}
+e7 before=ffffc517 {type:"coverage_update",timestamp:1750000000009,coverage:@089c6a90}
+e8 before=a4c20502 {type:"turn_start",timestamp:1750000000010,turn:2,maxTurns:8,phase:"tools"}
+e9 before=4c7c9de3 {type:"token_budget",timestamp:1750000000011,snapshot:@4191574f}
+send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@558f4726,messages:[@186569c5,{role:"tools",calls:[@3cdc0d4e],answers:[{call:@3cdc0d4e,result:@892c58ab}]}],tools:@74b38d0a,toolChoice:"auto"}
+onText "North total is 15 (sales.csv L2), see row 3."
+e10 before=6d2aa73d {type:"text_delta",timestamp:1750000000014,turn:2,delta:"North total is 15 (sales.csv L2), see row 3."}
+e11 before=205b00ac changed=e2,e7 {type:"citations_verified",timestamp:1750000000015,report:@c952e887}
+e12 before=426b2ede {type:"coverage_update",timestamp:1750000000016,coverage:@09977363}
+e13 before=b32eb8fe {type:"complete",timestamp:1750000000017,result:<result>}
+returned (the result of e13) {text:"North total is 15 (sales.csv L2), see row 3.",answered:true,bypassed:false,plan:@463b97d7,budget:@28ae275f,turns:2,finishReason:undefined,usage:{requests:2,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[{tool:"inline",documentId:"sales",document:"sales.csv",lines:[[1,5]],whole:true},{tool:"aggregate_table",documentId:"sales",document:"sales.csv",callId:"a1",lines:[[1,5]]}],citations:@c952e887,coverage:@09977363,toolTurns:[{role:"tools",calls:[{id:"a1",name:"aggregate_table",args:{document_id:"sales",metrics:["sum:amount"],group_by:["region"]},source:"native",result:@892c58ab}]}],steps:[@c8652e42],budgetSnapshots:[@8ace8865,@4191574f],events:<e1..e13>,rawDocumentsTokens:26,finalSentTokens:449,savingsPercent:0,tokenScale:1}
+e2 at the end {type:"coverage_update",timestamp:1750000000002,coverage:@09977363}
+e7 at the end {type:"coverage_update",timestamp:1750000000009,coverage:@09977363}
+same: result e13.result
+same: e1.plan result.plan
+same: e2.coverage.sales e7.coverage.sales e12.coverage.sales result.coverage.sales
+same: e4.snapshot result.budgetSnapshots[0]
+same: e5.args e6.step.args result.toolTurns[0].calls[0].args
+same: e6.step result.steps[0]
+same: e6.step.result result.toolTurns[0].calls[0].result
+same: e9.snapshot result.budgetSnapshots[1]
+same: e11.report result.citations
+counts: 2 requests, 13 events, 0 scripted replies left
+
+== a small Markdown file: aggregate_table is offered, though its block shows no document_id
+store.get "memo"
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@c7e93e9f,bypassHarness:false}
+e2 before=7950cd9e {type:"coverage_update",timestamp:1750000000002,coverage:@b3172287}
+e3 before=f4d2255f {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
+e4 before=9b585317 {type:"token_budget",timestamp:1750000000004,snapshot:@81dac080}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@558f4726,messages:[@358224ce],tools:@74b38d0a,toolChoice:"auto"}
+e5 before=8b3d0e06 {type:"tool_call_start",timestamp:1750000000006,turn:1,callId:"m1",name:"aggregate_table",args:{document_id:"memo",metrics:["sum:tickets"],group_by:["team"]},describe:"Aggregate memo.md"}
+store.get "memo"
+e6 before=e44f93e3 {type:"tool_call_end",timestamp:1750000000008,step:@963b2564}
+e7 before=7261cf06 {type:"coverage_update",timestamp:1750000000009,coverage:@b3172287}
+e8 before=6f26989e {type:"turn_start",timestamp:1750000000010,turn:2,maxTurns:8,phase:"tools"}
+e9 before=0cc5f60f {type:"token_budget",timestamp:1750000000011,snapshot:@c1328713}
+send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@558f4726,messages:[@358224ce,{role:"tools",calls:[@956a19fe],answers:[{call:@956a19fe,result:@17f8abb3}]}],tools:@74b38d0a,toolChoice:"auto"}
+onText "Alpha has 15 tickets (memo.md L5)."
+e10 before=96e83059 {type:"text_delta",timestamp:1750000000014,turn:2,delta:"Alpha has 15 tickets (memo.md L5)."}
+e11 before=211ca0b2 changed=e2,e7 {type:"citations_verified",timestamp:1750000000015,report:@c6fa1862}
+e12 before=4ef3be63 {type:"coverage_update",timestamp:1750000000016,coverage:@ecec58e1}
+e13 before=fcba9687 {type:"complete",timestamp:1750000000017,result:<result>}
+returned (the result of e13) {text:"Alpha has 15 tickets (memo.md L5).",answered:true,bypassed:false,plan:@c7e93e9f,budget:@28ae275f,turns:2,finishReason:undefined,usage:{requests:2,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[{tool:"inline",documentId:"memo",document:"memo.md",lines:[[1,7]],whole:true},{tool:"aggregate_table",documentId:"memo",document:"memo.md",callId:"m1",lines:[[3,3],[5,7]]}],citations:@c6fa1862,coverage:@ecec58e1,toolTurns:[{role:"tools",calls:[{id:"m1",name:"aggregate_table",args:{document_id:"memo",metrics:["sum:tickets"],group_by:["team"]},source:"native",result:@17f8abb3}]}],steps:[@963b2564],budgetSnapshots:[@81dac080,@c1328713],events:<e1..e13>,rawDocumentsTokens:42,finalSentTokens:437,savingsPercent:0,tokenScale:1}
+e2 at the end {type:"coverage_update",timestamp:1750000000002,coverage:@ecec58e1}
+e7 at the end {type:"coverage_update",timestamp:1750000000009,coverage:@ecec58e1}
+same: result e13.result
+same: e1.plan result.plan
+same: e2.coverage.memo e7.coverage.memo e12.coverage.memo result.coverage.memo
+same: e4.snapshot result.budgetSnapshots[0]
+same: e5.args e6.step.args result.toolTurns[0].calls[0].args
+same: e6.step result.steps[0]
+same: e6.step.result result.toolTurns[0].calls[0].result
+same: e9.snapshot result.budgetSnapshots[1]
+same: e11.report result.citations
+counts: 2 requests, 13 events, 0 scripted replies left
+
+== an empty file and a text file
+store.get "notes"
+store.get "empty"
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000002,plan:@b97f74fa,bypassHarness:false}
+e2 before=8fa0b59a {type:"coverage_update",timestamp:1750000000003,coverage:{notes:@33915782,empty:{documentId:"empty",name:"empty.txt",totalLines:1,placement:"inline",matchedLines:[],readLines:[[1,1]],citedLines:[]}}}
+e3 before=4aab4b22 {type:"turn_start",timestamp:1750000000004,turn:1,maxTurns:8,phase:"final"}
+e4 before=501190be {type:"token_budget",timestamp:1750000000005,snapshot:@653b36cf}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7a0354a,messages:[{role:"user",parts:[{text:"--- Attached file [mark 18a7beee]: \"empty.txt\" (text, 1 line; ends at mark 18a7beee) ---\n\n--- End attached file [mark 18a7beee] ---\n\n--- Attached file [mark 83815eca]: \"notes.txt\" (text, 6 lines; ends at mark 83815eca) ---\n1| Project notes\n2| The launch is on Friday.\n3| Budget approved: 12,000 USD.\n4| Owner: Dana.\n5| Risk: vendor delay.\n6| Next review on Monday.\n--- End attached file [mark 83815eca] ---"},{text:"What is in the files?"}]}],tools:undefined,toolChoice:undefined}
+onText "Nothing there (empty.txt L1), but see (notes.txt L4)."
+e5 before=1aee7e73 {type:"text_delta",timestamp:1750000000008,turn:1,delta:"Nothing there (empty.txt L1), but see (notes.txt L4)."}
+e6 before=9d750404 changed=e2 {type:"citations_verified",timestamp:1750000000009,report:@e35446d1}
+e7 before=fcb1ea27 {type:"coverage_update",timestamp:1750000000010,coverage:@8eee081b}
+e8 before=0714336b {type:"complete",timestamp:1750000000011,result:<result>}
+returned (the result of e8) {text:"Nothing there (empty.txt L1), but see (notes.txt L4).",answered:true,bypassed:false,plan:@b97f74fa,budget:@28ae275f,turns:1,finishReason:undefined,usage:{requests:1,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[{tool:"inline",documentId:"empty",document:"empty.txt",lines:[[1,1]],whole:true},{tool:"inline",documentId:"notes",document:"notes.txt",lines:[[1,6]],whole:true}],citations:@e35446d1,coverage:@8eee081b,toolTurns:[],steps:[],budgetSnapshots:[@653b36cf],events:<e1..e8>,rawDocumentsTokens:45,finalSentTokens:268,savingsPercent:0,tokenScale:1}
+e2 at the end {type:"coverage_update",timestamp:1750000000003,coverage:@8eee081b}
+same: result e8.result
+same: e1.plan result.plan
+same: e2.coverage.notes e7.coverage.notes result.coverage.notes
+same: e2.coverage.empty e7.coverage.empty result.coverage.empty
+same: e4.snapshot result.budgetSnapshots[0]
+same: e6.report result.citations
+counts: 1 requests, 8 events, 0 scripted replies left
+
+== a window of 120 tokens: the file still goes in whole, the plan does not count the system text
+store.get "notes"
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@a6d9159e,bypassHarness:false}
+e2 before=f6b50b31 {type:"coverage_update",timestamp:1750000000002,coverage:@b19c56ab}
+e3 before=6156bc8e {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"final"}
+e4 before=4f7619f1 {type:"token_budget",timestamp:1750000000004,snapshot:@ba08af46}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7a0354a,messages:@e20cc6d2,tools:undefined,toolChoice:undefined}
+onText "On Friday (notes.txt L2)."
+e5 before=2577e83a {type:"text_delta",timestamp:1750000000007,turn:1,delta:"On Friday (notes.txt L2)."}
+e6 before=8649ee76 changed=e2 {type:"citations_verified",timestamp:1750000000008,report:@70f5031b}
+e7 before=1c99c49a {type:"coverage_update",timestamp:1750000000009,coverage:@fc51dafd}
+e8 before=2fa1d43a {type:"complete",timestamp:1750000000010,result:<result>}
+returned (the result of e8) {text:"On Friday (notes.txt L2).",answered:true,bypassed:false,plan:@a6d9159e,budget:{contextTokens:120,maxRequestBytes:2000000,inlineTokens:90,reservedTokens:30,mapChunkTokens:54,maxMapChunks:20,toolResultCharacters:3200},turns:1,finishReason:undefined,usage:{requests:1,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[{tool:"inline",documentId:"notes",document:"notes.txt",lines:[[1,6]],whole:true}],citations:@70f5031b,coverage:@fc51dafd,toolTurns:[],steps:[],budgetSnapshots:[@ba08af46],events:<e1..e8>,rawDocumentsTokens:45,finalSentTokens:211,savingsPercent:0,tokenScale:1}
+e2 at the end {type:"coverage_update",timestamp:1750000000002,coverage:@fc51dafd}
+same: result e8.result
+same: e1.plan result.plan
+same: e2.coverage.notes e7.coverage.notes result.coverage.notes
+same: e4.snapshot result.budgetSnapshots[0]
+same: e6.report result.citations
+counts: 1 requests, 8 events, 0 scripted replies left
+
+== a document whose description says 0 lines
+store.get "hollow"
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@b0a226cc,bypassHarness:false}
+e2 before=ffada891 {type:"coverage_update",timestamp:1750000000002,coverage:{hollow:{documentId:"hollow",name:"hollow.txt",totalLines:0,placement:"inline",matchedLines:[],readLines:[],citedLines:[]}}}
+e3 before=873b2159 {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"final"}
+e4 before=4e59feda {type:"token_budget",timestamp:1750000000004,snapshot:@dd6272bd}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7a0354a,messages:[{role:"user",parts:[{text:@5b61039a},{text:"What is in the file?"}]}],tools:undefined,toolChoice:undefined}
+onText "Nothing in it (hollow.txt L1)."
+e5 before=979caa26 {type:"text_delta",timestamp:1750000000007,turn:1,delta:"Nothing in it (hollow.txt L1)."}
+e6 before=506dbe3a changed=e2 {type:"citations_verified",timestamp:1750000000008,report:@c27a8667}
+e7 before=27bac44a {type:"coverage_update",timestamp:1750000000009,coverage:@49a3d896}
+e8 before=7c195f0b {type:"complete",timestamp:1750000000010,result:<result>}
+returned (the result of e8) {text:"Nothing in it (hollow.txt L1).",answered:true,bypassed:false,plan:@b0a226cc,budget:@28ae275f,turns:1,finishReason:undefined,usage:{requests:1,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[{tool:"inline",documentId:"hollow",document:"hollow.txt",whole:true}],citations:@c27a8667,coverage:@49a3d896,toolTurns:[],steps:[],budgetSnapshots:[@dd6272bd],events:<e1..e8>,rawDocumentsTokens:0,finalSentTokens:163,savingsPercent:0,tokenScale:1}
+e2 at the end {type:"coverage_update",timestamp:1750000000002,coverage:@49a3d896}
+same: result e8.result
+same: e1.plan result.plan
+same: e2.coverage.hollow e7.coverage.hollow result.coverage.hollow
+same: e4.snapshot result.budgetSnapshots[0]
+same: e6.report result.citations
+counts: 1 requests, 8 events, 0 scripted replies left
+
+totals: 6 asks, 8 requests, 58 events
