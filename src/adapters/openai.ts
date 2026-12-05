@@ -35,7 +35,7 @@ export type ConnectErrorCode =
 
 /**
  * The `SendHooks.onTextRetract` hook on its own (kept for existing imports; it is part of
- * `SendHooks` now, and `instrumentAdapter` in src/state/run.ts always passes it).
+ * `SendHooks` now, and `instrumentAdapter` in the Studio's src/state/run.ts always passes it).
  *
  * Some server chat templates open `<think>` inside the prompt (R1 distills on llama.cpp / LM Studio,
  * Qwen3 templates), so the model's reasoning streams as plain text until a lone `</think>` arrives.

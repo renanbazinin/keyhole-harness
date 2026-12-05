@@ -1127,8 +1127,8 @@ function buildMessages(
 /**
  * Wording of a lost WebGPU device: web-llm's DeviceLostError ("The WebGPU device was lost …"), the
  * browser's "Device lost" / "instance dropped" messages and driver codes. Kept in step with the
- * "gpu-lost" wording of `chatErrorFromUnknown` (src/state/run.ts), so every reply that ends as
- * "gpu-lost" was also never retried.
+ * "gpu-lost" wording of `chatErrorFromUnknown` in the Studio (tiny-harness-studio,
+ * src/state/run.ts), so every reply that ends as "gpu-lost" was also never retried.
  */
 const DEVICE_LOST_WORDING =
   /\bdevice\s+(?:was\s+|is\s+|has\s+been\s+|got\s+)?lost\b|\bdevicelost|\blost\s+the\s+(?:Web)?GPU\s+device\b|\bdevice[\s_-]*(?:removed|hung|reset)\b|\bVK_ERROR_DEVICE_LOST\b|\bDXGI_ERROR_DEVICE_(?:REMOVED|HUNG|RESET)\b|\bGPU\s+(?:device\s+|connection\s+|process\s+)?(?:was\s+|has\s+been\s+)?(?:lost|crashed)\b|\binstance\s+(?:dropped|reference\s+no\s+longer\s+exists)\b/i;
