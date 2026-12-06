@@ -61,8 +61,12 @@ function replayFetch(recorded: readonly Exchange[], differences: string[]): type
   return Object.assign(replay as typeof fetch, { calls: () => calls });
 }
 
-/** The prompt and completion tokens the server counted, from the usage chunk of each reply. */
+/** The prompt and completion tokens the server counted: from the usage chunk of a streamed reply, or a whole one's usage. */
 function usageOf(response: string): { prompt: number; completion: number } {
+  if (response.startsWith("{")) {
+    const { usage } = JSON.parse(response) as { usage?: { prompt_tokens?: number; completion_tokens?: number } };
+    if (usage) return { prompt: usage.prompt_tokens ?? 0, completion: usage.completion_tokens ?? 0 };
+  }
   for (const line of response.split("\n").reverse()) {
     if (!line.startsWith("data: {")) continue;
     const chunk = JSON.parse(line.slice(6)) as { usage?: { prompt_tokens?: number; completion_tokens?: number } };
@@ -172,13 +176,13 @@ describe("web eval, replayed", () => {
   }, TIME);
 
   // A news question that does not name the tool. qwen2.5 1.5B answers "latest news" from its training
-  // ("I don't have access to real-time news"), even when the system text tells it to search: the
-  // plugin searches a news question before the model's first reply, and the model answers from that.
+  // ("I don't have access to real-time news"), even when the system text tells it to search: asked
+  // first whether the message needs a search, it says news, and answers from the results.
   it("searches for news without being told to, and answers from the results", async () => {
-    const queries: string[] = [];
+    const queries: Array<[string, boolean | undefined]> = [];
     const provider: SearchProvider = {
-      async search(query) {
-        queries.push(query);
+      async search(query, { news }) {
+        queries.push([query, news]);
         return [
           { title: "Brennmoor quay flood", url: "https://en.wikipedia.org/wiki/Brennmoor_quay_flood", snippet: "In the news, 5 December 2026: A storm tide floods the quay of Brennmoor, closing its fish market." },
           { title: "Varga Prize", url: "https://en.wikipedia.org/wiki/Varga_Prize", snippet: "4 December 2026: The engineer Ilse Varga wins the Varga Prize for her tidal clocks. (Northern Courier)" },
@@ -188,7 +192,8 @@ describe("web eval, replayed", () => {
     const result = await run("web-news", newsRecording, "What's the latest news?", { searchProvider: provider, fetchImpl: siteFetch({}, []) });
 
     expect(result.steps[0]?.name).toBe("web_search");
-    expect(queries).toEqual(["latest news"]);
+    // qwen2.5 answers "NEWS: Latest News": a topic of news words alone, the news in general.
+    expect(queries).toEqual([["Latest News", true]]);
     expect(result.text).toMatch(/Brennmoor|Varga/);
   }, TIME);
 });

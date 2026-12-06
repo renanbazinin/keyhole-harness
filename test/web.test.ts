@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import type { QuestionContext, SourceStore, ToolDefinition } from "../src/core/types.js";
 import { askWithHarness, files, MemoryDocumentStore } from "../src/index.js";
-import { scriptedModel } from "../src/testing/index.js";
+import { scriptedModel, type ScriptedText } from "../src/testing/index.js";
 import {
   directFetch,
   exaSearch,
@@ -431,16 +431,25 @@ describe("web_fetch", () => {
 
 describe("web_search", () => {
   it("returns title, url and snippet, cut to size, marked untrusted", async () => {
-    const seen: Array<{ query: string; limit: number; signal: boolean }> = [];
+    const seen: Array<{ query: string; limit: number; signal: boolean; news: boolean | undefined }> = [];
     const provider: SearchProvider = {
-      async search(query, { signal, limit }) {
-        seen.push({ query, limit, signal: signal instanceof AbortSignal });
+      async search(query, { signal, limit, news }) {
+        seen.push({ query, limit, signal: signal instanceof AbortSignal, news });
         return Array.from({ length: 8 }, (_, i) => ({ title: `T${i}`, url: `https://example.com/${i}`, snippet: "s".repeat(500) }));
       },
     };
     const { tool } = await toolsOf({ searchProvider: provider, maxResultCharacters: 800 }, 4096);
     const result = await tool("web_search").execute({ query: " tea " }, {});
-    expect(seen).toEqual([{ query: "tea", limit: 5, signal: true }]);
+    expect(seen).toEqual([{ query: "tea", limit: 5, signal: true, news: undefined }]);
+    expect(tool("web_search").describe?.({ query: "tea" })).toBe('Search the web for "tea"');
+    // news, as a boolean or as the string a small model may send.
+    await tool("web_search").execute({ query: "tea", news: true }, {});
+    await tool("web_search").execute({ query: "tea", news: "true" }, {});
+    expect(seen.slice(1)).toEqual([
+      { query: "tea", limit: 5, signal: true, news: true },
+      { query: "tea", limit: 5, signal: true, news: true },
+    ]);
+    expect(tool("web_search").describe?.({ query: "tea", news: "true" })).toBe('Search the news for "tea"');
     expect(Object.keys(result)).toEqual(["untrusted", "query", "results"]);
     expect(result.untrusted).toBe(true);
     const results = result.results as Array<{ snippet: string }>;
@@ -668,7 +677,7 @@ describe("search providers", () => {
       if (url.includes("/w/api.php")) return currentEvents.clone();
       return json({ hits: [{ objectID: "9", title: "Show HN: X", url: "https://x.example", points: 120, num_comments: 40, created_at: "2026-12-05T20:00:00Z" }] });
     });
-    expect(await keylessSearch({ fetchImpl: answers, now }).search("What's the latest news?", { limit: 6 })).toEqual([
+    expect(await keylessSearch({ fetchImpl: answers, now }).search("What's the latest news?", { limit: 6, news: true })).toEqual([
       { title: "2026 Papua riots", url: "https://en.wikipedia.org/wiki/2026_Papua_riots", snippet: "In the news, 4 December 2026: 62 people are killed in riots in Western New Guinea, Indonesia." },
       reko,
       { title: "A & B", url: "https://en.wikipedia.org/wiki/A_%26_B", snippet: "In the news, 30 November 2026: In literature, writer A & B dies at the age of 96." },
@@ -696,7 +705,7 @@ describe("search providers", () => {
       return json({ hits: url.includes("query=uganda&") ? hits : [] });
     });
     const search = keylessSearch({ fetchImpl: answers, now });
-    expect(await search.search("latest news about Uganda", { limit: 5 })).toEqual([
+    expect(await search.search("latest news about Uganda", { limit: 5, news: true })).toEqual([
       kassanda,
       { title: "Uganda's grid", url: "https://news.ycombinator.com/item?id=5", snippet: "Hacker News story (tech news), 50 points, 9 comments, 2026-12-04." },
       { title: "Kampala's buses", url: "https://kampala.example", snippet: "Hacker News story (tech news), 12 points, 1 comments, 2026-12-01." },
@@ -708,62 +717,105 @@ describe("search providers", () => {
       "https://en.wikipedia.org/w/rest.php/v1/search/page?q=uganda&limit=5",
     ]);
     // A section heading counts as the topic; a cited source does not.
-    expect(await search.search("sports headlines", { limit: 5 })).toEqual([formulaOne]);
-    expect(await search.search("news about the BBC", { limit: 5 })).toEqual([]);
+    expect(await search.search("sports headlines", { limit: 5, news: true })).toEqual([formulaOne]);
+    expect(await search.search("news about the BBC", { limit: 5, news: true })).toEqual([]);
     // Only the events with the most topic words: the Pakistan attack also killed people, but not in Uganda.
-    expect(await search.search("people killed in Uganda news", { limit: 5 })).toEqual([kassanda]);
+    expect(await search.search("people killed in Uganda news", { limit: 5, news: true })).toEqual([kassanda]);
   });
 
-  it("askWithHarness searches a news question before the model's first reply, and only a news question", async () => {
-    const queries: string[] = [];
+  it("askWithHarness asks the model whether to search first, and makes the search it names as turn 1", async () => {
+    const searches: Array<[string, boolean | undefined]> = [];
     const provider: SearchProvider = {
-      async search(query) {
-        queries.push(query);
+      async search(query, { news }) {
+        searches.push([query, news]);
         return [{ title: "Brennmoor quay flood", url: "https://en.wikipedia.org/wiki/Brennmoor_quay_flood", snippet: "5 December 2026: A storm tide floods the quay." }];
       },
     };
-    const ask = async (text: string) => {
-      const scripted = scriptedModel([{ text: "Answer." }], { capabilities: { contextTokens: 4096, supportsTools: true } });
+    const ask = async (text: string, decision?: () => string | ScriptedText) => {
+      const scripted = scriptedModel([{ text: "Answer." }], {
+        capabilities: { contextTokens: 4096, supportsTools: true },
+        ...(decision ? { generateText: decision } : {}),
+      });
       const result = await askWithHarness({
         store: new MemoryDocumentStore(),
         documentIds: [],
         model: scripted.model,
         messages: [{ role: "user", text }],
         plugins: [web({ searchProvider: provider, now })],
+        signal: new AbortController().signal,
       });
-      return { result, first: scripted.requests[0]!.request };
+      return { result, first: scripted.requests[0]!.request, asked: scripted.generateCalls };
     };
 
-    const news = await ask(" What's the latest news? ");
-    expect(queries).toEqual(["latest news"]);
-    expect(news.result.steps.map((s) => [s.name, s.describe])).toEqual([["web_search", 'Search the web for "latest news"']]);
+    const news = await ask(" What's the latest news? ", () => ({ text: "NEWS", usage: { inputTokens: 300, outputTokens: 1 } }));
+    // All in the user's turn: the date first, the message last. Its tokens count; the signal reaches it.
+    expect(news.asked.map((c) => [c.request.system, c.request.maxOutputTokens, c.hooks])).toEqual([["", 48, { signal: "object", onUsage: "function" }]]);
+    expect(news.result.usage).toMatchObject({ requests: 2 });
+    expect(news.result.usage.inputTokens).toBeGreaterThanOrEqual(300);
+    expect(news.asked[0]!.request.prompt).toMatch(/^Today is Sunday, 6 December 2026\. /);
+    expect(news.asked[0]!.request.prompt).toMatch(/\n"""\nWhat's the latest news\?\n"""$/);
+    expect(searches).toEqual([["latest news", true]]);
+    expect(news.result.steps.map((s) => [s.name, s.describe])).toEqual([["web_search", 'Search the news for "latest news"']]);
     expect(news.first.messages.at(-1)).toMatchObject({
       role: "tools",
-      calls: [{ id: "news_search", name: "web_search" }],
+      calls: [{ id: "search_first", name: "web_search" }],
       answers: [{ result: { untrusted: true, results: [{ title: "Brennmoor quay flood" }] } }],
     });
 
-    // A topic is the model's to search; text of the user's own is never sent without its call.
-    for (const text of ["What is the capital of France?", "Any news about Israel?", "Fix my email: good news, my blood test is fine. Dana", "Thanks for the news!"]) {
-      const plain = await ask(text);
-      expect(plain.result.steps, text).toEqual([]);
-      expect(plain.first.messages.at(-1), text).toMatchObject({ role: "user" });
+    // The model's words for the search, on the first line of its reply; any other reply is no search.
+    // A reply that repeats the user's message sends none of it.
+    searches.length = 0;
+    const replies = [
+      ["מה קורה בישראל?", "NEWS: Israel"],
+      ["Who won the match last night?", '**SEARCH:** "Arsenal score"'],
+      ["Anything new?", "- NEWS - the user asks for the news\nNO"],
+      ["What happened in Gaza?", "<think>The user asks for news.</think>\nNEWS: Gaza"],
+      ["Hi!", "NO"],
+      ["Thanks for the news!", "No search is needed."],
+      ["What is 2 + 2?", "4"],
+      ["Look it up", "SEARCH:"],
+      ["Anything new?", "Sure.\nNEWS"],
+      ["News: my test came back. Help me tell my kids.", '"News: my test came back. Help me tell my kids." -> NO'],
+      ["Search: Dana Levi 054-1234567", "Search: Dana Levi 054-1234567"],
+      ["What happened today?", "<think>NEWS: the user wants"],
+    ];
+    const steps = [];
+    for (const [text, reply] of replies) steps.push((await ask(text!, () => reply!)).result.steps.length);
+    expect(steps).toEqual([1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0]);
+    expect(searches).toEqual([
+      ["Israel", true],
+      ["Arsenal score", undefined],
+      ["latest news", true],
+      ["Gaza", true],
+    ]);
+
+    // A long paste keeps its start and its end, where what it asks often is.
+    const long = await ask(`Dear team,${" filler".repeat(500)} Make this shorter.`, () => "NO");
+    expect(long.asked[0]!.request.prompt).toMatch(/\n"""\nDear team, filler[ a-z]*…[ a-z]* Make this shorter\.\n"""$/);
+    expect(long.asked[0]!.request.prompt.split('"""')[1]!.length).toBeLessThanOrEqual(2002);
+
+    // No generateText, or one that fails: the question goes on, with no search of ours.
+    searches.length = 0;
+    const plain = await ask("What's the latest news?");
+    const failed = await ask("What's the latest news?", () => {
+      throw new Error("busy");
+    });
+    for (const { result, first } of [plain, failed]) {
+      expect(result.steps).toEqual([]);
+      expect(first.messages.at(-1)).toMatchObject({ role: "user" });
     }
-    expect(queries).toHaveLength(1);
+    expect(searches).toEqual([]);
   });
 
-  it("keylessSearch tells a question for news from a question about a subject", async () => {
-    const firstCall = async (query: string) => {
+  it("keylessSearch reads the news pages only for a news search", async () => {
+    const firstCall = async (query: string, news?: boolean) => {
       const answers = fakeFetch(() => json({}));
-      await keylessSearch({ fetchImpl: answers, now }).search(query, { limit: 5 });
+      await keylessSearch({ fetchImpl: answers, now }).search(query, { limit: 5, ...(news ? { news } : {}) });
       return new URL(answers.calls[0]!.url).pathname;
     };
-    const plain = ["latest news", "Top headlines", "What happened in the world today?", "any breaking news?", "top news today December 6 2026", "What's happening in the world right now?"];
-    for (const query of plain) {
-      expect(await firstCall(query), query).toBe("/api/rest_v1/feed/featured/2026/12/06");
-    }
-    for (const query of ["news about Uganda", "What's happening in Uganda now"]) expect(await firstCall(query), query).toBe("/w/api.php");
-    for (const query of ["green tea", "newspaper history", "what happened at Waterloo", "React 19 breaking changes", "Hacker News API"]) expect(await firstCall(query), query).toBe("/w/rest.php/v1/search/page");
+    expect(await firstCall("latest news", true)).toBe("/api/rest_v1/feed/featured/2026/12/06");
+    expect(await firstCall("Uganda", true)).toBe("/w/api.php");
+    expect(await firstCall("latest news")).toBe("/w/rest.php/v1/search/page");
   });
 
   it("tavilySearch and exaSearch send the user's key, and send nothing without one", async () => {
@@ -783,6 +835,13 @@ describe("search providers", () => {
     await expect(tavilySearch({ apiKey: " ", fetchImpl: tavily }).search("a", { limit: 1 })).rejects.toThrow("Tavily needs an API key.");
     await expect(exaSearch({ apiKey: "", fetchImpl: exa }).search("a", { limit: 1 })).rejects.toThrow("Exa needs an API key.");
     expect(calls).toHaveLength(2);
+    // A news search uses each one's news mode.
+    await tavilySearch({ apiKey: "tvly-1", fetchImpl: tavily }).search("a", { limit: 4, news: true });
+    await exaSearch({ apiKey: "exa-1", fetchImpl: exa }).search("b", { limit: 2, news: true });
+    expect(calls.slice(2).map((c) => c.init?.body)).toEqual([
+      '{"query":"a","max_results":4,"search_depth":"basic","topic":"news"}',
+      '{"query":"b","numResults":2,"contents":{"highlights":true},"category":"news"}',
+    ]);
   });
 });
 

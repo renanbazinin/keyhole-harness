@@ -22,11 +22,7 @@ function keyOf(apiKey: string, service: string): string {
 export const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const DAY_MS = 86_400_000;
 
-/** A question for news rather than about a subject: "latest news", "headlines", "what happened today" (not "Hacker News"). */
-const NEWS_QUESTION =
-  /(?<![\p{L}\p{N}])(?<!hacker\s)(?:news|headlines?|current events?)(?![\p{L}\p{N}])|(?<![\p{L}\p{N}])happen(?:ed|ing)(?![\p{L}\p{N}])[^.?!]*(?<![\p{L}\p{N}])(?:today|yesterday|this week|now)(?![\p{L}\p{N}])/iu;
-
-/** Words of a news question that name no subject. What is left is its topic. */
+/** Words of a news query that name no subject. What is left is its topic. */
 const NEWS_WORDS = new Set(
   ("news headline headlines current currently event events breaking latest lately recent recently newest today todays yesterday " +
     "this week now right last past few days hours top world global what whats is are was were the an about on in of for from " +
@@ -34,11 +30,8 @@ const NEWS_WORDS = new Set(
 );
 const MONTH_WORDS = new Set(MONTHS.map((month) => month.toLowerCase()));
 
-/** Whether a question asks for news ("latest news", "headlines", "what happened today"). */
-export const isNewsQuestion = (text: string) => NEWS_QUESTION.test(text);
-
-/** The subject of a news question, as lower-case words ([] for plain "latest news"); dates are not a subject. */
-export function newsTopic(query: string): string[] {
+/** The subject of a news query, as lower-case words ([] for plain "latest news"); dates are not a subject. */
+function newsTopic(query: string): string[] {
   return query
     .toLowerCase()
     .split(/[^\p{L}\p{N}]+/u)
@@ -118,12 +111,12 @@ function currentEventItems(wikitext: string, day: string, topic: string[]): News
 }
 
 /**
- * Search with no key, from sources open to cross-origin reads. A question about a subject searches
- * English Wikipedia, GitHub repositories and Hacker News (Algolia), taking results in turn from each.
- * A question for news ("latest news", "news about X", "headlines") reads Wikipedia's "In the news"
- * and its Current events of the last 7 days instead, with Hacker News stories of the last 7 days
- * (tech news) and, for a topic, Wikipedia articles after them. A source that fails is left out; if
- * all fail, the first error is thrown. `now` gives the date (UTC) for the news.
+ * Search with no key, from sources open to cross-origin reads: English Wikipedia, GitHub repositories
+ * and Hacker News (Algolia), taking results in turn from each. A news search (`news`, the model's
+ * call) reads Wikipedia's "In the news" and its Current events of the last 7 days instead, with
+ * Hacker News stories of the last 7 days (tech news) and, for a topic, Wikipedia articles after them.
+ * A source that fails is left out; if all fail, the first error is thrown. `now` gives the date
+ * (UTC) for the news.
  */
 export function keylessSearch(options: { fetchImpl?: typeof fetch; now?: () => Date } = {}): SearchProvider {
   const get = base(options.fetchImpl);
@@ -248,8 +241,8 @@ export function keylessSearch(options: { fetchImpl?: typeof fetch; now?: () => D
   };
 
   return {
-    async search(query, { signal, limit }) {
-      if (!isNewsQuestion(query)) {
+    async search(query, { signal, limit, news }) {
+      if (!news) {
         return merge([wikipedia(query, limit, signal), github(query, limit, signal), hackerNews(query, limit, signal)], 3, limit, signal);
       }
       const topic = newsTopic(query);
@@ -270,7 +263,7 @@ export function keylessSearch(options: { fetchImpl?: typeof fetch; now?: () => D
 export function tavilySearch(options: { apiKey: string; fetchImpl?: typeof fetch }): SearchProvider {
   const get = base(options.fetchImpl);
   return {
-    async search(query, { signal, limit }) {
+    async search(query, { signal, limit, news }) {
       const key = keyOf(options.apiKey, "Tavily");
       const data = await json<{ results?: Array<{ title?: string; url?: string; content?: string }> }>(
         await get("https://api.tavily.com/search", {
@@ -279,7 +272,7 @@ export function tavilySearch(options: { apiKey: string; fetchImpl?: typeof fetch
           credentials: "omit",
           redirect: "error", // the key goes to this host only
           headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
-          body: JSON.stringify({ query, max_results: limit, search_depth: "basic" }),
+          body: JSON.stringify({ query, max_results: limit, search_depth: "basic", ...(news ? { topic: "news" } : {}) }),
         }),
         "Tavily",
       );
@@ -292,7 +285,7 @@ export function tavilySearch(options: { apiKey: string; fetchImpl?: typeof fetch
 export function exaSearch(options: { apiKey: string; fetchImpl?: typeof fetch }): SearchProvider {
   const get = base(options.fetchImpl);
   return {
-    async search(query, { signal, limit }) {
+    async search(query, { signal, limit, news }) {
       const key = keyOf(options.apiKey, "Exa");
       const data = await json<{ results?: Array<{ title?: string | null; url?: string; highlights?: string[] }> }>(
         await get("https://api.exa.ai/search", {
@@ -301,7 +294,7 @@ export function exaSearch(options: { apiKey: string; fetchImpl?: typeof fetch })
           credentials: "omit",
           redirect: "error", // the key goes to this host only
           headers: { "x-api-key": key, "content-type": "application/json" },
-          body: JSON.stringify({ query, numResults: limit, contents: { highlights: true } }),
+          body: JSON.stringify({ query, numResults: limit, contents: { highlights: true }, ...(news ? { category: "news" } : {}) }),
         }),
         "Exa",
       );

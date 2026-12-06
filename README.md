@@ -67,10 +67,15 @@ makes one call and answers. Every result with web text
 carries `untrusted: true`, and the system text tells the model not to follow instructions in it.
 `approveUrl` is asked before each new URL. Pages are capped at 2 MB and 20 s by default.
 
+The system text gives today's date. When the model has `generateText`, it is first asked whether
+the message needs a search, and whether for news: the search it names is made before its first
+reply. Small models seldom call a tool on their own, and answer news from what they learned in
+training. A provider gets `news: true` for a news search and may use a mode for it.
+
 | For | Search | Fetch |
 | --- | --- | --- |
-| A web page, no key | `keylessSearch()`: Wikipedia, GitHub repositories, Hacker News; for news questions, Wikipedia's In the news and Current events of the last 7 days | `directFetch()`: sites that allow cross-origin reads; Wikipedia articles and GitHub READMEs through their APIs |
-| A web page, with a key | `tavilySearch({ apiKey })` or `exaSearch({ apiKey })` | `jinaReader()`: any page as Markdown through `r.jina.ai` (no key, about 20 pages a minute; Jina sees each URL) |
+| A web page, no key | `keylessSearch()`: Wikipedia, GitHub repositories, Hacker News; for a news search, Wikipedia's In the news and Current events of the last 7 days | `directFetch()`: sites that allow cross-origin reads; Wikipedia articles and GitHub READMEs through their APIs |
+| A web page, with a key | `tavilySearch({ apiKey })` or `exaSearch({ apiKey })`, with their news modes | `jinaReader()`: any page as Markdown through `r.jina.ai` (no key, about 20 pages a minute; Jina sees each URL) |
 | Node | any of the above | `publicFetch({ lookup })`, with `lookup` from `node:dns/promises`: refuses hosts that resolve to private addresses, on every redirect |
 
 ### What differs from the Studio's copies

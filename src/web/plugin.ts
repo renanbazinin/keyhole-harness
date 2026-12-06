@@ -1,14 +1,16 @@
-import type { Plugin, QuestionContext, SourceStore, ToolDefinition, ToolResult } from "../core/types.js";
+import { extractThinkingAndText } from "../core/thinking.js";
+import type { Plugin, QuestionContext, SourceStore, ToolCall, ToolDefinition, ToolResult } from "../core/types.js";
 import { htmlToText } from "./html.js";
 import { decodeBody, readCapped } from "./read.js";
-import { isNewsQuestion, MONTHS, newsTopic } from "./search.js";
+import { MONTHS } from "./search.js";
 import { checkUrl, isPrivateHost } from "./url.js";
 
 export type SearchResult = { title: string; url: string; snippet: string };
 
 /** Where `web_search` gets its results: a search API that the page can call, or a fixture in tests. */
 export interface SearchProvider {
-  search(query: string, options: { signal?: AbortSignal; limit: number }): Promise<SearchResult[]>;
+  /** `news`: the model said the search is for news and recent events (a provider may have a mode for it). */
+  search(query: string, options: { signal?: AbortSignal; limit: number; news?: boolean }): Promise<SearchResult[]>;
 }
 
 /** Asked before each page is fetched. Anything but `true`, or a throw, means the page is not fetched. */
@@ -43,6 +45,8 @@ const NO_STORE_NOTE = "Page cut to fit; there is no store for the rest.";
 const CARD_KEPT = 500;
 /** The most characters of a page's query. */
 const QUERY_CHARACTERS = 160;
+/** The most characters of the message that the model reads to decide on a search: a long paste would not fit a small model. */
+const DECISION_CHARACTERS = 2000;
 
 /** The line of system text on what `untrusted: true` on a result means. */
 export const UNTRUSTED_RULE =
@@ -55,13 +59,72 @@ const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Frida
  * questions from what it learned in training, as if that were today's, unless told to search.
  */
 export function todayRule(date: Date, search: boolean): string {
-  const today = `Today is ${WEEKDAYS[date.getDay()]}, ${date.getDate()} ${MONTHS[date.getMonth()]} ${date.getFullYear()}.`;
+  const today = todayText(date);
   return search
     ? `${today} What you know is older than that: for news, current events or anything that may have changed, call web_search first and answer from its results.`
     : today;
 }
 
+const todayText = (date: Date) => `Today is ${WEEKDAYS[date.getDay()]}, ${date.getDate()} ${MONTHS[date.getMonth()]} ${date.getFullYear()}.`;
+
+/**
+ * The question put to the model before it answers: does the message need a web search first, and
+ * is it for news? Small models seldom call a tool on their own (they answer news from training, as
+ * if it were today's), but they can answer this, in any language the user writes. It goes in the
+ * user's turn with the message last: as system text, Qwen 3.5 2B said NO to news asked in Hebrew.
+ */
+function searchDecisionPrompt(date: Date, message: string): string {
+  return [
+    `${todayText(date)} What you know is older than that, so you do not know today's news.`,
+    "Decide whether the user's message needs a web search before it is answered. The message may be in any language: decide by what it means. Most messages need none.",
+    "Reply with one line, in English, in one of these forms:",
+    "NEWS - the user asks for the news, headlines or what is happening, in general",
+    "NEWS: <topic> - the user asks for news, updates or what is happening now about a topic (1 to 4 words)",
+    "SEARCH: <query> - the answer needs facts that may have changed, such as who holds a post now, prices or results",
+    "NO - anything else: greetings, thanks, chat, writing or editing text the user gives, math, code, the date, and well-known facts",
+    "Examples:",
+    '"What is going on in the world?" -> NEWS',
+    '"¿Qué hay de nuevo hoy?" -> NEWS',
+    '"Any news on Tesla?" -> NEWS: Tesla',
+    '"Who runs Twitter now?" -> SEARCH: Twitter CEO',
+    '"Thanks!" -> NO',
+    '"Make this shorter: the news reached us late" -> NO',
+    '"Solve 3x + 5 = 20" -> NO',
+    '"What is the capital of Japan?" -> NO',
+    "",
+    "The user's message:",
+    '"""',
+    message,
+    '"""',
+  ].join("\n");
+}
+
+/**
+ * The search that the model's reply to `searchDecisionPrompt` asks for. Only the reply's first line
+ * counts, and only when it starts with one of the words, in capitals, after markdown at most: a
+ * model that writes anything else, or repeats the user's message, has not decided, and none of the
+ * message is sent. A topic or query is what follows a colon ("NEWS - ..." is the news in general).
+ */
+function readSearchDecision(reply: string): { query: string; news: boolean } | undefined {
+  const line = extractThinkingAndText(reply).text.trim().split("\n")[0]!;
+  const m = /^[*_`#>\s-]*(NEWS|SEARCH|NO)\b[*_`\s]*(:?)(.*)$/.exec(line.trim());
+  if (!m || m[1] === "NO") return undefined;
+  const words = m[2] ? cut(m[3]!.replace(/[*_`"<>]/g, "").trim(), QUERY_CHARACTERS) : "";
+  if (m[1] === "NEWS") return { query: words || "latest news", news: true };
+  return words ? { query: words, news: false } : undefined;
+}
+
+/** Keeps the start and the end of a long message: what it asks is often at the end, after a paste. */
+function ends(text: string, characters: number): string {
+  if (text.length <= characters) return text;
+  const half = Math.floor((characters - 1) / 2);
+  return `${text.slice(0, half).trimEnd()}…${text.slice(-half).trimStart()}`;
+}
+
 class Timeout extends Error {}
+
+/** A model's true: small models also send the string. */
+const isTrue = (value: unknown) => value === true || value === "true";
 
 function cut(text: string, characters: number): string {
   return text.length <= characters ? text : `${text.slice(0, Math.max(0, characters - 1)).trimEnd()}…`;
@@ -141,7 +204,8 @@ export function web(options: WebOptions): Plugin {
 
   return {
     name: "web",
-    start(question: QuestionContext) {
+    async start(question: QuestionContext) {
+      const now = options.now ?? (() => new Date());
       const maxCharacters = Math.max(
         400,
         Math.trunc(finite(options.maxResultCharacters, Math.min(3200, Math.max(800, Math.round(question.contextTokens * 0.4))))),
@@ -150,6 +214,29 @@ export function web(options: WebOptions): Plugin {
       const fetched = new Map<string, ToolResult>();
       const tools: ToolDefinition[] = [];
 
+      // Before the model answers, it is asked whether the message needs a search: the search it asks
+      // for is made as turn 1 (`firstCalls`). A model with no `generateText`, or a failed call, gets
+      // no search of ours, and the question goes on.
+      let firstSearch: ToolCall[] = [];
+      const text = question.userText.trim();
+      if (provider && text && typeof question.model.generateText === "function") {
+        try {
+          const reply = await question.model.generateText({
+            system: "",
+            prompt: searchDecisionPrompt(now(), ends(text, DECISION_CHARACTERS)),
+            maxOutputTokens: 48,
+            ...(question.signal ? { signal: question.signal } : {}),
+            onUsage: (usage) => question.addUsage(usage),
+          });
+          const decision = readSearchDecision(reply);
+          if (decision) {
+            firstSearch = [{ id: "search_first", name: SEARCH, args: { query: decision.query, ...(decision.news ? { news: true } : {}) } }];
+          }
+        } catch {
+          question.signal?.throwIfAborted();
+        }
+      }
+
       if (provider) {
         tools.push({
           declaration: {
@@ -157,11 +244,14 @@ export function web(options: WebOptions): Plugin {
             description: "Search the web. Returns title, url and snippet for each result. Read a result with web_fetch.",
             parameters: {
               type: "object",
-              properties: { query: { type: "string", description: "What to search for." } },
+              properties: {
+                query: { type: "string", description: "What to search for." },
+                news: { type: "boolean", description: "true for news and recent events." },
+              },
               required: ["query"],
             },
           },
-          describe: (args) => `Search the web for ${JSON.stringify(typeof args.query === "string" ? args.query : "")}`,
+          describe: (args) => `Search the ${isTrue(args.news) ? "news" : "web"} for ${JSON.stringify(typeof args.query === "string" ? args.query : "")}`,
           summarize: (result) =>
             typeof result.error === "string"
               ? `failed: ${result.error}`
@@ -194,7 +284,8 @@ export function web(options: WebOptions): Plugin {
             if (!query) return { error: "query is required." };
             let found: SearchResult[];
             try {
-              found = await limited(timeoutMs, ctx.signal, (signal) => provider.search(query, { signal, limit: MAX_RESULTS }));
+              const news = isTrue(args.news) ? { news: true } : {};
+              found = await limited(timeoutMs, ctx.signal, (signal) => provider.search(query, { signal, limit: MAX_RESULTS, ...news }));
             } catch (error) {
               ctx.signal?.throwIfAborted();
               if (error instanceof Timeout) return { query, error: `Search timed out after ${timeoutMs / 1000} s.` };
@@ -381,18 +472,11 @@ export function web(options: WebOptions): Plugin {
 
       return {
         tools,
-        // "Latest news" is searched before the model's first reply: small models answer it from what
-        // they learned in training, as if it were today's news, even when told to search. Only a
-        // message of news words alone ("what happened today?"), and with a query of our own, so that
-        // nothing the user wrote leaves without the model's call; a topic is the model's to search.
-        firstCalls: () =>
-          provider && isNewsQuestion(question.userText) && newsTopic(question.userText).length === 0
-            ? [{ id: "news_search", name: SEARCH, args: { query: "latest news" } }]
-            : [],
+        firstCalls: () => firstSearch,
         context: () =>
           tools.length > 0
             ? [
-                { placement: "system", text: todayRule((options.now ?? (() => new Date()))(), Boolean(provider)) },
+                { placement: "system", text: todayRule(now(), Boolean(provider)) },
                 { placement: "system", text: UNTRUSTED_RULE },
               ]
             : [],
