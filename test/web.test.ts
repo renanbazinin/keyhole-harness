@@ -584,6 +584,138 @@ describe("search providers", () => {
     await expect(keylessSearch({ fetchImpl: none }).search("r", { limit: 5 })).rejects.toThrow("Wikipedia answered HTTP 429 (rate limited)");
   });
 
+  // Wikipedia's formats, cut down from the real pages of 5 and 6 December 2026.
+  const now = () => new Date("2026-12-06T03:00:00Z");
+  const page = (day: number, content: string) => ({
+    title: `Portal:Current events/2026 December ${day}`,
+    revisions: [{ slots: { main: { content } } }],
+  });
+  const currentEvents = json({
+    query: {
+      pages: [
+        page(6, "{{Current events|year=2026|month=12|day=6|top=yes}}\n\n<!-- All news items below this line -->\n*\n<!-- All news items above this line -->"),
+        page(
+          5,
+          [
+            "{{Current events|year=2026|month=12|day=5|top=yes}}",
+            "<!-- All news items below this line -->",
+            "'''Armed conflicts and attacks'''",
+            "*[[Balochistan insurgency]]",
+            "**[[Reko Diq Mine attack]]",
+            "***[[Balochistan Liberation Front]] gunmen [[Mass shooting|open fire]] and take [[hostage]]s at the [[Rikodiq Mine]] in [[Balochistan, Pakistan|Balochistan]], [[Pakistan]], killing eight people. [https://www.bbc.com/news/a (BBC News)]",
+            "'''Disasters and accidents'''",
+            "*Ten people are killed in a landslide in [[Kassanda District]], [[Uganda]]. [https://english.news.cn/b (Xinhua)]",
+            "'''Sports'''",
+            "*[[2026 Formula One World Championship]]",
+            "**In [[Formula One]] racing, the season ends at the [[2026 Abu Dhabi Grand Prix|Abu Dhabi Grand Prix]]. [https://www.roadandtrack.com/c (''Road and Track'')]",
+            "<!-- All news items above this line -->",
+          ].join("\n"),
+        ),
+        { title: "Portal:Current events/2026 December 4", missing: true },
+      ],
+    },
+  });
+  const reko = {
+    title: "Reko Diq Mine attack",
+    url: "https://en.wikipedia.org/wiki/Reko_Diq_Mine_attack",
+    snippet: "5 December 2026: Balochistan Liberation Front gunmen open fire and take hostages at the Rikodiq Mine in Balochistan, Pakistan, killing eight people. (BBC News)",
+  };
+  const kassanda = {
+    title: "Disasters and accidents",
+    url: "https://en.wikipedia.org/wiki/Kassanda_District",
+    snippet: "5 December 2026: Ten people are killed in a landslide in Kassanda District, Uganda. (Xinhua)",
+  };
+  const formulaOne = {
+    title: "2026 Formula One World Championship",
+    url: "https://en.wikipedia.org/wiki/2026_Formula_One_World_Championship",
+    snippet: "5 December 2026: In Formula One racing, the season ends at the Abu Dhabi Grand Prix. (Road and Track)",
+  };
+
+  it("keylessSearch answers a question for news from In the news and the Current events of 7 days", async () => {
+    const answers = fakeFetch((url) => {
+      if (url.includes("/feed/featured/")) {
+        return json({
+          news: [
+            {
+              story:
+                '<!--Dec 04-->62 people <b id="mwBg"><a rel="mw:WikiLink" href="./2026_Papua_riots" title="2026 Papua riots">are killed in riots</a></b> in <a href="./Western_New_Guinea" title="Western New Guinea">Western New Guinea</a>, Indonesia.',
+              links: [{ title: "2026_Papua_riots", normalizedtitle: "2026 Papua riots", content_urls: { desktop: { page: "https://en.wikipedia.org/wiki/2026_Papua_riots" } } }],
+            },
+            {
+              // Its article is the bold link, the second in the text.
+              story:
+                '<!--Nov 30-->In <a href="./Literature" title="Literature">literature</a>, writer <b><a href="./A_%26_B" title="A &amp; B">A &amp; B</a></b> dies at the <span data-mw="{&quot;x&quot;:1}">age of 96</span>.',
+              links: [
+                { title: "Literature", normalizedtitle: "Literature", content_urls: { desktop: { page: "https://en.wikipedia.org/wiki/Literature" } } },
+                { title: "A_&_B", normalizedtitle: "A & B", content_urls: { desktop: { page: "https://en.wikipedia.org/wiki/A_%26_B" } } },
+              ],
+            },
+          ],
+        });
+      }
+      if (url.includes("/w/api.php")) return currentEvents.clone();
+      return json({ hits: [{ objectID: "9", title: "Show HN: X", url: "https://x.example", points: 120, num_comments: 40, created_at: "2026-12-05T20:00:00Z" }] });
+    });
+    expect(await keylessSearch({ fetchImpl: answers, now }).search("What's the latest news?", { limit: 6 })).toEqual([
+      { title: "2026 Papua riots", url: "https://en.wikipedia.org/wiki/2026_Papua_riots", snippet: "In the news, 4 December 2026: 62 people are killed in riots in Western New Guinea, Indonesia." },
+      reko,
+      { title: "A & B", url: "https://en.wikipedia.org/wiki/A_%26_B", snippet: "In the news, 30 November 2026: In literature, writer A & B dies at the age of 96." },
+      kassanda,
+      formulaOne,
+      { title: "Show HN: X", url: "https://x.example", snippet: "Hacker News story (tech news), 120 points, 40 comments, 2026-12-05." },
+    ]);
+    const [feed, portal, frontPage] = answers.calls.map((c) => c.url);
+    expect(feed).toBe("https://en.wikipedia.org/api/rest_v1/feed/featured/2026/12/06");
+    const days = ["December 6", "December 5", "December 4", "December 3", "December 2", "December 1", "November 30"];
+    expect(new URL(portal!).searchParams.get("titles")).toBe(days.map((d) => `Portal:Current events/2026 ${d}`).join("|"));
+    expect(new URL(portal!).searchParams.get("origin")).toBe("*");
+    expect(frontPage).toBe("https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=6");
+    expect(answers.calls[0]!.init).toMatchObject({ credentials: "omit", headers: { "api-user-agent": "keyhole-harness" } });
+  });
+
+  it("keylessSearch answers news about a topic from the Current events that name it, then recent stories and articles", async () => {
+    const answers = fakeFetch((url) => {
+      if (url.includes("/w/api.php")) return currentEvents.clone();
+      if (url.includes("rest.php")) return json({ pages: url.includes("q=uganda&") ? [{ key: "Uganda", title: "Uganda", description: "Country in East Africa" }] : [] });
+      const hits = [
+        { objectID: "5", title: "Uganda's grid", points: 50, num_comments: 9, created_at: "2026-12-04T10:00:00Z" },
+        { objectID: "6", title: "Kampala's buses", url: "https://kampala.example", points: 12, num_comments: 1, created_at: "2026-12-01T10:00:00Z" },
+      ];
+      return json({ hits: url.includes("query=uganda&") ? hits : [] });
+    });
+    const search = keylessSearch({ fetchImpl: answers, now });
+    expect(await search.search("latest news about Uganda", { limit: 5 })).toEqual([
+      kassanda,
+      { title: "Uganda's grid", url: "https://news.ycombinator.com/item?id=5", snippet: "Hacker News story (tech news), 50 points, 9 comments, 2026-12-04." },
+      { title: "Kampala's buses", url: "https://kampala.example", snippet: "Hacker News story (tech news), 12 points, 1 comments, 2026-12-01." },
+      { title: "Uganda", url: "https://en.wikipedia.org/wiki/Uganda", snippet: "Country in East Africa" },
+    ]);
+    const since = Date.UTC(2026, 10, 29, 3) / 1000;
+    expect(answers.calls.slice(1).map((c) => c.url)).toEqual([
+      `https://hn.algolia.com/api/v1/search?query=uganda&tags=story&numericFilters=created_at_i%3E${since}%2Cpoints%3E%3D10&typoTolerance=false&hitsPerPage=5`,
+      "https://en.wikipedia.org/w/rest.php/v1/search/page?q=uganda&limit=5",
+    ]);
+    // A section heading counts as the topic; a cited source does not.
+    expect(await search.search("sports headlines", { limit: 5 })).toEqual([formulaOne]);
+    expect(await search.search("news about the BBC", { limit: 5 })).toEqual([]);
+    // Only the events with the most topic words: the Pakistan attack also killed people, but not in Uganda.
+    expect(await search.search("people killed in Uganda news", { limit: 5 })).toEqual([kassanda]);
+  });
+
+  it("keylessSearch tells a question for news from a question about a subject", async () => {
+    const firstCall = async (query: string) => {
+      const answers = fakeFetch(() => json({}));
+      await keylessSearch({ fetchImpl: answers, now }).search(query, { limit: 5 });
+      return new URL(answers.calls[0]!.url).pathname;
+    };
+    const plain = ["latest news", "Top headlines", "What happened in the world today?", "any breaking news?", "top news today December 6 2026", "What's happening in the world right now?"];
+    for (const query of plain) {
+      expect(await firstCall(query), query).toBe("/api/rest_v1/feed/featured/2026/12/06");
+    }
+    for (const query of ["news about Uganda", "What's happening in Uganda now"]) expect(await firstCall(query), query).toBe("/w/api.php");
+    for (const query of ["green tea", "newspaper history", "what happened at Waterloo", "React 19 breaking changes", "Hacker News API"]) expect(await firstCall(query), query).toBe("/w/rest.php/v1/search/page");
+  });
+
   it("tavilySearch and exaSearch send the user's key, and send nothing without one", async () => {
     const calls: Call[] = [];
     const tavily = fakeFetch(() => json({ results: [{ title: "A", url: "https://a.example", content: "about a" }] }), calls);

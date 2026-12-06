@@ -69,7 +69,7 @@ carries `untrusted: true`, and the system text tells the model not to follow ins
 
 | For | Search | Fetch |
 | --- | --- | --- |
-| A web page, no key | `keylessSearch()`: Wikipedia, GitHub repositories, Hacker News | `directFetch()`: sites that allow cross-origin reads; Wikipedia articles and GitHub READMEs through their APIs |
+| A web page, no key | `keylessSearch()`: Wikipedia, GitHub repositories, Hacker News; for news questions, Wikipedia's In the news and Current events of the last 7 days | `directFetch()`: sites that allow cross-origin reads; Wikipedia articles and GitHub READMEs through their APIs |
 | A web page, with a key | `tavilySearch({ apiKey })` or `exaSearch({ apiKey })` | `jinaReader()`: any page as Markdown through `r.jina.ai` (no key, about 20 pages a minute; Jina sees each URL) |
 | Node | any of the above | `publicFetch({ lookup })`, with `lookup` from `node:dns/promises`: refuses hosts that resolve to private addresses, on every redirect |
 
