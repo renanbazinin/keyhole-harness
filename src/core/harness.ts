@@ -230,6 +230,8 @@ export function createHarness(config: HarnessConfig): Harness {
 
       const needTools = declarations.length > 0;
       const notes = config.notes;
+      // Calls the plugins make in the model's place, as turn 1.
+      const firstCalls = needTools ? hooks.flatMap((h) => h.firstCalls?.() ?? []) : [];
 
       const standInOf = (call: ToolCall, result: ToolResult): ToolResult | undefined => {
         const tool = toolsByName.get(call.name);
@@ -490,7 +492,10 @@ export function createHarness(config: HarnessConfig): Harness {
             workingMessages.push({ role: "user", parts: [{ text: notes.finalAnswer }] });
           }
 
-          let { reply } = await sendWithRecovery(turn, phase, workingMessages);
+          let { reply } =
+            turn === 1 && phase === "tools" && firstCalls.length > 0
+              ? { reply: { text: "", calls: firstCalls } as ModelReply }
+              : await sendWithRecovery(turn, phase, workingMessages);
           let parsed = parseToolCallsFromText(reply.text, reply.calls);
 
           // Empty or malformed turn 1-retry nudge

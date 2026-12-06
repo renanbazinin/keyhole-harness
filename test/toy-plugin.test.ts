@@ -189,3 +189,42 @@ test("a call whose name is not a string is answered as an unknown tool", async (
   expect(result.answered).toBe(true);
   expect(result.steps.map((step) => [step.describe, step.error])).toEqual([["7", "Unknown tool: 7"]]);
 });
+
+test("a plugin's first calls run as turn 1, before the model's first request", async () => {
+  const plugin: Plugin = {
+    name: "toy",
+    start: () => ({
+      tools: [{ declaration: declare("clock"), execute: async () => ({ time: "12:00" }) }],
+      firstCalls: () => [{ id: "f1", name: "clock", args: {} }],
+    }),
+  };
+  const scripted = scriptedModel([{ text: "It is noon." }, { text: "It is noon." }]);
+  const events: Array<LoopEvent | PluginEvent> = [];
+  const harness = createHarness({ model: scripted.model, plugins: [plugin], system: "You use tools.", notes });
+
+  const result = await harness.ask({ messages: [{ role: "user", text: "What time is it?" }], onEvent: (event) => events.push(event) });
+
+  expect(scripted.requests).toHaveLength(1);
+  expect(scripted.requests[0]?.request.messages.at(-1)).toMatchObject({
+    role: "tools",
+    calls: [{ id: "f1", name: "clock", args: {} }],
+    answers: [{ result: { time: "12:00" } }],
+  });
+  expect(result.text).toBe("It is noon.");
+  expect(result.turns).toBe(2);
+  expect(result.steps.map((step) => [step.id, step.turn, step.name])).toEqual([["f1", 1, "clock"]]);
+  expect(events.map((event) => event.type)).toEqual([
+    "turn_start",
+    "tool_call_start",
+    "tool_call_end",
+    "turn_start",
+    "token_budget",
+    "text_delta",
+    "complete",
+  ]);
+
+  // With one turn there is no room for them: the model answers at once.
+  const single = createHarness({ model: scripted.model, plugins: [plugin], system: "You use tools.", notes, maxTurns: 1 });
+  expect((await single.ask({ messages: [{ role: "user", text: "What time is it?" }] })).steps).toEqual([]);
+  expect(scripted.requests[1]?.request.messages).toEqual([{ role: "user", parts: [{ text: "What time is it?" }] }]);
+});

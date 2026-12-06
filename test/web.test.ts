@@ -142,13 +142,25 @@ describe("URL checks", () => {
 });
 
 describe("web_fetch", () => {
-  it("is offered only with a fetchImpl, web_search only with a provider, with one line of system text", async () => {
+  it("is offered only with a fetchImpl, web_search only with a provider, with the date and the untrusted rule", async () => {
     expect((await toolsOf({})).hooks.tools).toEqual([]);
     expect((await toolsOf({})).hooks.context?.()).toEqual([]);
     const provider: SearchProvider = { search: async () => [] };
-    const both = await toolsOf({ searchProvider: provider, fetchImpl: fakeFetch(() => html("")) });
+    // Local noon: the 6th in every time zone.
+    const now = () => new Date(2026, 11, 6, 12);
+    const both = await toolsOf({ searchProvider: provider, fetchImpl: fakeFetch(() => html("")), now });
     expect([...both.byName.keys()]).toEqual(["web_search", "web_fetch"]);
-    expect(both.hooks.context?.()).toEqual([{ placement: "system", text: UNTRUSTED_RULE }]);
+    expect(both.hooks.context?.()).toEqual([
+      {
+        placement: "system",
+        text:
+          "Today is Sunday, 6 December 2026. What you know is older than that: for news, current events or anything that may " +
+          "have changed, call web_search first and answer from its results.",
+      },
+      { placement: "system", text: UNTRUSTED_RULE },
+    ]);
+    const fetchOnly = await toolsOf({ fetchImpl: fakeFetch(() => html("")), now });
+    expect(fetchOnly.hooks.context?.()?.[0]).toEqual({ placement: "system", text: "Today is Sunday, 6 December 2026." });
   });
 
   it("returns a short page whole, marked untrusted first, and answers a repeated URL without fetching", async () => {
@@ -700,6 +712,44 @@ describe("search providers", () => {
     expect(await search.search("news about the BBC", { limit: 5 })).toEqual([]);
     // Only the events with the most topic words: the Pakistan attack also killed people, but not in Uganda.
     expect(await search.search("people killed in Uganda news", { limit: 5 })).toEqual([kassanda]);
+  });
+
+  it("askWithHarness searches a news question before the model's first reply, and only a news question", async () => {
+    const queries: string[] = [];
+    const provider: SearchProvider = {
+      async search(query) {
+        queries.push(query);
+        return [{ title: "Brennmoor quay flood", url: "https://en.wikipedia.org/wiki/Brennmoor_quay_flood", snippet: "5 December 2026: A storm tide floods the quay." }];
+      },
+    };
+    const ask = async (text: string) => {
+      const scripted = scriptedModel([{ text: "Answer." }], { capabilities: { contextTokens: 4096, supportsTools: true } });
+      const result = await askWithHarness({
+        store: new MemoryDocumentStore(),
+        documentIds: [],
+        model: scripted.model,
+        messages: [{ role: "user", text }],
+        plugins: [web({ searchProvider: provider, now })],
+      });
+      return { result, first: scripted.requests[0]!.request };
+    };
+
+    const news = await ask(" What's the latest news? ");
+    expect(queries).toEqual(["latest news"]);
+    expect(news.result.steps.map((s) => [s.name, s.describe])).toEqual([["web_search", 'Search the web for "latest news"']]);
+    expect(news.first.messages.at(-1)).toMatchObject({
+      role: "tools",
+      calls: [{ id: "news_search", name: "web_search" }],
+      answers: [{ result: { untrusted: true, results: [{ title: "Brennmoor quay flood" }] } }],
+    });
+
+    // A topic is the model's to search; text of the user's own is never sent without its call.
+    for (const text of ["What is the capital of France?", "Any news about Israel?", "Fix my email: good news, my blood test is fine. Dana", "Thanks for the news!"]) {
+      const plain = await ask(text);
+      expect(plain.result.steps, text).toEqual([]);
+      expect(plain.first.messages.at(-1), text).toMatchObject({ role: "user" });
+    }
+    expect(queries).toHaveLength(1);
   });
 
   it("keylessSearch tells a question for news from a question about a subject", async () => {

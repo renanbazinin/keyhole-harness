@@ -331,6 +331,10 @@ export type QuestionHooks = {
   tools?: ToolDefinition[];
   /** Text for the request. Called once, after the messages were checked and before the first turn. */
   context?(): ContextBlock[];
+  /** Tool calls the loop makes in the model's place, as turn 1, before the model's first request: for
+   *  a step a small model is known to skip. Called once, after `context`; not used when the loop has
+   *  no tools or only one turn. */
+  firstCalls?(): ToolCall[];
   /** Called for every tool call that got an answer (run, answered from an earlier call, or refused as
    *  malformed), before its tool_call_end event. Every plugin sees every call. Not called for calls
    *  over the per-turn limit. */

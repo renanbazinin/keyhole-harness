@@ -14,6 +14,7 @@ import { htmlToText } from "../src/web/html.js";
 import { web, type SearchProvider } from "../src/web/index.js";
 import { ALMANAC_ANSWER, ALMANAC_QUESTION, ALMANAC_URL, almanacHtml } from "./helpers/almanac.js";
 import pageRecording from "./replays/web-30k-page.json" with { type: "json" };
+import newsRecording from "./replays/web-news.json" with { type: "json" };
 import searchRecording from "./replays/web-search-fetch.json" with { type: "json" };
 
 type Exchange = { request: string; response: string };
@@ -21,6 +22,8 @@ type Exchange = { request: string; response: string };
 const RECORD = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env?.KEYHOLE_RECORD;
 const MODEL = "qwen2.5-fixed";
 const WINDOW = 4096;
+// The day the recordings were made, for the line of system text that gives the date.
+const now = () => new Date(2026, 11, 6, 12); // local noon: the 6th in every time zone
 // A recording runs the model on the CPU: give it time.
 const TIME = RECORD ? 1_800_000 : undefined;
 
@@ -100,7 +103,7 @@ async function run(
     documentIds: [],
     model,
     messages: [{ role: "user", text: question }],
-    plugins: [web(plugin)],
+    plugins: [web({ now, ...plugin })],
   });
   if (RECORD) {
     await expect(`${JSON.stringify(log, null, 1)}\n`).toMatchFileSnapshot(`./replays/${name}.json`);
@@ -166,5 +169,26 @@ describe("web eval, replayed", () => {
     expect(result.steps[0]?.name).toBe("web_search");
     expect(queries[0]).toMatch(/Brennmoor/i);
     expect(result.text).toContain("Varga");
+  }, TIME);
+
+  // A news question that does not name the tool. qwen2.5 1.5B answers "latest news" from its training
+  // ("I don't have access to real-time news"), even when the system text tells it to search: the
+  // plugin searches a news question before the model's first reply, and the model answers from that.
+  it("searches for news without being told to, and answers from the results", async () => {
+    const queries: string[] = [];
+    const provider: SearchProvider = {
+      async search(query) {
+        queries.push(query);
+        return [
+          { title: "Brennmoor quay flood", url: "https://en.wikipedia.org/wiki/Brennmoor_quay_flood", snippet: "In the news, 5 December 2026: A storm tide floods the quay of Brennmoor, closing its fish market." },
+          { title: "Varga Prize", url: "https://en.wikipedia.org/wiki/Varga_Prize", snippet: "4 December 2026: The engineer Ilse Varga wins the Varga Prize for her tidal clocks. (Northern Courier)" },
+        ];
+      },
+    };
+    const result = await run("web-news", newsRecording, "What's the latest news?", { searchProvider: provider, fetchImpl: siteFetch({}, []) });
+
+    expect(result.steps[0]?.name).toBe("web_search");
+    expect(queries).toEqual(["latest news"]);
+    expect(result.text).toMatch(/Brennmoor|Varga/);
   }, TIME);
 });

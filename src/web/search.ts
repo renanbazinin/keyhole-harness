@@ -19,7 +19,7 @@ function keyOf(apiKey: string, service: string): string {
   return key;
 }
 
-const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+export const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const DAY_MS = 86_400_000;
 
 /** A question for news rather than about a subject: "latest news", "headlines", "what happened today" (not "Hacker News"). */
@@ -34,8 +34,11 @@ const NEWS_WORDS = new Set(
 );
 const MONTH_WORDS = new Set(MONTHS.map((month) => month.toLowerCase()));
 
+/** Whether a question asks for news ("latest news", "headlines", "what happened today"). */
+export const isNewsQuestion = (text: string) => NEWS_QUESTION.test(text);
+
 /** The subject of a news question, as lower-case words ([] for plain "latest news"); dates are not a subject. */
-function newsTopic(query: string): string[] {
+export function newsTopic(query: string): string[] {
   return query
     .toLowerCase()
     .split(/[^\p{L}\p{N}]+/u)
@@ -246,7 +249,7 @@ export function keylessSearch(options: { fetchImpl?: typeof fetch; now?: () => D
 
   return {
     async search(query, { signal, limit }) {
-      if (!NEWS_QUESTION.test(query)) {
+      if (!isNewsQuestion(query)) {
         return merge([wikipedia(query, limit, signal), github(query, limit, signal), hackerNews(query, limit, signal)], 3, limit, signal);
       }
       const topic = newsTopic(query);
