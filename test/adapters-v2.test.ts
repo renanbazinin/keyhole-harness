@@ -626,7 +626,7 @@ describe("WebLLM presets", () => {
 
   it("keeps standalone FP32 builds out of lists but still resolves them", () => {
     const hidden = WEBLLM_PRESETS.filter((p) => p.hidden).map((p) => p.id);
-    expect(hidden).toEqual(["Qwen3.5-0.8B-q4f32_1-MLC"]);
+    expect(hidden).toEqual(["Qwen3.5-0.8B-q4f32_1-MLC", "Qwen3-4B-q4f16_1-MLC"]);
     expect(VISIBLE_WEBLLM_PRESETS.some((p) => p.hidden)).toBe(false);
     expect(VISIBLE_WEBLLM_PRESETS).toHaveLength(WEBLLM_PRESETS.length - hidden.length);
     expect(getWebLlmPreset("Qwen3.5-0.8B-q4f32_1-MLC")).toBeDefined();
@@ -634,6 +634,13 @@ describe("WebLLM presets", () => {
     expect(visiblePresetIdFor("gemma-2-2b-it-q4f32_1-MLC")).toBe(DEFAULT_WEBLLM_MODEL);
     expect(visiblePresetIdFor(DEFAULT_WEBLLM_MODEL)).toBe(DEFAULT_WEBLLM_MODEL);
     expect(visiblePresetIdFor("not-a-model")).toBeUndefined();
+  });
+
+  it("lists Qwen 3.5 4B in place of Qwen 3 4B, which still resolves for saved or downloaded copies", () => {
+    expect(VISIBLE_WEBLLM_PRESETS.some((p) => p.id === "Qwen3.5-4B-q4f16_1-MLC")).toBe(true);
+    expect(VISIBLE_WEBLLM_PRESETS.some((p) => p.id === "Qwen3-4B-q4f16_1-MLC")).toBe(false);
+    expect(getWebLlmPreset("Qwen3-4B-q4f16_1-MLC")?.id).toBe("Qwen3-4B-q4f16_1-MLC");
+    expect(getWebLlmPreset("Qwen3.5-4B-q4f32_1-MLC")?.id).toBe("Qwen3.5-4B-q4f16_1-MLC");
   });
 
   it("features Gemma 2 2B (recommended), Qwen 3.5 2B (thinking) and Qwen 3.5 0.8B (lightest), in that order", () => {

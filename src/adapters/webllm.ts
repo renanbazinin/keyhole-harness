@@ -85,8 +85,9 @@ export type WebLlmPreset = {
   /** Shown as a featured card on the onboarding launcher (`FEATURED_WEBLLM_PRESETS` holds the order). */
   featured?: boolean;
   /**
-   * Left out of model lists (standalone FP32 builds). `getWebLlmPreset` still resolves its id (to the
-   * listed preset it is the FP32 build of) and `visiblePresetIdFor` maps it to that preset's id.
+   * Left out of model lists (standalone FP32 builds, and retired presets kept so saved or downloaded
+   * copies still load). `getWebLlmPreset` still resolves its id (to the listed preset it is the FP32
+   * build of, or to itself) and `visiblePresetIdFor` maps an FP32 build to that preset's id.
    */
   hidden?: boolean;
   /** Hardware fit derived from `vramMB`. */
@@ -270,6 +271,8 @@ const PRESET_SPECS: readonly Omit<WebLlmPreset, "fit">[] = [
     id: "Qwen3-4B-q4f16_1-MLC",
     shortName: "Qwen 3 4B",
     downloadMB: 2400,
+    // Replaced in lists by Qwen 3.5 4B; kept so a saved or downloaded copy still loads and can be removed.
+    hidden: true,
     pitch: "Coding & logic with optional thinking",
     features: ["thinking", "code"],
     f32VariantId: "Qwen3-4B-q4f32_1-MLC",
@@ -282,6 +285,23 @@ const PRESET_SPECS: readonly Omit<WebLlmPreset, "fit">[] = [
     contextTokens: 4096,
     lowResource: true,
     description: "Strong 4B coding/logic model (thinking disabled & language-locked by harness).",
+  },
+  {
+    id: "Qwen3.5-4B-q4f16_1-MLC",
+    shortName: "Qwen 3.5 4B",
+    downloadMB: 2260,
+    pitch: "Strongest Qwen 3.5 here · shows its thinking",
+    features: ["thinking"],
+    f32VariantId: "Qwen3.5-4B-q4f32_1-MLC",
+    f32VramMB: 4680,
+    label: "Qwen 3.5 4B (Thinking)",
+    tag: "Thinking 4B",
+    vramLabel: "~3.9 GB VRAM",
+    sizeLabel: "~2.3 GB download",
+    vramMB: 3868,
+    contextTokens: 4096,
+    lowResource: false,
+    description: "Qwen 3.5 4B reasoning model with live <think> stream.",
   },
   {
     id: "Hermes-3-Llama-3.1-8B-q4f16_1-MLC",
@@ -325,7 +345,7 @@ export const WEBLLM_PRESETS: readonly WebLlmPreset[] = PRESET_SPECS.map((spec) =
   fit: fitForVramMB(spec.vramMB),
 }));
 
-/** Presets to show in model lists: every preset except hidden standalone FP32 builds (catalog order). */
+/** Presets to show in model lists: every preset except hidden ones (catalog order). */
 export const VISIBLE_WEBLLM_PRESETS: readonly WebLlmPreset[] = WEBLLM_PRESETS.filter((p) => !p.hidden);
 
 /**
