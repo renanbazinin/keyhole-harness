@@ -1,5 +1,4 @@
 import { aggregateTable, FILTER_OPS, MAX_SHOWN_GROUPS, type AggregateRequest, type FilterOp } from "./aggregate.js";
-import { safeErrorMessage } from "../core/errors.js";
 import { plainCut } from "../core/masking.js";
 import {
   analyzeWholeDocument,
@@ -1021,7 +1020,8 @@ export function createDocumentTools(options: {
 
         return { error: `Unknown tool: ${name}` };
       } catch (err) {
-        return { error: safeErrorMessage(err) };
+        // The full message is for the model (a wrong column name gets the table's columns).
+        return { error: err instanceof Error ? err.message : String(err) };
       }
     },
   };
