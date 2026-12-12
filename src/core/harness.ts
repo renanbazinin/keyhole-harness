@@ -576,10 +576,12 @@ export function createHarness(config: HarnessConfig): Harness {
             if (call.problem) {
               result = { error: call.problem };
             } else {
-              // Repeated-call pointer, by the tool's own rule
+              // Repeated-call pointer, by the tool's own rule, and only to a round the model still
+              // sees in full: an older round is a stand-in, which asks the model to read again.
               let pointer: ToolResult | undefined;
               if (tool?.alreadyShown) {
                 for (const prev of executedHistory) {
+                  if (toolTurns.length + 1 - prev.turn >= keepFullRounds) continue;
                   const ptr = tool.alreadyShown(call, prev);
                   if (ptr) {
                     pointer = { ...ptr, same_as_tool_turn: prev.turn };

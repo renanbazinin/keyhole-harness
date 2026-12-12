@@ -29,6 +29,16 @@ export function mergeRanges(ranges: readonly NumberRange[]): NumberRange[] {
 const defined = <T>(values: Array<T | undefined>): T[] =>
   values.filter((value): value is T => value !== undefined);
 
+/** The lines a result shows ("12| text" at the start of a line), whatever range it was asked for. */
+function shownLines(texts: readonly unknown[]): NumberRange[] {
+  const ranges: NumberRange[] = [];
+  for (const text of texts) {
+    if (typeof text !== "string") continue;
+    for (const match of text.matchAll(/^(\d+)\| /gm)) ranges.push([Number(match[1]), Number(match[1])]);
+  }
+  return ranges;
+}
+
 /** Extracts grounded line/file evidence from a tool call and its result. */
 export function evidenceOf(call: ToolCall, result: ToolResult): Evidence | undefined {
   const documentId = call.args.document_id;
@@ -49,7 +59,8 @@ export function evidenceOf(call: ToolCall, result: ToolResult): Evidence | undef
 
   switch (call.name) {
     case TOOL_NAMES.read:
-      return withRanges(defined([rangeOf(result.lines)]));
+      // A read cut to fit shows fewer lines than its range.
+      return withRanges(typeof result.content === "string" ? shownLines([result.content]) : defined([rangeOf(result.lines)]));
     case TOOL_NAMES.search: {
       const query = typeof call.args.query === "string" ? { query: call.args.query } : {};
       const mode = typeof result.mode === "string" ? { mode: result.mode } : {};
@@ -86,11 +97,8 @@ export function evidenceOf(call: ToolCall, result: ToolResult): Evidence | undef
       };
     }
     case TOOL_NAMES.overview: {
-      const total = typeof result.lines === "number" ? result.lines : 0;
-      if (total < 1) return entry;
-      return withRanges(
-        total > 40 ? [[1, 25], [Math.max(1, total - 14), total]] : [[1, total]],
-      );
+      const asList = (value: unknown): unknown[] => (Array.isArray(value) ? value : []);
+      return withRanges(shownLines([...asList(result.head), ...asList(result.tail)]));
     }
     case TOOL_NAMES.analyze: {
       const items = (Array.isArray(result.items) ? result.items : []) as Array<{ line?: unknown }>;

@@ -23,8 +23,12 @@
 @7d4a79aa = [{role:"user",parts:[{text:"Question"}]},@2718d64c,{role:"assistant",parts:[{text:"Answer"}]},@555380dd,@6577c569,@1e197cd6,@82f22853]
 
 == evidenceOf(call, result)
-read, lines as a range {id:"c1",name:"read_document",args:{document_id:"log",start_line:3,end_line:9}} {document:"app.log",lines:"3-9",total_lines:160,content:"..."}
+read, the lines its text shows {id:"c1",name:"read_document",args:{document_id:"log",start_line:3,end_line:9}} {document:"app.log",lines:"3-9",total_lines:160,content:"3| line 3\n4| line 4\n5| line 5\n6| line 6\n7| line 7\n8| line 8\n9| line 9"}
   -> {tool:"read_document",documentId:"log",document:"app.log",callId:"c1",lines:[[3,9]]}
+read cut short: only the lines its text shows, not its range {id:"c1",name:"read_document",args:{document_id:"log",start_line:3,end_line:9}} {document:"app.log",lines:"3-9",total_lines:160,content:"3| line 3\n4| li"}
+  -> {tool:"read_document",documentId:"log",document:"app.log",callId:"c1",lines:[[3,4]]}
+read, text with no numbered line {id:"c1",name:"read_document",args:{document_id:"log",start_line:3,end_line:9}} {document:"app.log",lines:"3-9",total_lines:160,content:"..."}
+  -> {tool:"read_document",documentId:"log",document:"app.log",callId:"c1"}
 read, one line as a number; no call id, no document name {name:"read_document",args:{document_id:"log"}} {lines:7}
   -> {tool:"read_document",documentId:"log",lines:[[7,7]]}
 read, one line as text {name:"read_document",args:{document_id:"log"}} {lines:" 5 "}
@@ -51,18 +55,12 @@ search, passages; a query and a mode that are no strings {name:"search_document"
   -> {tool:"search_document",documentId:"log",document:"app.log",lines:[[5,9],[12,12],[20,22]]}
 search, grouped counts: no lines {id:"c2",name:"search_document",args:{document_id:"log",query:"ERROR",mode:"exact"}} {document:"app.log",mode:"regex",group_by:"hour",total_matching_lines:9,groups:[]}
   -> {tool:"search_document",documentId:"log",document:"app.log",callId:"c2",query:"ERROR",mode:"regex",totalMatchingLines:9}
-overview of 0 lines {name:"get_document_overview",args:{document_id:"log"}} {document:"app.log",lines:0}
+overview: the head and tail it shows {name:"get_document_overview",args:{document_id:"log"}} {document:"app.log",lines:160,head:["1| line 1","2| line 2","3| line 3","4| line 4","5| line 5","6| line 6","7| line 7","8| line 8","9| line 9","10| line 10","11| line 11","12| line 12"],tail:["153| line 153","154| line 154","155| line 155","156| line 156","157| line 157","158| line 158","159| line 159","160| line 160"]}
+  -> {tool:"get_document_overview",documentId:"log",document:"app.log",lines:[[1,12],[153,160]]}
+overview of a short file: head only {name:"get_document_overview",args:{document_id:"log"}} {document:"app.log",lines:5,head:["1| line 1","2| line 2","3| line 3","4| line 4","5| line 5"]}
+  -> {tool:"get_document_overview",documentId:"log",document:"app.log",lines:[[1,5]]}
+overview with no head or tail {name:"get_document_overview",args:{document_id:"log"}} {document:"app.log",lines:160}
   -> {tool:"get_document_overview",documentId:"log",document:"app.log"}
-overview of 1 lines {name:"get_document_overview",args:{document_id:"log"}} {document:"app.log",lines:1}
-  -> {tool:"get_document_overview",documentId:"log",document:"app.log",lines:[[1,1]]}
-overview of 40 lines {name:"get_document_overview",args:{document_id:"log"}} {document:"app.log",lines:40}
-  -> {tool:"get_document_overview",documentId:"log",document:"app.log",lines:[[1,40]]}
-overview of 41 lines {name:"get_document_overview",args:{document_id:"log"}} {document:"app.log",lines:41}
-  -> {tool:"get_document_overview",documentId:"log",document:"app.log",lines:[[1,25],[27,41]]}
-overview of 100 lines {name:"get_document_overview",args:{document_id:"log"}} {document:"app.log",lines:100}
-  -> {tool:"get_document_overview",documentId:"log",document:"app.log",lines:[[1,25],[86,100]]}
-overview, lines that are no number {name:"get_document_overview",args:{document_id:"log"}} {lines:"160"}
-  -> {tool:"get_document_overview",documentId:"log"}
 analyze, items {name:"analyze_whole_document",args:{document_id:"log",task:"List the errors"}} {items:[{line:29},{line:0},{line:1.5},{line:"7"},{},{line:30},{line:3}]}
   -> {tool:"analyze_whole_document",documentId:"log",lines:[[3,3],[29,30]],whole:true,query:"List the errors"}
 analyze, an answer; a task that is no string {name:"analyze_whole_document",args:{document_id:"log",task:5}} {answer:"text"}
