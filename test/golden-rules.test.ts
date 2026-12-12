@@ -70,7 +70,10 @@ test("evidence and stand-ins", async () => {
   const toyCall = call("toy", {});
 
   s.title("evidenceOf(call, result)");
-  s.row("read, lines as a range", evidenceOf, readCall, { document: "app.log", lines: "3-9", total_lines: 160, content: "..." });
+  const numbered = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => `${from + i}| line ${from + i}`);
+  s.row("read, the lines its text shows", evidenceOf, readCall, { document: "app.log", lines: "3-9", total_lines: 160, content: numbered(3, 9).join("\n") });
+  s.row("read cut short: only the lines its text shows, not its range", evidenceOf, readCall, { document: "app.log", lines: "3-9", total_lines: 160, content: "3| line 3\n4| li" });
+  s.row("read, text with no numbered line", evidenceOf, readCall, { document: "app.log", lines: "3-9", total_lines: 160, content: "..." });
   s.row("read, one line as a number; no call id, no document name", evidenceOf, call("read_document", onLog), { lines: 7 });
   s.row("read, one line as text", evidenceOf, call("read_document", onLog), { lines: " 5 " });
   s.row("read, a range that runs backwards", evidenceOf, call("read_document", onLog), { lines: "9-3" });
@@ -99,8 +102,9 @@ test("evidence and stand-ins", async () => {
     passages: [{ from: 5, to: 9 }, { lines: "20-22" }, { lines: 12 }, { lines: "9-3" }, { from: "1", to: 2 }, {}],
   });
   s.row("search, grouped counts: no lines", evidenceOf, searchCall, { document: "app.log", mode: "regex", group_by: "hour", total_matching_lines: 9, groups: [] });
-  for (const lines of [0, 1, 40, 41, 100]) s.row(`overview of ${lines} lines`, evidenceOf, overviewCall, { document: "app.log", lines });
-  s.row("overview, lines that are no number", evidenceOf, overviewCall, { lines: "160" });
+  s.row("overview: the head and tail it shows", evidenceOf, overviewCall, { document: "app.log", lines: 160, head: numbered(1, 12), tail: numbered(153, 160) });
+  s.row("overview of a short file: head only", evidenceOf, overviewCall, { document: "app.log", lines: 5, head: numbered(1, 5) });
+  s.row("overview with no head or tail", evidenceOf, overviewCall, { document: "app.log", lines: 160 });
   s.row("analyze, items", evidenceOf, wholeCall, { items: [{ line: 29 }, { line: 0 }, { line: 1.5 }, { line: "7" }, {}, { line: 30 }, { line: 3 }] });
   s.row("analyze, an answer; a task that is no string", evidenceOf, call("analyze_whole_document", { ...onLog, task: 5 }), { answer: "text" });
   s.row("aggregate, groups with lines and a header line", evidenceOf, tableCall, {

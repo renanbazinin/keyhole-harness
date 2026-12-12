@@ -1,6 +1,6 @@
 # Limits and known issues
 
-What keyhole-harness cannot do, and bugs that are known but not fixed. As of 2026-12-09 (`a208fea`).
+What keyhole-harness cannot do, and bugs that are known but not fixed. As of 2026-12-12.
 Numbers come from runs in the TinyHarness Studio unless a line says otherwise.
 
 ## Known issues

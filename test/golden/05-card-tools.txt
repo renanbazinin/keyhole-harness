@@ -27,7 +27,7 @@
 @e2aa6448 = {id:"c1",name:"search_document",args:{document_id:"log",query:"payment failed",mode:"exact",max_results:3,context_lines:1},source:"native"}
 @aa86cadd = "Payments failed (app.log L29) and (app.log L116). See lines 156-160 of app.log."
 @b49239c1 = {checked:3,supported:2,unchecked:0,unsupported:[{document:"app.log",line:116}],citations:[{document:"app.log",documentId:"log",from:29,to:29,form:"line",status:"supported"},{document:"app.log",documentId:"log",from:116,to:116,form:"line",status:"unsupported"},{document:"app.log",documentId:"log",from:156,to:160,form:"line",status:"supported"}]}
-@7ccd925b = {log:{documentId:"log",name:"app.log",totalLines:160,placement:"card",matchedLines:[[28,30],[57,59],[86,88]],readLines:[[1,25],[85,95],[146,160]],citedLines:[[29,29],[156,160]]}}
+@1325da43 = {log:{documentId:"log",name:"app.log",totalLines:160,placement:"card",matchedLines:[[28,30],[57,59],[86,88]],readLines:[[1,12],[85,95],[153,160]],citedLines:[[29,29],[156,160]]}}
 @28ae275f = {contextTokens:8192,maxRequestBytes:2000000,inlineTokens:5000,reservedTokens:2048,mapChunkTokens:3500,maxMapChunks:20,toolResultCharacters:3200}
 @fc24aa6e = {inline:[{id:"sales",name:"sales.csv",mimeType:"text/csv",format:"csv",bytes:46,textBytes:46,jsonBytes:52,characters:46,lines:5,estimatedTokens:26,wrappedLines:0,outline:[],csvProfile:{separator:",",rowCount:4,columnCount:2,columns:[{name:"region",type:"string",nonEmpty:4,distinctEstimate:3,samples:["north","south","east"]},{name:"amount",type:"number",nonEmpty:4,distinctEstimate:4,samples:["10","20","5"],min:5,max:20}]},previewLines:["region,amount","north,10","south,20","north,5","east,7"],createdAt:"2026-01-01T00:00:00.000Z"}],searchable:@e57c8d71,inlineTokens:39,inlineBytes:77,totalDocumentTokens:6517,inlineThreshold:5000,cards:{sales:"--- Attached file [mark 869c16b7]: \"sales.csv\" (csv, 5 lines; document_id sales; ends at mark 869c16b7) ---\n1| region,amount\n2| north,10\n3| south,20\n4| north,5\n5| east,7\n--- End attached file [mark 869c16b7] ---",log:@0e311898},decisions:[{documentId:"sales",name:"sales.csv",format:"csv",lines:5,estimatedTokens:26,placement:"inline",reason:"<= 5,000 tok threshold (26 tok)"},@f93be40e]}
 @c44edbbe = {documentId:"sales",name:"sales.csv",totalLines:5,placement:"inline",matchedLines:[],readLines:[[1,5]],citedLines:[]}
@@ -52,27 +52,27 @@ store.get "log"
 e6 before=7efee596 changed=e2 {type:"tool_call_end",timestamp:1750000000008,step:@623c188a}
 e7 before=13f9482f {type:"tool_call_start",timestamp:1750000000009,turn:1,callId:"c2",name:"get_document_overview",args:{document_id:"log"},describe:"Overview of app.log"}
 store.get "log"
-e8 before=fa1f1786 changed=e2 {type:"tool_call_end",timestamp:1750000000011,step:@33a9ba8f}
-e9 before=a163d992 {type:"tool_call_start",timestamp:1750000000012,turn:1,callId:"c3",name:"read_document",args:{document_id:"log",start_line:85,end_line:95},describe:"Read app.log L85-95"}
+e8 before=7dea31ae changed=e2 {type:"tool_call_end",timestamp:1750000000011,step:@33a9ba8f}
+e9 before=5c58ee7a {type:"tool_call_start",timestamp:1750000000012,turn:1,callId:"c3",name:"read_document",args:{document_id:"log",start_line:85,end_line:95},describe:"Read app.log L85-95"}
 store.get "log"
 store.readLines "log" 85 95
-e10 before=aed7ac8b changed=e2 {type:"tool_call_end",timestamp:1750000000015,step:@b4292008}
-e11 before=330780c4 {type:"tool_call_start",timestamp:1750000000016,turn:1,callId:"c4",name:"read_document",args:{document_id:"log",start_line:-5},describe:"Read app.log L-5"}
+e10 before=5eccde73 changed=e2 {type:"tool_call_end",timestamp:1750000000015,step:@b4292008}
+e11 before=b782d4ac {type:"tool_call_start",timestamp:1750000000016,turn:1,callId:"c4",name:"read_document",args:{document_id:"log",start_line:-5},describe:"Read app.log L-5"}
 store.get "log"
 store.readLines "log" 156 160
-e12 before=06ea27aa {type:"tool_call_end",timestamp:1750000000019,step:@afced557}
-e13 before=e9ec1fbe {type:"coverage_update",timestamp:1750000000020,coverage:{log:{documentId:"log",name:"app.log",totalLines:160,placement:"card",matchedLines:[[28,30],[57,59],[86,88]],readLines:[[1,25],[85,95],[146,160]],citedLines:[]}}}
-e14 before=ca4a3528 {type:"turn_start",timestamp:1750000000021,turn:2,maxTurns:8,phase:"tools"}
-e15 before=cb6db329 {type:"token_budget",timestamp:1750000000022,snapshot:@613a31cc}
+e12 before=d48228d2 {type:"tool_call_end",timestamp:1750000000019,step:@afced557}
+e13 before=f57ecd86 {type:"coverage_update",timestamp:1750000000020,coverage:{log:{documentId:"log",name:"app.log",totalLines:160,placement:"card",matchedLines:[[28,30],[57,59],[86,88]],readLines:[[1,12],[85,95],[153,160]],citedLines:[]}}}
+e14 before=81f843b4 {type:"turn_start",timestamp:1750000000021,turn:2,maxTurns:8,phase:"tools"}
+e15 before=0eebcb95 {type:"token_budget",timestamp:1750000000022,snapshot:@613a31cc}
 send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:[@a5f3a5eb,{role:"tools",calls:[@e2aa6448,{id:"c2",name:"get_document_overview",args:{document_id:"log"},source:"native"},{id:"c3",name:"read_document",args:{document_id:"log",start_line:85,end_line:95},source:"native"},{id:"c4",name:"read_document",args:{document_id:"log",start_line:-5},source:"native"}],answers:[{call:@e2aa6448,result:@dcaab4a2},{call:{id:"c2",name:"get_document_overview",args:{document_id:"log"},source:"native"},result:@16b9809d},{call:{id:"c3",name:"read_document",args:{document_id:"log",start_line:85,end_line:95},source:"native"},result:@9e96b834},{call:{id:"c4",name:"read_document",args:{document_id:"log",start_line:-5},source:"native"},result:@a76f6e62}]}],tools:@2f2f32b0,toolChoice:"auto"}
 onText @aa86cadd
-e16 before=b21ae44e {type:"text_delta",timestamp:1750000000025,turn:2,delta:@aa86cadd}
-e17 before=2e9c7ccf changed=e2,e13 {type:"citations_verified",timestamp:1750000000026,report:@b49239c1}
-e18 before=31255f33 {type:"coverage_update",timestamp:1750000000027,coverage:@7ccd925b}
-e19 before=abb2b379 {type:"complete",timestamp:1750000000028,result:<result>}
-returned (the result of e19) {text:@aa86cadd,answered:true,bypassed:false,plan:@9889c2c3,budget:@28ae275f,turns:2,finishReason:undefined,usage:{requests:2,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[{tool:"search_document",documentId:"log",document:"app.log",callId:"c1",lines:[[28,30],[57,59],[86,88]],query:"payment failed",mode:"exact",totalMatchingLines:5},{tool:"get_document_overview",documentId:"log",document:"app.log",callId:"c2",lines:[[1,25],[146,160]]},{tool:"read_document",documentId:"log",document:"app.log",callId:"c3",lines:[[85,95]]},{tool:"read_document",documentId:"log",document:"app.log",callId:"c4",lines:[[156,160]]}],citations:@b49239c1,coverage:@7ccd925b,toolTurns:[{role:"tools",calls:[{id:"c1",name:"search_document",args:{document_id:"log",query:"payment failed",mode:"exact",max_results:3,context_lines:1},source:"native",result:@dcaab4a2},{id:"c2",name:"get_document_overview",args:{document_id:"log"},source:"native",result:@16b9809d},{id:"c3",name:"read_document",args:{document_id:"log",start_line:85,end_line:95},source:"native",result:@9e96b834},{id:"c4",name:"read_document",args:{document_id:"log",start_line:-5},source:"native",result:@a76f6e62}]}],steps:[@623c188a,@33a9ba8f,@b4292008,@afced557],budgetSnapshots:[@6f88af95,@613a31cc],events:<e1..e19>,rawDocumentsTokens:6491,finalSentTokens:3316,savingsPercent:51,tokenScale:1}
-e2 at the end {type:"coverage_update",timestamp:1750000000002,coverage:@7ccd925b}
-e13 at the end {type:"coverage_update",timestamp:1750000000020,coverage:@7ccd925b}
+e16 before=6fe5883a {type:"text_delta",timestamp:1750000000025,turn:2,delta:@aa86cadd}
+e17 before=3e7f378f changed=e2,e13 {type:"citations_verified",timestamp:1750000000026,report:@b49239c1}
+e18 before=cbd50ff3 {type:"coverage_update",timestamp:1750000000027,coverage:@1325da43}
+e19 before=72d00325 {type:"complete",timestamp:1750000000028,result:<result>}
+returned (the result of e19) {text:@aa86cadd,answered:true,bypassed:false,plan:@9889c2c3,budget:@28ae275f,turns:2,finishReason:undefined,usage:{requests:2,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[{tool:"search_document",documentId:"log",document:"app.log",callId:"c1",lines:[[28,30],[57,59],[86,88]],query:"payment failed",mode:"exact",totalMatchingLines:5},{tool:"get_document_overview",documentId:"log",document:"app.log",callId:"c2",lines:[[1,12],[153,160]]},{tool:"read_document",documentId:"log",document:"app.log",callId:"c3",lines:[[85,95]]},{tool:"read_document",documentId:"log",document:"app.log",callId:"c4",lines:[[156,160]]}],citations:@b49239c1,coverage:@1325da43,toolTurns:[{role:"tools",calls:[{id:"c1",name:"search_document",args:{document_id:"log",query:"payment failed",mode:"exact",max_results:3,context_lines:1},source:"native",result:@dcaab4a2},{id:"c2",name:"get_document_overview",args:{document_id:"log"},source:"native",result:@16b9809d},{id:"c3",name:"read_document",args:{document_id:"log",start_line:85,end_line:95},source:"native",result:@9e96b834},{id:"c4",name:"read_document",args:{document_id:"log",start_line:-5},source:"native",result:@a76f6e62}]}],steps:[@623c188a,@33a9ba8f,@b4292008,@afced557],budgetSnapshots:[@6f88af95,@613a31cc],events:<e1..e19>,rawDocumentsTokens:6491,finalSentTokens:3316,savingsPercent:51,tokenScale:1}
+e2 at the end {type:"coverage_update",timestamp:1750000000002,coverage:@1325da43}
+e13 at the end {type:"coverage_update",timestamp:1750000000020,coverage:@1325da43}
 same: result e19.result
 same: e1.plan result.plan
 same: e1.plan.searchable[0].logProfile.levels e8.step.result.log_profile.levels
