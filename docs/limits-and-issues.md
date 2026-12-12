@@ -25,8 +25,8 @@ LFM2.5 writes Python-style calls: their calls are shown as the answer instead of
   with tools, and older tool results are replaced by stand-ins.
 - Numbers cost about one token per digit, so a table of numbers is large for its size: a 7.8 KB
   portfolio CSV is about 6,700 tokens. Tool results are capped in characters, so in a 4,096-token
-  window such a table's overview arrives cut short (the start of its column list) to leave the
-  answer its room.
+  window such a table's overview (about 1,600 tokens) leaves the answer little more than its 512
+  tokens, and in a longer chat it arrives cut short: the start of its column list.
 - `q4f16` builds need the WebGPU `shader-f16` feature. Without it the preset's FP32 build is loaded,
   where one exists, and needs more GPU memory.
 - Weights are kept in the browser's Cache Storage, per site. The quota depends on the browser:

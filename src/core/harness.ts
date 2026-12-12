@@ -121,8 +121,10 @@ export function createHarness(config: HarnessConfig): Harness {
 
       const contextTokens = windowOf(config);
       // Room kept free for the answer: a request that fills the window leaves the model nothing to
-      // write with, and its answer is cut off. A quarter of the window, at most 2,048 tokens.
-      const requestTokens = contextTokens - Math.min(2_048, Math.floor(contextTokens / 4));
+      // write with, and its answer is cut off. An eighth of the window, at least 512 tokens (about 380
+      // words) and at most 2,048, but never more than a quarter of it: in 4,096 tokens, 512.
+      const answerRoom = Math.min(Math.floor(contextTokens / 4), 2_048, Math.max(512, Math.floor(contextTokens / 8)));
+      const requestTokens = contextTokens - answerRoom;
 
       const usageTotals: ModelUsage & { requests: number } = {
         requests: 0,

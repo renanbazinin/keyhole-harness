@@ -44,6 +44,7 @@
 @1844c493 = [{key:{region:"south"},count:65,values:{count:65},lines:[2,6,10]},{key:{region:"east"},count:65,values:{count:65},lines:[3,7,11]},{key:{region:"west"},count:65,values:{count:65},lines:[4,8,12]},{key:{region:"north"},count:65,values:{count:65},lines:[5,9,13]}]
 @aa45af87 = {documentId:"csv",name:"orders.csv",totalLines:261,placement:"card",matchedLines:[],readLines:[[1,13]],citedLines:[]}
 @4edd4e7d = {turn:2,contextTokens:8192,systemTokens:309,inlineDocsTokens:0,docCardsTokens:905,historyTokens:7,activeToolsTokens:3251,standInsTokens:0,totalSentTokens:4472,freeTokens:3720,rawDocumentsTokens:12500,savingsPercent:65.1,tokenScale:1}
+@0bd562b7 = {role:"tools",calls:@fd6b71b0,answers:[{call:{id:"r1",name:"read_document",args:{document_id:"log",start_line:1,end_line:40},source:"native"},result:@49c95505},{call:{id:"o1",name:"get_document_overview",args:{document_id:"log"},source:"native"},result:@16b9809d},@d70d9d93,{call:@f33fc280,result:@2600be5c}]}
 @fd6b71b0 = [{id:"r1",name:"read_document",args:{document_id:"log",start_line:1,end_line:40},source:"native"},{id:"o1",name:"get_document_overview",args:{document_id:"log"},source:"native"},@74b64dba,@f33fc280]
 @74b64dba = {id:"s1",name:"search_document",args:{document_id:"log",query:"ERROR",mode:"exact",max_results:2},source:"native"}
 @f33fc280 = {id:"a1",name:"aggregate_table",args:{document_id:"csv",metrics:["count"],group_by:["region"]},source:"native"}
@@ -64,9 +65,8 @@
 @fc6d342d = {document:"app.log",lines:"150-160",total_lines:160,content:"150| 2026-03-01T10:02:30Z INFO request 150 served path=/api/items/12 status=200\n151| 2026-03-01T10:02:31Z INFO request 151 served path=/api/items/13 status=200\n152| 2026-03-01T10:02:32Z INFO request 152 served path=/api/items/14 status=200\n153| 2026-03-01T10:02:33Z INFO request 153 served path=/api/items/15 status=200\n154| 2026-03-01T10:02:34Z INFO request 154 served path=/api/items/16 status=200\n155| 2026-03-01T10:02:35Z INFO request 155 served path=/api/items/17 status=200\n156| 2026-03-01T10:02:36Z WARN slow query took 256ms on shard 1\n157| 2026-03-01T10:02:37Z INFO request 157 served path=/api/items/19 status=200\n158| 2026-03-01T10:02:38Z INFO request 158 served path=/api/items/20 status=200\n159| 2026-03-01T10:02:39Z INFO request 159 served path=/api/items/21 status=200\n160| 2026-03-01T10:02:40Z INFO request 160 served path=/api/items/22 status=200"}
 @a5cfbd3e = {id:"r6",turn:2,name:"read_document",args:{document_id:"log",start_line:155,end_line:160},describe:"Read app.log L155-160",summary:"lines 155-160",startedAt:1750000000043,durationMs:0,resultChars:161,resultTokens:65,deduped:true,sameAsToolTurn:2,result:@1b9e2372}
 @1b9e2372 = {document:"app.log",lines:"155-160",already_shown:true,note:"Not re-run: lines 155-160 are already shown in full (lines 150-160).",same_as_tool_turn:2}
-@f4377a28 = {turn:3,contextTokens:8192,systemTokens:309,inlineDocsTokens:0,docCardsTokens:905,historyTokens:7,activeToolsTokens:2811,standInsTokens:262,totalSentTokens:4294,freeTokens:3898,rawDocumentsTokens:12500,savingsPercent:66.5,tokenScale:1}
-@1b1d8145 = {role:"tools",calls:@fd6b71b0,answers:[{call:{id:"r1",name:"read_document",args:{document_id:"log",start_line:1,end_line:40},source:"native"},result:{document:"app.log",dropped:true,lines:"1-40",total_lines:160,note:@9d58ca71}},{call:{id:"o1",name:"get_document_overview",args:{document_id:"log"},source:"native"},result:{document:"app.log",dropped:true,note:"Masked stand-in: overview shown earlier. Re-call get_document_overview if needed."}},@d70d9d93,{call:@f33fc280,result:{document:"orders.csv",dropped:true,table:"CSV (orders.csv)",rows_matched:260,total_groups:4,groups:@1844c493,note:"Masked stand-in: top aggregated groups preserved."}}]}
-@9d58ca71 = "Masked stand-in: lines were shown earlier. Re-read with read_document if needed."
+@91dc74c5 = {turn:3,contextTokens:8192,systemTokens:309,inlineDocsTokens:0,docCardsTokens:905,historyTokens:7,activeToolsTokens:5772,standInsTokens:0,totalSentTokens:6993,freeTokens:1199,rawDocumentsTokens:12500,savingsPercent:45.4,tokenScale:1}
+@0d3976ea = {role:"tools",calls:@672a4c27,answers:[@2d6a92a7,@05d97aab,@be6e3bc6,@6916bef2,{call:{id:"r3",name:"read_document",args:{document_id:"log",start_line:30,end_line:60},source:"native"},result:@fb4e8a7d},@e99e0c35,{call:@88a75a07,result:@fc6d342d},@d4bf485e]}
 @672a4c27 = [{id:"r2",name:"read_document",args:{document_id:"log",start_line:5,end_line:10},source:"native"},{id:"o2",name:"get_document_overview",args:{document_id:"log"},source:"native"},@00333401,@9d00e4f9,{id:"r3",name:"read_document",args:{document_id:"log",start_line:30,end_line:60},source:"native"},{id:"r4",name:"read_document",args:{document_id:"log",start_line:30,end_line:60},source:"native"},@88a75a07,{id:"r6",name:"read_document",args:{document_id:"log",start_line:155,end_line:160},source:"native"}]
 @00333401 = {id:"s2",name:"search_document",args:{document_id:"log",query:"ERROR",mode:"exact",max_results:2},source:"native"}
 @9d00e4f9 = {id:"a2",name:"aggregate_table",args:{document_id:"csv",metrics:["count"],group_by:["region"]},source:"native"}
@@ -77,30 +77,31 @@
 @6916bef2 = {call:@9d00e4f9,result:@a06a7321}
 @e99e0c35 = {call:{id:"r4",name:"read_document",args:{document_id:"log",start_line:30,end_line:60},source:"native"},result:@6f744afc}
 @d4bf485e = {call:{id:"r6",name:"read_document",args:{document_id:"log",start_line:155,end_line:160},source:"native"},result:@1b9e2372}
-@1ee62ac9 = {id:"s3",turn:3,name:"search_document",args:{document_id:"log",query:"INFO",mode:"exact",max_results:50},describe:"Search app.log (exact) for \"INFO\"",summary:"143 matchs",startedAt:1750000000050,durationMs:1,resultChars:3184,resultTokens:1526,result:@e85b6097}
+@1971e623 = {id:"s3",turn:3,name:"search_document",args:{document_id:"log",query:"INFO",mode:"exact",max_results:50},describe:"Search app.log (exact) for \"INFO\"",summary:"143 matchs",startedAt:1750000000049,durationMs:1,resultChars:3184,resultTokens:1526,result:@e85b6097}
 @e85b6097 = {document:"app.log",mode:"exact",query:"INFO",total_matching_lines:143,next_from_line:35,last_match:{line:160,text:"2026-03-01T10:02:40Z INFO request 160 served path=/api/items/22 status=200"},matches:[{line:1,text:@43d6bc85},{line:2,text:@21645010},{line:3,text:@20f1d39b},{line:4,text:@60fe6ce6},{line:5,text:@ced74651},{line:6,text:@7575e63c},{line:7,text:@99acf337},{line:8,text:@babf9c42},{line:9,text:@37dc54fd},{line:10,text:@947ccac1},{line:11,text:@05965e54},{line:12,text:@49f2f10f},{line:14,text:@59381a0d},{line:15,text:@c7835090},{line:16,text:@732fe5ab},{line:17,text:@827f86c6},{line:18,text:@001fda19},{line:19,text:@8edd3edc},{line:20,text:@5054b818},{line:21,text:@5eac8f6d},{line:22,text:@6b97c78a},{line:23,text:@ec7d2f72},{line:24,text:@99b2303f},{line:25,text:@8d4bfe2c},{line:27,text:"2026-03-01T10:00:27Z INFO request 27 served path=/api/items/4 status=200"},{line:28,text:"2026-03-01T10:00:28Z INFO request 28 served path=/api/items/5 status=200"},{line:30,text:"2026-03-01T10:00:30Z INFO request 30 served path=/api/items/7 status=200"},{line:31,text:"2026-03-01T10:00:31Z INFO request 31 served path=/api/items/8 status=200"},{line:32,text:"2026-03-01T10:00:32Z INFO request 32 served path=/api/items/9 status=200"},{line:33,text:"2026-03-01T10:00:33Z INFO request 33 served path=/api/items/10 status=200"},{line:34,text:"2026-03-01T10:00:34Z INFO request 34 served path=/api/items/11 status=200"}],note:"Showing 31 of 50 results to fit size limit."}
-@6e008120 = {id:"e1",turn:3,name:"read_document",args:{document_id:"nope",start_line:1,end_line:2},describe:"Read nope L1-2",summary:@58888e37,startedAt:1750000000053,durationMs:0,resultChars:102,resultTokens:28,error:@4140f306,result:@5872ffa8}
+@82469df5 = {id:"e1",turn:3,name:"read_document",args:{document_id:"nope",start_line:1,end_line:2},describe:"Read nope L1-2",summary:@58888e37,startedAt:1750000000052,durationMs:0,resultChars:102,resultTokens:28,error:@4140f306,result:@5872ffa8}
 @58888e37 = "failed: Unknown document_id \"nope\". Valid document_ids: log (\"app.log\"), csv (\"orders.csv\")."
 @4140f306 = "Unknown document_id \"nope\". Valid document_ids: log (\"app.log\"), csv (\"orders.csv\")."
 @5872ffa8 = {error:@4140f306}
 @4ef0ce96 = {documentId:"log",name:"app.log",totalLines:160,placement:"card",matchedLines:[[1,12],[14,25],[27,34],[58,58]],readLines:[[1,60],[150,160]],citedLines:[]}
-@701d9605 = {turn:4,contextTokens:8192,systemTokens:309,inlineDocsTokens:0,docCardsTokens:905,historyTokens:7,activeToolsTokens:2529,standInsTokens:380,totalSentTokens:4130,freeTokens:4062,rawDocumentsTokens:12500,savingsPercent:67.8,tokenScale:1}
-@b24c4902 = {role:"tools",calls:@672a4c27,answers:[@2d6a92a7,@05d97aab,@be6e3bc6,@6916bef2,{call:{id:"r3",name:"read_document",args:{document_id:"log",start_line:30,end_line:60},source:"native"},result:{document:"app.log",dropped:true,lines:"30-60",total_lines:160,note:@9d58ca71}},@e99e0c35,{call:@88a75a07,result:{document:"app.log",dropped:true,lines:"150-160",total_lines:160,note:@9d58ca71}},@d4bf485e]}
+@5dc0ff56 = {turn:4,contextTokens:8192,systemTokens:309,inlineDocsTokens:0,docCardsTokens:905,historyTokens:7,activeToolsTokens:4446,standInsTokens:262,totalSentTokens:5929,freeTokens:2263,rawDocumentsTokens:12500,savingsPercent:53.7,tokenScale:1}
+@1b1d8145 = {role:"tools",calls:@fd6b71b0,answers:[{call:{id:"r1",name:"read_document",args:{document_id:"log",start_line:1,end_line:40},source:"native"},result:{document:"app.log",dropped:true,lines:"1-40",total_lines:160,note:@9d58ca71}},{call:{id:"o1",name:"get_document_overview",args:{document_id:"log"},source:"native"},result:{document:"app.log",dropped:true,note:"Masked stand-in: overview shown earlier. Re-call get_document_overview if needed."}},@d70d9d93,{call:@f33fc280,result:{document:"orders.csv",dropped:true,table:"CSV (orders.csv)",rows_matched:260,total_groups:4,groups:@1844c493,note:"Masked stand-in: top aggregated groups preserved."}}]}
+@9d58ca71 = "Masked stand-in: lines were shown earlier. Re-read with read_document if needed."
 @07d40121 = [@45c21b8f,{id:"e1",name:"read_document",args:{document_id:"nope",start_line:1,end_line:2},source:"native"}]
 @45c21b8f = {id:"s3",name:"search_document",args:{document_id:"log",query:"INFO",mode:"exact",max_results:50},source:"native"}
 @1fbefdfd = {call:{id:"e1",name:"read_document",args:{document_id:"nope",start_line:1,end_line:2},source:"native"},result:@5872ffa8}
-@fcaa8bfc = {id:"s4",turn:4,name:"search_document",args:{document_id:"log",query:"INFO",mode:"exact",max_results:50},describe:"Search app.log (exact) for \"INFO\"",summary:"143 matchs",startedAt:1750000000060,durationMs:1,resultChars:3184,resultTokens:1526,result:@e85b6097}
-@e516f4e9 = {id:"e2",turn:4,name:"read_document",args:{document_id:"nope",start_line:1,end_line:2},describe:"Read nope L1-2",summary:@58888e37,startedAt:1750000000063,durationMs:0,resultChars:102,resultTokens:28,error:@4140f306,result:@5872ffa8}
-@c3e10b6d = {id:"o3",turn:4,name:"get_document_overview",args:{document_id:"csv"},describe:"Overview of orders.csv",summary:"ok",startedAt:1750000000065,durationMs:1,resultChars:1478,resultTokens:745,result:@81498897}
+@fcc8c68c = {id:"s4",turn:4,name:"search_document",args:{document_id:"log",query:"INFO",mode:"exact",max_results:50},describe:"Search app.log (exact) for \"INFO\"",summary:"143 matchs",startedAt:1750000000059,durationMs:1,resultChars:3184,resultTokens:1526,result:@e85b6097}
+@34376fc4 = {id:"e2",turn:4,name:"read_document",args:{document_id:"nope",start_line:1,end_line:2},describe:"Read nope L1-2",summary:@58888e37,startedAt:1750000000062,durationMs:0,resultChars:102,resultTokens:28,error:@4140f306,result:@5872ffa8}
+@2f5e8bd6 = {id:"o3",turn:4,name:"get_document_overview",args:{document_id:"csv"},describe:"Overview of orders.csv",summary:"ok",startedAt:1750000000064,durationMs:1,resultChars:1478,resultTokens:745,result:@81498897}
 @81498897 = {document:"orders.csv",format:"csv",size:"8 KB",lines:261,estimated_tokens:6009,csv_profile:@3c1be978,head:["1| id,region,product,amount,date","2| 1,south,gadget,7,2026-02-11","3| 2,east,gizmo,14,2026-03-12","4| 3,west,widget,21,2026-04-13","5| 4,north,gadget,28,2026-05-14","6| 5,south,gizmo,35,2026-06-15","7| 6,east,widget,42,2026-07-16","8| 7,west,gadget,49,2026-08-17","9| 8,north,gizmo,56,2026-09-18","10| 9,south,widget,63,2026-01-19","11| 10,east,gadget,70,2026-02-10","12| 11,west,gizmo,77,2026-03-11"],tail:["254| 253,south,gadget,21,2026-02-13","255| 254,east,gizmo,28,2026-03-14","256| 255,west,widget,35,2026-04-15","257| 256,north,gadget,42,2026-05-16","258| 257,south,gizmo,49,2026-06-17","259| 258,east,widget,56,2026-07-18","260| 259,west,gadget,63,2026-08-19","261| 260,north,gizmo,70,2026-09-10"]}
-@44e6e740 = {id:"r7",turn:4,name:"read_document",args:{document_id:"csv",start_line:5,end_line:10},describe:"Read orders.csv L5-10",summary:"lines 5-10",startedAt:1750000000068,durationMs:2,resultChars:264,resultTokens:162,result:@2e3b4456}
+@784843af = {id:"r7",turn:4,name:"read_document",args:{document_id:"csv",start_line:5,end_line:10},describe:"Read orders.csv L5-10",summary:"lines 5-10",startedAt:1750000000067,durationMs:2,resultChars:264,resultTokens:162,result:@2e3b4456}
 @2e3b4456 = {document:"orders.csv",lines:"5-10",total_lines:261,content:"5| 4,north,gadget,28,2026-05-14\n6| 5,south,gizmo,35,2026-06-15\n7| 6,east,widget,42,2026-07-16\n8| 7,west,gadget,49,2026-08-17\n9| 8,north,gizmo,56,2026-09-18\n10| 9,south,widget,63,2026-01-19"}
-@8437a332 = {id:"r8",turn:4,name:"read_document",args:{document_id:"log",start_line:-3},describe:"Read app.log L-3",summary:"lines 158-160",startedAt:1750000000072,durationMs:2,resultChars:326,resultTokens:170,result:@3c080e54}
+@baed9335 = {id:"r8",turn:4,name:"read_document",args:{document_id:"log",start_line:-3},describe:"Read app.log L-3",summary:"lines 158-160",startedAt:1750000000071,durationMs:2,resultChars:326,resultTokens:170,result:@3c080e54}
 @3c080e54 = {document:"app.log",lines:"158-160",total_lines:160,tailed:true,content:"158| 2026-03-01T10:02:38Z INFO request 158 served path=/api/items/20 status=200\n159| 2026-03-01T10:02:39Z INFO request 159 served path=/api/items/21 status=200\n160| 2026-03-01T10:02:40Z INFO request 160 served path=/api/items/22 status=200"}
-@7eecc300 = {id:"r9",turn:4,name:"read_document",args:{document_id:"log",start_line:500,end_line:510},describe:"Read app.log L500-510",summary:"failed: start_line 500 is past the end of app.log, which has 160 lines.",startedAt:1750000000076,durationMs:1,resultChars:114,resultTokens:41,error:@954fd9d2,result:@45509513}
+@cde69511 = {id:"r9",turn:4,name:"read_document",args:{document_id:"log",start_line:500,end_line:510},describe:"Read app.log L500-510",summary:"failed: start_line 500 is past the end of app.log, which has 160 lines.",startedAt:1750000000075,durationMs:1,resultChars:114,resultTokens:41,error:@954fd9d2,result:@45509513}
 @954fd9d2 = "start_line 500 is past the end of app.log, which has 160 lines."
 @45509513 = {document:"app.log",error:@954fd9d2,total_lines:160}
-@3b49fb26 = {id:"r10",turn:4,name:"read_document",args:{document_id:"log",start_line:2,end_line:3},describe:"Read app.log L2-3",summary:"lines 2-3",startedAt:1750000000079,durationMs:2,resultChars:217,resultTokens:105,result:@15c93fe8}
+@7003bd9d = {id:"r10",turn:4,name:"read_document",args:{document_id:"log",start_line:2,end_line:3},describe:"Read app.log L2-3",summary:"lines 2-3",startedAt:1750000000078,durationMs:2,resultChars:217,resultTokens:105,result:@15c93fe8}
 @15c93fe8 = {document:"app.log",lines:"2-3",total_lines:160,content:"2| 2026-03-01T10:00:02Z INFO request 2 served path=/api/items/2 status=200\n3| 2026-03-01T10:00:03Z INFO request 3 served path=/api/items/3 status=200"}
 @09834b11 = {documentId:"csv",name:"orders.csv",totalLines:261,placement:"card",matchedLines:[],readLines:[[1,13],[254,261]],citedLines:[]}
 @9244aee1 = {turn:5,contextTokens:8192,systemTokens:309,inlineDocsTokens:0,docCardsTokens:905,historyTokens:7,activeToolsTokens:4037,standInsTokens:468,totalSentTokens:5726,freeTokens:2466,rawDocumentsTokens:12500,savingsPercent:55.3,tokenScale:1}
@@ -132,7 +133,7 @@ e12 before=ded4802d changed=e2 {type:"tool_call_end",timestamp:1750000000019,ste
 e13 before=1a1bbb9e {type:"coverage_update",timestamp:1750000000020,coverage:{log:{documentId:"log",name:"app.log",totalLines:160,placement:"card",matchedLines:[[29,29],[58,58]],readLines:[[1,40],[153,160]],citedLines:[]},csv:@aa45af87}}
 e14 before=16a1eafd {type:"turn_start",timestamp:1750000000021,turn:2,maxTurns:8,phase:"tools"}
 e15 before=3cd0351c {type:"token_budget",timestamp:1750000000022,snapshot:@4edd4e7d}
-send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@47594580,messages:[@8c0caa97,{role:"tools",calls:@fd6b71b0,answers:[{call:{id:"r1",name:"read_document",args:{document_id:"log",start_line:1,end_line:40},source:"native"},result:@49c95505},{call:{id:"o1",name:"get_document_overview",args:{document_id:"log"},source:"native"},result:@16b9809d},@d70d9d93,{call:@f33fc280,result:@2600be5c}]}],tools:@32457235,toolChoice:"auto"}
+send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@47594580,messages:[@8c0caa97,@0bd562b7],tools:@32457235,toolChoice:"auto"}
 e16 before=e0d3eed4 {type:"tool_call_start",timestamp:1750000000024,turn:2,callId:"r2",name:"read_document",args:{document_id:"log",start_line:5,end_line:10},describe:"Read app.log L5-10"}
 e17 before=700400f2 {type:"tool_call_end",timestamp:1750000000025,step:@65909e67}
 e18 before=19043575 {type:"tool_call_start",timestamp:1750000000026,turn:2,callId:"o2",name:"get_document_overview",args:{document_id:"log"},describe:"Overview of app.log"}
@@ -155,70 +156,69 @@ e30 before=0857ebff {type:"tool_call_start",timestamp:1750000000042,turn:2,callI
 e31 before=e0bb0d53 {type:"tool_call_end",timestamp:1750000000043,step:@a5cfbd3e}
 e32 before=74953ec3 {type:"coverage_update",timestamp:1750000000044,coverage:{log:{documentId:"log",name:"app.log",totalLines:160,placement:"card",matchedLines:[[29,29],[58,58]],readLines:[[1,60],[150,160]],citedLines:[]},csv:@aa45af87}}
 e33 before=8dcd0b97 {type:"turn_start",timestamp:1750000000045,turn:3,maxTurns:8,phase:"tools"}
-e34 before=cad84abf {type:"masking_applied",timestamp:1750000000046,turn:3,roundsMasked:1,tokensFreed:2699,keepFullRounds:1}
-e35 before=eb5211f5 {type:"token_budget",timestamp:1750000000047,snapshot:@f4377a28}
-send 3 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@47594580,messages:[@8c0caa97,@1b1d8145,{role:"tools",calls:@672a4c27,answers:[@2d6a92a7,@05d97aab,@be6e3bc6,@6916bef2,{call:{id:"r3",name:"read_document",args:{document_id:"log",start_line:30,end_line:60},source:"native"},result:@fb4e8a7d},@e99e0c35,{call:@88a75a07,result:@fc6d342d},@d4bf485e]}],tools:@32457235,toolChoice:"auto"}
-e36 before=dd7d00d9 {type:"tool_call_start",timestamp:1750000000049,turn:3,callId:"s3",name:"search_document",args:{document_id:"log",query:"INFO",mode:"exact",max_results:50},describe:"Search app.log (exact) for \"INFO\""}
+e34 before=cad84abf {type:"token_budget",timestamp:1750000000046,snapshot:@91dc74c5}
+send 3 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@47594580,messages:[@8c0caa97,@0bd562b7,@0d3976ea],tools:@32457235,toolChoice:"auto"}
+e35 before=7b8cfbef {type:"tool_call_start",timestamp:1750000000048,turn:3,callId:"s3",name:"search_document",args:{document_id:"log",query:"INFO",mode:"exact",max_results:50},describe:"Search app.log (exact) for \"INFO\""}
 store.get "log"
-e37 before=e965667a changed=e2,e13,e32 {type:"tool_call_end",timestamp:1750000000051,step:@1ee62ac9}
-e38 before=5d53ab36 {type:"tool_call_start",timestamp:1750000000052,turn:3,callId:"e1",name:"read_document",args:{document_id:"nope",start_line:1,end_line:2},describe:"Read nope L1-2"}
-e39 before=589873bb {type:"tool_call_end",timestamp:1750000000053,step:@6e008120}
-e40 before=652453be {type:"coverage_update",timestamp:1750000000054,coverage:{log:@4ef0ce96,csv:@aa45af87}}
-e41 before=b9abbe89 {type:"turn_start",timestamp:1750000000055,turn:4,maxTurns:8,phase:"tools"}
-e42 before=ebbc0ec3 {type:"masking_applied",timestamp:1750000000056,turn:4,roundsMasked:2,tokensFreed:4498,keepFullRounds:1}
-e43 before=0dc59477 {type:"token_budget",timestamp:1750000000057,snapshot:@701d9605}
-send 4 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@47594580,messages:[@8c0caa97,@1b1d8145,@b24c4902,{role:"tools",calls:@07d40121,answers:[{call:@45c21b8f,result:@e85b6097},@1fbefdfd]}],tools:@32457235,toolChoice:"auto"}
-e44 before=ffd611dd {type:"tool_call_start",timestamp:1750000000059,turn:4,callId:"s4",name:"search_document",args:{document_id:"log",query:"INFO",mode:"exact",max_results:50},describe:"Search app.log (exact) for \"INFO\""}
+e36 before=3a8c1a7b changed=e2,e13,e32 {type:"tool_call_end",timestamp:1750000000050,step:@1971e623}
+e37 before=e8d72d2a {type:"tool_call_start",timestamp:1750000000051,turn:3,callId:"e1",name:"read_document",args:{document_id:"nope",start_line:1,end_line:2},describe:"Read nope L1-2"}
+e38 before=d0d5cd34 {type:"tool_call_end",timestamp:1750000000052,step:@82469df5}
+e39 before=9baef46d {type:"coverage_update",timestamp:1750000000053,coverage:{log:@4ef0ce96,csv:@aa45af87}}
+e40 before=c77c859b {type:"turn_start",timestamp:1750000000054,turn:4,maxTurns:8,phase:"tools"}
+e41 before=c1819358 {type:"masking_applied",timestamp:1750000000055,turn:4,roundsMasked:1,tokensFreed:2699,keepFullRounds:2}
+e42 before=9c916dae {type:"token_budget",timestamp:1750000000056,snapshot:@5dc0ff56}
+send 4 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@47594580,messages:[@8c0caa97,@1b1d8145,@0d3976ea,{role:"tools",calls:@07d40121,answers:[{call:@45c21b8f,result:@e85b6097},@1fbefdfd]}],tools:@32457235,toolChoice:"auto"}
+e43 before=9eea2824 {type:"tool_call_start",timestamp:1750000000058,turn:4,callId:"s4",name:"search_document",args:{document_id:"log",query:"INFO",mode:"exact",max_results:50},describe:"Search app.log (exact) for \"INFO\""}
 store.get "log"
-e45 before=86676927 {type:"tool_call_end",timestamp:1750000000061,step:@fcaa8bfc}
-e46 before=293cad4b {type:"tool_call_start",timestamp:1750000000062,turn:4,callId:"e2",name:"read_document",args:{document_id:"nope",start_line:1,end_line:2},describe:"Read nope L1-2"}
-e47 before=fea412af {type:"tool_call_end",timestamp:1750000000063,step:@e516f4e9}
-e48 before=396b5590 {type:"tool_call_start",timestamp:1750000000064,turn:4,callId:"o3",name:"get_document_overview",args:{document_id:"csv"},describe:"Overview of orders.csv"}
+e44 before=5f7ed8e9 {type:"tool_call_end",timestamp:1750000000060,step:@fcc8c68c}
+e45 before=e34a80fa {type:"tool_call_start",timestamp:1750000000061,turn:4,callId:"e2",name:"read_document",args:{document_id:"nope",start_line:1,end_line:2},describe:"Read nope L1-2"}
+e46 before=34b92813 {type:"tool_call_end",timestamp:1750000000062,step:@34376fc4}
+e47 before=b8cb3d0e {type:"tool_call_start",timestamp:1750000000063,turn:4,callId:"o3",name:"get_document_overview",args:{document_id:"csv"},describe:"Overview of orders.csv"}
 store.get "csv"
-e49 before=dc575522 changed=e2,e13,e32,e40 {type:"tool_call_end",timestamp:1750000000066,step:@c3e10b6d}
-e50 before=028552ba {type:"tool_call_start",timestamp:1750000000067,turn:4,callId:"r7",name:"read_document",args:{document_id:"csv",start_line:5,end_line:10},describe:"Read orders.csv L5-10"}
+e48 before=b265efc1 changed=e2,e13,e32,e39 {type:"tool_call_end",timestamp:1750000000065,step:@2f5e8bd6}
+e49 before=83b70531 {type:"tool_call_start",timestamp:1750000000066,turn:4,callId:"r7",name:"read_document",args:{document_id:"csv",start_line:5,end_line:10},describe:"Read orders.csv L5-10"}
 store.get "csv"
 store.readLines "csv" 5 10
-e51 before=a385f884 {type:"tool_call_end",timestamp:1750000000070,step:@44e6e740}
-e52 before=d108d94e {type:"tool_call_start",timestamp:1750000000071,turn:4,callId:"r8",name:"read_document",args:{document_id:"log",start_line:-3},describe:"Read app.log L-3"}
+e50 before=dff33544 {type:"tool_call_end",timestamp:1750000000069,step:@784843af}
+e51 before=7b199f01 {type:"tool_call_start",timestamp:1750000000070,turn:4,callId:"r8",name:"read_document",args:{document_id:"log",start_line:-3},describe:"Read app.log L-3"}
 store.get "log"
 store.readLines "log" 158 160
-e53 before=d67fc74b {type:"tool_call_end",timestamp:1750000000074,step:@8437a332}
-e54 before=099668c1 {type:"tool_call_start",timestamp:1750000000075,turn:4,callId:"r9",name:"read_document",args:{document_id:"log",start_line:500,end_line:510},describe:"Read app.log L500-510"}
+e52 before=fe2c0af3 {type:"tool_call_end",timestamp:1750000000073,step:@baed9335}
+e53 before=d7f88913 {type:"tool_call_start",timestamp:1750000000074,turn:4,callId:"r9",name:"read_document",args:{document_id:"log",start_line:500,end_line:510},describe:"Read app.log L500-510"}
 store.get "log"
-e55 before=15bca7c0 {type:"tool_call_end",timestamp:1750000000077,step:@7eecc300}
-e56 before=268d8a57 {type:"tool_call_start",timestamp:1750000000078,turn:4,callId:"r10",name:"read_document",args:{document_id:"log",start_line:2,end_line:3},describe:"Read app.log L2-3"}
+e54 before=842ff893 {type:"tool_call_end",timestamp:1750000000076,step:@cde69511}
+e55 before=e0d48f9c {type:"tool_call_start",timestamp:1750000000077,turn:4,callId:"r10",name:"read_document",args:{document_id:"log",start_line:2,end_line:3},describe:"Read app.log L2-3"}
 store.get "log"
 store.readLines "log" 2 3
-e57 before=465cd817 {type:"tool_call_end",timestamp:1750000000081,step:@3b49fb26}
-e58 before=0935f0a7 {type:"coverage_update",timestamp:1750000000082,coverage:{log:@4ef0ce96,csv:@09834b11}}
-e59 before=38728b59 {type:"turn_start",timestamp:1750000000083,turn:5,maxTurns:8,phase:"tools"}
-e60 before=8678ec1d {type:"masking_applied",timestamp:1750000000084,turn:5,roundsMasked:3,tokensFreed:5944,keepFullRounds:1}
-e61 before=41d80261 {type:"token_budget",timestamp:1750000000085,snapshot:@9244aee1}
-send 5 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@47594580,messages:[@8c0caa97,@1b1d8145,@b24c4902,{role:"tools",calls:@07d40121,answers:[{call:@45c21b8f,result:{document:"app.log",dropped:true,mode:"exact",query:"INFO",total_matching_lines:143,lines_shown:["1-12","14-25","27-28","30-34"],note:"Masked stand-in: search results shown earlier. Use read_document on listed lines if needed."}},@1fbefdfd]},{role:"tools",calls:[@a519dd54,{id:"e2",name:"read_document",args:{document_id:"nope",start_line:1,end_line:2},source:"native"},{id:"o3",name:"get_document_overview",args:{document_id:"csv"},source:"native"},{id:"r7",name:"read_document",args:{document_id:"csv",start_line:5,end_line:10},source:"native"},{id:"r8",name:"read_document",args:{document_id:"log",start_line:-3},source:"native"},{id:"r9",name:"read_document",args:{document_id:"log",start_line:500,end_line:510},source:"native"},{id:"r10",name:"read_document",args:{document_id:"log",start_line:2,end_line:3},source:"native"}],answers:[{call:@a519dd54,result:@e85b6097},{call:{id:"e2",name:"read_document",args:{document_id:"nope",start_line:1,end_line:2},source:"native"},result:@5872ffa8},{call:{id:"o3",name:"get_document_overview",args:{document_id:"csv"},source:"native"},result:@81498897},{call:{id:"r7",name:"read_document",args:{document_id:"csv",start_line:5,end_line:10},source:"native"},result:@2e3b4456},{call:{id:"r8",name:"read_document",args:{document_id:"log",start_line:-3},source:"native"},result:@3c080e54},{call:{id:"r9",name:"read_document",args:{document_id:"log",start_line:500,end_line:510},source:"native"},result:@45509513},{call:{id:"r10",name:"read_document",args:{document_id:"log",start_line:2,end_line:3},source:"native"},result:@15c93fe8}]}],tools:@32457235,toolChoice:"auto"}
+e56 before=865a62dd {type:"tool_call_end",timestamp:1750000000080,step:@7003bd9d}
+e57 before=62b71687 {type:"coverage_update",timestamp:1750000000081,coverage:{log:@4ef0ce96,csv:@09834b11}}
+e58 before=be389536 {type:"turn_start",timestamp:1750000000082,turn:5,maxTurns:8,phase:"tools"}
+e59 before=443ab7d3 {type:"masking_applied",timestamp:1750000000083,turn:5,roundsMasked:3,tokensFreed:5944,keepFullRounds:1}
+e60 before=d5004800 {type:"token_budget",timestamp:1750000000084,snapshot:@9244aee1}
+send 5 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@47594580,messages:[@8c0caa97,@1b1d8145,{role:"tools",calls:@672a4c27,answers:[@2d6a92a7,@05d97aab,@be6e3bc6,@6916bef2,{call:{id:"r3",name:"read_document",args:{document_id:"log",start_line:30,end_line:60},source:"native"},result:{document:"app.log",dropped:true,lines:"30-60",total_lines:160,note:@9d58ca71}},@e99e0c35,{call:@88a75a07,result:{document:"app.log",dropped:true,lines:"150-160",total_lines:160,note:@9d58ca71}},@d4bf485e]},{role:"tools",calls:@07d40121,answers:[{call:@45c21b8f,result:{document:"app.log",dropped:true,mode:"exact",query:"INFO",total_matching_lines:143,lines_shown:["1-12","14-25","27-28","30-34"],note:"Masked stand-in: search results shown earlier. Use read_document on listed lines if needed."}},@1fbefdfd]},{role:"tools",calls:[@a519dd54,{id:"e2",name:"read_document",args:{document_id:"nope",start_line:1,end_line:2},source:"native"},{id:"o3",name:"get_document_overview",args:{document_id:"csv"},source:"native"},{id:"r7",name:"read_document",args:{document_id:"csv",start_line:5,end_line:10},source:"native"},{id:"r8",name:"read_document",args:{document_id:"log",start_line:-3},source:"native"},{id:"r9",name:"read_document",args:{document_id:"log",start_line:500,end_line:510},source:"native"},{id:"r10",name:"read_document",args:{document_id:"log",start_line:2,end_line:3},source:"native"}],answers:[{call:@a519dd54,result:@e85b6097},{call:{id:"e2",name:"read_document",args:{document_id:"nope",start_line:1,end_line:2},source:"native"},result:@5872ffa8},{call:{id:"o3",name:"get_document_overview",args:{document_id:"csv"},source:"native"},result:@81498897},{call:{id:"r7",name:"read_document",args:{document_id:"csv",start_line:5,end_line:10},source:"native"},result:@2e3b4456},{call:{id:"r8",name:"read_document",args:{document_id:"log",start_line:-3},source:"native"},result:@3c080e54},{call:{id:"r9",name:"read_document",args:{document_id:"log",start_line:500,end_line:510},source:"native"},result:@45509513},{call:{id:"r10",name:"read_document",args:{document_id:"log",start_line:2,end_line:3},source:"native"},result:@15c93fe8}]}],tools:@32457235,toolChoice:"auto"}
 onText "Done (app.log L5)."
-e62 before=db05d014 {type:"text_delta",timestamp:1750000000088,turn:5,delta:"Done (app.log L5)."}
-e63 before=29b76176 changed=e2,e13,e32,e40,e58 {type:"citations_verified",timestamp:1750000000089,report:@ef1151a0}
-e64 before=ef226fec {type:"coverage_update",timestamp:1750000000090,coverage:@0b039e8c}
-e65 before=049055dd {type:"complete",timestamp:1750000000091,result:<result>}
-returned (the result of e65) {text:"Done (app.log L5).",answered:true,bypassed:false,plan:@46d7bbce,budget:{contextTokens:8192,maxRequestBytes:2000000,inlineTokens:5000,reservedTokens:2048,mapChunkTokens:3500,maxMapChunks:20,toolResultCharacters:3200},turns:5,finishReason:undefined,usage:{requests:5,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[{tool:"read_document",documentId:"log",document:"app.log",callId:"r1",lines:[[1,40]]},{tool:"get_document_overview",documentId:"log",document:"app.log",callId:"o1",lines:[[1,12],[153,160]]},{tool:"search_document",documentId:"log",document:"app.log",callId:"s1",lines:[[29,29],[58,58]],query:"ERROR",mode:"exact",totalMatchingLines:5},{tool:"aggregate_table",documentId:"csv",document:"orders.csv",callId:"a1",lines:[[1,13]]},{tool:"read_document",documentId:"log",document:"app.log",callId:"r2",lines:[[5,10]]},{tool:"get_document_overview",documentId:"log",document:"app.log",callId:"o2"},{tool:"search_document",documentId:"log",document:"app.log",callId:"s2",query:"ERROR"},{tool:"aggregate_table",documentId:"csv",document:"orders.csv",callId:"a2"},{tool:"read_document",documentId:"log",document:"app.log",callId:"r3",lines:[[30,60]]},{tool:"read_document",documentId:"log",document:"app.log",callId:"r4",lines:[[30,60]]},{tool:"read_document",documentId:"log",document:"app.log",callId:"r5",lines:[[150,160]]},{tool:"read_document",documentId:"log",document:"app.log",callId:"r6",lines:[[155,160]]},{tool:"search_document",documentId:"log",document:"app.log",callId:"s3",lines:[[1,12],[14,25],[27,28],[30,34]],query:"INFO",mode:"exact",totalMatchingLines:143},{tool:"search_document",documentId:"log",document:"app.log",callId:"s4",lines:[[1,12],[14,25],[27,28],[30,34]],query:"INFO",mode:"exact",totalMatchingLines:143},{tool:"get_document_overview",documentId:"csv",document:"orders.csv",callId:"o3",lines:[[1,12],[254,261]]},{tool:"read_document",documentId:"csv",document:"orders.csv",callId:"r7",lines:[[5,10]]},{tool:"read_document",documentId:"log",document:"app.log",callId:"r8",lines:[[158,160]]},{tool:"read_document",documentId:"log",document:"app.log",callId:"r10",lines:[[2,3]]}],citations:@ef1151a0,coverage:@0b039e8c,toolTurns:[{role:"tools",calls:[{id:"r1",name:"read_document",args:{document_id:"log",start_line:1,end_line:40},source:"native",result:@49c95505},{id:"o1",name:"get_document_overview",args:{document_id:"log"},source:"native",result:@16b9809d},{id:"s1",name:"search_document",args:{document_id:"log",query:"ERROR",mode:"exact",max_results:2},source:"native",result:@f965a747},{id:"a1",name:"aggregate_table",args:{document_id:"csv",metrics:["count"],group_by:["region"]},source:"native",result:@2600be5c}]},{role:"tools",calls:[{id:"r2",name:"read_document",args:{document_id:"log",start_line:5,end_line:10},source:"native",result:@b47d8429,deduped:true},{id:"o2",name:"get_document_overview",args:{document_id:"log"},source:"native",result:@36328d13,deduped:true},{id:"s2",name:"search_document",args:{document_id:"log",query:"ERROR",mode:"exact",max_results:2},source:"native",result:@36328d13,deduped:true},{id:"a2",name:"aggregate_table",args:{document_id:"csv",metrics:["count"],group_by:["region"]},source:"native",result:@a06a7321,deduped:true},{id:"r3",name:"read_document",args:{document_id:"log",start_line:30,end_line:60},source:"native",result:@fb4e8a7d},{id:"r4",name:"read_document",args:{document_id:"log",start_line:30,end_line:60},source:"native",result:@6f744afc,deduped:true},{id:"r5",name:"read_document",args:{document_id:"log",start_line:150,end_line:9999},source:"native",result:@fc6d342d},{id:"r6",name:"read_document",args:{document_id:"log",start_line:155,end_line:160},source:"native",result:@1b9e2372,deduped:true}]},{role:"tools",calls:[{id:"s3",name:"search_document",args:{document_id:"log",query:"INFO",mode:"exact",max_results:50},source:"native",result:@e85b6097},{id:"e1",name:"read_document",args:{document_id:"nope",start_line:1,end_line:2},source:"native",result:@5872ffa8}]},{role:"tools",calls:[{id:"s4",name:"search_document",args:{document_id:"log",query:"INFO",mode:"exact",max_results:50},source:"native",result:@e85b6097},{id:"e2",name:"read_document",args:{document_id:"nope",start_line:1,end_line:2},source:"native",result:@5872ffa8},{id:"o3",name:"get_document_overview",args:{document_id:"csv"},source:"native",result:@81498897},{id:"r7",name:"read_document",args:{document_id:"csv",start_line:5,end_line:10},source:"native",result:@2e3b4456},{id:"r8",name:"read_document",args:{document_id:"log",start_line:-3},source:"native",result:@3c080e54},{id:"r9",name:"read_document",args:{document_id:"log",start_line:500,end_line:510},source:"native",result:@45509513},{id:"r10",name:"read_document",args:{document_id:"log",start_line:2,end_line:3},source:"native",result:@15c93fe8}]}],steps:[@ae71f3ae,@8d02e9dc,@356528e1,@1bc5d214,@65909e67,@2f0b71b5,@0245c6f9,@b5fa7e0b,@77270db2,@e303c4b1,@1fde8976,@a5cfbd3e,@1ee62ac9,@6e008120,@fcaa8bfc,@e516f4e9,@c3e10b6d,@44e6e740,@8437a332,@7eecc300,@3b49fb26],budgetSnapshots:[@4d4f1c79,@4edd4e7d,@f4377a28,@701d9605,@9244aee1],events:<e1..e65>,rawDocumentsTokens:12500,finalSentTokens:5726,savingsPercent:55.3,tokenScale:1}
+e61 before=a644e458 {type:"text_delta",timestamp:1750000000087,turn:5,delta:"Done (app.log L5)."}
+e62 before=9c151e57 changed=e2,e13,e32,e39,e57 {type:"citations_verified",timestamp:1750000000088,report:@ef1151a0}
+e63 before=46feec84 {type:"coverage_update",timestamp:1750000000089,coverage:@0b039e8c}
+e64 before=ff085e03 {type:"complete",timestamp:1750000000090,result:<result>}
+returned (the result of e64) {text:"Done (app.log L5).",answered:true,bypassed:false,plan:@46d7bbce,budget:{contextTokens:8192,maxRequestBytes:2000000,inlineTokens:5000,reservedTokens:2048,mapChunkTokens:3500,maxMapChunks:20,toolResultCharacters:3200},turns:5,finishReason:undefined,usage:{requests:5,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[{tool:"read_document",documentId:"log",document:"app.log",callId:"r1",lines:[[1,40]]},{tool:"get_document_overview",documentId:"log",document:"app.log",callId:"o1",lines:[[1,12],[153,160]]},{tool:"search_document",documentId:"log",document:"app.log",callId:"s1",lines:[[29,29],[58,58]],query:"ERROR",mode:"exact",totalMatchingLines:5},{tool:"aggregate_table",documentId:"csv",document:"orders.csv",callId:"a1",lines:[[1,13]]},{tool:"read_document",documentId:"log",document:"app.log",callId:"r2",lines:[[5,10]]},{tool:"get_document_overview",documentId:"log",document:"app.log",callId:"o2"},{tool:"search_document",documentId:"log",document:"app.log",callId:"s2",query:"ERROR"},{tool:"aggregate_table",documentId:"csv",document:"orders.csv",callId:"a2"},{tool:"read_document",documentId:"log",document:"app.log",callId:"r3",lines:[[30,60]]},{tool:"read_document",documentId:"log",document:"app.log",callId:"r4",lines:[[30,60]]},{tool:"read_document",documentId:"log",document:"app.log",callId:"r5",lines:[[150,160]]},{tool:"read_document",documentId:"log",document:"app.log",callId:"r6",lines:[[155,160]]},{tool:"search_document",documentId:"log",document:"app.log",callId:"s3",lines:[[1,12],[14,25],[27,28],[30,34]],query:"INFO",mode:"exact",totalMatchingLines:143},{tool:"search_document",documentId:"log",document:"app.log",callId:"s4",lines:[[1,12],[14,25],[27,28],[30,34]],query:"INFO",mode:"exact",totalMatchingLines:143},{tool:"get_document_overview",documentId:"csv",document:"orders.csv",callId:"o3",lines:[[1,12],[254,261]]},{tool:"read_document",documentId:"csv",document:"orders.csv",callId:"r7",lines:[[5,10]]},{tool:"read_document",documentId:"log",document:"app.log",callId:"r8",lines:[[158,160]]},{tool:"read_document",documentId:"log",document:"app.log",callId:"r10",lines:[[2,3]]}],citations:@ef1151a0,coverage:@0b039e8c,toolTurns:[{role:"tools",calls:[{id:"r1",name:"read_document",args:{document_id:"log",start_line:1,end_line:40},source:"native",result:@49c95505},{id:"o1",name:"get_document_overview",args:{document_id:"log"},source:"native",result:@16b9809d},{id:"s1",name:"search_document",args:{document_id:"log",query:"ERROR",mode:"exact",max_results:2},source:"native",result:@f965a747},{id:"a1",name:"aggregate_table",args:{document_id:"csv",metrics:["count"],group_by:["region"]},source:"native",result:@2600be5c}]},{role:"tools",calls:[{id:"r2",name:"read_document",args:{document_id:"log",start_line:5,end_line:10},source:"native",result:@b47d8429,deduped:true},{id:"o2",name:"get_document_overview",args:{document_id:"log"},source:"native",result:@36328d13,deduped:true},{id:"s2",name:"search_document",args:{document_id:"log",query:"ERROR",mode:"exact",max_results:2},source:"native",result:@36328d13,deduped:true},{id:"a2",name:"aggregate_table",args:{document_id:"csv",metrics:["count"],group_by:["region"]},source:"native",result:@a06a7321,deduped:true},{id:"r3",name:"read_document",args:{document_id:"log",start_line:30,end_line:60},source:"native",result:@fb4e8a7d},{id:"r4",name:"read_document",args:{document_id:"log",start_line:30,end_line:60},source:"native",result:@6f744afc,deduped:true},{id:"r5",name:"read_document",args:{document_id:"log",start_line:150,end_line:9999},source:"native",result:@fc6d342d},{id:"r6",name:"read_document",args:{document_id:"log",start_line:155,end_line:160},source:"native",result:@1b9e2372,deduped:true}]},{role:"tools",calls:[{id:"s3",name:"search_document",args:{document_id:"log",query:"INFO",mode:"exact",max_results:50},source:"native",result:@e85b6097},{id:"e1",name:"read_document",args:{document_id:"nope",start_line:1,end_line:2},source:"native",result:@5872ffa8}]},{role:"tools",calls:[{id:"s4",name:"search_document",args:{document_id:"log",query:"INFO",mode:"exact",max_results:50},source:"native",result:@e85b6097},{id:"e2",name:"read_document",args:{document_id:"nope",start_line:1,end_line:2},source:"native",result:@5872ffa8},{id:"o3",name:"get_document_overview",args:{document_id:"csv"},source:"native",result:@81498897},{id:"r7",name:"read_document",args:{document_id:"csv",start_line:5,end_line:10},source:"native",result:@2e3b4456},{id:"r8",name:"read_document",args:{document_id:"log",start_line:-3},source:"native",result:@3c080e54},{id:"r9",name:"read_document",args:{document_id:"log",start_line:500,end_line:510},source:"native",result:@45509513},{id:"r10",name:"read_document",args:{document_id:"log",start_line:2,end_line:3},source:"native",result:@15c93fe8}]}],steps:[@ae71f3ae,@8d02e9dc,@356528e1,@1bc5d214,@65909e67,@2f0b71b5,@0245c6f9,@b5fa7e0b,@77270db2,@e303c4b1,@1fde8976,@a5cfbd3e,@1971e623,@82469df5,@fcc8c68c,@34376fc4,@2f5e8bd6,@784843af,@baed9335,@cde69511,@7003bd9d],budgetSnapshots:[@4d4f1c79,@4edd4e7d,@91dc74c5,@5dc0ff56,@9244aee1],events:<e1..e64>,rawDocumentsTokens:12500,finalSentTokens:5726,savingsPercent:55.3,tokenScale:1}
 e2 at the end {type:"coverage_update",timestamp:1750000000003,coverage:@0b039e8c}
 e13 at the end {type:"coverage_update",timestamp:1750000000020,coverage:@0b039e8c}
 e32 at the end {type:"coverage_update",timestamp:1750000000044,coverage:@0b039e8c}
-e40 at the end {type:"coverage_update",timestamp:1750000000054,coverage:@0b039e8c}
-e58 at the end {type:"coverage_update",timestamp:1750000000082,coverage:@0b039e8c}
-same: result e65.result
+e39 at the end {type:"coverage_update",timestamp:1750000000053,coverage:@0b039e8c}
+e57 at the end {type:"coverage_update",timestamp:1750000000081,coverage:@0b039e8c}
+same: result e64.result
 same: e1.plan result.plan
-same: e1.plan.searchable[0].csvProfile.columns[0] e49.step.result.csv_profile.columns[0]
-same: e1.plan.searchable[0].csvProfile.columns[1] e49.step.result.csv_profile.columns[1]
-same: e1.plan.searchable[0].csvProfile.columns[2] e49.step.result.csv_profile.columns[2]
-same: e1.plan.searchable[0].csvProfile.columns[3] e49.step.result.csv_profile.columns[3]
-same: e1.plan.searchable[0].csvProfile.columns[4] e49.step.result.csv_profile.columns[4]
+same: e1.plan.searchable[0].csvProfile.columns[0] e48.step.result.csv_profile.columns[0]
+same: e1.plan.searchable[0].csvProfile.columns[1] e48.step.result.csv_profile.columns[1]
+same: e1.plan.searchable[0].csvProfile.columns[2] e48.step.result.csv_profile.columns[2]
+same: e1.plan.searchable[0].csvProfile.columns[3] e48.step.result.csv_profile.columns[3]
+same: e1.plan.searchable[0].csvProfile.columns[4] e48.step.result.csv_profile.columns[4]
 same: e1.plan.searchable[1].logProfile.levels e8.step.result.log_profile.levels
 same: e1.plan.searchable[1].logProfile.topIssues[0] e8.step.result.log_profile.topIssues[0]
 same: e1.plan.searchable[1].logProfile.topIssues[1] e8.step.result.log_profile.topIssues[1]
-same: e2.coverage.log e13.coverage.log e32.coverage.log e40.coverage.log e58.coverage.log e64.coverage.log result.coverage.log
-same: e2.coverage.csv e13.coverage.csv e32.coverage.csv e40.coverage.csv e58.coverage.csv e64.coverage.csv result.coverage.csv
+same: e2.coverage.log e13.coverage.log e32.coverage.log e39.coverage.log e57.coverage.log e63.coverage.log result.coverage.log
+same: e2.coverage.csv e13.coverage.csv e32.coverage.csv e39.coverage.csv e57.coverage.csv e63.coverage.csv result.coverage.csv
 same: e4.snapshot result.budgetSnapshots[0]
 same: e5.args e6.step.args result.toolTurns[0].calls[0].args
 same: e6.step result.steps[0]
@@ -257,37 +257,37 @@ same: e29.step.result result.toolTurns[1].calls[6].result
 same: e30.args e31.step.args result.toolTurns[1].calls[7].args
 same: e31.step result.steps[11]
 same: e31.step.result result.toolTurns[1].calls[7].result
-same: e35.snapshot result.budgetSnapshots[2]
-same: e36.args e37.step.args result.toolTurns[2].calls[0].args
-same: e37.step result.steps[12]
-same: e37.step.result result.toolTurns[2].calls[0].result
-same: e38.args e39.step.args result.toolTurns[2].calls[1].args
-same: e39.step result.steps[13]
-same: e39.step.result result.toolTurns[2].calls[1].result
-same: e43.snapshot result.budgetSnapshots[3]
-same: e44.args e45.step.args result.toolTurns[3].calls[0].args
-same: e45.step result.steps[14]
-same: e45.step.result result.toolTurns[3].calls[0].result
-same: e46.args e47.step.args result.toolTurns[3].calls[1].args
-same: e47.step result.steps[15]
-same: e47.step.result result.toolTurns[3].calls[1].result
-same: e48.args e49.step.args result.toolTurns[3].calls[2].args
-same: e49.step result.steps[16]
-same: e49.step.result result.toolTurns[3].calls[2].result
-same: e50.args e51.step.args result.toolTurns[3].calls[3].args
-same: e51.step result.steps[17]
-same: e51.step.result result.toolTurns[3].calls[3].result
-same: e52.args e53.step.args result.toolTurns[3].calls[4].args
-same: e53.step result.steps[18]
-same: e53.step.result result.toolTurns[3].calls[4].result
-same: e54.args e55.step.args result.toolTurns[3].calls[5].args
-same: e55.step result.steps[19]
-same: e55.step.result result.toolTurns[3].calls[5].result
-same: e56.args e57.step.args result.toolTurns[3].calls[6].args
-same: e57.step result.steps[20]
-same: e57.step.result result.toolTurns[3].calls[6].result
-same: e61.snapshot result.budgetSnapshots[4]
-same: e63.report result.citations
-counts: 5 requests, 65 events, 0 scripted replies left
+same: e34.snapshot result.budgetSnapshots[2]
+same: e35.args e36.step.args result.toolTurns[2].calls[0].args
+same: e36.step result.steps[12]
+same: e36.step.result result.toolTurns[2].calls[0].result
+same: e37.args e38.step.args result.toolTurns[2].calls[1].args
+same: e38.step result.steps[13]
+same: e38.step.result result.toolTurns[2].calls[1].result
+same: e42.snapshot result.budgetSnapshots[3]
+same: e43.args e44.step.args result.toolTurns[3].calls[0].args
+same: e44.step result.steps[14]
+same: e44.step.result result.toolTurns[3].calls[0].result
+same: e45.args e46.step.args result.toolTurns[3].calls[1].args
+same: e46.step result.steps[15]
+same: e46.step.result result.toolTurns[3].calls[1].result
+same: e47.args e48.step.args result.toolTurns[3].calls[2].args
+same: e48.step result.steps[16]
+same: e48.step.result result.toolTurns[3].calls[2].result
+same: e49.args e50.step.args result.toolTurns[3].calls[3].args
+same: e50.step result.steps[17]
+same: e50.step.result result.toolTurns[3].calls[3].result
+same: e51.args e52.step.args result.toolTurns[3].calls[4].args
+same: e52.step result.steps[18]
+same: e52.step.result result.toolTurns[3].calls[4].result
+same: e53.args e54.step.args result.toolTurns[3].calls[5].args
+same: e54.step result.steps[19]
+same: e54.step.result result.toolTurns[3].calls[5].result
+same: e55.args e56.step.args result.toolTurns[3].calls[6].args
+same: e56.step result.steps[20]
+same: e56.step.result result.toolTurns[3].calls[6].result
+same: e60.snapshot result.budgetSnapshots[4]
+same: e62.report result.citations
+counts: 5 requests, 64 events, 0 scripted replies left
 
-totals: 1 asks, 5 requests, 65 events
+totals: 1 asks, 5 requests, 64 events
