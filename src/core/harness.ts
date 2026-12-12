@@ -120,6 +120,9 @@ export function createHarness(config: HarnessConfig): Harness {
       };
 
       const contextTokens = windowOf(config);
+      // Room kept free for the answer: a request that fills the window leaves the model nothing to
+      // write with, and its answer is cut off. A quarter of the window, at most 2,048 tokens.
+      const requestTokens = contextTokens - Math.min(2_048, Math.floor(contextTokens / 4));
 
       const usageTotals: ModelUsage & { requests: number } = {
         requests: 0,
@@ -313,19 +316,26 @@ export function createHarness(config: HarnessConfig): Harness {
           let masked = maskRounds(attemptMsgs, keepFullRounds, standInOf);
           let built = buildSnapshot(turn, masked.messages);
 
-          // Proactive pre-send guard for tight 4K browser windows: step down keepFullRounds or shrink before hitting OOM/overflow
-          while (built.totalSentTokens > contextTokens && keepFullRounds > 0) {
-            keepFullRounds -= 1;
+          // Pre-send guard: the request leaves the answer its room. Older rounds become stand-ins
+          // first; the newest round, which the model just asked for, is cut down before it is dropped.
+          const remask = () => {
             masked = maskRounds(attemptMsgs, keepFullRounds, standInOf);
             built = buildSnapshot(turn, masked.messages);
+          };
+          while (built.totalSentTokens > requestTokens && keepFullRounds > 1) {
+            keepFullRounds -= 1;
+            remask();
           }
-          if (built.totalSentTokens > contextTokens) {
+          if (built.totalSentTokens > requestTokens) {
             const shrunk = shrinkActiveRoundResults(attemptMsgs, shrinkOf);
             if (shrunk.changed) {
               attemptMsgs = shrunk.messages;
-              masked = maskRounds(attemptMsgs, keepFullRounds, standInOf);
-              built = buildSnapshot(turn, masked.messages);
+              remask();
             }
+          }
+          while (built.totalSentTokens > requestTokens && keepFullRounds > 0) {
+            keepFullRounds -= 1;
+            remask();
           }
           const { snapshot, totalSentTokens } = built;
 

@@ -5,13 +5,6 @@ Numbers come from runs in the TinyHarness Studio unless a line says otherwise.
 
 ## Known issues
 
-**File reads can be lost to masking in a 4,096-token context (open).** To fit the request,
-`sendWithRecovery` in `src/core/harness.ts` lowers `keepFullRounds`, so even the newest
-`read_document` result can become a stand-in. When the model reads the same lines again, the files
-plugin's `alreadyShown` answers "same as tool turn N" instead of resending the text. Seen with Qwen
-3.5 4B on `prod-outage.log`: it found and read the right line, then answered from the file card's
-placeholder text (`replication_lag_ms=<n>`) and missed the root cause.
-
 **The OpenAI-compatible adapter does not turn thinking off in `generateText`.** The web plugin's
 search decision allows 48 output tokens. A thinking model behind Ollama, LM Studio or another
 server can spend them thinking, and then no search is made first. The WebLLM adapter sends
@@ -30,6 +23,10 @@ LFM2.5 writes Python-style calls: their calls are shown as the answer instead of
 
 - Every preset runs with a 4,096-token context. Large files become a short card the model searches
   with tools, and older tool results are replaced by stand-ins.
+- Numbers cost about one token per digit, so a table of numbers is large for its size: a 7.8 KB
+  portfolio CSV is about 6,700 tokens. Tool results are capped in characters, so in a 4,096-token
+  window such a table's overview arrives cut short (the start of its column list) to leave the
+  answer its room.
 - `q4f16` builds need the WebGPU `shader-f16` feature. Without it the preset's FP32 build is loaded,
   where one exists, and needs more GPU memory.
 - Weights are kept in the browser's Cache Storage, per site. The quota depends on the browser:
