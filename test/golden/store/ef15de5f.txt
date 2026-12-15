@@ -1,0 +1,13 @@
+--- Large file: sales.csv (document_id: sales) ---
+csv · 46 B · 5 lines · ~26 tokens
+NOT in context. Use tools to search, read lines, or analyze whole.
+CSV (4 rows, 2 cols, sep=","):
+  region (string) e.g. north, south
+  amount (number [5..20]) e.g. 10, 20
+Preview:
+  1| region,amount
+  2| north,10
+  3| south,20
+  4| north,5
+  5| east,7
+--- End file card: sales.csv ---

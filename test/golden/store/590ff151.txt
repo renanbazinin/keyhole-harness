@@ -1,0 +1,13 @@
+<notes>
+### Lines 1-16
+A summary.
+
+### Lines 17-32
+A summary.
+
+### Lines 33-40
+A summary.
+</notes>
+Notes cover 3 of 3 parts of short.log.
+Task: Summarize the errors
+Write one complete, grounded answer from these notes with line citations.

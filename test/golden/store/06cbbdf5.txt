@@ -1,0 +1,22 @@
+Document: short.log, lines 12-40.
+<part>
+12| 2026-03-01T10:00:12Z INFO request 12 served path=/api/items/12 status=200
+13| 2026-03-01T10:00:13Z WARN slow query took 113ms on shard 3
+14| 2026-03-01T10:00:14Z INFO request 14 served path=/api/items/14 status=200
+25| 2026-03-01T10:00:25Z INFO request 25 served path=/api/items/2 status=200
+26| 2026-03-01T10:00:26Z WARN slow query took 126ms on shard 1
+27| 2026-03-01T10:00:27Z INFO request 27 served path=/api/items/4 status=200
+28| 2026-03-01T10:00:28Z INFO request 28 served path=/api/items/5 status=200
+29| 2026-03-01T10:00:29Z ERROR payment failed for order 1029 code=E1
+30| 2026-03-01T10:00:30Z INFO request 30 served path=/api/items/7 status=200
+38| 2026-03-01T10:00:38Z INFO request 38 served path=/api/items/15 status=200
+39| 2026-03-01T10:00:39Z WARN slow query took 139ms on shard 4
+40| 2026-03-01T10:00:40Z INFO request 40 served path=/api/items/17 status=200
+</part>
+This is part 1 of 1.
+Task: Summarize the errors
+List each matching item in <part> as one JSON object per line, nothing else:
+{"line": 123, "value": "<value>", "quote": "<exact words from line 123>"}
+- line: the line number before "| " (between 12 and 40).
+- quote: 4 to 12 exact words from that line (at most 80 chars).
+If nothing matches, reply exactly: NOTHING RELEVANT

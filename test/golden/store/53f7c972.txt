@@ -1,0 +1,11 @@
+--- Large file: notes.txt (document_id: notes) ---
+text · 123 B · 6 lines · ~45 tokens
+NOT in context. Use tools to search, read lines, or analyze whole.
+Preview:
+  1| Project notes
+  2| The launch is on Friday.
+  3| Budget approved: 12,000 USD.
+  4| Owner: Dana.
+  5| Risk: vendor delay.
+  6| Next review on Monday.
+--- End file card: notes.txt ---

@@ -1,0 +1,1 @@
+Get full outline (headings or code symbols), log/CSV profile, and first & last lines of a file.

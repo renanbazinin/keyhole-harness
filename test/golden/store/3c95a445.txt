@@ -1,0 +1,9 @@
+--- Attached file [mark 9fe72543]: "memo.md" (markdown, 7 lines; ends at mark 9fe72543) ---
+1| # Memo
+2| 
+3| | team | tickets |
+4| | --- | --- |
+5| | alpha | 12 |
+6| | beta | 7 |
+7| | alpha | 3 |
+--- End attached file [mark 9fe72543] ---

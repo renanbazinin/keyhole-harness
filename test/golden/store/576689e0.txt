@@ -1,0 +1,10 @@
+<notes>
+### Lines 1-16
+[Part failed: part exploded]
+
+### Lines 17-32
+payment failed for order 1029 code=E1 (L29).
+</notes>
+Notes cover 2 of 3 parts of short.log.
+Task: Summarize the errors
+Write one complete, grounded answer from these notes with line citations.

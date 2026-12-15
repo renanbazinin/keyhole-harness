@@ -1,0 +1,16 @@
+--- Attached file [mark 869c16b7]: "sales.csv" (csv, 5 lines; document_id sales; ends at mark 869c16b7) ---
+1| region,amount
+2| north,10
+3| south,20
+4| north,5
+5| east,7
+--- End attached file [mark 869c16b7] ---
+
+--- Attached file [mark 83815eca]: "notes.txt" (text, 6 lines; ends at mark 83815eca) ---
+1| Project notes
+2| The launch is on Friday.
+3| Budget approved: 12,000 USD.
+4| Owner: Dana.
+5| Risk: vendor delay.
+6| Next review on Monday.
+--- End attached file [mark 83815eca] ---

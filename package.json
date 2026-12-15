@@ -108,6 +108,8 @@
     "check:core": "node scripts/check-core-imports.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
+    "golden:update": "vitest run -u && node scripts/prune-golden-store.mjs",
+    "golden:prune": "node scripts/prune-golden-store.mjs",
     "check": "npm run typecheck && npm run check:core && npm test && npm run build",
     "prepare": "npm run build",
     "prepublishOnly": "npm run check"

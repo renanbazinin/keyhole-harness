@@ -1,0 +1,10 @@
+Large files ("app.log" id=log, "orders.csv" id=csv) use cards. Inspect them with tools:
+- search_document: mode='exact'|'regex' returns exact total_matching_lines; use group_by ('shape'|'hour'|'minute'|'day'|'capture') for counts; mode='keywords' ranks passages.
+- read_document: read exact line ranges (negative start_line tails last N lines).
+- get_document_overview: full outline, log/CSV profile, head & tail.
+- aggregate_table: exact sum/avg/min/max/count_distinct/group_by over CSV or pipe tables.
+- analyze_whole_document: slow whole-file map-reduce; use only for full summaries/timelines, not counts.
+- echo: Toy tool echo.
+- wordy: A description of 200 characters. ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+Cite evidence as (filename L123) or (filename L10-L20). Never guess unread lines.
+For normal chat, greetings, math, coding, or general questions not requiring tools, answer directly in the user's language without calling tools.

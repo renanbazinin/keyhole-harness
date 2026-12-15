@@ -1,0 +1,6 @@
+--- Raw file: sales.csv ---
+region,amount
+north,10
+south,20
+north,5
+east,7

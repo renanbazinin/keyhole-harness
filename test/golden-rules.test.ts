@@ -26,7 +26,8 @@ import {
   type ToolResult,
 } from "../src/index.js";
 import { call, fixture, storeWith, tool } from "./helpers/fixtures.js";
-import { capture, Mark, plain, renderFile, type Line } from "./helpers/golden.js";
+import { capture, Mark, plain, Prompt, type Line } from "./helpers/golden.js";
+import { expectGolden } from "./helpers/golden-store.js";
 
 /** Collects the cases of one golden file. */
 function sheet(name: string, scrub: readonly string[] = []) {
@@ -51,9 +52,15 @@ function sheet(name: string, scrub: readonly string[] = []) {
     note(text: string, ...values: unknown[]): void {
       lines.push({ text, values: values.map(shown) });
     },
-    end: () => expect(renderFile(name, lines)).toMatchFileSnapshot(`./golden/${name}.txt`),
+    end: () => expectGolden(name, lines),
   };
 }
+
+/** The text a function gives, marked as prompt text: the golden file refers to the store for it. */
+const asPrompt =
+  <A extends unknown[]>(run: (...args: A) => string) =>
+  (...args: A): Prompt =>
+    new Prompt(run(...args));
 
 const list = <T>(length: number, item: (at: number) => T): T[] => Array.from({ length }, (_, at) => item(at));
 const onLog = { document_id: "log" };
@@ -388,7 +395,7 @@ test("repeated calls, failures, size limits, summaries, language", async () => {
     Greek: "γεια",
     digits: "12345",
   })) {
-    s.row(language, detectLanguageDirective, text);
+    s.row(language, asPrompt(detectLanguageDirective), text);
   }
   await s.end();
 });
@@ -443,7 +450,7 @@ test("budget, plan and tool guide", async () => {
   wordy.declaration.description = `A description of 200 characters. ${"d".repeat(167)}`;
   const guide = (label: string, ...args: Parameters<typeof renderToolGuide>) => {
     s.note(label);
-    s.note("  ->", renderToolGuide(...args));
+    s.note("  ->", asPrompt(renderToolGuide)(...args));
   };
   guide("nothing at all", []);
   guide("no file, an empty list of extra tools", [], { extraTools: [] });

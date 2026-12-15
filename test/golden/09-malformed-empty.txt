@@ -1,16 +1,14 @@
 # 09-malformed-empty
-# Format: test/helpers/golden.ts. @id is an entry of the table; <...> is a marker.
+# Format: test/helpers/golden.ts. @id is an entry of the table; $id is test/golden/store/<id>.txt; <...> is a marker.
 
 ## table
-@9889c2c3 = {inline:[],searchable:[{id:"log",name:"app.log",mimeType:"text/plain",format:"log",bytes:11598,textBytes:11598,jsonBytes:11759,characters:11598,lines:160,estimatedTokens:6491,wrappedLines:0,outline:[],logProfile:@33bc0275,previewLines:["2026-03-01T10:00:01Z INFO request 1 served path=/api/items/1 status=200","2026-03-01T10:00:02Z INFO request 2 served path=/api/items/2 status=200","2026-03-01T10:00:03Z INFO request 3 served path=/api/items/3 status=200","2026-03-01T10:00:04Z INFO request 4 served path=/api/items/4 status=200","2026-03-01T10:00:05Z INFO request 5 served path=/api/items/5 status=200","2026-03-01T10:00:06Z INFO request 6 served path=/api/items/6 status=200","2026-03-01T10:00:07Z INFO request 7 served path=/api/items/7 status=200","2026-03-01T10:00:08Z INFO request 8 served path=/api/items/8 status=200","2026-03-01T10:00:09Z INFO request 9 served path=/api/items/9 status=200","2026-03-01T10:00:10Z INFO request 10 served path=/api/items/10 status=200","2026-03-01T10:00:11Z INFO request 11 served path=/api/items/11 status=200","2026-03-01T10:00:12Z INFO request 12 served path=/api/items/12 status=200","2026-03-01T10:00:13Z WARN slow query took 113ms on shard 3","2026-03-01T10:00:14Z INFO request 14 served path=/api/items/14 status=200","2026-03-01T10:00:15Z INFO request 15 served path=/api/items/15 status=200","2026-03-01T10:00:16Z INFO request 16 served path=/api/items/16 status=200","2026-03-01T10:00:17Z INFO request 17 served path=/api/items/17 status=200","2026-03-01T10:00:18Z INFO request 18 served path=/api/items/18 status=200","2026-03-01T10:00:19Z INFO request 19 served path=/api/items/19 status=200","2026-03-01T10:00:20Z INFO request 20 served path=/api/items/20 status=200","2026-03-01T10:00:21Z INFO request 21 served path=/api/items/21 status=200","2026-03-01T10:00:22Z INFO request 22 served path=/api/items/22 status=200","2026-03-01T10:00:23Z INFO request 23 served path=/api/items/0 status=200","2026-03-01T10:00:24Z INFO request 24 served path=/api/items/1 status=200","2026-03-01T10:00:25Z INFO request 25 served path=/api/items/2 status=200"],createdAt:"2026-01-01T00:00:00.000Z"}],inlineTokens:0,inlineBytes:0,totalDocumentTokens:6491,inlineThreshold:5000,cards:{log:@0e311898},decisions:[{documentId:"log",name:"app.log",format:"log",lines:160,estimatedTokens:6491,placement:"card",reason:"> 5,000 tok threshold (6,491 tok)"}]}
+@9889c2c3 = {inline:[],searchable:[{id:"log",name:"app.log",mimeType:"text/plain",format:"log",bytes:11598,textBytes:11598,jsonBytes:11759,characters:11598,lines:160,estimatedTokens:6491,wrappedLines:0,outline:[],logProfile:@33bc0275,previewLines:["2026-03-01T10:00:01Z INFO request 1 served path=/api/items/1 status=200","2026-03-01T10:00:02Z INFO request 2 served path=/api/items/2 status=200","2026-03-01T10:00:03Z INFO request 3 served path=/api/items/3 status=200","2026-03-01T10:00:04Z INFO request 4 served path=/api/items/4 status=200","2026-03-01T10:00:05Z INFO request 5 served path=/api/items/5 status=200","2026-03-01T10:00:06Z INFO request 6 served path=/api/items/6 status=200","2026-03-01T10:00:07Z INFO request 7 served path=/api/items/7 status=200","2026-03-01T10:00:08Z INFO request 8 served path=/api/items/8 status=200","2026-03-01T10:00:09Z INFO request 9 served path=/api/items/9 status=200","2026-03-01T10:00:10Z INFO request 10 served path=/api/items/10 status=200","2026-03-01T10:00:11Z INFO request 11 served path=/api/items/11 status=200","2026-03-01T10:00:12Z INFO request 12 served path=/api/items/12 status=200","2026-03-01T10:00:13Z WARN slow query took 113ms on shard 3","2026-03-01T10:00:14Z INFO request 14 served path=/api/items/14 status=200","2026-03-01T10:00:15Z INFO request 15 served path=/api/items/15 status=200","2026-03-01T10:00:16Z INFO request 16 served path=/api/items/16 status=200","2026-03-01T10:00:17Z INFO request 17 served path=/api/items/17 status=200","2026-03-01T10:00:18Z INFO request 18 served path=/api/items/18 status=200","2026-03-01T10:00:19Z INFO request 19 served path=/api/items/19 status=200","2026-03-01T10:00:20Z INFO request 20 served path=/api/items/20 status=200","2026-03-01T10:00:21Z INFO request 21 served path=/api/items/21 status=200","2026-03-01T10:00:22Z INFO request 22 served path=/api/items/22 status=200","2026-03-01T10:00:23Z INFO request 23 served path=/api/items/0 status=200","2026-03-01T10:00:24Z INFO request 24 served path=/api/items/1 status=200","2026-03-01T10:00:25Z INFO request 25 served path=/api/items/2 status=200"],createdAt:"2026-01-01T00:00:00.000Z"}],inlineTokens:0,inlineBytes:0,totalDocumentTokens:6491,inlineThreshold:5000,cards:{log:$bde4f37b},decisions:[{documentId:"log",name:"app.log",format:"log",lines:160,estimatedTokens:6491,placement:"card",reason:"> 5,000 tok threshold (6,491 tok)"}]}
 @33bc0275 = {levels:{INFO:143,WARN:12,ERROR:5},firstTimestamp:"2026-03-01T10:00:01Z",lastTimestamp:"2026-03-01T10:02:40Z",topIssues:[{template:"ERROR payment failed for order <n> code=E<n>",level:"ERROR",count:5,firstLine:29,lastLine:145},{template:"WARN slow query took <n>ms on shard <n>",level:"WARN",count:12,firstLine:13,lastLine:156}]}
-@0e311898 = "--- Large file: app.log (document_id: log) ---\nlog \u00b7 11 KB \u00b7 160 lines \u00b7 ~6,491 tokens\nNOT in context. Use tools to search, read lines, or analyze whole.\nLevels: INFO:143 WARN:12 ERROR:5\nSpan: 2026-03-01T10:00:01Z -> 2026-03-01T10:02:40Z\nTop issues:\n  [ERROR x5 L29] ERROR payment failed for order <n> code=E<n>\n  [WARN x12 L13] WARN slow query took <n>ms on shard <n>\nPreview:\n  1| 2026-03-01T10:00:01Z INFO request 1 served path=/api/items/1 status=200\n  2| 2026-03-01T10:00:02Z INFO request 2 served path=/api/items/2 status=200\n  3| 2026-03-01T10:00:03Z INFO request 3 served path=/api/items/3 status=200\n  4| 2026-03-01T10:00:04Z INFO request 4 served path=/api/items/4 status=200\n  5| 2026-03-01T10:00:05Z INFO request 5 served path=/api/items/5 status=200\n  6| 2026-03-01T10:00:06Z INFO request 6 served path=/api/items/6 status=200\n  7| 2026-03-01T10:00:07Z INFO request 7 served path=/api/items/7 status=200\n  8| 2026-03-01T10:00:08Z INFO request 8 served path=/api/items/8 status=200\n--- End file card: app.log ---"
 @982b40b8 = {log:{documentId:"log",name:"app.log",totalLines:160,placement:"card",matchedLines:[],readLines:[],citedLines:[]}}
 @0f9efd90 = {turn:1,contextTokens:8192,systemTokens:271,inlineDocsTokens:0,docCardsTokens:523,historyTokens:8,activeToolsTokens:0,standInsTokens:0,totalSentTokens:802,freeTokens:7390,rawDocumentsTokens:6491,savingsPercent:88.2,tokenScale:1}
-@c7f685f2 = "You are a helpful, concise AI assistant. Reply in the same language as the user. For normal conversation, greetings, or general questions that do not need the attached files, reply directly without calling tools.\n\nLANGUAGE RULE: The user's latest message is in English. Reply ONLY in English for this turn (ignore languages used in earlier turns). Never reply in Chinese.\n\nLarge files (\"app.log\" id=log) use cards. Inspect them with tools:\n- search_document: mode='exact'|'regex' returns exact total_matching_lines; use group_by ('shape'|'hour'|'minute'|'day'|'capture') for counts; mode='keywords' ranks passages.\n- read_document: read exact line ranges (negative start_line tails last N lines).\n- get_document_overview: full outline, log/CSV profile, head & tail.\nCite evidence as (filename L123) or (filename L10-L20). Never guess unread lines.\nFor normal chat, greetings, math, coding, or general questions not requiring tools, answer directly in the user's language without calling tools."
 @7ff2a500 = [@517f9768]
-@517f9768 = {role:"user",parts:[{text:@0e311898},{text:"Read the log"}]}
-@2f2f32b0 = [{name:"search_document",description:"Search a file. mode='exact' or 'regex' counts every matching line in total_matching_lines (with auto-context boost when 1-3 matches). Pass group_by ('minute'|'hour'|'day'|'shape'|'capture') for grouped counts. mode='keywords' ranks passages with BM25. Use from_line/to_line or next_from_line to page, order='last' for trailing matches.",parameters:{type:"object",properties:{document_id:{type:"string",description:"The document_id from the file's card."},query:{type:"string",description:"Keywords, exact text, or JavaScript regex."},mode:{type:"string",enum:["keywords","exact","regex"],description:"Defaults to keywords."},max_results:{type:"integer",description:"Max matches/groups/passages to return."},context_lines:{type:"integer",description:"exact/regex only: context lines before/after (0-15)."},case_sensitive:{type:"boolean",description:"exact/regex only. Defaults to false."},whole_word:{type:"boolean",description:"exact only: Unicode-aware whole word match."},from_line:{type:"integer",description:"1-based start line (pass next_from_line to page)."},to_line:{type:"integer",description:"1-based end line."},order:{type:"string",enum:["first","last"],description:"'last' returns trailing matches."},group_by:{type:"string",enum:["capture","minute","hour","day","shape"],description:"exact/regex only: count by 'minute', 'hour', 'day', 'shape', or regex 'capture'."}},required:["document_id","query"]}},{name:"read_document",description:"Read numbered lines from a file. Supports negative start_line (e.g. -50) to tail the last N lines.",parameters:{type:"object",properties:{document_id:{type:"string",description:"The document_id from the file's card."},start_line:{type:"integer",description:"1-based start line, or negative (-N) to read the last N lines."},end_line:{type:"integer",description:"1-based inclusive end line."}},required:["document_id","start_line"]}},{name:"get_document_overview",description:"Get full outline (headings or code symbols), log/CSV profile, and first & last lines of a file.",parameters:{type:"object",properties:{document_id:{type:"string",description:"The document_id from the file's card."}},required:["document_id"]}}]
+@517f9768 = {role:"user",parts:[{text:$bde4f37b},{text:"Read the log"}]}
+@2f2f32b0 = [{name:"search_document",description:$2da742e2,parameters:{type:"object",properties:{document_id:{type:"string",description:$69bf72ea},query:{type:"string",description:$0b6c9520},mode:{type:"string",enum:["keywords","exact","regex"],description:$c737be46},max_results:{type:"integer",description:$1479f284},context_lines:{type:"integer",description:$e6958dfc},case_sensitive:{type:"boolean",description:$1db1aa2e},whole_word:{type:"boolean",description:$8f6f021e},from_line:{type:"integer",description:$54c2466d},to_line:{type:"integer",description:$0cf65aeb},order:{type:"string",enum:["first","last"],description:$2d580201},group_by:{type:"string",enum:["capture","minute","hour","day","shape"],description:$996f9fcb}},required:["document_id","query"]}},{name:"read_document",description:$964bef2d,parameters:{type:"object",properties:{document_id:{type:"string",description:$69bf72ea},start_line:{type:"integer",description:$b42bd50f},end_line:{type:"integer",description:$ff434781}},required:["document_id","start_line"]}},{name:"get_document_overview",description:$90b7214f,parameters:{type:"object",properties:{document_id:{type:"string",description:$69bf72ea}},required:["document_id"]}}]
 @cabd8a95 = {id:"p1",turn:1,name:"read_document",args:{},describe:"Read L1",summary:"failed: bad json",startedAt:1750000000007,durationMs:0,resultChars:20,resultTokens:6,error:"bad json",result:{error:"bad json"}}
 @ba44b1f5 = {id:"p2",turn:1,name:"read_document",args:{document_id:"log",start_line:1,end_line:3},describe:"Read app.log L1-3",summary:"lines 1-3",startedAt:1750000000009,durationMs:2,resultChars:293,resultTokens:146,result:@f71683be}
 @f71683be = {document:"app.log",lines:"1-3",total_lines:160,content:"1| 2026-03-01T10:00:01Z INFO request 1 served path=/api/items/1 status=200\n2| 2026-03-01T10:00:02Z INFO request 2 served path=/api/items/2 status=200\n3| 2026-03-01T10:00:03Z INFO request 3 served path=/api/items/3 status=200"}
@@ -23,10 +21,10 @@
 @10738496 = {document:"app.log",lines:"1-2",total_lines:160,content:"1| 2026-03-01T10:00:01Z INFO request 1 served path=/api/items/1 status=200\n2| 2026-03-01T10:00:02Z INFO request 2 served path=/api/items/2 status=200"}
 @728ea175 = {log:{documentId:"log",name:"app.log",totalLines:160,placement:"card",matchedLines:[],readLines:[[1,2]],citedLines:[]}}
 @2621ac3b = {turn:2,contextTokens:8192,systemTokens:271,inlineDocsTokens:0,docCardsTokens:523,historyTokens:8,activeToolsTokens:144,standInsTokens:0,totalSentTokens:946,freeTokens:7246,rawDocumentsTokens:6491,savingsPercent:86,tokenScale:1}
-@468c5f6b = [@517f9768,{role:"user",parts:[{text:"Your previous tool call was malformed or incomplete. Call a tool using valid JSON arguments matching its schema, or write your final answer."}]}]
+@468c5f6b = [@517f9768,{role:"user",parts:[{text:$26b7a9a2}]}]
 @60721218 = {id:"m1",turn:1,name:"read_document",args:{},describe:"Read L1",summary:"failed: bad json",startedAt:1750000000010,durationMs:0,resultChars:20,resultTokens:6,error:"bad json",result:{error:"bad json"}}
 @ff6c951a = {turn:2,contextTokens:8192,systemTokens:271,inlineDocsTokens:0,docCardsTokens:523,historyTokens:8,activeToolsTokens:27,standInsTokens:0,totalSentTokens:829,freeTokens:7363,rawDocumentsTokens:6491,savingsPercent:87.8,tokenScale:1}
-@ac01e433 = [@517f9768,{role:"user",parts:[{text:"Your previous reply was empty. Either call a document tool to inspect the files, or answer directly from the context."}]}]
+@ac01e433 = [@517f9768,{role:"user",parts:[{text:$6c3dc5a8}]}]
 @5bee0a13 = [@0f9efd90,@0f9efd90]
 @5a8935a6 = {id:"n1",turn:1,name:"read_document",args:{document_id:"log",start_line:1,end_line:3},describe:"Read app.log L1-3",summary:"lines 1-3",startedAt:1750000000010,durationMs:2,resultChars:293,resultTokens:146,result:@f71683be}
 @f24d9583 = {turn:2,contextTokens:8192,systemTokens:271,inlineDocsTokens:0,docCardsTokens:523,historyTokens:8,activeToolsTokens:185,standInsTokens:0,totalSentTokens:987,freeTokens:7205,rawDocumentsTokens:6491,savingsPercent:85.4,tokenScale:1}
@@ -86,7 +84,7 @@ e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@9889c2c3,bypassHar
 e2 before=30e5086b {type:"coverage_update",timestamp:1750000000002,coverage:@982b40b8}
 e3 before=2ce1951f {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
 e4 before=60752457 {type:"token_budget",timestamp:1750000000004,snapshot:@0f9efd90}
-send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@7ff2a500,tools:@2f2f32b0,toolChoice:"auto"}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:$c804d9be,messages:@7ff2a500,tools:@2f2f32b0,toolChoice:"auto"}
 e5 before=a1596680 {type:"tool_call_start",timestamp:1750000000006,turn:1,callId:"p1",name:"read_document",args:{},describe:"Read L1"}
 e6 before=70e86f8f {type:"tool_call_end",timestamp:1750000000007,step:@cabd8a95}
 e7 before=004b98b2 {type:"tool_call_start",timestamp:1750000000008,turn:1,callId:"p2",name:"read_document",args:{document_id:"log",start_line:1,end_line:3},describe:"Read app.log L1-3"}
@@ -96,7 +94,7 @@ e8 before=c6f1df5b changed=e2 {type:"tool_call_end",timestamp:1750000000011,step
 e9 before=6da11f05 {type:"coverage_update",timestamp:1750000000012,coverage:@3814f16e}
 e10 before=f8b6fb36 {type:"turn_start",timestamp:1750000000013,turn:2,maxTurns:8,phase:"tools"}
 e11 before=09acbbd4 {type:"token_budget",timestamp:1750000000014,snapshot:@33d12061}
-send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:[@517f9768,{role:"tools",calls:[{id:"p1",name:"read_document",args:{},problem:"bad json",source:"native"},{id:"p2",name:"read_document",args:{document_id:"log",start_line:1,end_line:3},source:"native"}],answers:[{call:{id:"p1",name:"read_document",args:{},problem:"bad json",source:"native"},result:{error:"bad json"}},{call:{id:"p2",name:"read_document",args:{document_id:"log",start_line:1,end_line:3},source:"native"},result:@f71683be}]}],tools:@2f2f32b0,toolChoice:"auto"}
+send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:$c804d9be,messages:[@517f9768,{role:"tools",calls:[{id:"p1",name:"read_document",args:{},problem:"bad json",source:"native"},{id:"p2",name:"read_document",args:{document_id:"log",start_line:1,end_line:3},source:"native"}],answers:[{call:{id:"p1",name:"read_document",args:{},problem:"bad json",source:"native"},result:{error:"bad json"}},{call:{id:"p2",name:"read_document",args:{document_id:"log",start_line:1,end_line:3},source:"native"},result:@f71683be}]}],tools:@2f2f32b0,toolChoice:"auto"}
 onText "Line one (app.log L1)."
 e12 before=7bd7f7bd {type:"text_delta",timestamp:1750000000017,turn:2,delta:"Line one (app.log L1)."}
 e13 before=3b535dc6 changed=e2,e9 {type:"citations_verified",timestamp:1750000000018,report:@e39d0f90}
@@ -125,7 +123,7 @@ e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@9889c2c3,bypassHar
 e2 before=30e5086b {type:"coverage_update",timestamp:1750000000002,coverage:@982b40b8}
 e3 before=2ce1951f {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
 e4 before=60752457 {type:"token_budget",timestamp:1750000000004,snapshot:@0f9efd90}
-send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@7ff2a500,tools:@2f2f32b0,toolChoice:"auto"}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:$c804d9be,messages:@7ff2a500,tools:@2f2f32b0,toolChoice:"auto"}
 e5 before=a1596680 {type:"tool_call_start",timestamp:1750000000006,turn:1,callId:"v1",name:"read_document",args:{document_id:"log",start_line:1,end_line:2},describe:"Read app.log L1-2"}
 store.get "log"
 store.readLines "log" 1 2
@@ -133,7 +131,7 @@ e6 before=9d811b93 changed=e2 {type:"tool_call_end",timestamp:1750000000009,step
 e7 before=8c39be49 {type:"coverage_update",timestamp:1750000000010,coverage:@728ea175}
 e8 before=6121ea85 {type:"turn_start",timestamp:1750000000011,turn:2,maxTurns:8,phase:"tools"}
 e9 before=ffdd50b9 {type:"token_budget",timestamp:1750000000012,snapshot:@2621ac3b}
-send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:[@517f9768,{role:"tools",calls:[{id:"v1",name:"read_document",args:{document_id:"log",start_line:1,end_line:2},source:"native"}],answers:[{call:{id:"v1",name:"read_document",args:{document_id:"log",start_line:1,end_line:2},source:"native"},result:@10738496}]}],tools:@2f2f32b0,toolChoice:"auto"}
+send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:$c804d9be,messages:[@517f9768,{role:"tools",calls:[{id:"v1",name:"read_document",args:{document_id:"log",start_line:1,end_line:2},source:"native"}],answers:[{call:{id:"v1",name:"read_document",args:{document_id:"log",start_line:1,end_line:2},source:"native"},result:@10738496}]}],tools:@2f2f32b0,toolChoice:"auto"}
 onText "Done."
 e10 before=b9db644a {type:"text_delta",timestamp:1750000000015,turn:2,delta:"Done."}
 e11 before=be2b2626 {type:"citations_verified",timestamp:1750000000016,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
@@ -158,16 +156,16 @@ e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@9889c2c3,bypassHar
 e2 before=30e5086b {type:"coverage_update",timestamp:1750000000002,coverage:@982b40b8}
 e3 before=2ce1951f {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
 e4 before=60752457 {type:"token_budget",timestamp:1750000000004,snapshot:@0f9efd90}
-send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@7ff2a500,tools:@2f2f32b0,toolChoice:"auto"}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:$c804d9be,messages:@7ff2a500,tools:@2f2f32b0,toolChoice:"auto"}
 e5 before=a1596680 {type:"nudge_retry",timestamp:1750000000006,turn:1,reason:"malformed_call",attempt:1}
 e6 before=4c88a7f5 {type:"token_budget",timestamp:1750000000007,snapshot:@0f9efd90}
-send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@468c5f6b,tools:@2f2f32b0,toolChoice:"auto"}
+send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:$c804d9be,messages:@468c5f6b,tools:@2f2f32b0,toolChoice:"auto"}
 e7 before=0c49df09 {type:"tool_call_start",timestamp:1750000000009,turn:1,callId:"m1",name:"read_document",args:{},describe:"Read L1"}
 e8 before=745c9262 {type:"tool_call_end",timestamp:1750000000010,step:@60721218}
 e9 before=7ce42cbc {type:"coverage_update",timestamp:1750000000011,coverage:@982b40b8}
 e10 before=33d12fa2 {type:"turn_start",timestamp:1750000000012,turn:2,maxTurns:8,phase:"tools"}
 e11 before=8d69a58d {type:"token_budget",timestamp:1750000000013,snapshot:@ff6c951a}
-send 3 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:[@517f9768,{role:"tools",calls:[{id:"m1",name:"read_document",args:{},problem:"bad json",source:"native"}],answers:[{call:{id:"m1",name:"read_document",args:{},problem:"bad json",source:"native"},result:{error:"bad json"}}]}],tools:@2f2f32b0,toolChoice:"auto"}
+send 3 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:$c804d9be,messages:[@517f9768,{role:"tools",calls:[{id:"m1",name:"read_document",args:{},problem:"bad json",source:"native"}],answers:[{call:{id:"m1",name:"read_document",args:{},problem:"bad json",source:"native"},result:{error:"bad json"}}]}],tools:@2f2f32b0,toolChoice:"auto"}
 onText "Done."
 e12 before=6338c122 {type:"text_delta",timestamp:1750000000016,turn:2,delta:"Done."}
 e13 before=38c814cb {type:"citations_verified",timestamp:1750000000017,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
@@ -192,10 +190,10 @@ e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@9889c2c3,bypassHar
 e2 before=30e5086b {type:"coverage_update",timestamp:1750000000002,coverage:@982b40b8}
 e3 before=2ce1951f {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
 e4 before=60752457 {type:"token_budget",timestamp:1750000000004,snapshot:@0f9efd90}
-send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@7ff2a500,tools:@2f2f32b0,toolChoice:"auto"}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:$c804d9be,messages:@7ff2a500,tools:@2f2f32b0,toolChoice:"auto"}
 e5 before=a1596680 {type:"nudge_retry",timestamp:1750000000006,turn:1,reason:"empty",attempt:1}
 e6 before=485d7c12 {type:"token_budget",timestamp:1750000000007,snapshot:@0f9efd90}
-send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@ac01e433,tools:@2f2f32b0,toolChoice:"auto"}
+send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:$c804d9be,messages:@ac01e433,tools:@2f2f32b0,toolChoice:"auto"}
 e7 before=1553ee12 {type:"citations_verified",timestamp:1750000000009,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
 e8 before=d8e2ea5b {type:"coverage_update",timestamp:1750000000010,coverage:@982b40b8}
 e9 before=f1eebaca {type:"complete",timestamp:1750000000011,result:<result>}
@@ -214,10 +212,10 @@ e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@9889c2c3,bypassHar
 e2 before=30e5086b {type:"coverage_update",timestamp:1750000000002,coverage:@982b40b8}
 e3 before=2ce1951f {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
 e4 before=60752457 {type:"token_budget",timestamp:1750000000004,snapshot:@0f9efd90}
-send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@7ff2a500,tools:@2f2f32b0,toolChoice:"auto"}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:$c804d9be,messages:@7ff2a500,tools:@2f2f32b0,toolChoice:"auto"}
 e5 before=a1596680 {type:"nudge_retry",timestamp:1750000000006,turn:1,reason:"empty",attempt:1}
 e6 before=485d7c12 {type:"token_budget",timestamp:1750000000007,snapshot:@0f9efd90}
-send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@ac01e433,tools:@2f2f32b0,toolChoice:"auto"}
+send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:$c804d9be,messages:@ac01e433,tools:@2f2f32b0,toolChoice:"auto"}
 e7 before=1553ee12 {type:"tool_call_start",timestamp:1750000000009,turn:1,callId:"n1",name:"read_document",args:{document_id:"log",start_line:1,end_line:3},describe:"Read app.log L1-3"}
 store.get "log"
 store.readLines "log" 1 3
@@ -225,7 +223,7 @@ e8 before=e9a01d53 changed=e2 {type:"tool_call_end",timestamp:1750000000012,step
 e9 before=9cc3209f {type:"coverage_update",timestamp:1750000000013,coverage:@3814f16e}
 e10 before=577592f7 {type:"turn_start",timestamp:1750000000014,turn:2,maxTurns:8,phase:"tools"}
 e11 before=709d7532 {type:"token_budget",timestamp:1750000000015,snapshot:@f24d9583}
-send 3 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:[@517f9768,{role:"tools",calls:[{id:"n1",name:"read_document",args:{document_id:"log",start_line:1,end_line:3},source:"native"}],answers:[{call:{id:"n1",name:"read_document",args:{document_id:"log",start_line:1,end_line:3},source:"native"},result:@f71683be}]}],tools:@2f2f32b0,toolChoice:"auto"}
+send 3 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:$c804d9be,messages:[@517f9768,{role:"tools",calls:[{id:"n1",name:"read_document",args:{document_id:"log",start_line:1,end_line:3},source:"native"}],answers:[{call:{id:"n1",name:"read_document",args:{document_id:"log",start_line:1,end_line:3},source:"native"},result:@f71683be}]}],tools:@2f2f32b0,toolChoice:"auto"}
 onText "Three lines (app.log L2)."
 e12 before=a98e9036 {type:"text_delta",timestamp:1750000000018,turn:2,delta:"Three lines (app.log L2)."}
 e13 before=19dc22a4 changed=e2,e9 {type:"citations_verified",timestamp:1750000000019,report:@adac0516}
@@ -252,7 +250,7 @@ e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@9889c2c3,bypassHar
 e2 before=30e5086b {type:"coverage_update",timestamp:1750000000002,coverage:@982b40b8}
 e3 before=2ce1951f {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
 e4 before=60752457 {type:"token_budget",timestamp:1750000000004,snapshot:@0f9efd90}
-send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@7ff2a500,tools:@2f2f32b0,toolChoice:"auto"}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:$c804d9be,messages:@7ff2a500,tools:@2f2f32b0,toolChoice:"auto"}
 e5 before=a1596680 {type:"tool_call_start",timestamp:1750000000006,turn:1,callId:"call_1750000000006_1",name:"read_document",args:{document_id:"log",start_line:1,end_line:3},describe:"Read app.log L1-3",repaired:true}
 store.get "log"
 store.readLines "log" 1 3
@@ -260,7 +258,7 @@ e6 before=5b8f0d7d changed=e2 {type:"tool_call_end",timestamp:1750000000009,step
 e7 before=7aa58fe0 {type:"coverage_update",timestamp:1750000000010,coverage:@3814f16e}
 e8 before=d13e14dd {type:"turn_start",timestamp:1750000000011,turn:2,maxTurns:8,phase:"tools"}
 e9 before=eabbe301 {type:"token_budget",timestamp:1750000000012,snapshot:@f24d9583}
-send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:[@517f9768,{role:"tools",calls:[@30e9d2eb],answers:[{call:@30e9d2eb,result:@f71683be}]}],tools:@2f2f32b0,toolChoice:"auto"}
+send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:$c804d9be,messages:[@517f9768,{role:"tools",calls:[@30e9d2eb],answers:[{call:@30e9d2eb,result:@f71683be}]}],tools:@2f2f32b0,toolChoice:"auto"}
 onText "Read (app.log L1)."
 e10 before=f3da625e {type:"text_delta",timestamp:1750000000015,turn:2,delta:"Read (app.log L1)."}
 e11 before=948b7f67 changed=e2,e7 {type:"citations_verified",timestamp:1750000000016,report:@e39d0f90}
@@ -286,7 +284,7 @@ e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@9889c2c3,bypassHar
 e2 before=30e5086b {type:"coverage_update",timestamp:1750000000002,coverage:@982b40b8}
 e3 before=2ce1951f {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
 e4 before=60752457 {type:"token_budget",timestamp:1750000000004,snapshot:@0f9efd90}
-send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@7ff2a500,tools:@2f2f32b0,toolChoice:"auto"}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:$c804d9be,messages:@7ff2a500,tools:@2f2f32b0,toolChoice:"auto"}
 e5 before=a1596680 {type:"tool_call_start",timestamp:1750000000006,turn:1,callId:"call_1",name:"read_document",args:{document_id:"log",start_line:2,end_line:2},describe:"Read app.log L2-2",repaired:true}
 store.get "log"
 store.readLines "log" 2 2
@@ -298,7 +296,7 @@ e10 before=94750539 {type:"tool_call_end",timestamp:1750000000013,step:@d21abeca
 e11 before=9c399944 {type:"coverage_update",timestamp:1750000000014,coverage:{log:{documentId:"log",name:"app.log",totalLines:160,placement:"card",matchedLines:[],readLines:[[2,2]],citedLines:[]}}}
 e12 before=669f660b {type:"turn_start",timestamp:1750000000015,turn:2,maxTurns:8,phase:"tools"}
 e13 before=0aba107b {type:"token_budget",timestamp:1750000000016,snapshot:@0afe8497}
-send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:[@517f9768,{role:"tools",calls:[@d2188d16,{id:"f2",name:"read_document",args:{},problem:"bad json",rawArgs:"[1]",source:"native"},{id:"f3",name:"read_document",args:{},problem:"bad json",rawArgs:"{{{",source:"native"}],answers:[{call:@d2188d16,result:@43fe9884},{call:{id:"f2",name:"read_document",args:{},problem:"bad json",rawArgs:"[1]",source:"native"},result:{error:"bad json"}},{call:{id:"f3",name:"read_document",args:{},problem:"bad json",rawArgs:"{{{",source:"native"},result:{error:"bad json"}}]}],tools:@2f2f32b0,toolChoice:"auto"}
+send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:$c804d9be,messages:[@517f9768,{role:"tools",calls:[@d2188d16,{id:"f2",name:"read_document",args:{},problem:"bad json",rawArgs:"[1]",source:"native"},{id:"f3",name:"read_document",args:{},problem:"bad json",rawArgs:"{{{",source:"native"}],answers:[{call:@d2188d16,result:@43fe9884},{call:{id:"f2",name:"read_document",args:{},problem:"bad json",rawArgs:"[1]",source:"native"},result:{error:"bad json"}},{call:{id:"f3",name:"read_document",args:{},problem:"bad json",rawArgs:"{{{",source:"native"},result:{error:"bad json"}}]}],tools:@2f2f32b0,toolChoice:"auto"}
 onText "Line two (app.log L2)."
 e14 before=bc129458 {type:"text_delta",timestamp:1750000000019,turn:2,delta:"Line two (app.log L2)."}
 e15 before=8a032038 changed=e2,e11 {type:"citations_verified",timestamp:1750000000020,report:@adac0516}
@@ -330,10 +328,10 @@ e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@9889c2c3,bypassHar
 e2 before=30e5086b {type:"coverage_update",timestamp:1750000000002,coverage:@982b40b8}
 e3 before=2ce1951f {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
 e4 before=60752457 {type:"token_budget",timestamp:1750000000004,snapshot:@0f9efd90}
-send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@7ff2a500,tools:@2f2f32b0,toolChoice:"auto"}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:$c804d9be,messages:@7ff2a500,tools:@2f2f32b0,toolChoice:"auto"}
 e5 before=a1596680 {type:"nudge_retry",timestamp:1750000000006,turn:1,reason:"empty",attempt:1}
 e6 before=485d7c12 {type:"token_budget",timestamp:1750000000007,snapshot:@0f9efd90}
-send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@ac01e433,tools:@2f2f32b0,toolChoice:"auto"}
+send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:$c804d9be,messages:@ac01e433,tools:@2f2f32b0,toolChoice:"auto"}
 e7 before=1553ee12 {type:"tool_call_start",timestamp:1750000000009,turn:1,callId:"g1",name:"read_document",args:{document_id:"log",start_line:1,end_line:3},describe:"Read app.log L1-3"}
 store.get "log"
 store.readLines "log" 1 3
@@ -341,13 +339,13 @@ e8 before=ea81d754 changed=e2 {type:"tool_call_end",timestamp:1750000000012,step
 e9 before=52a4d883 {type:"coverage_update",timestamp:1750000000013,coverage:@3814f16e}
 e10 before=5a149d1b {type:"turn_start",timestamp:1750000000014,turn:2,maxTurns:8,phase:"tools"}
 e11 before=2a98626e {type:"token_budget",timestamp:1750000000015,snapshot:@f24d9583}
-send 3 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:[@517f9768,@2c9d16cc],tools:@2f2f32b0,toolChoice:"auto"}
+send 3 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:$c804d9be,messages:[@517f9768,@2c9d16cc],tools:@2f2f32b0,toolChoice:"auto"}
 e12 before=a679f352 {type:"tool_call_start",timestamp:1750000000017,turn:2,callId:"g2",name:"read_document",args:{},describe:"Read L1"}
 e13 before=1bcb8c32 {type:"tool_call_end",timestamp:1750000000018,step:@4afdf9f2}
 e14 before=35e9f92e {type:"coverage_update",timestamp:1750000000019,coverage:@3814f16e}
 e15 before=b852b9e8 {type:"turn_start",timestamp:1750000000020,turn:3,maxTurns:8,phase:"tools"}
 e16 before=4ad0ebcf {type:"token_budget",timestamp:1750000000021,snapshot:@f85c44ce}
-send 4 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:[@517f9768,@2c9d16cc,{role:"tools",calls:[{id:"g2",name:"read_document",args:{},problem:"bad json",source:"native"}],answers:[{call:{id:"g2",name:"read_document",args:{},problem:"bad json",source:"native"},result:{error:"bad json"}}]}],tools:@2f2f32b0,toolChoice:"auto"}
+send 4 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:$c804d9be,messages:[@517f9768,@2c9d16cc,{role:"tools",calls:[{id:"g2",name:"read_document",args:{},problem:"bad json",source:"native"}],answers:[{call:{id:"g2",name:"read_document",args:{},problem:"bad json",source:"native"},result:{error:"bad json"}}]}],tools:@2f2f32b0,toolChoice:"auto"}
 onText "Done."
 e17 before=eef25455 {type:"text_delta",timestamp:1750000000024,turn:3,delta:"Done."}
 e18 before=3d9af75e {type:"citations_verified",timestamp:1750000000025,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
@@ -377,7 +375,7 @@ e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@9889c2c3,bypassHar
 e2 before=30e5086b {type:"coverage_update",timestamp:1750000000002,coverage:@982b40b8}
 e3 before=2ce1951f {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
 e4 before=60752457 {type:"token_budget",timestamp:1750000000004,snapshot:@0f9efd90}
-send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@7ff2a500,tools:@2f2f32b0,toolChoice:"auto"}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:$c804d9be,messages:@7ff2a500,tools:@2f2f32b0,toolChoice:"auto"}
 e5 before=a1596680 {type:"tool_call_start",timestamp:1750000000006,turn:1,callId:"call_1750000000006_1",name:"read_document",args:{},describe:"Read L1"}
 e6 before=2e612946 {type:"tool_call_end",timestamp:1750000000007,step:@0b09a750}
 e7 before=bdf083fa {type:"tool_call_start",timestamp:1750000000008,turn:1,callId:"call_1750000000006_2",name:"read_document",args:{document_id:"log",start_line:1,end_line:2},describe:"Read app.log L1-2"}
@@ -387,7 +385,7 @@ e8 before=87080a4f changed=e2 {type:"tool_call_end",timestamp:1750000000011,step
 e9 before=92730bfa {type:"coverage_update",timestamp:1750000000012,coverage:@728ea175}
 e10 before=753314b0 {type:"turn_start",timestamp:1750000000013,turn:2,maxTurns:8,phase:"tools"}
 e11 before=8953ecf2 {type:"token_budget",timestamp:1750000000014,snapshot:@bbb8b105}
-send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:[@517f9768,@372b01ed],tools:@2f2f32b0,toolChoice:"auto"}
+send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:$c804d9be,messages:[@517f9768,@372b01ed],tools:@2f2f32b0,toolChoice:"auto"}
 e12 before=b6de19d1 {type:"tool_call_start",timestamp:1750000000016,turn:2,callId:"call_1750000000016_1",name:"read_document",args:{document_id:"log",start_line:3,end_line:4},describe:"Read app.log L3-4"}
 store.get "log"
 store.readLines "log" 3 4
@@ -395,7 +393,7 @@ e13 before=61044cd1 changed=e2,e9 {type:"tool_call_end",timestamp:1750000000019,
 e14 before=2b3c9064 {type:"coverage_update",timestamp:1750000000020,coverage:{log:{documentId:"log",name:"app.log",totalLines:160,placement:"card",matchedLines:[],readLines:[[1,4]],citedLines:[]}}}
 e15 before=43b1a271 {type:"turn_start",timestamp:1750000000021,turn:3,maxTurns:8,phase:"tools"}
 e16 before=0a882c13 {type:"token_budget",timestamp:1750000000022,snapshot:@6fdbacdc}
-send 3 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:[@517f9768,@372b01ed,@bc2039e8],tools:@2f2f32b0,toolChoice:"auto"}
+send 3 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:$c804d9be,messages:[@517f9768,@372b01ed,@bc2039e8],tools:@2f2f32b0,toolChoice:"auto"}
 e17 before=154167be {type:"tool_call_start",timestamp:1750000000024,turn:3,callId:"call_1750000000024_1",name:"read_document",args:{document_id:"log",start_line:5,end_line:6},describe:"Read app.log L5-6"}
 store.get "log"
 store.readLines "log" 5 6
@@ -403,7 +401,7 @@ e18 before=3bb050a1 changed=e2,e9,e14 {type:"tool_call_end",timestamp:1750000000
 e19 before=0295ecee {type:"coverage_update",timestamp:1750000000028,coverage:{log:{documentId:"log",name:"app.log",totalLines:160,placement:"card",matchedLines:[],readLines:[[1,6]],citedLines:[]}}}
 e20 before=865535b9 {type:"turn_start",timestamp:1750000000029,turn:4,maxTurns:8,phase:"tools"}
 e21 before=ac8610b2 {type:"token_budget",timestamp:1750000000030,snapshot:@318c6b5c}
-send 4 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:[@517f9768,@372b01ed,@bc2039e8,@873f1afc],tools:@2f2f32b0,toolChoice:"auto"}
+send 4 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:$c804d9be,messages:[@517f9768,@372b01ed,@bc2039e8,@873f1afc],tools:@2f2f32b0,toolChoice:"auto"}
 e22 before=c32643f6 {type:"tool_call_start",timestamp:1750000000032,turn:4,callId:"call_1750000000032_1",name:"read_document",args:{document_id:"log",start_line:7,end_line:8},describe:"Read app.log L7-8"}
 store.get "log"
 store.readLines "log" 7 8
@@ -414,7 +412,7 @@ e25 before=12dbdec2 changed=e2,e9,e14,e19 {type:"tool_call_end",timestamp:175000
 e26 before=e91aad0a {type:"coverage_update",timestamp:1750000000039,coverage:@077082a6}
 e27 before=8be3b264 {type:"turn_start",timestamp:1750000000040,turn:5,maxTurns:8,phase:"tools"}
 e28 before=8343301f {type:"token_budget",timestamp:1750000000041,snapshot:@00d2aa15}
-send 5 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:[@517f9768,@372b01ed,@bc2039e8,@873f1afc,@2330176f],tools:@2f2f32b0,toolChoice:"auto"}
+send 5 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:$c804d9be,messages:[@517f9768,@372b01ed,@bc2039e8,@873f1afc,@2330176f],tools:@2f2f32b0,toolChoice:"auto"}
 e29 before=0cabb182 {type:"tool_call_start",timestamp:1750000000043,turn:5,callId:"call_1750000000043_1",name:"read_document",args:{document_id:"log",start_line:9,end_line:9},describe:"Read app.log L9-9"}
 store.get "log"
 store.readLines "log" 9 9
@@ -426,7 +424,7 @@ e32 before=cc17ecf1 {type:"tool_call_end",timestamp:1750000000050,step:@4c55b39b
 e33 before=ea6b4d2c {type:"coverage_update",timestamp:1750000000051,coverage:@077082a6}
 e34 before=ec61ec98 {type:"turn_start",timestamp:1750000000052,turn:6,maxTurns:8,phase:"tools"}
 e35 before=299b4c77 {type:"token_budget",timestamp:1750000000053,snapshot:@6faa4873}
-send 6 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:[@517f9768,@372b01ed,@bc2039e8,@873f1afc,@2330176f,{role:"tools",calls:[@5c39ba36,@10b2891b],answers:[{call:@5c39ba36,result:@1e0a37d0},{call:@10b2891b,result:@e3732eca}]}],tools:@2f2f32b0,toolChoice:"auto"}
+send 6 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:$c804d9be,messages:[@517f9768,@372b01ed,@bc2039e8,@873f1afc,@2330176f,{role:"tools",calls:[@5c39ba36,@10b2891b],answers:[{call:@5c39ba36,result:@1e0a37d0},{call:@10b2891b,result:@e3732eca}]}],tools:@2f2f32b0,toolChoice:"auto"}
 onText "Before  after"
 e36 before=430e5b1d {type:"text_delta",timestamp:1750000000056,turn:6,delta:"Before  after"}
 e37 before=6eb79d23 {type:"citations_verified",timestamp:1750000000057,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
@@ -482,10 +480,10 @@ e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@9889c2c3,bypassHar
 e2 before=30e5086b {type:"coverage_update",timestamp:1750000000002,coverage:@982b40b8}
 e3 before=2ce1951f {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
 e4 before=60752457 {type:"token_budget",timestamp:1750000000004,snapshot:@0f9efd90}
-send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@7ff2a500,tools:@2f2f32b0,toolChoice:"auto"}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:$c804d9be,messages:@7ff2a500,tools:@2f2f32b0,toolChoice:"auto"}
 e5 before=a1596680 {type:"nudge_retry",timestamp:1750000000006,turn:1,reason:"malformed_call",attempt:1}
 e6 before=4c88a7f5 {type:"token_budget",timestamp:1750000000007,snapshot:@0f9efd90}
-send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7f685f2,messages:@468c5f6b,tools:@2f2f32b0,toolChoice:"auto"}
+send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:$c804d9be,messages:@468c5f6b,tools:@2f2f32b0,toolChoice:"auto"}
 e7 before=0c49df09 {type:"citations_verified",timestamp:1750000000009,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
 e8 before=a80d2cc6 {type:"coverage_update",timestamp:1750000000010,coverage:@982b40b8}
 e9 before=123139c9 {type:"complete",timestamp:1750000000011,result:<result>}

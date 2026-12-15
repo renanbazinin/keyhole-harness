@@ -5,6 +5,25 @@
 // stands for an object that the test checks by identity instead of writing it again. A long string
 // or a large value that occurs more than once in a file is written once, in the table at the top,
 // and referred to as @id. The id is a hash of the text, so it does not move when other lines change.
+//
+// Prompt text, the text the harness writes for the model, is kept out of the files, so that new
+// wording does not rewrite them all. Each text is stored once for all golden files, in
+// test/golden/store/<id>.txt (the text and a final newline), and a file refers to it as $id, where
+// id is the hash of the text. Prompt text is:
+// - a string of 60 characters or more that is the `system` or `prompt` of a request, the `text` of a
+//   part of a user message, or a value of a plan's `cards` (file cards and files sent whole);
+// - every `description` in a tool declaration, however short;
+// - a string of 60 characters or more that a test marks as `new Prompt(text)`.
+// Where the same string occurs anywhere else in the file, it is referred to as $id too. A text that a
+// plain text file cannot hold exactly (a carriage return, half of a surrogate pair) stays in the file.
+// test/helpers/golden-store.ts compares and writes the store.
+//
+// To update the golden files, run `npm run golden:update`: that is `npx vitest run -u`, which
+// rewrites the files and writes the texts they refer to, then `npm run golden:prune`, which deletes
+// the texts no file refers to any more. (The u key of watch mode does not write the store.) A run
+// without -u never writes the store: a test fails when a text it refers to is missing or differs
+// from its file, and test/golden-store.test.ts fails when a file refers to a missing text, a text is
+// not referred to, or a file name is not its text's hash.
 
 const LONG_STRING = 60;
 const LARGE_VALUE = 100;
@@ -13,6 +32,15 @@ const LARGE_VALUE = 100;
 export class Mark {
   constructor(readonly text: string) {}
 }
+
+/** A string that is prompt text wherever it stands: it is stored, not written (see the header). */
+export class Prompt {
+  constructor(readonly text: string) {}
+}
+
+/** Whether a plain text file holds the text exactly: no carriage return, no half of a surrogate pair. */
+const storable = (text: string): boolean =>
+  !/\r|[\ud800-\udbff](?![\udc00-\udfff])|(?<![\ud800-\udbff])[\udc00-\udfff]/.test(text);
 
 export type Line = { text: string; values: unknown[] };
 
@@ -38,6 +66,8 @@ export function capture(
     return text;
   }
   if (typeof value === "function") return new Mark("<function>");
+  // Prompt text is a string too: the same wording is scrubbed from it.
+  if (value instanceof Prompt) return new Prompt(capture(value.text, options) as string);
   if (value === null || typeof value !== "object" || value instanceof Mark) return value;
   const marker = options.cut?.get(value);
   if (marker !== undefined) return new Mark(marker);
@@ -64,6 +94,7 @@ export function plain(node: unknown): string {
   if (typeof node === "number") return Object.is(node, -0) ? "-0" : String(node);
   if (node === null || typeof node !== "object") return String(node);
   if (node instanceof Mark) return node.text;
+  if (node instanceof Prompt) return quote(node.text);
   let text = texts.get(node);
   if (text === undefined) {
     text = Array.isArray(node)
@@ -75,18 +106,58 @@ export function plain(node: unknown): string {
 }
 
 const isContainer = (node: unknown): node is object =>
-  node !== null && typeof node === "object" && !(node instanceof Mark);
+  node !== null && typeof node === "object" && !(node instanceof Mark) && !(node instanceof Prompt);
 
 const children = (node: object): unknown[] => (Array.isArray(node) ? node : Object.values(node));
 
-/** The text of a golden file: a heading, the table of repeated values, then the lines. */
-export function renderFile(title: string, lines: readonly (Line | string)[]): string {
+/** The string a node holds: the node itself, or the text of a Prompt. */
+const stringOf = (node: unknown): string | undefined =>
+  typeof node === "string" ? node : node instanceof Prompt ? node.text : undefined;
+
+/** The prompt text among the values of the lines (see the header). */
+function findPrompts(lines: readonly (Line | string)[]): Set<string> {
+  const found = new Set<string>();
+  const add = (text: string, long = true): void => {
+    if ((long ? text.length >= LONG_STRING : text.length > 0) && storable(text)) found.add(text);
+  };
+  // `key` is the key the node stands under (an array passes its own to its items); `outer` is the
+  // key of the object that holds the node.
+  const find = (node: unknown, key?: string, outer?: string): void => {
+    if (node instanceof Prompt) return add(node.text);
+    if (typeof node === "string") {
+      if (key === "description") add(node, false);
+      else if (key === "system" || key === "prompt" || outer === "cards") add(node);
+      return;
+    }
+    if (!isContainer(node)) return;
+    if (Array.isArray(node)) return node.forEach((item) => find(item, key, outer));
+    const { role, parts } = node as { role?: unknown; parts?: unknown };
+    if (role === "user" && Array.isArray(parts)) {
+      for (const part of parts) {
+        const text: unknown = isContainer(part) ? (part as { text?: unknown }).text : undefined;
+        if (typeof text === "string") add(text);
+      }
+    }
+    for (const [name, item] of Object.entries(node)) find(item, name, key);
+  };
+  for (const line of lines) if (typeof line !== "string") line.values.forEach((value) => find(value));
+  return found;
+}
+
+/**
+ * The text of a golden file (a heading, the table of repeated values, then the lines), and the
+ * prompt texts it refers to as $id, by id.
+ */
+export function renderFile(title: string, lines: readonly (Line | string)[]): { text: string; store: Map<string, string> } {
+  const prompts = findPrompts(lines);
+
   // First pass: count long strings and large values. A value seen before is not looked into again,
-  // so its parts are counted once.
+  // so its parts are counted once. Prompt text is stored, not counted.
   const counts = new Map<string, number>();
   const count = (node: unknown): void => {
-    if (typeof node === "string") {
-      if (node.length >= LONG_STRING) counts.set(plain(node), (counts.get(plain(node)) ?? 0) + 1);
+    const string = stringOf(node);
+    if (string !== undefined) {
+      if (string.length >= LONG_STRING && !prompts.has(string)) counts.set(plain(string), (counts.get(plain(string)) ?? 0) + 1);
       return;
     }
     if (!isContainer(node)) return;
@@ -123,10 +194,20 @@ export function renderFile(title: string, lines: readonly (Line | string)[]): st
     }
     return id;
   };
+  const store = new Map<string, string>();
+  const stored = (text: string): string => {
+    const id = hash(text);
+    const known = store.get(id);
+    if (known === undefined) store.set(id, text);
+    else if (known !== text) throw new Error(`Two prompt texts of ${title} have the id ${id}: make hash() longer.`);
+    return `$${id}`;
+  };
   const write = (node: unknown): string => {
-    if (typeof node === "string") {
-      const text = plain(node);
-      return node.length >= LONG_STRING && (counts.get(text) ?? 0) > 1 ? refer(text, () => text) : text;
+    const string = stringOf(node);
+    if (string !== undefined) {
+      if (prompts.has(string)) return stored(string);
+      const text = plain(string);
+      return string.length >= LONG_STRING && (counts.get(text) ?? 0) > 1 ? refer(text, () => text) : text;
     }
     if (!isContainer(node)) return plain(node);
     const text = plain(node);
@@ -143,9 +224,9 @@ export function renderFile(title: string, lines: readonly (Line | string)[]): st
       ? line
       : [line.text, ...line.values.map((value) => (isContainer(value) ? inner(value) : write(value)))].join(" "),
   );
-  return [
+  const text = [
     `# ${title}`,
-    "# Format: test/helpers/golden.ts. @id is an entry of the table; <...> is a marker.",
+    "# Format: test/helpers/golden.ts. @id is an entry of the table; $id is test/golden/store/<id>.txt; <...> is a marker.",
     "",
     "## table",
     ...table,
@@ -153,4 +234,5 @@ export function renderFile(title: string, lines: readonly (Line | string)[]): st
     ...body,
     "",
   ].join("\n");
+  return { text, store };
 }

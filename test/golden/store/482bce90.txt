@@ -1,0 +1,1 @@
+Read an entire file (or filtered lines via lines_matching) in parts for summaries, timelines, or verified item extraction (output='items').

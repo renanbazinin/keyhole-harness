@@ -1,0 +1,12 @@
+Document: notes.txt, lines 1-6.
+<part>
+1| Project notes
+2| The launch is on Friday.
+3| Budget approved: 12,000 USD.
+4| Owner: Dana.
+5| Risk: vendor delay.
+6| Next review on Monday.
+</part>
+This is part 1 of 1.
+Task: Summarize the errors
+Write concise notes on everything in <part> relevant to the task. Cite lines like (L123). If nothing is relevant, reply exactly: NOTHING RELEVANT

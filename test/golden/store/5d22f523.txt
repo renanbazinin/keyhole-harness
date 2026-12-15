@@ -1,0 +1,1 @@
+Up to 3 columns (supports date:year, date:month, date:day).

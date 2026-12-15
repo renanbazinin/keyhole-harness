@@ -1,0 +1,22 @@
+Document: short.log, lines 17-32.
+<part>
+17| 2026-03-01T10:00:17Z INFO request 17 served path=/api/items/17 status=200
+18| 2026-03-01T10:00:18Z INFO request 18 served path=/api/items/18 status=200
+19| 2026-03-01T10:00:19Z INFO request 19 served path=/api/items/19 status=200
+20| 2026-03-01T10:00:20Z INFO request 20 served path=/api/items/20 status=200
+21| 2026-03-01T10:00:21Z INFO request 21 served path=/api/items/21 status=200
+22| 2026-03-01T10:00:22Z INFO request 22 served path=/api/items/22 status=200
+23| 2026-03-01T10:00:23Z INFO request 23 served path=/api/items/0 status=200
+24| 2026-03-01T10:00:24Z INFO request 24 served path=/api/items/1 status=200
+25| 2026-03-01T10:00:25Z INFO request 25 served path=/api/items/2 status=200
+26| 2026-03-01T10:00:26Z WARN slow query took 126ms on shard 1
+27| 2026-03-01T10:00:27Z INFO request 27 served path=/api/items/4 status=200
+28| 2026-03-01T10:00:28Z INFO request 28 served path=/api/items/5 status=200
+29| 2026-03-01T10:00:29Z ERROR payment failed for order 1029 code=E1
+30| 2026-03-01T10:00:30Z INFO request 30 served path=/api/items/7 status=200
+31| 2026-03-01T10:00:31Z INFO request 31 served path=/api/items/8 status=200
+32| 2026-03-01T10:00:32Z INFO request 32 served path=/api/items/9 status=200
+</part>
+This is part 2 of 3.
+Task: Summarize the errors
+Write concise notes on everything in <part> relevant to the task. Cite lines like (L123). If nothing is relevant, reply exactly: NOTHING RELEVANT

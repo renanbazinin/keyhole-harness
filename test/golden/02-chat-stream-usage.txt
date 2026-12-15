@@ -1,9 +1,8 @@
 # 02-chat-stream-usage
-# Format: test/helpers/golden.ts. @id is an entry of the table; <...> is a marker.
+# Format: test/helpers/golden.ts. @id is an entry of the table; $id is test/golden/store/<id>.txt; <...> is a marker.
 
 ## table
 @f86a374b = {inline:[],searchable:[],inlineTokens:0,inlineBytes:0,totalDocumentTokens:0,inlineThreshold:5000,cards:{},decisions:[]}
-@c7a0354a = "You are a helpful, concise AI assistant. Reply in the same language as the user. For normal conversation, greetings, or general questions that do not need the attached files, reply directly without calling tools.\n\nLANGUAGE RULE: The user's latest message is in English. Reply ONLY in English for this turn (ignore languages used in earlier turns). Never reply in Chinese."
 @28ae275f = {contextTokens:8192,maxRequestBytes:2000000,inlineTokens:5000,reservedTokens:2048,mapChunkTokens:3500,maxMapChunks:20,toolResultCharacters:3200}
 @25639147 = {turn:1,contextTokens:8192,systemTokens:108,inlineDocsTokens:0,docCardsTokens:0,historyTokens:9,activeToolsTokens:0,standInsTokens:0,totalSentTokens:117,freeTokens:8075,rawDocumentsTokens:0,savingsPercent:0,tokenScale:1.2,reportedInputTokens:80}
 @0b90cefd = {turn:1,contextTokens:8192,systemTokens:90,inlineDocsTokens:0,docCardsTokens:0,historyTokens:7,activeToolsTokens:0,standInsTokens:0,totalSentTokens:97,freeTokens:8095,rawDocumentsTokens:0,savingsPercent:0,tokenScale:1}
@@ -15,7 +14,7 @@ e1 before=811c9dc5 {type:"plan",timestamp:1750000000000,plan:@f86a374b,bypassHar
 e2 before=d8d46ff7 {type:"coverage_update",timestamp:1750000000001,coverage:{}}
 e3 before=bde3ef0d {type:"turn_start",timestamp:1750000000002,turn:1,maxTurns:8,phase:"final"}
 e4 before=d1a1accb {type:"token_budget",timestamp:1750000000003,snapshot:{turn:1,contextTokens:8192,systemTokens:108,inlineDocsTokens:0,docCardsTokens:0,historyTokens:9,activeToolsTokens:0,standInsTokens:0,totalSentTokens:117,freeTokens:8075,rawDocumentsTokens:0,savingsPercent:0,tokenScale:1.2}}
-send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7a0354a,messages:[{role:"user",parts:[{text:"Hello there"}]}],tools:undefined,toolChoice:undefined}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:$22877480,messages:[{role:"user",parts:[{text:"Hello there"}]}],tools:undefined,toolChoice:undefined}
 onThinking "Let me "
 e5 before=04886277 {type:"thinking_delta",timestamp:1750000000006,turn:1,delta:"Let me "}
 onThinking "think."
@@ -40,7 +39,7 @@ e1 before=811c9dc5 {type:"plan",timestamp:1750000000000,plan:@f86a374b,bypassHar
 e2 before=d8d46ff7 {type:"coverage_update",timestamp:1750000000001,coverage:{}}
 e3 before=bde3ef0d {type:"turn_start",timestamp:1750000000002,turn:1,maxTurns:8,phase:"final"}
 e4 before=d1a1accb {type:"token_budget",timestamp:1750000000003,snapshot:@0b90cefd}
-send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7a0354a,messages:[{role:"user",parts:[{text:"Hello there"}]}],tools:undefined,toolChoice:undefined}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:$22877480,messages:[{role:"user",parts:[{text:"Hello there"}]}],tools:undefined,toolChoice:undefined}
 onThinking "I thought."
 e5 before=57b1916c {type:"thinking_delta",timestamp:1750000000006,turn:1,delta:"I thought."}
 onText "Hi."
@@ -60,7 +59,7 @@ e1 before=811c9dc5 {type:"plan",timestamp:1750000000000,plan:@f86a374b,bypassHar
 e2 before=d8d46ff7 {type:"coverage_update",timestamp:1750000000001,coverage:{}}
 e3 before=bde3ef0d {type:"turn_start",timestamp:1750000000002,turn:1,maxTurns:8,phase:"final"}
 e4 before=d1a1accb {type:"token_budget",timestamp:1750000000003,snapshot:@0b90cefd}
-send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7a0354a,messages:[{role:"user",parts:[{text:"Hello there"}]}],tools:undefined,toolChoice:undefined}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:$22877480,messages:[{role:"user",parts:[{text:"Hello there"}]}],tools:undefined,toolChoice:undefined}
 onThinking "A"
 e5 before=57b1916c {type:"thinking_delta",timestamp:1750000000006,turn:1,delta:"A"}
 onText "Hi."
@@ -80,7 +79,7 @@ e1 before=811c9dc5 {type:"plan",timestamp:1750000000000,plan:@f86a374b,bypassHar
 e2 before=d8d46ff7 {type:"coverage_update",timestamp:1750000000001,coverage:{}}
 e3 before=bde3ef0d {type:"turn_start",timestamp:1750000000002,turn:1,maxTurns:8,phase:"final"}
 e4 before=d1a1accb {type:"token_budget",timestamp:1750000000003,snapshot:@0b90cefd}
-send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7a0354a,messages:[{role:"user",parts:[{text:"Hello there"}]}],tools:undefined,toolChoice:undefined}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:$22877480,messages:[{role:"user",parts:[{text:"Hello there"}]}],tools:undefined,toolChoice:undefined}
 onText "Hi"
 e5 before=57b1916c {type:"text_delta",timestamp:1750000000006,turn:1,delta:"Hi"}
 onText "."
@@ -101,7 +100,7 @@ e1 before=811c9dc5 {type:"plan",timestamp:1750000000000,plan:@f86a374b,bypassHar
 e2 before=d8d46ff7 {type:"coverage_update",timestamp:1750000000001,coverage:{}}
 e3 before=bde3ef0d {type:"turn_start",timestamp:1750000000002,turn:1,maxTurns:8,phase:"final"}
 e4 before=d1a1accb {type:"token_budget",timestamp:1750000000003,snapshot:@0b90cefd}
-send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7a0354a,messages:[{role:"user",parts:[{text:"Hello there"}]}],tools:undefined,toolChoice:undefined}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:$22877480,messages:[{role:"user",parts:[{text:"Hello there"}]}],tools:undefined,toolChoice:undefined}
 e5 before=57b1916c {type:"thinking_delta",timestamp:1750000000005,turn:1,delta:"T"}
 e6 before=d0eb5d2d {type:"text_delta",timestamp:1750000000006,turn:1,delta:"Hi."}
 e7 before=3a305081 {type:"citations_verified",timestamp:1750000000007,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}

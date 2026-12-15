@@ -1,0 +1,1 @@
+LANGUAGE RULE: The user's latest message is in Arabic (العربية). Reply ONLY in natural Arabic (العربية) for this turn (ignore languages used in earlier turns). Never reply in Chinese and never repeat or echo the user's message. (Inside <think>, you may think briefly in English or Arabic.)

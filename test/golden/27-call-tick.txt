@@ -1,10 +1,9 @@
 # 27-call-tick
-# Format: test/helpers/golden.ts. @id is an entry of the table; <...> is a marker.
+# Format: test/helpers/golden.ts. @id is an entry of the table; $id is test/golden/store/<id>.txt; <...> is a marker.
 
 ## table
 @f86a374b = {inline:[],searchable:[],inlineTokens:0,inlineBytes:0,totalDocumentTokens:0,inlineThreshold:5000,cards:{},decisions:[]}
 @47d5f914 = {turn:1,contextTokens:8192,systemTokens:90,inlineDocsTokens:0,docCardsTokens:0,historyTokens:6,activeToolsTokens:0,standInsTokens:0,totalSentTokens:96,freeTokens:8096,rawDocumentsTokens:0,savingsPercent:0,tokenScale:1}
-@c7a0354a = "You are a helpful, concise AI assistant. Reply in the same language as the user. For normal conversation, greetings, or general questions that do not need the attached files, reply directly without calling tools.\n\nLANGUAGE RULE: The user's latest message is in English. Reply ONLY in English for this turn (ignore languages used in earlier turns). Never reply in Chinese."
 @28ae275f = {contextTokens:8192,maxRequestBytes:2000000,inlineTokens:5000,reservedTokens:2048,mapChunkTokens:3500,maxMapChunks:20,toolResultCharacters:3200}
 @fc2c89d2 = [@47d5f914]
 @1ea5d48c = {turn:1,contextTokens:8192,systemTokens:57,inlineDocsTokens:0,docCardsTokens:0,historyTokens:6,activeToolsTokens:0,standInsTokens:0,totalSentTokens:63,freeTokens:8129,rawDocumentsTokens:0,savingsPercent:0,tokenScale:1}
@@ -14,7 +13,7 @@ e1 before=811c9dc5 {type:"plan",timestamp:1750000000000,plan:@f86a374b,bypassHar
 e2 before=d8d46ff7 {type:"coverage_update",timestamp:1750000000001,coverage:{}}
 e3 before=bde3ef0d {type:"turn_start",timestamp:1750000000002,turn:1,maxTurns:8,phase:"final"}
 e4 before=d1a1accb {type:"token_budget",timestamp:1750000000003,snapshot:@47d5f914}
-send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7a0354a,messages:[{role:"user",parts:[{text:"Hello"}]}],tools:undefined,toolChoice:undefined}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:$22877480,messages:[{role:"user",parts:[{text:"Hello"}]}],tools:undefined,toolChoice:undefined}
 the call returned
 onText "Hi."
 e5 before=8dacc7d7 {type:"text_delta",timestamp:1750000000007,turn:1,delta:"Hi."}
@@ -33,7 +32,7 @@ e1 before=811c9dc5 {type:"plan",timestamp:1750000000000,plan:@f86a374b,bypassHar
 e2 before=d8d46ff7 {type:"coverage_update",timestamp:1750000000001,coverage:{}}
 e3 before=bde3ef0d {type:"turn_start",timestamp:1750000000002,turn:1,maxTurns:8,phase:"final"}
 e4 before=d1a1accb {type:"token_budget",timestamp:1750000000003,snapshot:@47d5f914}
-send 1 keys=system,messages,tools,toolChoice hooks=signal:object,onThinking:function,onText:function this=model {system:@c7a0354a,messages:[{role:"user",parts:[{text:"Hello"}]}],tools:undefined,toolChoice:undefined}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:object,onThinking:function,onText:function this=model {system:$22877480,messages:[{role:"user",parts:[{text:"Hello"}]}],tools:undefined,toolChoice:undefined}
 the call returned
 e5 before=8dacc7d7 {type:"error",timestamp:1750000000006,message:"stopped by the test",kind:undefined,partial:<partial>}
 threw (the reason of the signal) {name:"Error",message:"stopped by the test",kind:undefined}
@@ -47,7 +46,7 @@ e1 before=811c9dc5 {type:"plan",timestamp:1750000000000,plan:@f86a374b,bypassHar
 e2 before=d8d46ff7 {type:"coverage_update",timestamp:1750000000001,coverage:{}}
 e3 before=bde3ef0d {type:"turn_start",timestamp:1750000000002,turn:1,maxTurns:8,phase:"final"}
 e4 before=d1a1accb {type:"token_budget",timestamp:1750000000003,snapshot:@47d5f914}
-send 1 keys=system,messages,tools,toolChoice hooks=signal:object,onThinking:function,onText:function this=model {system:@c7a0354a,messages:[{role:"user",parts:[{text:"Hello"}]}],tools:undefined,toolChoice:undefined}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:object,onThinking:function,onText:function this=model {system:$22877480,messages:[{role:"user",parts:[{text:"Hello"}]}],tools:undefined,toolChoice:undefined}
 the call returned
 onText "Hi."
 e5 before=8dacc7d7 {type:"text_delta",timestamp:1750000000007,turn:1,delta:"Hi."}
@@ -75,7 +74,7 @@ first listener, this is the options: true
 e3 before=d27e348e {type:"turn_start",timestamp:1750000000004,turn:1,maxTurns:8,phase:"final"}
 second listener
 e4 before=469acdca {type:"token_budget",timestamp:1750000000006,snapshot:@47d5f914}
-send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7a0354a,messages:[{role:"user",parts:[{text:"Hello"}]}],tools:undefined,toolChoice:undefined}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:$22877480,messages:[{role:"user",parts:[{text:"Hello"}]}],tools:undefined,toolChoice:undefined}
 onText "Hi."
 second listener
 e5 before=366dcbbf {type:"text_delta",timestamp:1750000000010,turn:1,delta:"Hi."}
@@ -97,7 +96,7 @@ e1 before=811c9dc5 {type:"plan",timestamp:1750000000000,plan:@f86a374b,bypassHar
 e2 before=d8d46ff7 {type:"coverage_update",timestamp:1750000000001,coverage:{}}
 e3 before=bde3ef0d {type:"turn_start",timestamp:1750000000002,turn:1,maxTurns:8,phase:"final"}
 e4 before=d1a1accb {type:"token_budget",timestamp:1750000000003,snapshot:@47d5f914}
-send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@c7a0354a,messages:[{role:"user",parts:[{text:"Hello"}]}],tools:undefined,toolChoice:undefined}
+send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:$22877480,messages:[{role:"user",parts:[{text:"Hello"}]}],tools:undefined,toolChoice:undefined}
 first onThinking, this is the options: true
 onThinking "Thin"
 e5 before=8dacc7d7 {type:"thinking_delta",timestamp:1750000000007,turn:1,delta:"Thin"}
@@ -125,7 +124,7 @@ e1 before=811c9dc5 {type:"plan",timestamp:1750000000000,plan:@f86a374b,bypassHar
 e2 before=6ca926a0 {type:"turn_start",timestamp:1750000000001,turn:1,maxTurns:1,phase:"final"}
 e3 before=8d517dec {type:"token_budget",timestamp:1750000000002,snapshot:@1ea5d48c}
 e4 before=697744e5 {type:"coverage_update",timestamp:1750000000003,coverage:{}}
-send 1 keys=system,messages hooks=signal:undefined,onText:function,onThinking:function this=model {system:"Answer the user's question based on the attached document text.\n\nLANGUAGE RULE: The user's latest message is in English. Reply ONLY in English for this turn (ignore languages used in earlier turns). Never reply in Chinese.",messages:[{role:"user",parts:[{text:"Hello"}]}]}
+send 1 keys=system,messages hooks=signal:undefined,onText:function,onThinking:function this=model {system:$b51f0c52,messages:[{role:"user",parts:[{text:"Hello"}]}]}
 first onThinking, this is the options: true
 onThinking "Thin"
 e5 before=7b687e09 {type:"thinking_delta",timestamp:1750000000007,turn:1,delta:"Thin"}

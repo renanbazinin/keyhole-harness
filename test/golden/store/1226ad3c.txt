@@ -1,0 +1,7 @@
+--- Attached file [mark 869c16b7]: "sales.csv" (csv, 5 lines; document_id sales; ends at mark 869c16b7) ---
+1| region,amount
+2| north,10
+3| south,20
+4| north,5
+5| east,7
+--- End attached file [mark 869c16b7] ---

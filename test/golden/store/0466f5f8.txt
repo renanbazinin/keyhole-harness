@@ -1,0 +1,14 @@
+Document: short.log, lines 33-40.
+<part>
+33| 2026-03-01T10:00:33Z INFO request 33 served path=/api/items/10 status=200
+34| 2026-03-01T10:00:34Z INFO request 34 served path=/api/items/11 status=200
+35| 2026-03-01T10:00:35Z INFO request 35 served path=/api/items/12 status=200
+36| 2026-03-01T10:00:36Z INFO request 36 served path=/api/items/13 status=200
+37| 2026-03-01T10:00:37Z INFO request 37 served path=/api/items/14 status=200
+38| 2026-03-01T10:00:38Z INFO request 38 served path=/api/items/15 status=200
+39| 2026-03-01T10:00:39Z WARN slow query took 139ms on shard 4
+40| 2026-03-01T10:00:40Z INFO request 40 served path=/api/items/17 status=200
+</part>
+This is part 3 of 3.
+Task: Summarize the errors
+Write concise notes on everything in <part> relevant to the task. Cite lines like (L123). If nothing is relevant, reply exactly: NOTHING RELEVANT

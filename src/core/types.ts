@@ -90,6 +90,9 @@ export type ModelRequest = {
   toolChoice?: "auto" | "none";
   maxOutputTokens?: number;
   temperature?: number;
+  /** "off": answer without thinking. An adapter that can switch thinking off for this model does
+   *  (WebLLM: `enable_thinking: false`); an adapter that cannot ignores it. */
+  thinking?: "off";
 };
 
 export type ModelUsage = {

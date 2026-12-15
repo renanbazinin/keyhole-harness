@@ -1,0 +1,1 @@
+Optional filter-then-map: { query, mode, context_lines }.
