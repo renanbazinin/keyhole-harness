@@ -86,6 +86,11 @@ describe("fakeModel: streaming", () => {
     });
   });
 
+  it("says it switches thinking off unless it ignores thinking off", () => {
+    expect(fakeModel({ plan: plain }).capabilities.switchesThinkingOff).toBe(true);
+    expect(fakeModel({ plan: plain, behavior: { ignoresThinkingOff: true } }).capabilities.switchesThinkingOff).toBe(false);
+  });
+
   it("yields between chunks, so work a hook schedules runs before the next chunk", async () => {
     const order: string[] = [];
     await fakeModel({ plan: plain, chunkCharacters: 10 }).send(request(), {

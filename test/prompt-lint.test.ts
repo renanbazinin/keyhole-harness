@@ -69,7 +69,6 @@ const LOG_CARD = "src/files/analyze.ts:205-209, put on the card by src/files/pla
 const NO_STEP = "none (no step plans it yet)";
 
 const KNOWN: readonly Known[] = [
-  { rule: "think-tag", text: "before closing </think>", source: "src/adapters/webllm.ts:1658", step: "step 1" },
   { rule: "think-tag", text: "(Inside <think>, you may think briefly", source: "src/core/language.ts:16", step: "step 5" },
   { rule: "mask-placeholder", text: "ERROR db pool exhausted host=<ip> request=<id> code=<hex> <s> after <n> ms", source: LOG_CARD, step: "step 2" },
   { rule: "mask-placeholder", text: "WARN slow query on shard <n> took <n> ms", source: LOG_CARD, step: "step 2" },
@@ -91,10 +90,10 @@ const KNOWN: readonly Known[] = [
   {
     rule: "line-placeholder",
     text: "Write your final grounded answer now with (filename Lnnn) citations.",
-    source: "src/adapters/webllm.ts:1135",
+    source: "src/adapters/webllm.ts:1072",
     step: "step 4",
   },
-  { rule: "ellipsis-object", text: '"arguments": {...}}</tool_call>', source: "src/adapters/webllm.ts:1063", step: "none (step 3 was dropped)" },
+  { rule: "ellipsis-object", text: '"arguments": {...}}</tool_call>', source: "src/adapters/webllm.ts:1066", step: "none (step 3 was dropped)" },
   // Found by this lint, beyond the roadmap's list.
   {
     rule: "sample-citation",
@@ -233,6 +232,11 @@ const REACHED = [
     `WebLLM (${model}) › native tools › tools › tool read_document › description`,
     `WebLLM (${model}) › native tools › toolChoice none, after a tool round › message 5 (user)`,
     `WebLLM (${model}) › generateText › message 2 (user)`,
+    // Requests with thinking off, as the loop sends answer steps, nudges and tight requests.
+    `WebLLM (${model}) › tools in the prompt › no tools, thinking off › message 1 (system)`,
+    `WebLLM (${model}) › tools in the prompt › no tools, thinking off › message 2 (user)`,
+    `WebLLM (${model}) › tools in the prompt › toolChoice none, after a tool round, thinking off › message 4 (user)`,
+    `WebLLM (${model}) › native tools › toolChoice none, after a tool round, thinking off › message 5 (user)`,
   ]),
   "OpenAI › tools › tool read_document › description",
   "OpenAI › toolChoice none, after a tool round › message 1 (system)",

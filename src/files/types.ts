@@ -2,6 +2,7 @@
 import type {
   ChatMessage,
   ExtraToolDefinition,
+  LoopEvent,
   ModelAdapter,
   ModelErrorKind,
   ModelUsage,
@@ -191,6 +192,8 @@ export type TurnBudgetSnapshot = {
   systemTokens: number;
   inlineDocsTokens: number;
   docCardsTokens: number;
+  /** The text messages sent: the chat, and the notes the loop adds. Not the plugins' first-user
+   *  blocks, such as the files sent whole and the cards (inlineDocsTokens, docCardsTokens). */
   historyTokens: number;
   activeToolsTokens: number;
   standInsTokens: number;
@@ -200,6 +203,15 @@ export type TurnBudgetSnapshot = {
   savingsPercent: number;
   tokenScale: number;
   reportedInputTokens?: number;
+  /** The tool list sent with the request, in tokens: as the adapter writes it
+   *  (`capabilities.toolListText`), else as JSON. Part of totalSentTokens. */
+  toolListTokens?: number;
+  /** The most tokens the model may write in this request: the window, minus the request, minus a margin. */
+  outputTokens?: number;
+  /** Thinking's share of outputTokens, which the loop holds thinking to; 0 when the request asks for
+   *  no thinking. Only with an adapter that switches thinking off (`capabilities.switchesThinkingOff`):
+   *  with any other it is absent, as no budget applies. */
+  thinkingBudgetTokens?: number;
 };
 
 export type HarnessEvent =
@@ -243,6 +255,8 @@ export type HarnessEvent =
   | { type: "coverage_update"; timestamp: number; coverage: CoverageMap }
   | { type: "thinking_delta"; timestamp: number; turn: number; delta: string }
   | { type: "text_delta"; timestamp: number; turn: number; delta: string }
+  /** The loop stopped thinking (its budget was spent, or it looped) or an answer that looped. */
+  | Extract<LoopEvent, { type: "thinking_stopped" | "answer_stopped" }>
   | { type: "citations_verified"; timestamp: number; report: CitationReport }
   | { type: "complete"; timestamp: number; result: AskResult }
   | {
@@ -270,6 +284,11 @@ export type AskOptions = {
   limits?: AskLimits;
   maxTurns?: number;
   keepFullRounds?: number;
+  /** Thinking's share of the output room, from 0 to 1. Default 0.5. The loop holds thinking to it,
+   *  and the answer keeps its room, only with an adapter that switches thinking off
+   *  (`capabilities.switchesThinkingOff`); with any other adapter only thinking that loops is stopped.
+   *  Passed to the loop (`HarnessConfig.thinkingShare`). */
+  thinkingShare?: number;
   wholeDocumentAnalysis?: boolean;
   extraTools?: ExtraToolDefinition[];
   /** More plugins, after the files plugin (for example `web()` from `keyhole-harness/web`). When there
@@ -291,6 +310,7 @@ export type AskResult = {
   plan: DocumentPlan;
   budget: Budget;
   turns: number;
+  /** As `HarnessResult.finishReason`: the model's own, or the loop's "loop" or "thinking_stopped". */
   finishReason?: string;
   usage: ModelUsage & { requests: number };
   evidence: Evidence[];

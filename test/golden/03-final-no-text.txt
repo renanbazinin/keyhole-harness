@@ -3,24 +3,25 @@
 
 ## table
 @f86a374b = {inline:[],searchable:[],inlineTokens:0,inlineBytes:0,totalDocumentTokens:0,inlineThreshold:5000,cards:{},decisions:[]}
-@0b90cefd = {turn:1,contextTokens:8192,systemTokens:90,inlineDocsTokens:0,docCardsTokens:0,historyTokens:7,activeToolsTokens:0,standInsTokens:0,totalSentTokens:97,freeTokens:8095,rawDocumentsTokens:0,savingsPercent:0,tokenScale:1}
+@510ea22e = {turn:1,contextTokens:8192,systemTokens:90,inlineDocsTokens:0,docCardsTokens:0,historyTokens:7,activeToolsTokens:0,standInsTokens:0,totalSentTokens:97,freeTokens:8095,rawDocumentsTokens:0,savingsPercent:0,tokenScale:1,toolListTokens:0,outputTokens:7931}
+@5f39a3ab = {turn:1,contextTokens:8192,systemTokens:90,inlineDocsTokens:0,docCardsTokens:0,historyTokens:42,activeToolsTokens:0,standInsTokens:0,totalSentTokens:132,freeTokens:8060,rawDocumentsTokens:0,savingsPercent:0,tokenScale:1,toolListTokens:0,outputTokens:7896}
 @b803f49c = [{role:"user",parts:[{text:"Hello there"}]},{role:"user",parts:[{text:$ab08560a}]}]
 @28ae275f = {contextTokens:8192,maxRequestBytes:2000000,inlineTokens:5000,reservedTokens:2048,mapChunkTokens:3500,maxMapChunks:20,toolResultCharacters:3200}
-@575955c5 = [@0b90cefd,@0b90cefd]
+@db526c2e = [@510ea22e,@5f39a3ab]
 
 == empty, then text that is not streamed
 e1 before=811c9dc5 {type:"plan",timestamp:1750000000000,plan:@f86a374b,bypassHarness:false}
 e2 before=d8d46ff7 {type:"coverage_update",timestamp:1750000000001,coverage:{}}
 e3 before=bde3ef0d {type:"turn_start",timestamp:1750000000002,turn:1,maxTurns:8,phase:"final"}
-e4 before=d1a1accb {type:"token_budget",timestamp:1750000000003,snapshot:@0b90cefd}
-send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:$22877480,messages:[{role:"user",parts:[{text:"Hello there"}]}],tools:undefined,toolChoice:undefined}
-e5 before=57b1916c {type:"nudge_retry",timestamp:1750000000005,turn:1,reason:"no_text",attempt:1}
-e6 before=e460f2db {type:"token_budget",timestamp:1750000000006,snapshot:@0b90cefd}
-send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:$22877480,messages:@b803f49c,tools:undefined,toolChoice:undefined}
-e7 before=10b70ab1 {type:"citations_verified",timestamp:1750000000008,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
-e8 before=ff23f555 {type:"coverage_update",timestamp:1750000000009,coverage:{}}
-e9 before=9a1fc1bb {type:"complete",timestamp:1750000000010,result:<result>}
-returned (the result of e9) {text:"Answer.",answered:true,bypassed:false,plan:@f86a374b,budget:@28ae275f,turns:1,finishReason:undefined,usage:{requests:2,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:{},toolTurns:[],steps:[],budgetSnapshots:@575955c5,events:<e1..e9>,rawDocumentsTokens:0,finalSentTokens:97,savingsPercent:0,tokenScale:1}
+e4 before=d1a1accb {type:"token_budget",timestamp:1750000000003,snapshot:@510ea22e}
+send 1 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$22877480,messages:[{role:"user",parts:[{text:"Hello there"}]}],tools:undefined,toolChoice:undefined,maxOutputTokens:7931}
+e5 before=1223765f {type:"nudge_retry",timestamp:1750000000005,turn:1,reason:"no_text",attempt:1}
+e6 before=75a07bbe {type:"token_budget",timestamp:1750000000006,snapshot:@5f39a3ab}
+send 2 keys=system,messages,tools,toolChoice,maxOutputTokens,thinking hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$22877480,messages:@b803f49c,tools:undefined,toolChoice:undefined,maxOutputTokens:7896,thinking:"off"}
+e7 before=a39e6ff4 {type:"citations_verified",timestamp:1750000000008,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
+e8 before=f0a7feea {type:"coverage_update",timestamp:1750000000009,coverage:{}}
+e9 before=6cf44b42 {type:"complete",timestamp:1750000000010,result:<result>}
+returned (the result of e9) {text:"Answer.",answered:true,bypassed:false,plan:@f86a374b,budget:@28ae275f,turns:1,finishReason:undefined,usage:{requests:2,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:{},toolTurns:[],steps:[],budgetSnapshots:@db526c2e,events:<e1..e9>,rawDocumentsTokens:0,finalSentTokens:132,savingsPercent:0,tokenScale:1}
 same: result e9.result
 same: e1.plan result.plan
 same: e4.snapshot result.budgetSnapshots[0]
@@ -32,15 +33,15 @@ counts: 2 requests, 9 events, 0 scripted replies left
 e1 before=811c9dc5 {type:"plan",timestamp:1750000000000,plan:@f86a374b,bypassHarness:false}
 e2 before=d8d46ff7 {type:"coverage_update",timestamp:1750000000001,coverage:{}}
 e3 before=bde3ef0d {type:"turn_start",timestamp:1750000000002,turn:1,maxTurns:8,phase:"final"}
-e4 before=d1a1accb {type:"token_budget",timestamp:1750000000003,snapshot:@0b90cefd}
-send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:$22877480,messages:[{role:"user",parts:[{text:"Hello there"}]}],tools:undefined,toolChoice:undefined}
-e5 before=57b1916c {type:"nudge_retry",timestamp:1750000000005,turn:1,reason:"no_text",attempt:1}
-e6 before=e460f2db {type:"token_budget",timestamp:1750000000006,snapshot:@0b90cefd}
-send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:$22877480,messages:@b803f49c,tools:undefined,toolChoice:undefined}
-e7 before=10b70ab1 {type:"citations_verified",timestamp:1750000000008,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
-e8 before=ff23f555 {type:"coverage_update",timestamp:1750000000009,coverage:{}}
-e9 before=9a1fc1bb {type:"complete",timestamp:1750000000010,result:<result>}
-returned (the result of e9) {text:"",answered:false,bypassed:false,plan:@f86a374b,budget:@28ae275f,turns:1,finishReason:undefined,usage:{requests:2,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:{},toolTurns:[],steps:[],budgetSnapshots:@575955c5,events:<e1..e9>,rawDocumentsTokens:0,finalSentTokens:97,savingsPercent:0,tokenScale:1}
+e4 before=d1a1accb {type:"token_budget",timestamp:1750000000003,snapshot:@510ea22e}
+send 1 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$22877480,messages:[{role:"user",parts:[{text:"Hello there"}]}],tools:undefined,toolChoice:undefined,maxOutputTokens:7931}
+e5 before=1223765f {type:"nudge_retry",timestamp:1750000000005,turn:1,reason:"no_text",attempt:1}
+e6 before=75a07bbe {type:"token_budget",timestamp:1750000000006,snapshot:@5f39a3ab}
+send 2 keys=system,messages,tools,toolChoice,maxOutputTokens,thinking hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$22877480,messages:@b803f49c,tools:undefined,toolChoice:undefined,maxOutputTokens:7896,thinking:"off"}
+e7 before=a39e6ff4 {type:"citations_verified",timestamp:1750000000008,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
+e8 before=f0a7feea {type:"coverage_update",timestamp:1750000000009,coverage:{}}
+e9 before=6cf44b42 {type:"complete",timestamp:1750000000010,result:<result>}
+returned (the result of e9) {text:"",answered:false,bypassed:false,plan:@f86a374b,budget:@28ae275f,turns:1,finishReason:undefined,usage:{requests:2,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:{},toolTurns:[],steps:[],budgetSnapshots:@db526c2e,events:<e1..e9>,rawDocumentsTokens:0,finalSentTokens:132,savingsPercent:0,tokenScale:1}
 same: result e9.result
 same: e1.plan result.plan
 same: e4.snapshot result.budgetSnapshots[0]
@@ -52,21 +53,21 @@ counts: 2 requests, 9 events, 0 scripted replies left
 e1 before=811c9dc5 {type:"plan",timestamp:1750000000000,plan:@f86a374b,bypassHarness:false}
 e2 before=d8d46ff7 {type:"coverage_update",timestamp:1750000000001,coverage:{}}
 e3 before=bde3ef0d {type:"turn_start",timestamp:1750000000002,turn:1,maxTurns:8,phase:"final"}
-e4 before=d1a1accb {type:"token_budget",timestamp:1750000000003,snapshot:@0b90cefd}
-send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:$22877480,messages:[{role:"user",parts:[{text:"Hello there"}]}],tools:undefined,toolChoice:undefined}
+e4 before=d1a1accb {type:"token_budget",timestamp:1750000000003,snapshot:@510ea22e}
+send 1 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$22877480,messages:[{role:"user",parts:[{text:"Hello there"}]}],tools:undefined,toolChoice:undefined,maxOutputTokens:7931}
 onThinking "hm"
-e5 before=57b1916c {type:"thinking_delta",timestamp:1750000000006,turn:1,delta:"hm"}
-e6 before=e8c2ec49 {type:"nudge_retry",timestamp:1750000000007,turn:1,reason:"no_text",attempt:1}
-e7 before=8fa3d6c2 {type:"token_budget",timestamp:1750000000008,snapshot:@0b90cefd}
-send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:$22877480,messages:@b803f49c,tools:undefined,toolChoice:undefined}
+e5 before=1223765f {type:"thinking_delta",timestamp:1750000000006,turn:1,delta:"hm"}
+e6 before=0466d246 {type:"nudge_retry",timestamp:1750000000007,turn:1,reason:"no_text",attempt:1}
+e7 before=d0025b07 {type:"token_budget",timestamp:1750000000008,snapshot:@5f39a3ab}
+send 2 keys=system,messages,tools,toolChoice,maxOutputTokens,thinking hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$22877480,messages:@b803f49c,tools:undefined,toolChoice:undefined,maxOutputTokens:7896,thinking:"off"}
 onText "Ans"
-e8 before=aaeeff7e {type:"text_delta",timestamp:1750000000011,turn:1,delta:"Ans"}
+e8 before=94f52839 {type:"text_delta",timestamp:1750000000011,turn:1,delta:"Ans"}
 onText "wer."
-e9 before=51da626b {type:"text_delta",timestamp:1750000000013,turn:1,delta:"wer."}
-e10 before=cf0b0900 {type:"citations_verified",timestamp:1750000000014,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
-e11 before=58f7340b {type:"coverage_update",timestamp:1750000000015,coverage:{}}
-e12 before=c6eb9d46 {type:"complete",timestamp:1750000000016,result:<result>}
-returned (the result of e12) {text:"Answer.",thinking:"hm",answered:true,bypassed:false,plan:@f86a374b,budget:@28ae275f,turns:1,finishReason:undefined,usage:{requests:2,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:{},toolTurns:[],steps:[],budgetSnapshots:@575955c5,events:<e1..e12>,rawDocumentsTokens:0,finalSentTokens:97,savingsPercent:0,tokenScale:1}
+e9 before=99d117e6 {type:"text_delta",timestamp:1750000000013,turn:1,delta:"wer."}
+e10 before=690f6a1d {type:"citations_verified",timestamp:1750000000014,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
+e11 before=6938697c {type:"coverage_update",timestamp:1750000000015,coverage:{}}
+e12 before=423097a7 {type:"complete",timestamp:1750000000016,result:<result>}
+returned (the result of e12) {text:"Answer.",thinking:"hm",answered:true,bypassed:false,plan:@f86a374b,budget:@28ae275f,turns:1,finishReason:undefined,usage:{requests:2,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:{},toolTurns:[],steps:[],budgetSnapshots:@db526c2e,events:<e1..e12>,rawDocumentsTokens:0,finalSentTokens:132,savingsPercent:0,tokenScale:1}
 same: result e12.result
 same: e1.plan result.plan
 same: e4.snapshot result.budgetSnapshots[0]

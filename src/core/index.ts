@@ -25,6 +25,7 @@ export {
   type ThinkStreamFilter,
   type ThinkStreamFilterOptions,
 } from "./thinking.js";
+export { detectRepetition, trimRepeatedTail } from "./repetition.js";
 export {
   MAX_LINE_CHARACTERS,
   MAX_LINE_SPLITS,

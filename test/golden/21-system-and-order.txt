@@ -11,30 +11,30 @@
 @956719c8 = {md:{documentId:"md",name:"handbook.md",totalLines:247,placement:"card",matchedLines:[],readLines:[],citedLines:[]},log:@b361772e,notes:@33915782,sales:{documentId:"sales",name:"sales.csv",totalLines:5,placement:"inline",matchedLines:[],readLines:[[1,5]],citedLines:[]}}
 @b361772e = {documentId:"log",name:"app.log",totalLines:160,placement:"card",matchedLines:[],readLines:[],citedLines:[]}
 @33915782 = {documentId:"notes",name:"notes.txt",totalLines:6,placement:"inline",matchedLines:[],readLines:[[1,6]],citedLines:[]}
-@6a1cfdc5 = {turn:1,contextTokens:8192,systemTokens:300,inlineDocsTokens:217,docCardsTokens:909,historyTokens:12,activeToolsTokens:0,standInsTokens:0,totalSentTokens:1438,freeTokens:6754,rawDocumentsTokens:12653,savingsPercent:88.9,tokenScale:1}
+@f4ddef92 = {turn:1,contextTokens:8192,systemTokens:300,inlineDocsTokens:217,docCardsTokens:909,historyTokens:19,activeToolsTokens:0,standInsTokens:0,totalSentTokens:2303,freeTokens:5889,rawDocumentsTokens:12653,savingsPercent:82.2,tokenScale:1,toolListTokens:858,outputTokens:5725}
 @32457235 = [@f9592a96,@e020d82d,@02d7dee5,{name:"aggregate_table",description:$ee6a3087,parameters:{type:"object",properties:{document_id:{type:"string",description:$69bf72ea},table:{type:"string",description:$de684050},metrics:{type:"array",items:{type:"string"},description:$d55efd0a},group_by:{type:"array",items:{type:"string"},description:$5d22f523},filters:{type:"array",items:{type:"object",properties:{column:{type:"string"},op:{type:"string",enum:["=","!=",">",">=","<","<=","contains","not_contains","starts_with","empty","not_empty"]},value:{type:"string"}},required:["column","op"]}},order_by:{type:"string",enum:["metric","key"]},limit:{type:"integer"},header_rows:{type:"integer"}},required:["document_id"]}}]
 @f9592a96 = {name:"search_document",description:$2da742e2,parameters:{type:"object",properties:{document_id:{type:"string",description:$69bf72ea},query:{type:"string",description:$0b6c9520},mode:{type:"string",enum:["keywords","exact","regex"],description:$c737be46},max_results:{type:"integer",description:$1479f284},context_lines:{type:"integer",description:$e6958dfc},case_sensitive:{type:"boolean",description:$1db1aa2e},whole_word:{type:"boolean",description:$8f6f021e},from_line:{type:"integer",description:$54c2466d},to_line:{type:"integer",description:$0cf65aeb},order:{type:"string",enum:["first","last"],description:$2d580201},group_by:{type:"string",enum:["capture","minute","hour","day","shape"],description:$996f9fcb}},required:["document_id","query"]}}
 @e020d82d = {name:"read_document",description:$964bef2d,parameters:{type:"object",properties:{document_id:{type:"string",description:$69bf72ea},start_line:{type:"integer",description:$b42bd50f},end_line:{type:"integer",description:$ff434781}},required:["document_id","start_line"]}}
 @02d7dee5 = {name:"get_document_overview",description:$90b7214f,parameters:{type:"object",properties:{document_id:{type:"string",description:$69bf72ea}},required:["document_id"]}}
 @28ae275f = {contextTokens:8192,maxRequestBytes:2000000,inlineTokens:5000,reservedTokens:2048,mapChunkTokens:3500,maxMapChunks:20,toolResultCharacters:3200}
 @f86a374b = {inline:[],searchable:[],inlineTokens:0,inlineBytes:0,totalDocumentTokens:0,inlineThreshold:5000,cards:{},decisions:[]}
-@d834892c = {turn:1,contextTokens:8192,systemTokens:49,inlineDocsTokens:0,docCardsTokens:0,historyTokens:7,activeToolsTokens:0,standInsTokens:0,totalSentTokens:56,freeTokens:8136,rawDocumentsTokens:0,savingsPercent:0,tokenScale:1}
-@a8a74df3 = {turn:1,contextTokens:8192,systemTokens:49,inlineDocsTokens:0,docCardsTokens:0,historyTokens:4,activeToolsTokens:0,standInsTokens:0,totalSentTokens:53,freeTokens:8139,rawDocumentsTokens:0,savingsPercent:0,tokenScale:1}
-@4c742d25 = {turn:1,contextTokens:8192,systemTokens:99,inlineDocsTokens:0,docCardsTokens:0,historyTokens:11,activeToolsTokens:0,standInsTokens:0,totalSentTokens:110,freeTokens:8082,rawDocumentsTokens:0,savingsPercent:0,tokenScale:1}
-@02c2fe3e = {turn:1,contextTokens:8192,systemTokens:126,inlineDocsTokens:0,docCardsTokens:0,historyTokens:7,activeToolsTokens:0,standInsTokens:0,totalSentTokens:133,freeTokens:8059,rawDocumentsTokens:0,savingsPercent:0,tokenScale:1}
-@9892343c = [@02c2fe3e]
-@18251351 = {turn:1,contextTokens:8192,systemTokens:99,inlineDocsTokens:0,docCardsTokens:0,historyTokens:7,activeToolsTokens:0,standInsTokens:0,totalSentTokens:106,freeTokens:8086,rawDocumentsTokens:0,savingsPercent:0,tokenScale:1}
-@d98c70af = [@18251351]
+@b83ddad6 = {turn:1,contextTokens:8192,systemTokens:49,inlineDocsTokens:0,docCardsTokens:0,historyTokens:7,activeToolsTokens:0,standInsTokens:0,totalSentTokens:56,freeTokens:8136,rawDocumentsTokens:0,savingsPercent:0,tokenScale:1,toolListTokens:0,outputTokens:7972}
+@06a313b0 = {turn:1,contextTokens:8192,systemTokens:49,inlineDocsTokens:0,docCardsTokens:0,historyTokens:4,activeToolsTokens:0,standInsTokens:0,totalSentTokens:53,freeTokens:8139,rawDocumentsTokens:0,savingsPercent:0,tokenScale:1,toolListTokens:0,outputTokens:7975}
+@c5e54e51 = {turn:1,contextTokens:8192,systemTokens:99,inlineDocsTokens:0,docCardsTokens:0,historyTokens:11,activeToolsTokens:0,standInsTokens:0,totalSentTokens:110,freeTokens:8082,rawDocumentsTokens:0,savingsPercent:0,tokenScale:1,toolListTokens:0,outputTokens:7918}
+@e16abe0c = {turn:1,contextTokens:8192,systemTokens:126,inlineDocsTokens:0,docCardsTokens:0,historyTokens:7,activeToolsTokens:0,standInsTokens:0,totalSentTokens:133,freeTokens:8059,rawDocumentsTokens:0,savingsPercent:0,tokenScale:1,toolListTokens:0,outputTokens:7895}
+@1150ab40 = [@e16abe0c]
+@b03f16ea = {turn:1,contextTokens:8192,systemTokens:99,inlineDocsTokens:0,docCardsTokens:0,historyTokens:7,activeToolsTokens:0,standInsTokens:0,totalSentTokens:106,freeTokens:8086,rawDocumentsTokens:0,savingsPercent:0,tokenScale:1,toolListTokens:0,outputTokens:7922}
+@10d77f10 = [@b03f16ea]
 @607a2d13 = {inline:[],searchable:@1958ec5e,inlineTokens:0,inlineBytes:0,totalDocumentTokens:71,inlineThreshold:30,cards:{sales:$ef15de5f,notes:$53f7c972},decisions:[{documentId:"sales",name:"sales.csv",format:"csv",lines:5,estimatedTokens:26,placement:"card",reason:"Remaining context room insufficient (30 tok left)"},{documentId:"notes",name:"notes.txt",format:"text",lines:6,estimatedTokens:45,placement:"card",reason:"> 30 tok threshold (45 tok)"}]}
 @0f25de23 = {notes:{documentId:"notes",name:"notes.txt",totalLines:6,placement:"card",matchedLines:[],readLines:[],citedLines:[]},sales:{documentId:"sales",name:"sales.csv",totalLines:5,placement:"card",matchedLines:[],readLines:[],citedLines:[]}}
-@22dfdfb2 = {turn:1,contextTokens:8192,systemTokens:309,inlineDocsTokens:0,docCardsTokens:280,historyTokens:6,activeToolsTokens:0,standInsTokens:0,totalSentTokens:595,freeTokens:7597,rawDocumentsTokens:71,savingsPercent:0,tokenScale:1}
+@0e585981 = {turn:1,contextTokens:8192,systemTokens:309,inlineDocsTokens:0,docCardsTokens:280,historyTokens:10,activeToolsTokens:0,standInsTokens:0,totalSentTokens:1457,freeTokens:6735,rawDocumentsTokens:71,savingsPercent:0,tokenScale:1,toolListTokens:858,outputTokens:6571}
 @99f8ea78 = {inline:@12b6ecaf,searchable:[],inlineTokens:61,inlineBytes:160,totalDocumentTokens:45,inlineThreshold:2048,cards:{notes:$79650c1e},decisions:[{documentId:"notes",name:"notes.txt",format:"text",lines:6,estimatedTokens:45,placement:"inline",reason:"<= 2,048 tok threshold (45 tok)"}]}
 @12b6ecaf = [@7ad35bad]
 @b19c56ab = {notes:@33915782}
-@26fef8d4 = {turn:1,contextTokens:4096,systemTokens:90,inlineDocsTokens:111,docCardsTokens:0,historyTokens:6,activeToolsTokens:0,standInsTokens:0,totalSentTokens:207,freeTokens:3889,rawDocumentsTokens:45,savingsPercent:0,tokenScale:1}
+@128fe785 = {turn:1,contextTokens:4096,systemTokens:90,inlineDocsTokens:111,docCardsTokens:0,historyTokens:10,activeToolsTokens:0,standInsTokens:0,totalSentTokens:211,freeTokens:3885,rawDocumentsTokens:45,savingsPercent:0,tokenScale:1,toolListTokens:0,outputTokens:3803}
 @37e12a6b = {inline:@12b6ecaf,searchable:[@c1a3136f],inlineTokens:61,inlineBytes:160,totalDocumentTokens:6536,inlineThreshold:5000,cards:{notes:$79650c1e,log:$bde4f37b},decisions:[@1e34e035,@f93be40e]}
 @2c99ab02 = {notes:@33915782,log:@b361772e}
-@2b7c60c7 = {turn:1,contextTokens:8192,systemTokens:306,inlineDocsTokens:111,docCardsTokens:523,historyTokens:28,activeToolsTokens:0,standInsTokens:0,totalSentTokens:968,freeTokens:7224,rawDocumentsTokens:6536,savingsPercent:85.9,tokenScale:1}
+@6027c5bd = {turn:1,contextTokens:8192,systemTokens:306,inlineDocsTokens:111,docCardsTokens:523,historyTokens:36,activeToolsTokens:0,standInsTokens:0,totalSentTokens:1568,freeTokens:6624,rawDocumentsTokens:6536,savingsPercent:77.2,tokenScale:1,toolListTokens:592,outputTokens:6460}
 
 == Hebrew question, own system text, files whole and as cards, a repeated and an unknown id
 store.get "md"
@@ -45,14 +45,14 @@ store.get "missing"
 e1 before=811c9dc5 {type:"plan",timestamp:1750000000005,plan:@65a2ab2e,bypassHarness:false}
 e2 before=b81b6233 {type:"coverage_update",timestamp:1750000000006,coverage:@956719c8}
 e3 before=84cd84e1 {type:"turn_start",timestamp:1750000000007,turn:1,maxTurns:8,phase:"tools"}
-e4 before=28123c85 {type:"token_budget",timestamp:1750000000008,snapshot:@6a1cfdc5}
-send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:$d02e2174,messages:[{role:"user",parts:[{text:$b0065281},{text:"\u05de\u05d4 \u05db\u05ea\u05d5\u05d1 \u05d1\u05e7\u05d1\u05e6\u05d9\u05dd?"}]}],tools:@32457235,toolChoice:"auto"}
+e4 before=28123c85 {type:"token_budget",timestamp:1750000000008,snapshot:@f4ddef92}
+send 1 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$d02e2174,messages:[{role:"user",parts:[{text:$b0065281},{text:"\u05de\u05d4 \u05db\u05ea\u05d5\u05d1 \u05d1\u05e7\u05d1\u05e6\u05d9\u05dd?"}]}],tools:@32457235,toolChoice:"auto",maxOutputTokens:5725}
 onText "\u05ea\u05e9\u05d5\u05d1\u05d4."
-e5 before=d5f973f3 {type:"text_delta",timestamp:1750000000011,turn:1,delta:"\u05ea\u05e9\u05d5\u05d1\u05d4."}
-e6 before=78af579f {type:"citations_verified",timestamp:1750000000012,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
-e7 before=c4512a2c {type:"coverage_update",timestamp:1750000000013,coverage:@956719c8}
-e8 before=a9bb4ba4 {type:"complete",timestamp:1750000000014,result:<result>}
-returned (the result of e8) {text:"\u05ea\u05e9\u05d5\u05d1\u05d4.",answered:true,bypassed:false,plan:@65a2ab2e,budget:@28ae275f,turns:1,finishReason:undefined,usage:{requests:1,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[{tool:"inline",documentId:"sales",document:"sales.csv",lines:[[1,5]],whole:true},{tool:"inline",documentId:"notes",document:"notes.txt",lines:[[1,6]],whole:true}],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:@956719c8,toolTurns:[],steps:[],budgetSnapshots:[@6a1cfdc5],events:<e1..e8>,rawDocumentsTokens:12653,finalSentTokens:1438,savingsPercent:88.9,tokenScale:1}
+e5 before=820bee62 {type:"text_delta",timestamp:1750000000011,turn:1,delta:"\u05ea\u05e9\u05d5\u05d1\u05d4."}
+e6 before=1f06e8ea {type:"citations_verified",timestamp:1750000000012,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
+e7 before=437f144b {type:"coverage_update",timestamp:1750000000013,coverage:@956719c8}
+e8 before=25b7249f {type:"complete",timestamp:1750000000014,result:<result>}
+returned (the result of e8) {text:"\u05ea\u05e9\u05d5\u05d1\u05d4.",answered:true,bypassed:false,plan:@65a2ab2e,budget:@28ae275f,turns:1,finishReason:undefined,usage:{requests:1,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[{tool:"inline",documentId:"sales",document:"sales.csv",lines:[[1,5]],whole:true},{tool:"inline",documentId:"notes",document:"notes.txt",lines:[[1,6]],whole:true}],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:@956719c8,toolTurns:[],steps:[],budgetSnapshots:[@f4ddef92],events:<e1..e8>,rawDocumentsTokens:12653,finalSentTokens:2303,savingsPercent:82.2,tokenScale:1}
 same: result e8.result
 same: e1.plan result.plan
 same: e2.coverage.md e7.coverage.md result.coverage.md
@@ -67,14 +67,14 @@ counts: 1 requests, 8 events, 0 scripted replies left
 e1 before=811c9dc5 {type:"plan",timestamp:1750000000000,plan:@f86a374b,bypassHarness:false}
 e2 before=d8d46ff7 {type:"coverage_update",timestamp:1750000000001,coverage:{}}
 e3 before=bde3ef0d {type:"turn_start",timestamp:1750000000002,turn:1,maxTurns:8,phase:"final"}
-e4 before=d1a1accb {type:"token_budget",timestamp:1750000000003,snapshot:@d834892c}
-send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:$511b6656,messages:[{role:"user",parts:[{text:"\u4f60\u597d\u5417"}]}],tools:undefined,toolChoice:undefined}
+e4 before=d1a1accb {type:"token_budget",timestamp:1750000000003,snapshot:@b83ddad6}
+send 1 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$511b6656,messages:[{role:"user",parts:[{text:"\u4f60\u597d\u5417"}]}],tools:undefined,toolChoice:undefined,maxOutputTokens:7972}
 onText "\u4f60\u597d"
-e5 before=7541e3ef {type:"text_delta",timestamp:1750000000006,turn:1,delta:"\u4f60\u597d"}
-e6 before=4f769969 {type:"citations_verified",timestamp:1750000000007,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
-e7 before=607f5a48 {type:"coverage_update",timestamp:1750000000008,coverage:{}}
-e8 before=02be1de9 {type:"complete",timestamp:1750000000009,result:<result>}
-returned (the result of e8) {text:"\u4f60\u597d",answered:true,bypassed:false,plan:@f86a374b,budget:@28ae275f,turns:1,finishReason:undefined,usage:{requests:1,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:{},toolTurns:[],steps:[],budgetSnapshots:[@d834892c],events:<e1..e8>,rawDocumentsTokens:0,finalSentTokens:56,savingsPercent:0,tokenScale:1}
+e5 before=1de5f4ef {type:"text_delta",timestamp:1750000000006,turn:1,delta:"\u4f60\u597d"}
+e6 before=227aca69 {type:"citations_verified",timestamp:1750000000007,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
+e7 before=4cd31548 {type:"coverage_update",timestamp:1750000000008,coverage:{}}
+e8 before=2377e6e9 {type:"complete",timestamp:1750000000009,result:<result>}
+returned (the result of e8) {text:"\u4f60\u597d",answered:true,bypassed:false,plan:@f86a374b,budget:@28ae275f,turns:1,finishReason:undefined,usage:{requests:1,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:{},toolTurns:[],steps:[],budgetSnapshots:[@b83ddad6],events:<e1..e8>,rawDocumentsTokens:0,finalSentTokens:56,savingsPercent:0,tokenScale:1}
 same: result e8.result
 same: e1.plan result.plan
 same: e4.snapshot result.budgetSnapshots[0]
@@ -85,14 +85,14 @@ counts: 1 requests, 8 events, 0 scripted replies left
 e1 before=811c9dc5 {type:"plan",timestamp:1750000000000,plan:@f86a374b,bypassHarness:false}
 e2 before=d8d46ff7 {type:"coverage_update",timestamp:1750000000001,coverage:{}}
 e3 before=bde3ef0d {type:"turn_start",timestamp:1750000000002,turn:1,maxTurns:8,phase:"final"}
-e4 before=d1a1accb {type:"token_budget",timestamp:1750000000003,snapshot:@a8a74df3}
-send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:$511b6656,messages:[{role:"user",parts:[{text:"   "}]}],tools:undefined,toolChoice:undefined}
+e4 before=d1a1accb {type:"token_budget",timestamp:1750000000003,snapshot:@06a313b0}
+send 1 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$511b6656,messages:[{role:"user",parts:[{text:"   "}]}],tools:undefined,toolChoice:undefined,maxOutputTokens:7975}
 onText "ok"
-e5 before=aea82cbe {type:"text_delta",timestamp:1750000000006,turn:1,delta:"ok"}
-e6 before=9af09861 {type:"citations_verified",timestamp:1750000000007,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
-e7 before=97a5d880 {type:"coverage_update",timestamp:1750000000008,coverage:{}}
-e8 before=105c25f1 {type:"complete",timestamp:1750000000009,result:<result>}
-returned (the result of e8) {text:"ok",answered:true,bypassed:false,plan:@f86a374b,budget:@28ae275f,turns:1,finishReason:undefined,usage:{requests:1,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:{},toolTurns:[],steps:[],budgetSnapshots:[@a8a74df3],events:<e1..e8>,rawDocumentsTokens:0,finalSentTokens:53,savingsPercent:0,tokenScale:1}
+e5 before=7722af8d {type:"text_delta",timestamp:1750000000006,turn:1,delta:"ok"}
+e6 before=887eb532 {type:"citations_verified",timestamp:1750000000007,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
+e7 before=61ee6aa9 {type:"coverage_update",timestamp:1750000000008,coverage:{}}
+e8 before=1514c4de {type:"complete",timestamp:1750000000009,result:<result>}
+returned (the result of e8) {text:"ok",answered:true,bypassed:false,plan:@f86a374b,budget:@28ae275f,turns:1,finishReason:undefined,usage:{requests:1,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:{},toolTurns:[],steps:[],budgetSnapshots:[@06a313b0],events:<e1..e8>,rawDocumentsTokens:0,finalSentTokens:53,savingsPercent:0,tokenScale:1}
 same: result e8.result
 same: e1.plan result.plan
 same: e4.snapshot result.budgetSnapshots[0]
@@ -103,14 +103,14 @@ counts: 1 requests, 8 events, 0 scripted replies left
 e1 before=811c9dc5 {type:"plan",timestamp:1750000000000,plan:@f86a374b,bypassHarness:false}
 e2 before=d8d46ff7 {type:"coverage_update",timestamp:1750000000001,coverage:{}}
 e3 before=bde3ef0d {type:"turn_start",timestamp:1750000000002,turn:1,maxTurns:8,phase:"final"}
-e4 before=d1a1accb {type:"token_budget",timestamp:1750000000003,snapshot:@4c742d25}
-send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:$0d9ef87e,messages:[{role:"user",parts:[{text:"\u00bfQu\u00e9 tal est\u00e1?"}]}],tools:undefined,toolChoice:undefined}
+e4 before=d1a1accb {type:"token_budget",timestamp:1750000000003,snapshot:@c5e54e51}
+send 1 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$0d9ef87e,messages:[{role:"user",parts:[{text:"\u00bfQu\u00e9 tal est\u00e1?"}]}],tools:undefined,toolChoice:undefined,maxOutputTokens:7918}
 onText "ok"
-e5 before=22ee03a0 {type:"text_delta",timestamp:1750000000006,turn:1,delta:"ok"}
-e6 before=b58ceb93 {type:"citations_verified",timestamp:1750000000007,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
-e7 before=ad28888a {type:"coverage_update",timestamp:1750000000008,coverage:{}}
-e8 before=f94f743b {type:"complete",timestamp:1750000000009,result:<result>}
-returned (the result of e8) {text:"ok",answered:true,bypassed:false,plan:@f86a374b,budget:@28ae275f,turns:1,finishReason:undefined,usage:{requests:1,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:{},toolTurns:[],steps:[],budgetSnapshots:[@4c742d25],events:<e1..e8>,rawDocumentsTokens:0,finalSentTokens:110,savingsPercent:0,tokenScale:1}
+e5 before=57a2ac12 {type:"text_delta",timestamp:1750000000006,turn:1,delta:"ok"}
+e6 before=282a18c5 {type:"citations_verified",timestamp:1750000000007,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
+e7 before=07165e14 {type:"coverage_update",timestamp:1750000000008,coverage:{}}
+e8 before=b1aab41d {type:"complete",timestamp:1750000000009,result:<result>}
+returned (the result of e8) {text:"ok",answered:true,bypassed:false,plan:@f86a374b,budget:@28ae275f,turns:1,finishReason:undefined,usage:{requests:1,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:{},toolTurns:[],steps:[],budgetSnapshots:[@c5e54e51],events:<e1..e8>,rawDocumentsTokens:0,finalSentTokens:110,savingsPercent:0,tokenScale:1}
 same: result e8.result
 same: e1.plan result.plan
 same: e4.snapshot result.budgetSnapshots[0]
@@ -121,14 +121,14 @@ counts: 1 requests, 8 events, 0 scripted replies left
 e1 before=811c9dc5 {type:"plan",timestamp:1750000000000,plan:@f86a374b,bypassHarness:false}
 e2 before=d8d46ff7 {type:"coverage_update",timestamp:1750000000001,coverage:{}}
 e3 before=bde3ef0d {type:"turn_start",timestamp:1750000000002,turn:1,maxTurns:8,phase:"final"}
-e4 before=d1a1accb {type:"token_budget",timestamp:1750000000003,snapshot:@02c2fe3e}
-send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:$c8150b04,messages:[{role:"user",parts:[{text:"\u0645\u0631\u062d\u0628\u0627"}]}],tools:undefined,toolChoice:undefined}
+e4 before=d1a1accb {type:"token_budget",timestamp:1750000000003,snapshot:@e16abe0c}
+send 1 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$c8150b04,messages:[{role:"user",parts:[{text:"\u0645\u0631\u062d\u0628\u0627"}]}],tools:undefined,toolChoice:undefined,maxOutputTokens:7895}
 onText "ok"
-e5 before=76246a91 {type:"text_delta",timestamp:1750000000006,turn:1,delta:"ok"}
-e6 before=a1d79f36 {type:"citations_verified",timestamp:1750000000007,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
-e7 before=4c71fded {type:"coverage_update",timestamp:1750000000008,coverage:{}}
-e8 before=281285aa {type:"complete",timestamp:1750000000009,result:<result>}
-returned (the result of e8) {text:"ok",answered:true,bypassed:false,plan:@f86a374b,budget:@28ae275f,turns:1,finishReason:undefined,usage:{requests:1,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:{},toolTurns:[],steps:[],budgetSnapshots:@9892343c,events:<e1..e8>,rawDocumentsTokens:0,finalSentTokens:133,savingsPercent:0,tokenScale:1}
+e5 before=7e99b0d5 {type:"text_delta",timestamp:1750000000006,turn:1,delta:"ok"}
+e6 before=6dc58e6a {type:"citations_verified",timestamp:1750000000007,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
+e7 before=15837741 {type:"coverage_update",timestamp:1750000000008,coverage:{}}
+e8 before=facddde6 {type:"complete",timestamp:1750000000009,result:<result>}
+returned (the result of e8) {text:"ok",answered:true,bypassed:false,plan:@f86a374b,budget:@28ae275f,turns:1,finishReason:undefined,usage:{requests:1,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:{},toolTurns:[],steps:[],budgetSnapshots:@1150ab40,events:<e1..e8>,rawDocumentsTokens:0,finalSentTokens:133,savingsPercent:0,tokenScale:1}
 same: result e8.result
 same: e1.plan result.plan
 same: e4.snapshot result.budgetSnapshots[0]
@@ -139,14 +139,14 @@ counts: 1 requests, 8 events, 0 scripted replies left
 e1 before=811c9dc5 {type:"plan",timestamp:1750000000000,plan:@f86a374b,bypassHarness:false}
 e2 before=d8d46ff7 {type:"coverage_update",timestamp:1750000000001,coverage:{}}
 e3 before=bde3ef0d {type:"turn_start",timestamp:1750000000002,turn:1,maxTurns:8,phase:"final"}
-e4 before=d1a1accb {type:"token_budget",timestamp:1750000000003,snapshot:@18251351}
-send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:$0d9ef87e,messages:[{role:"user",parts:[{text:"\u0686\u0637\u0648\u0631\u06cc"}]}],tools:undefined,toolChoice:undefined}
+e4 before=d1a1accb {type:"token_budget",timestamp:1750000000003,snapshot:@b03f16ea}
+send 1 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$0d9ef87e,messages:[{role:"user",parts:[{text:"\u0686\u0637\u0648\u0631\u06cc"}]}],tools:undefined,toolChoice:undefined,maxOutputTokens:7922}
 onText "ok"
-e5 before=a3240c88 {type:"text_delta",timestamp:1750000000006,turn:1,delta:"ok"}
-e6 before=909729eb {type:"citations_verified",timestamp:1750000000007,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
-e7 before=5ec9a582 {type:"coverage_update",timestamp:1750000000008,coverage:{}}
-e8 before=3a9dc023 {type:"complete",timestamp:1750000000009,result:<result>}
-returned (the result of e8) {text:"ok",answered:true,bypassed:false,plan:@f86a374b,budget:@28ae275f,turns:1,finishReason:undefined,usage:{requests:1,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:{},toolTurns:[],steps:[],budgetSnapshots:@d98c70af,events:<e1..e8>,rawDocumentsTokens:0,finalSentTokens:106,savingsPercent:0,tokenScale:1}
+e5 before=129f919f {type:"text_delta",timestamp:1750000000006,turn:1,delta:"ok"}
+e6 before=752892e4 {type:"citations_verified",timestamp:1750000000007,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
+e7 before=ab6da503 {type:"coverage_update",timestamp:1750000000008,coverage:{}}
+e8 before=d69c0650 {type:"complete",timestamp:1750000000009,result:<result>}
+returned (the result of e8) {text:"ok",answered:true,bypassed:false,plan:@f86a374b,budget:@28ae275f,turns:1,finishReason:undefined,usage:{requests:1,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:{},toolTurns:[],steps:[],budgetSnapshots:@10d77f10,events:<e1..e8>,rawDocumentsTokens:0,finalSentTokens:106,savingsPercent:0,tokenScale:1}
 same: result e8.result
 same: e1.plan result.plan
 same: e4.snapshot result.budgetSnapshots[0]
@@ -157,14 +157,14 @@ counts: 1 requests, 8 events, 0 scripted replies left
 e1 before=811c9dc5 {type:"plan",timestamp:1750000000000,plan:@f86a374b,bypassHarness:false}
 e2 before=d8d46ff7 {type:"coverage_update",timestamp:1750000000001,coverage:{}}
 e3 before=bde3ef0d {type:"turn_start",timestamp:1750000000002,turn:1,maxTurns:8,phase:"final"}
-e4 before=d1a1accb {type:"token_budget",timestamp:1750000000003,snapshot:@02c2fe3e}
-send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:$b19cb07b,messages:[{role:"user",parts:[{text:"\u041f\u0440\u0438\u0432\u0435\u0442"}]}],tools:undefined,toolChoice:undefined}
+e4 before=d1a1accb {type:"token_budget",timestamp:1750000000003,snapshot:@e16abe0c}
+send 1 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$b19cb07b,messages:[{role:"user",parts:[{text:"\u041f\u0440\u0438\u0432\u0435\u0442"}]}],tools:undefined,toolChoice:undefined,maxOutputTokens:7895}
 onText "ok"
-e5 before=76246a91 {type:"text_delta",timestamp:1750000000006,turn:1,delta:"ok"}
-e6 before=a1d79f36 {type:"citations_verified",timestamp:1750000000007,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
-e7 before=4c71fded {type:"coverage_update",timestamp:1750000000008,coverage:{}}
-e8 before=281285aa {type:"complete",timestamp:1750000000009,result:<result>}
-returned (the result of e8) {text:"ok",answered:true,bypassed:false,plan:@f86a374b,budget:@28ae275f,turns:1,finishReason:undefined,usage:{requests:1,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:{},toolTurns:[],steps:[],budgetSnapshots:@9892343c,events:<e1..e8>,rawDocumentsTokens:0,finalSentTokens:133,savingsPercent:0,tokenScale:1}
+e5 before=7e99b0d5 {type:"text_delta",timestamp:1750000000006,turn:1,delta:"ok"}
+e6 before=6dc58e6a {type:"citations_verified",timestamp:1750000000007,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
+e7 before=15837741 {type:"coverage_update",timestamp:1750000000008,coverage:{}}
+e8 before=facddde6 {type:"complete",timestamp:1750000000009,result:<result>}
+returned (the result of e8) {text:"ok",answered:true,bypassed:false,plan:@f86a374b,budget:@28ae275f,turns:1,finishReason:undefined,usage:{requests:1,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:{},toolTurns:[],steps:[],budgetSnapshots:@1150ab40,events:<e1..e8>,rawDocumentsTokens:0,finalSentTokens:133,savingsPercent:0,tokenScale:1}
 same: result e8.result
 same: e1.plan result.plan
 same: e4.snapshot result.budgetSnapshots[0]
@@ -175,14 +175,14 @@ counts: 1 requests, 8 events, 0 scripted replies left
 e1 before=811c9dc5 {type:"plan",timestamp:1750000000000,plan:@f86a374b,bypassHarness:false}
 e2 before=d8d46ff7 {type:"coverage_update",timestamp:1750000000001,coverage:{}}
 e3 before=bde3ef0d {type:"turn_start",timestamp:1750000000002,turn:1,maxTurns:8,phase:"final"}
-e4 before=d1a1accb {type:"token_budget",timestamp:1750000000003,snapshot:@18251351}
-send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:$0d9ef87e,messages:[{role:"user",parts:[{text:"\u041f\u0440\u0438\u0432\u0456\u0442"}]}],tools:undefined,toolChoice:undefined}
+e4 before=d1a1accb {type:"token_budget",timestamp:1750000000003,snapshot:@b03f16ea}
+send 1 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$0d9ef87e,messages:[{role:"user",parts:[{text:"\u041f\u0440\u0438\u0432\u0456\u0442"}]}],tools:undefined,toolChoice:undefined,maxOutputTokens:7922}
 onText "ok"
-e5 before=a3240c88 {type:"text_delta",timestamp:1750000000006,turn:1,delta:"ok"}
-e6 before=909729eb {type:"citations_verified",timestamp:1750000000007,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
-e7 before=5ec9a582 {type:"coverage_update",timestamp:1750000000008,coverage:{}}
-e8 before=3a9dc023 {type:"complete",timestamp:1750000000009,result:<result>}
-returned (the result of e8) {text:"ok",answered:true,bypassed:false,plan:@f86a374b,budget:@28ae275f,turns:1,finishReason:undefined,usage:{requests:1,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:{},toolTurns:[],steps:[],budgetSnapshots:@d98c70af,events:<e1..e8>,rawDocumentsTokens:0,finalSentTokens:106,savingsPercent:0,tokenScale:1}
+e5 before=129f919f {type:"text_delta",timestamp:1750000000006,turn:1,delta:"ok"}
+e6 before=752892e4 {type:"citations_verified",timestamp:1750000000007,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
+e7 before=ab6da503 {type:"coverage_update",timestamp:1750000000008,coverage:{}}
+e8 before=d69c0650 {type:"complete",timestamp:1750000000009,result:<result>}
+returned (the result of e8) {text:"ok",answered:true,bypassed:false,plan:@f86a374b,budget:@28ae275f,turns:1,finishReason:undefined,usage:{requests:1,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:{},toolTurns:[],steps:[],budgetSnapshots:@10d77f10,events:<e1..e8>,rawDocumentsTokens:0,finalSentTokens:106,savingsPercent:0,tokenScale:1}
 same: result e8.result
 same: e1.plan result.plan
 same: e4.snapshot result.budgetSnapshots[0]
@@ -195,14 +195,14 @@ store.get "sales"
 e1 before=811c9dc5 {type:"plan",timestamp:1750000000002,plan:@607a2d13,bypassHarness:false}
 e2 before=aaf75019 {type:"coverage_update",timestamp:1750000000003,coverage:@0f25de23}
 e3 before=54488787 {type:"turn_start",timestamp:1750000000004,turn:1,maxTurns:8,phase:"tools"}
-e4 before=34b770f4 {type:"token_budget",timestamp:1750000000005,snapshot:@22dfdfb2}
-send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:$33bd58f0,messages:[{role:"user",parts:[{text:$9f042c38},{text:"Hi"}]}],tools:@32457235,toolChoice:"auto"}
+e4 before=34b770f4 {type:"token_budget",timestamp:1750000000005,snapshot:@0e585981}
+send 1 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$33bd58f0,messages:[{role:"user",parts:[{text:$9f042c38},{text:"Hi"}]}],tools:@32457235,toolChoice:"auto",maxOutputTokens:6571}
 onText "ok"
-e5 before=f1f3878a {type:"text_delta",timestamp:1750000000008,turn:1,delta:"ok"}
-e6 before=63322533 {type:"citations_verified",timestamp:1750000000009,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
-e7 before=6e4506f4 {type:"coverage_update",timestamp:1750000000010,coverage:@0f25de23}
-e8 before=684ad1fe {type:"complete",timestamp:1750000000011,result:<result>}
-returned (the result of e8) {text:"ok",answered:true,bypassed:false,plan:@607a2d13,budget:{contextTokens:8192,maxRequestBytes:2000000,inlineTokens:30,reservedTokens:2048,mapChunkTokens:3500,maxMapChunks:20,toolResultCharacters:3200},turns:1,finishReason:undefined,usage:{requests:1,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:@0f25de23,toolTurns:[],steps:[],budgetSnapshots:[@22dfdfb2],events:<e1..e8>,rawDocumentsTokens:71,finalSentTokens:595,savingsPercent:0,tokenScale:1}
+e5 before=a68e9e0b {type:"text_delta",timestamp:1750000000008,turn:1,delta:"ok"}
+e6 before=c96be0e6 {type:"citations_verified",timestamp:1750000000009,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
+e7 before=767fa4d7 {type:"coverage_update",timestamp:1750000000010,coverage:@0f25de23}
+e8 before=51967249 {type:"complete",timestamp:1750000000011,result:<result>}
+returned (the result of e8) {text:"ok",answered:true,bypassed:false,plan:@607a2d13,budget:{contextTokens:8192,maxRequestBytes:2000000,inlineTokens:30,reservedTokens:2048,mapChunkTokens:3500,maxMapChunks:20,toolResultCharacters:3200},turns:1,finishReason:undefined,usage:{requests:1,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:@0f25de23,toolTurns:[],steps:[],budgetSnapshots:[@0e585981],events:<e1..e8>,rawDocumentsTokens:71,finalSentTokens:1457,savingsPercent:0,tokenScale:1}
 same: result e8.result
 same: e1.plan result.plan
 same: e2.coverage.notes e7.coverage.notes result.coverage.notes
@@ -216,14 +216,14 @@ store.get "notes"
 e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@99f8ea78,bypassHarness:false}
 e2 before=beb95d91 {type:"coverage_update",timestamp:1750000000002,coverage:@b19c56ab}
 e3 before=7f14142e {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"final"}
-e4 before=470815d1 {type:"token_budget",timestamp:1750000000004,snapshot:@26fef8d4}
-send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:$22877480,messages:[{role:"user",parts:[{text:$79650c1e},{text:"Hi"}]}],tools:undefined,toolChoice:undefined}
+e4 before=470815d1 {type:"token_budget",timestamp:1750000000004,snapshot:@128fe785}
+send 1 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$22877480,messages:[{role:"user",parts:[{text:$79650c1e},{text:"Hi"}]}],tools:undefined,toolChoice:undefined,maxOutputTokens:3803}
 onText "ok"
-e5 before=c9ff3586 {type:"text_delta",timestamp:1750000000007,turn:1,delta:"ok"}
-e6 before=7cfdf430 {type:"citations_verified",timestamp:1750000000008,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
-e7 before=bc8d2fde {type:"coverage_update",timestamp:1750000000009,coverage:@b19c56ab}
-e8 before=dcc67ba8 {type:"complete",timestamp:1750000000010,result:<result>}
-returned (the result of e8) {text:"ok",answered:true,bypassed:false,plan:@99f8ea78,budget:{contextTokens:4096,maxRequestBytes:500000,inlineTokens:2048,reservedTokens:2048,mapChunkTokens:3584,maxMapChunks:20,toolResultCharacters:4096},turns:1,finishReason:undefined,usage:{requests:1,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[{tool:"inline",documentId:"notes",document:"notes.txt",lines:[[1,6]],whole:true}],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:@b19c56ab,toolTurns:[],steps:[],budgetSnapshots:[@26fef8d4],events:<e1..e8>,rawDocumentsTokens:45,finalSentTokens:207,savingsPercent:0,tokenScale:1}
+e5 before=2d62c6db {type:"text_delta",timestamp:1750000000007,turn:1,delta:"ok"}
+e6 before=28a230f9 {type:"citations_verified",timestamp:1750000000008,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
+e7 before=6eabc54d {type:"coverage_update",timestamp:1750000000009,coverage:@b19c56ab}
+e8 before=2c214efb {type:"complete",timestamp:1750000000010,result:<result>}
+returned (the result of e8) {text:"ok",answered:true,bypassed:false,plan:@99f8ea78,budget:{contextTokens:4096,maxRequestBytes:500000,inlineTokens:2048,reservedTokens:2048,mapChunkTokens:3584,maxMapChunks:20,toolResultCharacters:4096},turns:1,finishReason:undefined,usage:{requests:1,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[{tool:"inline",documentId:"notes",document:"notes.txt",lines:[[1,6]],whole:true}],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:@b19c56ab,toolTurns:[],steps:[],budgetSnapshots:[@128fe785],events:<e1..e8>,rawDocumentsTokens:45,finalSentTokens:211,savingsPercent:0,tokenScale:1}
 same: result e8.result
 same: e1.plan result.plan
 same: e2.coverage.notes e7.coverage.notes result.coverage.notes
@@ -237,14 +237,14 @@ store.get "log"
 e1 before=811c9dc5 {type:"plan",timestamp:1750000000002,plan:@37e12a6b,bypassHarness:false}
 e2 before=eacbb8b6 {type:"coverage_update",timestamp:1750000000003,coverage:@2c99ab02}
 e3 before=2d5b6577 {type:"turn_start",timestamp:1750000000004,turn:1,maxTurns:8,phase:"tools"}
-e4 before=1956dac4 {type:"token_budget",timestamp:1750000000005,snapshot:@2b7c60c7}
-send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:$ce5156a1,messages:[{role:"user",parts:[{text:$fc4b0d94},{text:"First question"}]},{role:"assistant",parts:[{text:"First answer"}]},{role:"user",parts:[{text:"\u05e9\u05d0\u05dc\u05d4"},{text:"second part"}]}],tools:[@f9592a96,@e020d82d,@02d7dee5],toolChoice:"auto"}
+e4 before=1956dac4 {type:"token_budget",timestamp:1750000000005,snapshot:@6027c5bd}
+send 1 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$ce5156a1,messages:[{role:"user",parts:[{text:$fc4b0d94},{text:"First question"}]},{role:"assistant",parts:[{text:"First answer"}]},{role:"user",parts:[{text:"\u05e9\u05d0\u05dc\u05d4"},{text:"second part"}]}],tools:[@f9592a96,@e020d82d,@02d7dee5],toolChoice:"auto",maxOutputTokens:6460}
 onText "ok"
-e5 before=6cd89949 {type:"text_delta",timestamp:1750000000008,turn:1,delta:"ok"}
-e6 before=0847f3a8 {type:"citations_verified",timestamp:1750000000009,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
-e7 before=0c82805d {type:"coverage_update",timestamp:1750000000010,coverage:@2c99ab02}
-e8 before=b4ea111e {type:"complete",timestamp:1750000000011,result:<result>}
-returned (the result of e8) {text:"ok",answered:true,bypassed:false,plan:@37e12a6b,budget:@28ae275f,turns:1,finishReason:undefined,usage:{requests:1,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[{tool:"inline",documentId:"notes",document:"notes.txt",lines:[[1,6]],whole:true}],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:@2c99ab02,toolTurns:[],steps:[],budgetSnapshots:[@2b7c60c7],events:<e1..e8>,rawDocumentsTokens:6536,finalSentTokens:968,savingsPercent:85.9,tokenScale:1}
+e5 before=6d8ee85d {type:"text_delta",timestamp:1750000000008,turn:1,delta:"ok"}
+e6 before=ab7ba6a4 {type:"citations_verified",timestamp:1750000000009,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
+e7 before=245eae61 {type:"coverage_update",timestamp:1750000000010,coverage:@2c99ab02}
+e8 before=d125d99a {type:"complete",timestamp:1750000000011,result:<result>}
+returned (the result of e8) {text:"ok",answered:true,bypassed:false,plan:@37e12a6b,budget:@28ae275f,turns:1,finishReason:undefined,usage:{requests:1,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[{tool:"inline",documentId:"notes",document:"notes.txt",lines:[[1,6]],whole:true}],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:@2c99ab02,toolTurns:[],steps:[],budgetSnapshots:[@6027c5bd],events:<e1..e8>,rawDocumentsTokens:6536,finalSentTokens:1568,savingsPercent:77.2,tokenScale:1}
 same: result e8.result
 same: e1.plan result.plan
 same: e2.coverage.notes e7.coverage.notes result.coverage.notes

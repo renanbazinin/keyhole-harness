@@ -362,6 +362,8 @@ const WEBLLM_MODELS = [
   { label: "model without thinking", modelId: "gemma-2-2b-it-q4f16_1-MLC" },
 ];
 
+/** Each request goes as it is, and with thinking off, as the loop sends an answer step, a nudge or a
+ *  request with no room for thinking: the adapter takes another path for those. */
 async function webLlmMatrix(texts: Texts): Promise<void> {
   for (const { label, modelId } of WEBLLM_MODELS) {
     for (const native of [false, true]) {
@@ -374,9 +376,11 @@ async function webLlmMatrix(texts: Texts): Promise<void> {
       const how = native ? "native tools" : "tools in the prompt";
       for (const [name, request] of REQUESTS) {
         if (native && !request.tools) continue;
-        bodies.length = 0;
-        await adapter.send(request);
-        addBody(texts, `WebLLM (${label}) › ${how} › ${name}`, bodies[0]);
+        for (const thinkingOff of [false, true]) {
+          bodies.length = 0;
+          await adapter.send(thinkingOff ? { ...request, thinking: "off" } : request);
+          addBody(texts, `WebLLM (${label}) › ${how} › ${name}${thinkingOff ? ", thinking off" : ""}`, bodies[0]);
+        }
       }
       if (!native) {
         bodies.length = 0;

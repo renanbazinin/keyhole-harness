@@ -11,11 +11,14 @@ import {
 } from "../src/adapters/webllm.js";
 import {
   askWithHarness,
+  createHarness,
   detectLanguageDirective,
+  estimateTokens,
   MemoryDocumentStore,
   parseToolCallsFromText,
   type ModelAdapter,
   type ModelRequest,
+  type ToolDeclaration,
 } from "../src/index.js";
 import { createJsSandboxTool } from "../src/sandbox/index.js";
 
@@ -287,6 +290,279 @@ describe("WebLLM model catalog & worker freeze guards", () => {
     expect(sseThink4.join("").trim()).toBe("internal reasoning");
     expect(reply4.thinking).toBe("internal reasoning");
     expect(reply4.text).toBe("Final answer");
+  });
+});
+
+describe("WebLLM: thinking per request", () => {
+  /** An engine that streams `pieces` (or returns them whole when not streaming) and keeps every request body. */
+  const engineOf = (pieces: readonly string[], bodies: Array<Record<string, unknown>>): WebLlmEngineLike => ({
+    chat: {
+      completions: {
+        async create(req: Record<string, unknown>) {
+          bodies.push(req);
+          if (!req.stream) return { choices: [{ message: { content: pieces.join("") }, finish_reason: "stop" }] };
+          async function* gen() {
+            for (const [i, content] of pieces.entries()) {
+              yield { choices: [{ delta: { content }, finish_reason: i === pieces.length - 1 ? "stop" : null }] };
+            }
+          }
+          return gen();
+        },
+      },
+    },
+  });
+  const ask = (extra: Partial<ModelRequest> = {}): ModelRequest => ({
+    system: "Be helpful",
+    messages: [{ role: "user", parts: [{ text: "Hi" }] }],
+    ...extra,
+  });
+  const QWEN = "Qwen3.5-0.8B-q4f16_1-MLC";
+  const QWEN3 = "Qwen3-1.7B-q4f16_1-MLC";
+  /** In web-llm's catalog, outside the ids the adapter sends enable_thinking to; its template lets it
+   *  write <think> itself. */
+  const R1 = "DeepSeek-R1-Distill-Qwen-7B-q4f16_1-MLC";
+  const LOOP_NOTES = {
+    finalAnswer: "Stop calling tools and answer.",
+    emptyReply: "Your reply was empty.",
+    malformedCall: "Your tool call was malformed.",
+    noAnswerText: "Write your answer as text.",
+  };
+
+  it("sends the request's system text as it is, with no line about thinking", async () => {
+    const bodies: Array<Record<string, unknown>> = [];
+    const adapter = createWebLlmAdapter({ modelId: QWEN, engine: engineOf(["Hi!"], bodies) });
+    await adapter.send(ask(), { onText: () => {} });
+    await adapter.send(ask({ thinking: "off" }), { onText: () => {} });
+    for (const body of bodies) {
+      expect((body.messages as Array<{ role: string; content: string }>)[0]).toEqual({ role: "system", content: "Be helpful" });
+    }
+  });
+
+  it("switches thinking off for a request with thinking off, and takes max_tokens from the request", async () => {
+    // Thinking on: the template opens <think>, so a stream with no tags is thinking.
+    const onBodies: Array<Record<string, unknown>> = [];
+    const thinkingOn = createWebLlmAdapter({ modelId: QWEN, engine: engineOf(["Hello", " there!"], onBodies) });
+    const onThinking: string[] = [];
+    const onText: string[] = [];
+    const on = await thinkingOn.send(ask({ maxOutputTokens: 321 }), {
+      onThinking: (d) => onThinking.push(d),
+      onText: (d) => onText.push(d),
+    });
+    expect(onThinking.join("")).toBe("Hello there!");
+    expect(onText).toEqual([]);
+    expect(on.thinking).toBe("Hello there!");
+    expect(onBodies[0]).toMatchObject({ extra_body: { enable_thinking: true }, temperature: 0.7, max_tokens: 321 });
+
+    // Thinking off: no <think> is opened, the stream is the answer, and the sampling is the one without thinking.
+    const offBodies: Array<Record<string, unknown>> = [];
+    const thinkingOff = createWebLlmAdapter({ modelId: QWEN, engine: engineOf(["Hello", " there!"], offBodies) });
+    const offThinking: string[] = [];
+    const offText: string[] = [];
+    const off = await thinkingOff.send(ask({ thinking: "off", maxOutputTokens: 321 }), {
+      onThinking: (d) => offThinking.push(d),
+      onText: (d) => offText.push(d),
+    });
+    expect(offText.join("")).toBe("Hello there!");
+    expect(offThinking).toEqual([]);
+    expect(off.text).toBe("Hello there!");
+    expect(off.thinking).toBeUndefined();
+    expect(offBodies[0]).toMatchObject({ extra_body: { enable_thinking: false }, temperature: 0.6, max_tokens: 321 });
+
+    // The same without streaming.
+    const whole = await thinkingOff.send(ask({ thinking: "off" }));
+    expect(whole.text).toBe("Hello there!");
+    expect(whole.thinking).toBeUndefined();
+    expect(offBodies[1]).toMatchObject({ stream: false, extra_body: { enable_thinking: false } });
+
+    // A model that does not think gets no extra_body either way.
+    const plainBodies: Array<Record<string, unknown>> = [];
+    const plain = createWebLlmAdapter({ modelId: "gemma-2-2b-it-q4f16_1-MLC", engine: engineOf(["Hi!"], plainBodies) });
+    await plain.send(ask({ thinking: "off", maxOutputTokens: 99 }), { onText: () => {} });
+    expect(plainBodies[0]).not.toHaveProperty("extra_body");
+    expect(plainBodies[0]?.max_tokens).toBe(99);
+  });
+
+  it("reports its maxOutputTokens option as the model's output limit", () => {
+    expect(createWebLlmAdapter({ modelId: QWEN, maxOutputTokens: 600 }).capabilities.outputTokens).toBe(600);
+    expect(createWebLlmAdapter({ modelId: QWEN }).capabilities.outputTokens).toBeUndefined();
+  });
+
+  it("says it switches thinking off only for the models it sends enable_thinking to", () => {
+    expect(createWebLlmAdapter({ modelId: QWEN }).capabilities.switchesThinkingOff).toBe(true);
+    expect(createWebLlmAdapter({ modelId: QWEN3 }).capabilities.switchesThinkingOff).toBe(true);
+    expect(createWebLlmAdapter({ modelId: "gemma-2-2b-it-q4f16_1-MLC" }).capabilities.switchesThinkingOff).toBe(false);
+    expect(createWebLlmAdapter({ modelId: R1 }).capabilities.switchesThinkingOff).toBe(false);
+  });
+
+  it("reports the thinking of a model it cannot switch off, on a request with thinking off too", async () => {
+    // A model outside the thinking family whose template lets it open <think> itself.
+    for (const extra of [{}, { thinking: "off" as const }]) {
+      const bodies: Array<Record<string, unknown>> = [];
+      const adapter = createWebLlmAdapter({ modelId: R1, engine: engineOf(["<think>I weigh the word.", "</think>", "An SLM is small."], bodies) });
+      const thinking: string[] = [];
+      const text: string[] = [];
+      const reply = await adapter.send(ask(extra), { onThinking: (d) => thinking.push(d), onText: (d) => text.push(d) });
+      expect(thinking.join("").trim(), JSON.stringify(extra)).toBe("I weigh the word.");
+      expect(text.join("")).toBe("An SLM is small.");
+      expect(reply).toMatchObject({ text: "An SLM is small.", thinking: "I weigh the word." });
+      expect(bodies[0]).not.toHaveProperty("extra_body");
+    }
+  });
+
+  it("keeps reasoning out of onThinking and the reply on a request with thinking off", async () => {
+    // A thinking model's reasoning that the engine sends apart, as reasoning_content.
+    const engine = (bodies: Array<Record<string, unknown>>): WebLlmEngineLike => ({
+      chat: {
+        completions: {
+          async create(req: Record<string, unknown>) {
+            bodies.push(req);
+            async function* gen() {
+              yield { choices: [{ delta: { reasoning_content: "I weigh the word. " }, finish_reason: null }] };
+              yield { choices: [{ delta: { reasoning_content: "It is short." }, finish_reason: null }] };
+              yield { choices: [{ delta: { content: "An SLM is small." }, finish_reason: "stop" }] };
+            }
+            return gen();
+          },
+        },
+      },
+    });
+    // With thinking on, a model whose template does not open <think> (unlike Qwen 3.5's) reports it.
+    for (const [modelId, extra, reported] of [
+      [QWEN3, {}, "I weigh the word. It is short."],
+      [QWEN3, { thinking: "off" }, undefined],
+      [QWEN, { thinking: "off" }, undefined],
+    ] as const) {
+      const how = `${modelId} ${JSON.stringify(extra)}`;
+      const adapter = createWebLlmAdapter({ modelId, engine: engine([]) });
+      const thinking: string[] = [];
+      const text: string[] = [];
+      const reply = await adapter.send(ask(extra), { onThinking: (d) => thinking.push(d), onText: (d) => text.push(d) });
+      expect(thinking.join(""), how).toBe(reported ?? "");
+      expect(reply.thinking, how).toBe(reported);
+      expect(text.join(""), how).toBe("An SLM is small.");
+      expect(reply.text, how).toBe("An SLM is small.");
+    }
+  });
+
+  it("is not stopped at a thinking budget, through the loop, when it cannot switch the model's thinking off", async () => {
+    const thoughts = Array.from({ length: 300 }, (_, i) => `Thought ${i + 1}: item ${(i * 37) % 1000} is checked against rule ${i % 11}. `);
+    const bodies: Array<Record<string, unknown>> = [];
+    const adapter = createWebLlmAdapter({ modelId: R1, engine: engineOf(["<think>", ...thoughts, "</think>", "An SLM is a small language model."], bodies) });
+    const events: string[] = [];
+    const result = await createHarness({ model: adapter, system: "You answer questions.", notes: LOOP_NOTES }).ask({
+      messages: [{ role: "user", text: "What is an SLM?" }],
+      onEvent: (event) => events.push(event.type),
+    });
+
+    // Thinking past the budget it would have, had the adapter switched thinking off: no stop, no
+    // answer step, one request.
+    const snapshot = result.budgetSnapshots[0]!;
+    expect("thinkingBudgetTokens" in snapshot).toBe(false);
+    const output = snapshot.outputTokens!;
+    expect(estimateTokens(result.thinking ?? "")).toBeGreaterThan(Math.min(Math.floor(output / 2), output - 512));
+    expect(events).not.toContain("thinking_stopped");
+    expect(bodies).toHaveLength(1);
+    expect(result.text).toBe("An SLM is a small language model.");
+    expect(result.answered).toBe(true);
+  });
+
+  it("gives the loop as its tool list exactly what it adds for tools, with prompt or native tools and either tool choice", async () => {
+    const tool: ToolDeclaration = {
+      name: "lookup",
+      description: "Looks up a word.",
+      parameters: { type: "object", properties: { word: { type: "string" } }, required: ["word"] },
+    };
+    const note = "Do not call any tools. Write your final grounded answer now with (filename Lnnn) citations.";
+    for (const native of [false, true]) {
+      const bodies: Array<Record<string, unknown>> = [];
+      const adapter = createWebLlmAdapter({
+        modelId: QWEN,
+        engine: engineOf(["Hi!"], bodies),
+        ...(native ? { nativeFunctionCallingModels: [QWEN] } : {}),
+      });
+      const write = adapter.capabilities.toolListText!;
+      expect(write([], "auto")).toBe("");
+      expect(write([], "none")).toBe("");
+      for (const toolChoice of ["auto", "none"] as const) {
+        const how = `${native ? "native" : "prompt"} tools, toolChoice ${toolChoice}`;
+        const request = ask({ tools: [tool], toolChoice });
+        bodies.length = 0;
+        await adapter.send(request, { onText: () => {} });
+        const body = bodies[0]!;
+        const messages = body.messages as Array<{ role: string; content: string | null }>;
+        // Everything it added: the tools field, then text after the system text and after the last
+        // user message.
+        const system = messages[0]?.role === "system" ? (messages[0].content ?? "") : "";
+        const last = messages.at(-1)!;
+        expect(last.role, how).toBe("user");
+        expect(system.startsWith(request.system), how).toBe(true);
+        expect(last.content?.startsWith("Hi"), how).toBe(true);
+        const added = [
+          body.tools === undefined ? "" : JSON.stringify(body.tools),
+          system.slice(request.system.length),
+          (last.content ?? "").slice("Hi".length),
+        ].join("");
+        expect(added, how).toBe(write([tool], toolChoice));
+        expect(body.tool_choice, how).toBe(native ? toolChoice : undefined);
+      }
+      // What that is: the short list, or the declarations; and the note for an answer.
+      const tools = JSON.stringify([{ type: "function", function: tool }]);
+      if (native) {
+        expect(write([tool], "auto")).toBe(tools);
+        expect(write([tool], "none")).toBe(`${tools}\n\n${note}`);
+      } else {
+        const list = write([tool], "auto");
+        expect(list.startsWith("\n\nAvailable tools:\n- lookup(word (string, required)): Looks up a word.")).toBe(true);
+        expect(list.length).toBeLessThan(JSON.stringify([tool]).length * 2);
+        expect(write([tool], "none")).toBe(`\n\n${note}`);
+      }
+    }
+  });
+
+  it("moves text after an early quoted </think> back to thinking: retracted first, then reported once", async () => {
+    const log: Array<[string, string]> = [];
+    const hooks = {
+      onThinking: (d: string) => log.push(["thinking", d]),
+      onText: (d: string) => log.push(["text", d]),
+      onTextRetract: (d: string) => log.push(["retract", d]),
+    };
+    const adapter = createWebLlmAdapter({
+      modelId: QWEN,
+      engine: engineOf(
+        ["The user asks about tags. I must not write </think> too early. ", "Then I answer.</think>", "Tags are closed by a slash."],
+        [],
+      ),
+    });
+    const reply = await adapter.send(ask(), hooks);
+    expect(log).toEqual([
+      ["thinking", "The user asks about tags. I must not write "],
+      ["thinking", "\n\n"],
+      ["text", "too early. "],
+      ["text", "Then I answer."],
+      ["retract", "too early. Then I answer."],
+      ["thinking", "too early. Then I answer."],
+      ["text", "Tags are closed by a slash."],
+    ]);
+    expect(reply.text).toBe("Tags are closed by a slash.");
+    expect(reply.thinking).toBe("The user asks about tags. I must not write \n\ntoo early. Then I answer.");
+
+    // With thinking off the text is still taken back, but not reported as thinking.
+    log.length = 0;
+    const off = createWebLlmAdapter({ modelId: QWEN, engine: engineOf(["Draft: </think>", "Answer."], []) });
+    const offReply = await off.send(ask({ thinking: "off" }), hooks);
+    expect(log).toEqual([
+      ["text", "Draft: "],
+      ["retract", "Draft: "],
+      ["text", "Answer."],
+    ]);
+    expect(offReply.text).toBe("Answer.");
+    expect(offReply.thinking).toBeUndefined();
+
+    // A model that does not think takes nothing back.
+    log.length = 0;
+    const plain = createWebLlmAdapter({ modelId: "gemma-2-2b-it-q4f16_1-MLC", engine: engineOf(["a </think>", "b"], []) });
+    await plain.send(ask(), hooks);
+    expect(log.some(([kind]) => kind === "retract")).toBe(false);
   });
 });
 

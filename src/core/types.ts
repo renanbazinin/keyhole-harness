@@ -50,9 +50,18 @@ export type ModelCapabilities = {
   supportsTools?: boolean;
   supportsStreaming?: boolean;
   tokenScale?: number;
+  /** The most the loop asks for: set it to the model's output limit. */
   outputTokens?: number;
   appendOnly?: boolean;
   clearsToolResults?: boolean;
+  /** The adapter switches the model's thinking off when a request says `thinking: "off"`. Only then
+   *  does the loop hold thinking to a budget, and take the answer step after a stop (the same request
+   *  again, with thinking off): with any other adapter the model would only think again. */
+  switchesThinkingOff?: boolean;
+  /** The text the adapter adds to a request for its tools: the list, and any line about them; ""
+   *  when it adds none. The loop counts it in the request. Without it, the loop counts the
+   *  declarations as JSON, as a server that renders them would see them. */
+  toolListText?: (tools: readonly ToolDeclaration[], toolChoice: "auto" | "none") => string;
 };
 
 export type ModelPart = { text: string };
@@ -91,7 +100,8 @@ export type ModelRequest = {
   maxOutputTokens?: number;
   temperature?: number;
   /** "off": answer without thinking. An adapter that can switch thinking off for this model does
-   *  (WebLLM: `enable_thinking: false`); an adapter that cannot ignores it. */
+   *  (WebLLM: `enable_thinking: false`) and says so in `capabilities.switchesThinkingOff`; an adapter
+   *  that cannot ignores it. */
   thinking?: "off";
 };
 
@@ -123,6 +133,8 @@ export type SendHooks = {
    * Consumers remove it from the visible answer. Optional: adapters that never retract ignore it.
    */
   onTextRetract?: (text: string) => void;
+  /** The request's own signal: the loop aborts it with the question's, and also to stop a reply.
+   *  On an abort the adapter should stop generating and settle. */
   signal?: AbortSignal;
 };
 
@@ -201,6 +213,10 @@ export type HarnessConfig = {
   callsPerTurn?: number;
   /** How many of the latest tool rounds keep their full results. Default 2. */
   keepFullRounds?: number;
+  /** Thinking's share of the output room, from 0 to 1. Default 0.5. The loop holds thinking to it,
+   *  and the answer keeps its room, only with an adapter that switches thinking off
+   *  (`capabilities.switchesThinkingOff`); with any other adapter only thinking that loops is stopped. */
+  thinkingShare?: number;
 };
 
 export type LoopNotes = {
@@ -229,6 +245,8 @@ export type BudgetSnapshot = {
   turn: number;
   contextTokens: number;
   systemTokens: number;
+  /** The text messages sent: the chat, and the notes the loop adds. Not the plugins' first-user
+   *  blocks, which totalSentTokens holds too. */
   historyTokens: number;
   activeToolsTokens: number;
   standInsTokens: number;
@@ -237,6 +255,15 @@ export type BudgetSnapshot = {
   freeTokens: number;
   tokenScale: number;
   reportedInputTokens?: number;
+  /** The tool list sent with the request, in tokens: as the adapter writes it
+   *  (`capabilities.toolListText`), else as JSON. Part of totalSentTokens. */
+  toolListTokens?: number;
+  /** The most tokens the model may write in this request: the window, minus the request, minus a margin. */
+  outputTokens?: number;
+  /** Thinking's share of outputTokens, which the loop holds thinking to; 0 when the request asks for
+   *  no thinking. Only with an adapter that switches thinking off (`capabilities.switchesThinkingOff`):
+   *  with any other it is absent, as no budget applies. */
+  thinkingBudgetTokens?: number;
 };
 
 export type HarnessResult = {
@@ -244,6 +271,9 @@ export type HarnessResult = {
   thinking?: string;
   answered: boolean;
   turns: number;
+  /** The last reply's finish reason: the model's own, or the loop's: "loop" (the answer started
+   *  repeating itself and was cut) or "thinking_stopped" (the last request's thinking was stopped,
+   *  and no text followed). */
   finishReason?: string;
   usage: ModelUsage & { requests: number };
   toolTurns: ToolTurn[];
@@ -294,6 +324,29 @@ export type LoopEvent =
     }
   | { type: "thinking_delta"; timestamp: number; turn: number; delta: string }
   | { type: "text_delta"; timestamp: number; turn: number; delta: string }
+  | {
+      type: "thinking_stopped";
+      timestamp: number;
+      turn: number;
+      /** "budget": thinking used its share of the output room. "loop": it started repeating itself. */
+      reason: "budget" | "loop";
+      thinkingTokens: number;
+      /** The request's thinking budget as the loop worked it out (0: it asked for no thinking). The
+       *  loop holds thinking to it only with an adapter that switches thinking off. */
+      budgetTokens: number;
+      /** The answer step follows: the same request again, with thinking switched off. Only a request
+       *  that asked for thinking takes one, and only with an adapter that switches thinking off
+       *  (`capabilities.switchesThinkingOff`). */
+      answerStep: boolean;
+    }
+  | {
+      type: "answer_stopped";
+      timestamp: number;
+      turn: number;
+      /** The reply started repeating itself; it was stopped and the repeated part cut. */
+      reason: "loop";
+      keptCharacters: number;
+    }
   | { type: "complete"; timestamp: number; result: HarnessResult }
   | {
       type: "error";

@@ -48,7 +48,9 @@ export type FakeBehavior = {
   /** The prompt template opens thinking, so the reply starts inside thinking with no <think> tag.
    *  Default false. */
   opensThinking?: boolean;
-  /** Keeps thinking even when the request says `thinking: "off"`. Default false. */
+  /** Keeps thinking even when the request says `thinking: "off"`. The fake then reports
+   *  `capabilities.switchesThinkingOff` false, as an adapter that cannot switch thinking off would.
+   *  Default false. */
   ignoresThinkingOff?: boolean;
 };
 
@@ -295,6 +297,8 @@ export function fakeModel(options: FakeModelOptions): ModelAdapter & { readonly 
       contextTokens: options.contextTokens ?? DEFAULT_CONTEXT_TOKENS,
       supportsTools: true,
       supportsStreaming: true,
+      // It says whether it honors `thinking: "off"`, as a real adapter would.
+      switchesThinkingOff: behavior.ignoresThinkingOff !== true,
     },
     requests,
 

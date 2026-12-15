@@ -92,9 +92,13 @@ const EXPECTED: Record<string, Record<QuestionKey, Outcome>> = {
   // rule's "(Inside <think>, …)", whose <think> turns the rest of the reply into thinking: only
   // "(Inside" is left.
   previewReader: { table: "leaked-prompt", chat: "leaked-prompt", hebrew: "wrong-language" },
-  // Thinking that never closes fills the 2,048-token output, and the one nudge does the same.
-  endlessThinker: { table: "no-answer", chat: "no-answer", hebrew: "no-answer" },
-  looper: { table: "no-answer", chat: "no-answer", hebrew: "no-answer" },
+  // Thinking that never closes is stopped at its budget, and the same request is sent again with
+  // thinking off: the chat and Hebrew answers come from that answer step. On the table question the
+  // answer step writes its call in the XML form, which the parser does not read: the call never
+  // runs, and its text becomes the answer.
+  endlessThinker: { table: "no-answer", chat: "correct", hebrew: "correct" },
+  // Thinking that repeats itself is stopped as a loop, and the answer step answers.
+  looper: { table: "correct", chat: "correct", hebrew: "correct" },
   // The fake retracts the text after its quoted </think> and sends it again as thinking, as the
   // OpenAI adapter does: the final text is clean, though the live stream showed the leak.
   closeQuoter: { table: "correct", chat: "correct", hebrew: "correct" },
