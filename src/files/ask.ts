@@ -60,6 +60,7 @@ export function askWithHarness(options: AskOptions): Promise<AskResult> {
       maxTurns: options.maxTurns ?? options.limits?.toolTurns,
       callsPerTurn: options.limits?.callsPerTurn,
       keepFullRounds: options.keepFullRounds,
+      thinkingShare: options.thinkingShare,
     });
     return harness.ask({
       messages: options.messages,

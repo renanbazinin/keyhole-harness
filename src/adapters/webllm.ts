@@ -965,9 +965,12 @@ export type WebLlmAdapterOptions = {
   createWorker?: () => Worker;
   initProgressCallback?: (report: WebLlmInitProgress) => void;
   temperature?: number;
+  /** The most tokens a reply may have, for requests that do not say. It is also the adapter's
+   *  `capabilities.outputTokens`, so the harness never asks for more. */
   maxOutputTokens?: number;
   repetitionPenalty?: number;
-  /** Enable `<think>` reasoning output on thinking-capable models (`Qwen3`, `Qwen3.5`, `SmolLM3`). Defaults to true. */
+  /** Enable `<think>` reasoning output on thinking-capable models (`Qwen3`, `Qwen3.5`, `SmolLM3`). Defaults to true.
+   *  On those models, a request with `thinking: "off"` turns it off for that request (`enable_thinking: false`). */
   enableThinking?: boolean;
   /** Optional pre-built or mock engine for testing (the adapter starts out loaded). */
   engine?: WebLlmEngineLike;
@@ -1065,6 +1068,9 @@ function compactToolBlock(tools: readonly ToolDeclaration[]): string {
   ].join("\n");
 }
 
+/** The line added after the last user message of an answer request (toolChoice "none"). */
+const ANSWER_NOTE = "Do not call any tools. Write your final grounded answer now with (filename Lnnn) citations.";
+
 function buildMessages(
   request: ModelRequest,
   useNativeTools: boolean,
@@ -1132,12 +1138,11 @@ function buildMessages(
   }
 
   if (request.toolChoice === "none") {
-    const instruction = "Do not call any tools. Write your final grounded answer now with (filename Lnnn) citations.";
     const last = out[out.length - 1];
     if (last && last.role === "user") {
-      last.content = [last.content ?? "", instruction].filter(Boolean).join("\n\n");
+      last.content = [last.content ?? "", ANSWER_NOTE].filter(Boolean).join("\n\n");
     } else {
-      out.push({ role: "user", content: instruction });
+      out.push({ role: "user", content: ANSWER_NOTE });
     }
   }
 
@@ -1373,6 +1378,24 @@ export function createWebLlmAdapter(options: WebLlmAdapterOptions = {}): WebLlmA
     supportsTools: true,
     supportsStreaming: true,
     tokenScale: 1.05,
+    // The harness sizes every request's output itself, and never asks for more than this.
+    ...(options.maxOutputTokens ? { outputTokens: options.maxOutputTokens } : {}),
+    // A request's `thinking: "off"` is sent as `enable_thinking: false`, and only to the models
+    // `isThinkingModelId` names: only they are switched off.
+    switchesThinkingOff: isThinkingModel,
+    // What `send` adds for tools: the short list after a blank line at the end of the system text
+    // (none for an answer), or the declarations as the `tools` field for a model with native tools;
+    // and for an answer (toolChoice "none") the note after a blank line at the end of the last user
+    // message.
+    toolListText: (tools, toolChoice) => {
+      if (tools.length === 0) return "";
+      const list = supportsNativeTools()
+        ? JSON.stringify(tools.map((t) => ({ type: "function", function: t })))
+        : toolChoice === "none"
+          ? ""
+          : `\n\n${compactToolBlock(tools)}`;
+      return toolChoice === "none" ? `${list}\n\n${ANSWER_NOTE}` : list;
+    },
   };
 
   function asLoadError(err: unknown): WebLlmLoadError {
@@ -1653,25 +1676,19 @@ export function createWebLlmAdapter(options: WebLlmAdapterOptions = {}): WebLlmA
       const live = session.signal;
       const active = await engineFor(live);
       const useNative = supportsNativeTools() && Boolean(request.tools?.length);
-      const thinkGuidance =
-        isThinkingModel && enableThinking
-          ? "Briefly think step by step (1-4 short sentences) before closing </think>, then write a direct, helpful final answer."
-          : "";
-      const requestWithThinkGuidance: ModelRequest = thinkGuidance
-        ? {
-            ...request,
-            system: [request.system, thinkGuidance].filter(Boolean).join("\n\n"),
-          }
-        : request;
-      const messages = buildMessages(requestWithThinkGuidance, useNative);
+      const messages = buildMessages(request, useNative);
       const declaredNames = new Set((request.tools ?? []).map((t) => t.name));
+      // Thinking for this request: on for the adapter, and not switched off by the request. Only a
+      // model that gets `enable_thinking` is switched off: any other thinks as it would, and its
+      // thinking is reported.
+      const thinkingOn = enableThinking && (request.thinking !== "off" || !isThinkingModel);
 
-      const sampling = samplingFor(enableThinking, request.maxOutputTokens);
+      const sampling = samplingFor(thinkingOn, request.maxOutputTokens);
       const reqBody: Record<string, unknown> = {
         messages,
         ...sampling,
         ...(request.temperature !== undefined ? { temperature: request.temperature } : {}),
-        ...(isThinkingModel ? { extra_body: { enable_thinking: enableThinking } } : {}),
+        ...(isThinkingModel ? { extra_body: { enable_thinking: thinkingOn } } : {}),
         ...(useNative && request.tools?.length
           ? {
               tools: request.tools.map((t) => ({ type: "function", function: t })),
@@ -1691,7 +1708,7 @@ export function createWebLlmAdapter(options: WebLlmAdapterOptions = {}): WebLlmA
         let finishReason: string | undefined;
         let usageRaw: unknown;
         const nativeCalls: ToolCall[] = [];
-        const startInsideThink = isQwen35 && enableThinking;
+        const startInsideThink = isQwen35 && thinkingOn;
 
         if (hooks.onText || hooks.onThinking) {
           const stream = (await raceAbort(
@@ -1713,9 +1730,26 @@ export function createWebLlmAdapter(options: WebLlmAdapterOptions = {}): WebLlmA
             },
             (thinkDelta) => {
               thinkingText += thinkDelta;
-              if (enableThinking) hooks.onThinking?.(thinkDelta);
+              if (thinkingOn) hooks.onThinking?.(thinkDelta);
             },
-            { startInsideThink },
+            {
+              startInsideThink,
+              // A thinking model can close thinking with a </think> it quoted early: the reasoning
+              // after it streams as text until the real </think>. That text was reasoning too: retract
+              // it from the answer first, then report it once as thinking (as the OpenAI adapter does).
+              ...(isThinkingModel
+                ? {
+                    onImplicitThinkClose: () => {
+                      if (!rawText) return;
+                      const promoted = rawText;
+                      thinkingText += promoted;
+                      rawText = "";
+                      hooks.onTextRetract?.(promoted);
+                      if (thinkingOn) hooks.onThinking?.(promoted);
+                    },
+                  }
+                : {}),
+            },
           );
 
           for await (const chunk of raceIterable(stream, live, engineUnloadedError)) {
@@ -1738,7 +1772,7 @@ export function createWebLlmAdapter(options: WebLlmAdapterOptions = {}): WebLlmA
                     : "";
             if (reasoningPiece) {
               thinkingText += reasoningPiece;
-              if (enableThinking) hooks.onThinking?.(reasoningPiece);
+              if (thinkingOn) hooks.onThinking?.(reasoningPiece);
             }
 
             const delta = choice.delta?.content;
@@ -1819,7 +1853,7 @@ export function createWebLlmAdapter(options: WebLlmAdapterOptions = {}): WebLlmA
         const calls = parsed.calls.filter((c) => c.source !== "raw_json" || declaredNames.has(c.name));
         const finalText = calls.length > 0 ? parsed.cleanedText : rawText;
         const usage = extractUsage(usageRaw);
-        const trimmedThinking = enableThinking ? thinkingText.trim() : "";
+        const trimmedThinking = thinkingOn ? thinkingText.trim() : "";
 
         const finish: ModelReply["finish"] =
           finishReason === "length"

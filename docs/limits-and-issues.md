@@ -1,6 +1,6 @@
 # Limits and known issues
 
-What keyhole-harness cannot do, and bugs that are known but not fixed. As of 2026-12-12.
+What keyhole-harness cannot do, and bugs that are known but not fixed. As of 2026-12-15.
 Numbers come from runs in the TinyHarness Studio unless a line says otherwise.
 
 ## Known issues
@@ -18,6 +18,28 @@ LFM2.5 writes Python-style calls: their calls are shown as the answer instead of
 3 Reasoning) show their reasoning as answer text.
 
 ## Limits
+
+### Thinking and output room
+
+- Every request asks for an output room: the window, minus the request, minus a margin. The tool
+  list counts in every request's size, as the adapter writes it.
+- The thinking budget (`thinkingShare`) and the answer step apply only with an adapter that switches
+  thinking off: WebLLM, for the models it sends `enable_thinking` to (the Qwen 3, Qwen 3.5 and
+  SmolLM3 builds). With the OpenAI-compatible adapter only thinking that loops is stopped: a model
+  can think until its output room is spent, and give no answer.
+
+### OpenAI-compatible servers
+
+- The adapter sends `max_tokens` on every request of the loop. When a server refuses the value
+  (HTTP 400 or 422 naming the field, or saying the prompt and output are over the window: "… in the
+  completion"), the adapter sends that request again without `max_tokens`. Once such a retry
+  succeeds, it leaves `max_tokens` out of later requests whose value is that large or larger;
+  smaller caps, such as `generateText`'s, still go out. If the retry fails, its error is thrown and
+  nothing is learned. Each refusal costs one request. Set the adapter's `outputTokens` to the
+  model's output limit to avoid the refusals.
+- A refusal for a prompt and output over the window is learned like any other, though the value was
+  too large only for that prompt: later requests of the same adapter that ask for as much go without
+  `max_tokens`, and the server's default applies to them.
 
 ### In-browser models (WebLLM)
 

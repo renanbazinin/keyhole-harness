@@ -1,0 +1,1 @@
+exact/regex only: count by 'minute', 'hour', 'day', 'shape', or regex 'capture'.

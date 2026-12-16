@@ -1,0 +1,4 @@
+Optional tools (use only if computation or execution is needed):
+- echo: Toy tool echo.
+- wordy: A description of 200 characters. ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+For normal chat, greetings, math, coding, or general questions not requiring tools, answer directly in the user's language without calling tools.

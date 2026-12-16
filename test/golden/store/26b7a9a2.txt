@@ -1,0 +1,1 @@
+Your previous tool call was malformed or incomplete. Call a tool using valid JSON arguments matching its schema, or write your final answer.

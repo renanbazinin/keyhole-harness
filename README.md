@@ -43,7 +43,7 @@ The package keeps nothing between questions: send the conversation with each que
 | `keyhole-harness/webllm` | Adapter for models on the GPU in the browser. Needs the optional peer `@mlc-ai/web-llm` | Seeded |
 | `keyhole-harness/sandbox` | `run_js_sandbox` and custom JS tools, in a Web Worker | Seeded |
 | `keyhole-harness/files` | File tools as a plugin (`files()`), the budget, and `askWithHarness` | Seeded |
-| `keyhole-harness/testing` | A scripted fake model | New |
+| `keyhole-harness/testing` | A scripted fake model, and fake models made from behaviors (`fakeModel`) | New |
 | `keyhole-harness/large-files` | Node bridge to `llm-large-files` | Empty |
 | `keyhole-harness/web` | `web_search` and `web_fetch` as a plugin, with fetchers and search providers for the browser and Node | New |
 | `keyhole-harness/memory` | Notes with `remember` and `recall` | Empty |
@@ -77,6 +77,26 @@ training. A provider gets `news: true` for a news search and may use a mode for 
 | A web page, no key | `keylessSearch()`: Wikipedia, GitHub repositories, Hacker News; for a news search, Wikipedia's In the news and Current events of the last 7 days | `directFetch()`: sites that allow cross-origin reads; Wikipedia articles and GitHub READMEs through their APIs |
 | A web page, with a key | `tavilySearch({ apiKey })` or `exaSearch({ apiKey })`, with their news modes | `jinaReader()`: any page as Markdown through `r.jina.ai` (no key, about 20 pages a minute; Jina sees each URL) |
 | Node | any of the above | `publicFetch({ lookup })`, with `lookup` from `node:dns/promises`: refuses hosts that resolve to private addresses, on every redirect |
+
+### Testing
+
+`fakeModel` from `keyhole-harness/testing` is a fake model made from behavior switches: whether it
+calls tools, how it writes a call, how it thinks, where its numbers come from, which language it
+answers in, whether it copies the prompt, and whether its answer is cut off. `fakeBehaviors` names
+the sets that reproduce the failures of small models in the live test chats. A plan says what a
+careful model would call and answer for one question:
+
+```ts
+import { fakeBehaviors, fakeModel } from "keyhole-harness/testing";
+
+const model = fakeModel({
+  behavior: fakeBehaviors.previewReader,
+  plan: { answer: (number) => `The total is ${number ?? "not known"}.` },
+});
+```
+
+`model.requests` keeps a copy of every request. `test/fake-matrix.test.ts` runs every named fake
+through `askWithHarness` and records the outcome of each.
 
 ### What differs from the Studio's copies
 

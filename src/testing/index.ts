@@ -1,5 +1,6 @@
-// keyhole-harness/testing: a scripted fake model for tests.
-// Types only, no document code, no test framework, nothing from Node.
+// keyhole-harness/testing: fake models for tests. scriptedModel answers from a fixed queue; fakeModel
+// (fake-model.ts) is made from behavior switches that reproduce how real models fail.
+// Imports only the core: no document code, no test framework, nothing from Node.
 import type {
   GenerateText,
   GenerateTextUsage,
@@ -9,6 +10,14 @@ import type {
   ModelRequest,
   SendHooks,
 } from "../core/types.js";
+
+export {
+  fakeBehaviors,
+  fakeModel,
+  type FakeBehavior,
+  type FakeModelOptions,
+  type FakePlan,
+} from "./fake-model.js";
 
 /**
  * One scripted answer to `send`. The reply fields are returned as given; `text` defaults to the

@@ -126,6 +126,10 @@ export type OpenAiAdapterOptions = {
   contextTokens?: number;
   maxRequestBytes?: number;
   tokenScale?: number;
+  /** The most the model may write in one reply (`capabilities.outputTokens`). A loop request asks for
+   *  the room left in the window, at most this, as `max_tokens`; a server that refuses it gets the
+   *  request once more without it (see `createOpenAiAdapter`). Set it to the model's output limit, so
+   *  the loop never asks for more than the model may write and is not refused for that. */
   outputTokens?: number;
   timeoutMs?: number;
   idleTimeoutMs?: number;
@@ -374,6 +378,18 @@ async function buildHttpError(response: Response): Promise<ModelRequestError> {
   });
 }
 
+const STREAM_OPTIONS_REFUSAL = /stream_options/i;
+/** A refused max_tokens: the field by one of its names (more than the model may write, or a model
+ *  that wants another name for it; Google's servers call it maxOutputTokens or max_output_tokens), or
+ *  a prompt and output over the window ("… in the completion", "… in the output"). */
+const MAX_TOKENS_REFUSAL =
+  /max_tokens|max_completion_tokens|max_new_tokens|max_output_tokens|maxOutputTokens|in the completion|in the output/i;
+
+/** The server refused a field of the request: an HTTP 400 or 422 whose message matches `pattern`. */
+function refusesField(error: unknown, pattern: RegExp): boolean {
+  return error instanceof ModelRequestError && (error.status === 400 || error.status === 422) && pattern.test(error.message);
+}
+
 function classifyFetchError(error: unknown, timedOut: boolean, baseUrl: string): ModelRequestError {
   if (error instanceof ModelRequestError) return error;
   if (timedOut) {
@@ -612,6 +628,21 @@ export async function listOpenAiModels(options: {
 /**
  * Browser-native OpenAI-compatible adapter supporting Ollama, LM Studio, llama.cpp,
  * OpenRouter, DeepSeek, and OpenAI via `fetch` with SSE streaming and non-streaming fallback.
+ *
+ * It ignores `ModelRequest.thinking`: these servers share no way to switch a model's thinking off,
+ * so it does not claim `capabilities.switchesThinkingOff`, and the harness stops such thinking only
+ * when it loops. Thinking is still reported through `onThinking` (unless `enableThinking` is false).
+ *
+ * It sends a request's output limit as `max_tokens`: the loop's `maxOutputTokens`, or the cap a
+ * `generateText` call gives. A server may refuse it, with an HTTP 400 or 422 whose message names the
+ * field or says "in the completion" or "in the output": more than the model may write, a prompt and
+ * output over the window, or a model that wants another name for the field. The same request then
+ * goes once more without `max_tokens`. If that one goes through, the server is taken to refuse that
+ * value: from then on a request that asks for as much or more goes without `max_tokens`, and a
+ * smaller one still carries it. If it fails, its error is thrown and nothing is learned, so a prompt
+ * over the window alone comes back as the context overflow it is. Each refusal costs a request. With
+ * `outputTokens` set to the model's output limit, the loop never asks for more than the model may
+ * write, so no request is refused for that.
  */
 export function createOpenAiAdapter(options: OpenAiAdapterOptions): ModelAdapter {
   const fetchImpl = options.fetch ?? fetch;
@@ -623,6 +654,9 @@ export function createOpenAiAdapter(options: OpenAiAdapterOptions): ModelAdapter
   const enableThinking = options.enableThinking !== false;
 
   let sendStreamOptions = !(options.body && "stream_options" in options.body);
+  // The smallest max_tokens the server refused while it took the same request without it: a request
+  // that asks for this much or more goes without max_tokens (see `postRefusable`).
+  let refusedMaxTokens = Number.POSITIVE_INFINITY;
 
   const resolveHeaders = async (): Promise<Record<string, string>> => {
     const key = typeof options.apiKey === "function" ? await options.apiKey() : options.apiKey;
@@ -642,7 +676,12 @@ export function createOpenAiAdapter(options: OpenAiAdapterOptions): ModelAdapter
     supportsStreaming: options.stream !== false,
   };
 
-  const buildBody = (request: ModelRequest, stream: boolean, includeUsage: boolean): Record<string, unknown> => {
+  const buildBody = (
+    request: ModelRequest,
+    stream: boolean,
+    includeUsage: boolean,
+    maxTokens: number | undefined,
+  ): Record<string, unknown> => {
     const mustAnswer = request.toolChoice === "none";
     const hasTools = Boolean(request.tools && request.tools.length > 0);
     return {
@@ -657,7 +696,7 @@ export function createOpenAiAdapter(options: OpenAiAdapterOptions): ModelAdapter
             ...(mustAnswer ? { tool_choice: "none" } : { tool_choice: "auto" }),
           }
         : {}),
-      ...(request.maxOutputTokens !== undefined ? { max_tokens: request.maxOutputTokens } : {}),
+      ...(maxTokens !== undefined ? { max_tokens: maxTokens } : {}),
       ...(request.temperature !== undefined
         ? { temperature: request.temperature }
         : options.temperature !== undefined
@@ -746,6 +785,42 @@ export function createOpenAiAdapter(options: OpenAiAdapterOptions): ModelAdapter
     };
   }
 
+  /**
+   * Posts the body `bodyOf` builds: with `max_tokens` = `outputTokens`, unless the server refused as
+   * much before. A field the server refuses (see `refusesField`) is left out and the request sent
+   * again, once for each field: stream_options, which later requests then leave out too, and
+   * max_tokens. If the request then goes through without max_tokens, the server is taken to refuse
+   * that value; if it fails, its error is thrown as it is and nothing is learned. A refused request
+   * is not sent again once the caller has aborted: the abort is thrown, not the refusal.
+   */
+  async function postRefusable(
+    bodyOf: (maxTokens: number | undefined, streamOptions: boolean) => Record<string, unknown>,
+    outputTokens: number | undefined,
+    wantStreamOptions: boolean,
+    signal: AbortSignal | undefined,
+  ): Promise<Awaited<ReturnType<typeof postWithTimeout>>> {
+    let maxTokens = outputTokens !== undefined && outputTokens < refusedMaxTokens ? outputTokens : undefined;
+    let refused: number | undefined;
+    while (true) {
+      const streamOptions = wantStreamOptions && sendStreamOptions;
+      try {
+        const handle = await postWithTimeout(bodyOf(maxTokens, streamOptions), signal);
+        if (refused !== undefined) refusedMaxTokens = Math.min(refusedMaxTokens, refused);
+        return handle;
+      } catch (err) {
+        const refusesStreamOptions = streamOptions && refusesField(err, STREAM_OPTIONS_REFUSAL);
+        const refusesMaxTokens = !refusesStreamOptions && maxTokens !== undefined && refusesField(err, MAX_TOKENS_REFUSAL);
+        if (!refusesStreamOptions && !refusesMaxTokens) throw err;
+        if (refusesStreamOptions) sendStreamOptions = false;
+        if (signal?.aborted) throw signal.reason ?? new DOMException("Aborted", "AbortError");
+        if (refusesMaxTokens) {
+          refused = maxTokens;
+          maxTokens = undefined;
+        }
+      }
+    }
+  }
+
   function parseReplyFromMessage(
     msgObj: Record<string, unknown>,
     finishReason: unknown,
@@ -818,10 +893,8 @@ export function createOpenAiAdapter(options: OpenAiAdapterOptions): ModelAdapter
     const req: ModelRequest = {
       system,
       messages: [{ role: "user", parts: [{ text: prompt }] }],
-      maxOutputTokens,
     };
-    const body = buildBody(req, false, false);
-    const handle = await postWithTimeout(body, signal);
+    const handle = await postRefusable((maxTokens) => buildBody(req, false, false, maxTokens), maxOutputTokens, false, signal);
     try {
       const data = (await handle.response.json()) as Record<string, unknown>;
       const choices = Array.isArray(data.choices) ? (data.choices as Array<Record<string, unknown>>) : [];
@@ -847,25 +920,12 @@ export function createOpenAiAdapter(options: OpenAiAdapterOptions): ModelAdapter
 
     async send(request: ModelRequest, hooks: SendHooks = {}): Promise<ModelReply> {
       const wantStream = Boolean(hooks.onText || hooks.onThinking) && options.stream !== false;
-      const useStreamOpts = wantStream && sendStreamOptions;
-
-      let handle: Awaited<ReturnType<typeof postWithTimeout>>;
-      try {
-        handle = await postWithTimeout(buildBody(request, wantStream, useStreamOpts), hooks.signal);
-      } catch (err) {
-        // Retry once without stream_options if server rejects unknown field
-        if (
-          useStreamOpts &&
-          err instanceof ModelRequestError &&
-          (err.status === 400 || err.status === 422) &&
-          /stream_options/i.test(err.message)
-        ) {
-          sendStreamOptions = false;
-          handle = await postWithTimeout(buildBody(request, wantStream, false), hooks.signal);
-        } else {
-          throw err;
-        }
-      }
+      const handle = await postRefusable(
+        (maxTokens, streamOptions) => buildBody(request, wantStream, streamOptions, maxTokens),
+        request.maxOutputTokens,
+        wantStream,
+        hooks.signal,
+      );
 
       try {
         const contentType = handle.response.headers.get("content-type") ?? "";

@@ -1,0 +1,7 @@
+<notes>
+### Lines 1-6
+A summary.
+</notes>
+Notes cover 1 of 1 parts of notes.txt.
+Task: Summarize the errors
+Write one complete, grounded answer from these notes with line citations.

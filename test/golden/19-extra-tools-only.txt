@@ -1,11 +1,10 @@
 # 19-extra-tools-only
-# Format: test/helpers/golden.ts. @id is an entry of the table; <...> is a marker.
+# Format: test/helpers/golden.ts. @id is an entry of the table; $id is test/golden/store/<id>.txt; <...> is a marker.
 
 ## table
 @f86a374b = {inline:[],searchable:[],inlineTokens:0,inlineBytes:0,totalDocumentTokens:0,inlineThreshold:5000,cards:{},decisions:[]}
-@c71809ba = {turn:1,contextTokens:8192,systemTokens:278,inlineDocsTokens:0,docCardsTokens:0,historyTokens:8,activeToolsTokens:0,standInsTokens:0,totalSentTokens:286,freeTokens:7906,rawDocumentsTokens:0,savingsPercent:0,tokenScale:1}
-@1ff995ce = "You are a helpful, concise AI assistant. Reply in the same language as the user. For normal conversation, greetings, or general questions that do not need the attached files, reply directly without calling tools.\n\nLANGUAGE RULE: The user's latest message is in English. Reply ONLY in English for this turn (ignore languages used in earlier turns). Never reply in Chinese.\n\nOptional tools (use only if computation or execution is needed):\n- echo: Toy tool echo.\n- big_answer: Toy tool big_answer.\n- big_list: Toy tool big_list.\n- plain: Toy tool plain.\n- big_blob: Toy tool big_blob.\n- doc_tool: Toy tool doc_tool.\n- bad_unicode: Toy tool bad_unicode.\n- m_tool: Toy tool m_tool.\n- m_many: Toy tool m_many.\n- p_tool: Toy tool p_tool.\n- g_tool: Toy tool g_tool.\nFor normal chat, greetings, math, coding, or general questions not requiring tools, answer directly in the user's language without calling tools."
-@238b6f80 = [{name:"echo",description:"Toy tool echo.",parameters:{type:"object",properties:{text:{type:"string"}}}},{name:"big_answer",description:"Toy tool big_answer.",parameters:{type:"object",properties:{text:{type:"string"}}}},{name:"big_list",description:"Toy tool big_list.",parameters:{type:"object",properties:{text:{type:"string"}}}},{name:"plain",description:"Toy tool plain.",parameters:{type:"object",properties:{text:{type:"string"}}}},{name:"big_blob",description:"Toy tool big_blob.",parameters:{type:"object",properties:{text:{type:"string"}}}},{name:"doc_tool",description:"Toy tool doc_tool.",parameters:{type:"object",properties:{text:{type:"string"}}}},{name:"bad_unicode",description:"Toy tool bad_unicode.",parameters:{type:"object",properties:{text:{type:"string"}}}},{name:"m_tool",description:"Toy tool m_tool.",parameters:{type:"object",properties:{text:{type:"string"}}}},{name:"m_many",description:"Toy tool m_many.",parameters:{type:"object",properties:{text:{type:"string"}}}},{name:"p_tool",description:"Toy tool p_tool.",parameters:{type:"object",properties:{text:{type:"string"}}}},{name:"g_tool",description:"Toy tool g_tool.",parameters:{type:"object",properties:{text:{type:"string"}}}}]
+@fb810414 = {turn:1,contextTokens:8192,systemTokens:278,inlineDocsTokens:0,docCardsTokens:0,historyTokens:8,activeToolsTokens:0,standInsTokens:0,totalSentTokens:609,freeTokens:7583,rawDocumentsTokens:0,savingsPercent:0,tokenScale:1,toolListTokens:323,outputTokens:7419}
+@238b6f80 = [{name:"echo",description:$eff2759e,parameters:{type:"object",properties:{text:{type:"string"}}}},{name:"big_answer",description:$2fff3e5e,parameters:{type:"object",properties:{text:{type:"string"}}}},{name:"big_list",description:$34817220,parameters:{type:"object",properties:{text:{type:"string"}}}},{name:"plain",description:$a4c389eb,parameters:{type:"object",properties:{text:{type:"string"}}}},{name:"big_blob",description:$ad18df55,parameters:{type:"object",properties:{text:{type:"string"}}}},{name:"doc_tool",description:$2a80b6e2,parameters:{type:"object",properties:{text:{type:"string"}}}},{name:"bad_unicode",description:$4a680eaa,parameters:{type:"object",properties:{text:{type:"string"}}}},{name:"m_tool",description:$d762fdeb,parameters:{type:"object",properties:{text:{type:"string"}}}},{name:"m_many",description:$0f6dc204,parameters:{type:"object",properties:{text:{type:"string"}}}},{name:"p_tool",description:$68cc002c,parameters:{type:"object",properties:{text:{type:"string"}}}},{name:"g_tool",description:$84319e01,parameters:{type:"object",properties:{text:{type:"string"}}}}]
 @beef22df = {id:"x1",turn:1,name:"echo",args:{text:"hello"},describe:"Echo hello",summary:"executed",startedAt:1750000000007,durationMs:1,resultChars:23,resultTokens:7,result:{output:"echo:hello"}}
 @21156cb9 = {id:"x2",turn:1,name:"big_answer",args:{},describe:"big_answer",summary:"ok",startedAt:1750000000010,durationMs:1,resultChars:900,resultTokens:171,result:@abb05a18}
 @abb05a18 = {answer:"long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer long answer l\u2026",source:"toy",answer_shortened:"Shortened to fit context budget."}
@@ -17,7 +16,7 @@
 @6bd8966b = {id:"x6",turn:1,name:"doc_tool",args:{document_id:"virtual"},describe:"doc_tool",summary:"ok",startedAt:1750000000022,durationMs:1,resultChars:43,resultTokens:12,result:{document:"virtual.txt",seen:"virtual"}}
 @603699a4 = {id:"x7",turn:1,name:"nope",args:{},describe:"nope",summary:"failed: Unknown tool: nope",startedAt:1750000000025,durationMs:0,resultChars:30,resultTokens:8,error:"Unknown tool: nope",result:{error:"Unknown tool: nope"}}
 @df108893 = {id:"x8",turn:1,name:"bad_unicode",args:{},describe:"bad_unicode",summary:"ok",startedAt:1750000000027,durationMs:1,resultChars:27,resultTokens:8,result:{text:"lone \ufffd surrogate"}}
-@5e2a5a3f = {turn:2,contextTokens:8192,systemTokens:278,inlineDocsTokens:0,docCardsTokens:0,historyTokens:8,activeToolsTokens:1066,standInsTokens:0,totalSentTokens:1352,freeTokens:6840,rawDocumentsTokens:0,savingsPercent:0,tokenScale:1}
+@44be7e76 = {turn:2,contextTokens:8192,systemTokens:278,inlineDocsTokens:0,docCardsTokens:0,historyTokens:8,activeToolsTokens:1066,standInsTokens:0,totalSentTokens:1675,freeTokens:6517,rawDocumentsTokens:0,savingsPercent:0,tokenScale:1,toolListTokens:323,outputTokens:6353}
 @33d7bf9c = {role:"tools",calls:[{id:"x1",name:"echo",args:{text:"hello"},source:"native"},{id:"x2",name:"big_answer",args:{},source:"native"},{id:"x3",name:"big_list",args:{},source:"native"},{id:"x4",name:"plain",args:{},source:"native"},{id:"x5",name:"big_blob",args:{},source:"native"},{id:"x6",name:"doc_tool",args:{document_id:"virtual"},source:"native"},{id:"x7",name:"nope",args:{},source:"native"},{id:"x8",name:"bad_unicode",args:{},source:"native"}],answers:[{call:{id:"x1",name:"echo",args:{text:"hello"},source:"native"},result:{output:"echo:hello"}},{call:{id:"x2",name:"big_answer",args:{},source:"native"},result:@abb05a18},{call:{id:"x3",name:"big_list",args:{},source:"native"},result:@81712d9f},{call:{id:"x4",name:"plain",args:{},source:"native"},result:{value:1}},{call:{id:"x5",name:"big_blob",args:{},source:"native"},result:@e97bbe36},{call:{id:"x6",name:"doc_tool",args:{document_id:"virtual"},source:"native"},result:{document:"virtual.txt",seen:"virtual"}},{call:{id:"x7",name:"nope",args:{},source:"native"},result:{error:"Unknown tool: nope"}},{call:{id:"x8",name:"bad_unicode",args:{},source:"native"},result:{text:"lone \ufffd surrogate"}}]}
 @b1ac283d = {id:"x9",turn:2,name:"echo",args:{text:"hello"},describe:"Echo hello",summary:"executed",startedAt:1750000000035,durationMs:1,resultChars:23,resultTokens:7,result:{output:"echo:hello"}}
 @6599a6b4 = {id:"x10",turn:2,name:"doc_tool",args:{document_id:"virtual"},describe:"doc_tool",summary:"ok",startedAt:1750000000038,durationMs:1,resultChars:43,resultTokens:12,result:{document:"virtual.txt",seen:"virtual"}}
@@ -29,75 +28,75 @@
 @8da1441a = {passages:[{from:1,to:5,text:"passage 0 pppppppppppppppppppppppppppppppppppppppp"},{from:11,to:15,text:"passage 1 pppppppppppppppppppppppppppppppppppppppp"},{from:21,to:25,text:"passage 2 pppppppppppppppppppppppppppppppppppppppp"},{from:31,to:35,text:"passage 3 pppppppppppppppppppppppppppppppppppppppp"},{from:41,to:45,text:"passage 4 pppppppppppppppppppppppppppppppppppppppp"},{from:51,to:55,text:"passage 5 pppppppppppppppppppppppppppppppppppppppp"},{from:61,to:65,text:"passage 6 pppppppppppppppppppppppppppppppppppppppp"},{from:71,to:75,text:"passage 7 pppppppppppppppppppppppppppppppppppppppp"},{from:81,to:85,text:"passage 8 pppppppppppppppppppppppppppppppppppppppp"},{from:91,to:95,text:"passage 9 pppppppppppppppppppppppppppppppppppppppp"}],note:"Showing 10 of 20 results to fit size limit."}
 @883692e8 = {id:"x14",turn:2,name:"g_tool",args:{},describe:"g_tool",summary:"ok",startedAt:1750000000050,durationMs:1,resultChars:896,resultTokens:308,result:@ce83ca3d}
 @ce83ca3d = {groups:[{key:"group 0",count:0,lines:[1]},{key:"group 1",count:1,lines:[2]},{key:"group 2",count:2,lines:[3]},{key:"group 3",count:3,lines:[4]},{key:"group 4",count:4,lines:[5]},{key:"group 5",count:5,lines:[6]},{key:"group 6",count:6,lines:[7]},{key:"group 7",count:7,lines:[8]},{key:"group 8",count:8,lines:[9]},{key:"group 9",count:9,lines:[10]},{key:"group 10",count:10,lines:[11]},{key:"group 11",count:11,lines:[12]},{key:"group 12",count:12,lines:[13]},{key:"group 13",count:13,lines:[14]},{key:"group 14",count:14,lines:[15]},{key:"group 15",count:15,lines:[16]},{key:"group 16",count:16,lines:[17]},{key:"group 17",count:17,lines:[18]},{key:"group 18",count:18,lines:[19]},{key:"group 19",count:19,lines:[20]}],note:"Showing 20 of 60 results to fit size limit."}
-@cb899993 = {turn:3,contextTokens:8192,systemTokens:278,inlineDocsTokens:0,docCardsTokens:0,historyTokens:8,activeToolsTokens:2337,standInsTokens:0,totalSentTokens:2623,freeTokens:5569,rawDocumentsTokens:0,savingsPercent:0,tokenScale:1}
+@e581a475 = {turn:3,contextTokens:8192,systemTokens:278,inlineDocsTokens:0,docCardsTokens:0,historyTokens:8,activeToolsTokens:2337,standInsTokens:0,totalSentTokens:2946,freeTokens:5246,rawDocumentsTokens:0,savingsPercent:0,tokenScale:1,toolListTokens:323,outputTokens:5082}
 @92ec1bfa = {checked:1,supported:0,unchecked:0,unsupported:[{document:"virtual.txt",line:3}],citations:[{document:"virtual.txt",documentId:"virtual",from:3,to:3,form:"line",status:"unsupported"}]}
 @5ecc3db3 = {contextTokens:8192,maxRequestBytes:2000000,inlineTokens:5000,reservedTokens:2048,mapChunkTokens:3500,maxMapChunks:20,toolResultCharacters:900}
-@82dc1ac8 = {turn:1,contextTokens:8192,systemTokens:278,inlineDocsTokens:0,docCardsTokens:0,historyTokens:6,activeToolsTokens:0,standInsTokens:0,totalSentTokens:284,freeTokens:7908,rawDocumentsTokens:0,savingsPercent:0,tokenScale:1}
-@dd4a15be = [@82dc1ac8]
+@cd3eafe3 = {turn:1,contextTokens:8192,systemTokens:278,inlineDocsTokens:0,docCardsTokens:0,historyTokens:6,activeToolsTokens:0,standInsTokens:0,totalSentTokens:607,freeTokens:7585,rawDocumentsTokens:0,savingsPercent:0,tokenScale:1,toolListTokens:323,outputTokens:7421}
+@4e4fd975 = [@cd3eafe3]
 
 == every toy tool, an unknown tool, and the same calls again
 e1 before=811c9dc5 {type:"plan",timestamp:1750000000000,plan:@f86a374b,bypassHarness:false}
 e2 before=d8d46ff7 {type:"coverage_update",timestamp:1750000000001,coverage:{}}
 e3 before=bde3ef0d {type:"turn_start",timestamp:1750000000002,turn:1,maxTurns:8,phase:"tools"}
-e4 before=690818e0 {type:"token_budget",timestamp:1750000000003,snapshot:@c71809ba}
-send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@1ff995ce,messages:[{role:"user",parts:[{text:"Use the tools"}]}],tools:@238b6f80,toolChoice:"auto"}
+e4 before=690818e0 {type:"token_budget",timestamp:1750000000003,snapshot:@fb810414}
+send 1 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$d3c885c8,messages:[{role:"user",parts:[{text:"Use the tools"}]}],tools:@238b6f80,toolChoice:"auto",maxOutputTokens:7419}
 tool echo.describe this=tool {text:"hello"}
-e5 before=357d58f2 {type:"tool_call_start",timestamp:1750000000006,turn:1,callId:"x1",name:"echo",args:{text:"hello"},describe:"Echo hello"}
+e5 before=c7f86b84 {type:"tool_call_start",timestamp:1750000000006,turn:1,callId:"x1",name:"echo",args:{text:"hello"},describe:"Echo hello"}
 tool echo.execute this=tool context=signal:undefined {text:"hello"}
-e6 before=7792004d {type:"tool_call_end",timestamp:1750000000008,step:@beef22df}
-e7 before=27d40707 {type:"tool_call_start",timestamp:1750000000009,turn:1,callId:"x2",name:"big_answer",args:{},describe:"big_answer"}
+e6 before=b1b61f8f {type:"tool_call_end",timestamp:1750000000008,step:@beef22df}
+e7 before=60734079 {type:"tool_call_start",timestamp:1750000000009,turn:1,callId:"x2",name:"big_answer",args:{},describe:"big_answer"}
 tool big_answer.execute this=tool context=signal:undefined {}
-e8 before=d2f34fbb {type:"tool_call_end",timestamp:1750000000011,step:@21156cb9}
-e9 before=d497518c {type:"tool_call_start",timestamp:1750000000012,turn:1,callId:"x3",name:"big_list",args:{},describe:"big_list"}
+e8 before=ce043091 {type:"tool_call_end",timestamp:1750000000011,step:@21156cb9}
+e9 before=4e043d32 {type:"tool_call_start",timestamp:1750000000012,turn:1,callId:"x3",name:"big_list",args:{},describe:"big_list"}
 tool big_list.execute this=tool context=signal:undefined {}
-e10 before=8a35c84b {type:"tool_call_end",timestamp:1750000000014,step:@96694587}
-e11 before=a8bb977c {type:"tool_call_start",timestamp:1750000000015,turn:1,callId:"x4",name:"plain",args:{},describe:"plain"}
+e10 before=8d284e79 {type:"tool_call_end",timestamp:1750000000014,step:@96694587}
+e11 before=5865c716 {type:"tool_call_start",timestamp:1750000000015,turn:1,callId:"x4",name:"plain",args:{},describe:"plain"}
 tool plain.execute this=tool context=signal:undefined {}
-e12 before=208a0187 {type:"tool_call_end",timestamp:1750000000017,step:@e362bd53}
-e13 before=13c2c0f7 {type:"tool_call_start",timestamp:1750000000018,turn:1,callId:"x5",name:"big_blob",args:{},describe:"big_blob"}
+e12 before=e34f70f9 {type:"tool_call_end",timestamp:1750000000017,step:@e362bd53}
+e13 before=54da67e1 {type:"tool_call_start",timestamp:1750000000018,turn:1,callId:"x5",name:"big_blob",args:{},describe:"big_blob"}
 tool big_blob.execute this=tool context=signal:undefined {}
-e14 before=b6a0b1bc {type:"tool_call_end",timestamp:1750000000020,step:@3ec4faf3}
-e15 before=1c06f8b6 {type:"tool_call_start",timestamp:1750000000021,turn:1,callId:"x6",name:"doc_tool",args:{document_id:"virtual"},describe:"doc_tool"}
+e14 before=b0a56bfe {type:"tool_call_end",timestamp:1750000000020,step:@3ec4faf3}
+e15 before=c940bb04 {type:"tool_call_start",timestamp:1750000000021,turn:1,callId:"x6",name:"doc_tool",args:{document_id:"virtual"},describe:"doc_tool"}
 tool doc_tool.execute this=tool context=signal:undefined {document_id:"virtual"}
-e16 before=46f47dca {type:"tool_call_end",timestamp:1750000000023,step:@6bd8966b}
-e17 before=b89280ed {type:"tool_call_start",timestamp:1750000000024,turn:1,callId:"x7",name:"nope",args:{},describe:"nope"}
-e18 before=f9423f33 {type:"tool_call_end",timestamp:1750000000025,step:@603699a4}
-e19 before=060cd189 {type:"tool_call_start",timestamp:1750000000026,turn:1,callId:"x8",name:"bad_unicode",args:{},describe:"bad_unicode"}
+e16 before=7f7df398 {type:"tool_call_end",timestamp:1750000000023,step:@6bd8966b}
+e17 before=cca2742b {type:"tool_call_start",timestamp:1750000000024,turn:1,callId:"x7",name:"nope",args:{},describe:"nope"}
+e18 before=2a43ca89 {type:"tool_call_end",timestamp:1750000000025,step:@603699a4}
+e19 before=e0767d7b {type:"tool_call_start",timestamp:1750000000026,turn:1,callId:"x8",name:"bad_unicode",args:{},describe:"bad_unicode"}
 tool bad_unicode.execute this=tool context=signal:undefined {}
-e20 before=d133dae6 {type:"tool_call_end",timestamp:1750000000028,step:@df108893}
-e21 before=9d54b9fa {type:"coverage_update",timestamp:1750000000029,coverage:{}}
-e22 before=371041cc {type:"turn_start",timestamp:1750000000030,turn:2,maxTurns:8,phase:"tools"}
-e23 before=90038243 {type:"token_budget",timestamp:1750000000031,snapshot:@5e2a5a3f}
-send 2 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@1ff995ce,messages:[{role:"user",parts:[{text:"Use the tools"}]},@33d7bf9c],tools:@238b6f80,toolChoice:"auto"}
+e20 before=49aa5928 {type:"tool_call_end",timestamp:1750000000028,step:@df108893}
+e21 before=5bf2cd70 {type:"coverage_update",timestamp:1750000000029,coverage:{}}
+e22 before=901b619e {type:"turn_start",timestamp:1750000000030,turn:2,maxTurns:8,phase:"tools"}
+e23 before=f1e230f1 {type:"token_budget",timestamp:1750000000031,snapshot:@44be7e76}
+send 2 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$d3c885c8,messages:[{role:"user",parts:[{text:"Use the tools"}]},@33d7bf9c],tools:@238b6f80,toolChoice:"auto",maxOutputTokens:6353}
 tool echo.describe this=tool {text:"hello"}
-e24 before=cb6048fd {type:"tool_call_start",timestamp:1750000000034,turn:2,callId:"x9",name:"echo",args:{text:"hello"},describe:"Echo hello"}
+e24 before=b64098ec {type:"tool_call_start",timestamp:1750000000034,turn:2,callId:"x9",name:"echo",args:{text:"hello"},describe:"Echo hello"}
 tool echo.execute this=tool context=signal:undefined {text:"hello"}
-e25 before=ecd1904c {type:"tool_call_end",timestamp:1750000000036,step:@b1ac283d}
-e26 before=f0549075 {type:"tool_call_start",timestamp:1750000000037,turn:2,callId:"x10",name:"doc_tool",args:{document_id:"virtual"},describe:"doc_tool"}
+e25 before=7aa0482d {type:"tool_call_end",timestamp:1750000000036,step:@b1ac283d}
+e26 before=f6b70230 {type:"tool_call_start",timestamp:1750000000037,turn:2,callId:"x10",name:"doc_tool",args:{document_id:"virtual"},describe:"doc_tool"}
 tool doc_tool.execute this=tool context=signal:undefined {document_id:"virtual"}
-e27 before=da5221d0 {type:"tool_call_end",timestamp:1750000000039,step:@6599a6b4}
-e28 before=4b06e745 {type:"tool_call_start",timestamp:1750000000040,turn:2,callId:"x11",name:"m_tool",args:{},describe:"m_tool"}
+e27 before=ccba11f5 {type:"tool_call_end",timestamp:1750000000039,step:@6599a6b4}
+e28 before=0d3866fa {type:"tool_call_start",timestamp:1750000000040,turn:2,callId:"x11",name:"m_tool",args:{},describe:"m_tool"}
 tool m_tool.execute this=tool context=signal:undefined {}
-e29 before=fe2b223b {type:"tool_call_end",timestamp:1750000000042,step:@ef5f36a6}
-e30 before=14ef8598 {type:"tool_call_start",timestamp:1750000000043,turn:2,callId:"x12",name:"m_many",args:{},describe:"m_many"}
+e29 before=9feb25ba {type:"tool_call_end",timestamp:1750000000042,step:@ef5f36a6}
+e30 before=f57e1017 {type:"tool_call_start",timestamp:1750000000043,turn:2,callId:"x12",name:"m_many",args:{},describe:"m_many"}
 tool m_many.execute this=tool context=signal:undefined {}
-e31 before=fe97993a {type:"tool_call_end",timestamp:1750000000045,step:@5c18e8e4}
-e32 before=d8be2e22 {type:"tool_call_start",timestamp:1750000000046,turn:2,callId:"x13",name:"p_tool",args:{},describe:"p_tool"}
+e31 before=363139bf {type:"tool_call_end",timestamp:1750000000045,step:@5c18e8e4}
+e32 before=db2f8713 {type:"tool_call_start",timestamp:1750000000046,turn:2,callId:"x13",name:"p_tool",args:{},describe:"p_tool"}
 tool p_tool.execute this=tool context=signal:undefined {}
-e33 before=bf3e09da {type:"tool_call_end",timestamp:1750000000048,step:@3111d445}
-e34 before=486102ec {type:"tool_call_start",timestamp:1750000000049,turn:2,callId:"x14",name:"g_tool",args:{},describe:"g_tool"}
+e33 before=432ad64d {type:"tool_call_end",timestamp:1750000000048,step:@3111d445}
+e34 before=ee753119 {type:"tool_call_start",timestamp:1750000000049,turn:2,callId:"x14",name:"g_tool",args:{},describe:"g_tool"}
 tool g_tool.execute this=tool context=signal:undefined {}
-e35 before=b6501916 {type:"tool_call_end",timestamp:1750000000051,step:@883692e8}
-e36 before=a5a0af8b {type:"coverage_update",timestamp:1750000000052,coverage:{}}
-e37 before=3775491d {type:"turn_start",timestamp:1750000000053,turn:3,maxTurns:8,phase:"tools"}
-e38 before=4af3c790 {type:"token_budget",timestamp:1750000000054,snapshot:@cb899993}
-send 3 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@1ff995ce,messages:[{role:"user",parts:[{text:"Use the tools"}]},@33d7bf9c,{role:"tools",calls:[{id:"x9",name:"echo",args:{text:"hello"},source:"native"},{id:"x10",name:"doc_tool",args:{document_id:"virtual"},source:"native"},{id:"x11",name:"m_tool",args:{},source:"native"},{id:"x12",name:"m_many",args:{},source:"native"},{id:"x13",name:"p_tool",args:{},source:"native"},{id:"x14",name:"g_tool",args:{},source:"native"}],answers:[{call:{id:"x9",name:"echo",args:{text:"hello"},source:"native"},result:{output:"echo:hello"}},{call:{id:"x10",name:"doc_tool",args:{document_id:"virtual"},source:"native"},result:{document:"virtual.txt",seen:"virtual"}},{call:{id:"x11",name:"m_tool",args:{},source:"native"},result:@a88075c0},{call:{id:"x12",name:"m_many",args:{},source:"native"},result:@c1d16180},{call:{id:"x13",name:"p_tool",args:{},source:"native"},result:@8da1441a},{call:{id:"x14",name:"g_tool",args:{},source:"native"},result:@ce83ca3d}]}],tools:@238b6f80,toolChoice:"auto"}
+e35 before=d1f541fd {type:"tool_call_end",timestamp:1750000000051,step:@883692e8}
+e36 before=73dbe212 {type:"coverage_update",timestamp:1750000000052,coverage:{}}
+e37 before=b2792246 {type:"turn_start",timestamp:1750000000053,turn:3,maxTurns:8,phase:"tools"}
+e38 before=1f496ab3 {type:"token_budget",timestamp:1750000000054,snapshot:@e581a475}
+send 3 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$d3c885c8,messages:[{role:"user",parts:[{text:"Use the tools"}]},@33d7bf9c,{role:"tools",calls:[{id:"x9",name:"echo",args:{text:"hello"},source:"native"},{id:"x10",name:"doc_tool",args:{document_id:"virtual"},source:"native"},{id:"x11",name:"m_tool",args:{},source:"native"},{id:"x12",name:"m_many",args:{},source:"native"},{id:"x13",name:"p_tool",args:{},source:"native"},{id:"x14",name:"g_tool",args:{},source:"native"}],answers:[{call:{id:"x9",name:"echo",args:{text:"hello"},source:"native"},result:{output:"echo:hello"}},{call:{id:"x10",name:"doc_tool",args:{document_id:"virtual"},source:"native"},result:{document:"virtual.txt",seen:"virtual"}},{call:{id:"x11",name:"m_tool",args:{},source:"native"},result:@a88075c0},{call:{id:"x12",name:"m_many",args:{},source:"native"},result:@c1d16180},{call:{id:"x13",name:"p_tool",args:{},source:"native"},result:@8da1441a},{call:{id:"x14",name:"g_tool",args:{},source:"native"},result:@ce83ca3d}]}],tools:@238b6f80,toolChoice:"auto",maxOutputTokens:5082}
 onText "The echo said hello (virtual.txt L3)."
-e39 before=1895268d {type:"text_delta",timestamp:1750000000057,turn:3,delta:"The echo said hello (virtual.txt L3)."}
-e40 before=ea005db2 {type:"citations_verified",timestamp:1750000000058,report:@92ec1bfa}
-e41 before=5f9c28f4 {type:"coverage_update",timestamp:1750000000059,coverage:{}}
-e42 before=79686abf {type:"complete",timestamp:1750000000060,result:<result>}
-returned (the result of e42) {text:"The echo said hello (virtual.txt L3).",answered:true,bypassed:false,plan:@f86a374b,budget:@5ecc3db3,turns:3,finishReason:undefined,usage:{requests:3,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[{tool:"doc_tool",documentId:"virtual",document:"virtual.txt",callId:"x6"},{tool:"doc_tool",documentId:"virtual",document:"virtual.txt",callId:"x10"}],citations:@92ec1bfa,coverage:{},toolTurns:[{role:"tools",calls:[{id:"x1",name:"echo",args:{text:"hello"},source:"native",result:{output:"echo:hello"}},{id:"x2",name:"big_answer",args:{},source:"native",result:@abb05a18},{id:"x3",name:"big_list",args:{},source:"native",result:@81712d9f},{id:"x4",name:"plain",args:{},source:"native",result:{value:1}},{id:"x5",name:"big_blob",args:{},source:"native",result:@e97bbe36},{id:"x6",name:"doc_tool",args:{document_id:"virtual"},source:"native",result:{document:"virtual.txt",seen:"virtual"}},{id:"x7",name:"nope",args:{},source:"native",result:{error:"Unknown tool: nope"}},{id:"x8",name:"bad_unicode",args:{},source:"native",result:{text:"lone \ufffd surrogate"}}]},{role:"tools",calls:[{id:"x9",name:"echo",args:{text:"hello"},source:"native",result:{output:"echo:hello"}},{id:"x10",name:"doc_tool",args:{document_id:"virtual"},source:"native",result:{document:"virtual.txt",seen:"virtual"}},{id:"x11",name:"m_tool",args:{},source:"native",result:@a88075c0},{id:"x12",name:"m_many",args:{},source:"native",result:@c1d16180},{id:"x13",name:"p_tool",args:{},source:"native",result:@8da1441a},{id:"x14",name:"g_tool",args:{},source:"native",result:@ce83ca3d}]}],steps:[@beef22df,@21156cb9,@96694587,@e362bd53,@3ec4faf3,@6bd8966b,@603699a4,@df108893,@b1ac283d,@6599a6b4,@ef5f36a6,@5c18e8e4,@3111d445,@883692e8],budgetSnapshots:[@c71809ba,@5e2a5a3f,@cb899993],events:<e1..e42>,rawDocumentsTokens:0,finalSentTokens:2623,savingsPercent:0,tokenScale:1}
+e39 before=ca2cee82 {type:"text_delta",timestamp:1750000000057,turn:3,delta:"The echo said hello (virtual.txt L3)."}
+e40 before=96e24a13 {type:"citations_verified",timestamp:1750000000058,report:@92ec1bfa}
+e41 before=5bd2815d {type:"coverage_update",timestamp:1750000000059,coverage:{}}
+e42 before=5be68720 {type:"complete",timestamp:1750000000060,result:<result>}
+returned (the result of e42) {text:"The echo said hello (virtual.txt L3).",answered:true,bypassed:false,plan:@f86a374b,budget:@5ecc3db3,turns:3,finishReason:undefined,usage:{requests:3,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[{tool:"doc_tool",documentId:"virtual",document:"virtual.txt",callId:"x6"},{tool:"doc_tool",documentId:"virtual",document:"virtual.txt",callId:"x10"}],citations:@92ec1bfa,coverage:{},toolTurns:[{role:"tools",calls:[{id:"x1",name:"echo",args:{text:"hello"},source:"native",result:{output:"echo:hello"}},{id:"x2",name:"big_answer",args:{},source:"native",result:@abb05a18},{id:"x3",name:"big_list",args:{},source:"native",result:@81712d9f},{id:"x4",name:"plain",args:{},source:"native",result:{value:1}},{id:"x5",name:"big_blob",args:{},source:"native",result:@e97bbe36},{id:"x6",name:"doc_tool",args:{document_id:"virtual"},source:"native",result:{document:"virtual.txt",seen:"virtual"}},{id:"x7",name:"nope",args:{},source:"native",result:{error:"Unknown tool: nope"}},{id:"x8",name:"bad_unicode",args:{},source:"native",result:{text:"lone \ufffd surrogate"}}]},{role:"tools",calls:[{id:"x9",name:"echo",args:{text:"hello"},source:"native",result:{output:"echo:hello"}},{id:"x10",name:"doc_tool",args:{document_id:"virtual"},source:"native",result:{document:"virtual.txt",seen:"virtual"}},{id:"x11",name:"m_tool",args:{},source:"native",result:@a88075c0},{id:"x12",name:"m_many",args:{},source:"native",result:@c1d16180},{id:"x13",name:"p_tool",args:{},source:"native",result:@8da1441a},{id:"x14",name:"g_tool",args:{},source:"native",result:@ce83ca3d}]}],steps:[@beef22df,@21156cb9,@96694587,@e362bd53,@3ec4faf3,@6bd8966b,@603699a4,@df108893,@b1ac283d,@6599a6b4,@ef5f36a6,@5c18e8e4,@3111d445,@883692e8],budgetSnapshots:[@fb810414,@44be7e76,@e581a475],events:<e1..e42>,rawDocumentsTokens:0,finalSentTokens:2946,savingsPercent:0,tokenScale:1}
 same: result e42.result
 same: e1.plan result.plan
 same: e4.snapshot result.budgetSnapshots[0]
@@ -152,16 +151,16 @@ counts: 3 requests, 42 events, 0 scripted replies left
 e1 before=811c9dc5 {type:"plan",timestamp:1750000000000,plan:@f86a374b,bypassHarness:false}
 e2 before=d8d46ff7 {type:"coverage_update",timestamp:1750000000001,coverage:{}}
 e3 before=bde3ef0d {type:"turn_start",timestamp:1750000000002,turn:1,maxTurns:8,phase:"tools"}
-e4 before=690818e0 {type:"token_budget",timestamp:1750000000003,snapshot:@82dc1ac8}
-send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@1ff995ce,messages:[{role:"user",parts:[{text:"Hi"}]}],tools:@238b6f80,toolChoice:"auto"}
+e4 before=690818e0 {type:"token_budget",timestamp:1750000000003,snapshot:@cd3eafe3}
+send 1 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$d3c885c8,messages:[{role:"user",parts:[{text:"Hi"}]}],tools:@238b6f80,toolChoice:"auto",maxOutputTokens:7421}
 onText "No tools "
-e5 before=c6653004 {type:"text_delta",timestamp:1750000000006,turn:1,delta:"No tools "}
+e5 before=c47ceb49 {type:"text_delta",timestamp:1750000000006,turn:1,delta:"No tools "}
 onText "needed."
-e6 before=31316da5 {type:"text_delta",timestamp:1750000000008,turn:1,delta:"needed."}
-e7 before=f3609e7d {type:"citations_verified",timestamp:1750000000009,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
-e8 before=200cf752 {type:"coverage_update",timestamp:1750000000010,coverage:{}}
-e9 before=a9ec0288 {type:"complete",timestamp:1750000000011,result:<result>}
-returned (the result of e9) {text:"No tools needed.",answered:true,bypassed:false,plan:@f86a374b,budget:@5ecc3db3,turns:1,finishReason:undefined,usage:{requests:1,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:{},toolTurns:[],steps:[],budgetSnapshots:@dd4a15be,events:<e1..e9>,rawDocumentsTokens:0,finalSentTokens:284,savingsPercent:0,tokenScale:1}
+e6 before=2f667d3a {type:"text_delta",timestamp:1750000000008,turn:1,delta:"needed."}
+e7 before=917657b0 {type:"citations_verified",timestamp:1750000000009,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
+e8 before=fad4a215 {type:"coverage_update",timestamp:1750000000010,coverage:{}}
+e9 before=2f22be65 {type:"complete",timestamp:1750000000011,result:<result>}
+returned (the result of e9) {text:"No tools needed.",answered:true,bypassed:false,plan:@f86a374b,budget:@5ecc3db3,turns:1,finishReason:undefined,usage:{requests:1,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:{},toolTurns:[],steps:[],budgetSnapshots:@4e4fd975,events:<e1..e9>,rawDocumentsTokens:0,finalSentTokens:607,savingsPercent:0,tokenScale:1}
 same: result e9.result
 same: e1.plan result.plan
 same: e4.snapshot result.budgetSnapshots[0]
@@ -172,14 +171,14 @@ counts: 1 requests, 9 events, 0 scripted replies left
 e1 before=811c9dc5 {type:"plan",timestamp:1750000000000,plan:@f86a374b,bypassHarness:false}
 e2 before=d8d46ff7 {type:"coverage_update",timestamp:1750000000001,coverage:{}}
 e3 before=bde3ef0d {type:"turn_start",timestamp:1750000000002,turn:1,maxTurns:8,phase:"tools"}
-e4 before=690818e0 {type:"token_budget",timestamp:1750000000003,snapshot:@82dc1ac8}
-send 1 keys=system,messages,tools,toolChoice hooks=signal:undefined,onThinking:function,onText:function this=model {system:@1ff995ce,messages:[{role:"user",parts:[{text:"Hi"}]}],tools:@238b6f80,toolChoice:"auto"}
+e4 before=690818e0 {type:"token_budget",timestamp:1750000000003,snapshot:@cd3eafe3}
+send 1 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$d3c885c8,messages:[{role:"user",parts:[{text:"Hi"}]}],tools:@238b6f80,toolChoice:"auto",maxOutputTokens:7421}
 onText "No tools needed."
-e5 before=c6653004 {type:"text_delta",timestamp:1750000000006,turn:1,delta:"No tools needed."}
-e6 before=b0c61b50 {type:"citations_verified",timestamp:1750000000007,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
-e7 before=2878735f {type:"coverage_update",timestamp:1750000000008,coverage:{}}
-e8 before=c33aeae4 {type:"complete",timestamp:1750000000009,result:<result>}
-returned (the result of e8) {text:"No tools needed.",answered:true,bypassed:false,plan:@f86a374b,budget:@5ecc3db3,turns:1,finishReason:undefined,usage:{requests:1,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:{},toolTurns:[],steps:[],budgetSnapshots:@dd4a15be,events:<e1..e8>,rawDocumentsTokens:0,finalSentTokens:284,savingsPercent:0,tokenScale:1}
+e5 before=c47ceb49 {type:"text_delta",timestamp:1750000000006,turn:1,delta:"No tools needed."}
+e6 before=d3cf3d69 {type:"citations_verified",timestamp:1750000000007,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
+e7 before=daf0e648 {type:"coverage_update",timestamp:1750000000008,coverage:{}}
+e8 before=e88a21e9 {type:"complete",timestamp:1750000000009,result:<result>}
+returned (the result of e8) {text:"No tools needed.",answered:true,bypassed:false,plan:@f86a374b,budget:@5ecc3db3,turns:1,finishReason:undefined,usage:{requests:1,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:{},toolTurns:[],steps:[],budgetSnapshots:@4e4fd975,events:<e1..e8>,rawDocumentsTokens:0,finalSentTokens:607,savingsPercent:0,tokenScale:1}
 same: result e8.result
 same: e1.plan result.plan
 same: e4.snapshot result.budgetSnapshots[0]

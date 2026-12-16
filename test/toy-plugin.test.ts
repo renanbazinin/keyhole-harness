@@ -117,6 +117,7 @@ test("a toy plugin's tool, context blocks and store are used by the loop", async
   expect(result.answered).toBe(true);
   expect(result.turns).toBe(2);
   expect(result.steps.map((step) => [step.name, step.describe, step.summary])).toEqual([["lookup", "lookup", "ok"]]);
+  // No thinkingBudgetTokens: this model does not switch thinking off, so no budget applies.
   expect(Object.keys(result.budgetSnapshots[0] ?? {})).toEqual([
     "turn",
     "contextTokens",
@@ -127,6 +128,8 @@ test("a toy plugin's tool, context blocks and store are used by the loop", async
     "totalSentTokens",
     "freeTokens",
     "tokenScale",
+    "toolListTokens",
+    "outputTokens",
   ]);
   expect(result.budgetSnapshots[0]?.contextTokens).toBe(8_192);
 });

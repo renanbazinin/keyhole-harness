@@ -1,0 +1,3 @@
+- aggregate_table: use for exact counts, sums, averages, and grouping over inline tables/CSVs.
+Cite evidence as (filename L123) or (filename L10-L20). Never guess unread lines.
+For normal chat, greetings, math, coding, or general questions not requiring tools, answer directly in the user's language without calling tools.

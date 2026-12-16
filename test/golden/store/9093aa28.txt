@@ -1,0 +1,7 @@
+<notes>
+### Lines 17-32
+payment failed for order 1029 code=E1 (L29).
+</notes>
+Notes cover 3 of 3 parts of short.log.
+Task: Summarize the errors
+Write one complete, grounded answer from these notes with line citations.

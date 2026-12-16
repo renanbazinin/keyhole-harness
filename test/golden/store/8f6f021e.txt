@@ -1,0 +1,1 @@
+exact only: Unicode-aware whole word match.

@@ -125,7 +125,19 @@ export type FrozenTypes = [
   root.WholeDocumentResult, root.WholeItem, root.WholeItemsResult, root.WholeReadLines,
 ];
 
+// Runtime names added after the seed, with their typeof. They may not go missing either.
+const ADDED: Record<string, string> = {
+  detectRepetition: "function",
+  trimRepeatedTail: "function",
+};
+
+const typesOf = (names: Record<string, string>) =>
+  Object.fromEntries(Object.keys(names).map((name) => [name, typeof (root as Record<string, unknown>)[name]]));
+
 test("the root entry still exports every frozen name with the same typeof", () => {
-  const now = Object.fromEntries(Object.keys(FROZEN).map((name) => [name, typeof (root as Record<string, unknown>)[name]]));
-  expect(now).toEqual(FROZEN);
+  expect(typesOf(FROZEN)).toEqual(FROZEN);
+});
+
+test("the root entry exports the names added after the seed", () => {
+  expect(typesOf(ADDED)).toEqual(ADDED);
 });

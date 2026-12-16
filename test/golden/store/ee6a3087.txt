@@ -1,0 +1,1 @@
+Compute exact count, sum:col, avg:col, min:col, max:col, count_distinct:col over CSV/TSV or Markdown tables, with filters, group_by, and order_by.

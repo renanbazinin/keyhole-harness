@@ -1,0 +1,19 @@
+--- Large file: orders.csv (document_id: csv) ---
+csv · 8 KB · 261 lines · ~6,009 tokens
+NOT in context. Use tools to search, read lines, or analyze whole.
+CSV (260 rows, 5 cols, sep=","):
+  id (number [1..260]) e.g. 1, 2
+  region (string) e.g. south, east
+  product (string) e.g. gadget, gizmo
+  amount (number [0..249]) e.g. 7, 14
+  date (date [2026-01-10..2026-09-19]) e.g. 2026-02-11, 2026-03-12
+Preview:
+  1| id,region,product,amount,date
+  2| 1,south,gadget,7,2026-02-11
+  3| 2,east,gizmo,14,2026-03-12
+  4| 3,west,widget,21,2026-04-13
+  5| 4,north,gadget,28,2026-05-14
+  6| 5,south,gizmo,35,2026-06-15
+  7| 6,east,widget,42,2026-07-16
+  8| 7,west,gadget,49,2026-08-17
+--- End file card: orders.csv ---

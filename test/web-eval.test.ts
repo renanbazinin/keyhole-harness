@@ -6,6 +6,8 @@
 // word, so only then is the prompt_tokens it reports, checked below, the real size. Without
 // KEYHOLE_RECORD each request must equal its recording and gets the recorded reply. When a change
 // alters a request, record again and look at what the model does now.
+// The max_tokens of the requests with tools were added by hand when every request began to carry
+// one (step 1): each recorded reply is far shorter, so the replies stand. Record again when you can.
 import { describe, expect, it } from "vitest";
 import { createOpenAiAdapter } from "../src/adapters/openai.js";
 import { estimateTokens } from "../src/core/tokens.js";

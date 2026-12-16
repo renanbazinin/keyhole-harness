@@ -1,5 +1,5 @@
 # rules-calls-and-results
-# Format: test/helpers/golden.ts. @id is an entry of the table; <...> is a marker.
+# Format: test/helpers/golden.ts. @id is an entry of the table; $id is test/golden/store/<id>.txt; <...> is a marker.
 
 ## table
 @924cc050 = "[\"search_document\",\"log\",\"ERROR\",\"keywords\",1,null,\"first\",null,false,false,null,null]"
@@ -10,8 +10,6 @@
 @4236f4ba = [{line:1,text:"match number 0"},{line:2,text:"match number 1"},{line:3,text:"match number 2"},{line:4,text:"match number 3"},{line:5,text:"match number 4"},{line:6,text:"match number 5"},{line:7,text:"match number 6"},{line:8,text:"match number 7"},{line:9,text:"match number 8"},{line:10,text:"match number 9"},{line:11,text:"match number 10"},{line:12,text:"match number 11"},{line:13,text:"match number 12"},{line:14,text:"match number 13"},{line:15,text:"match number 14"},{line:16,text:"match number 15"},{line:17,text:"match number 16"},{line:18,text:"match number 17"},{line:19,text:"match number 18"},{line:20,text:"match number 19"},{line:21,text:"match number 20"},{line:22,text:"match number 21"},{line:23,text:"match number 22"},{line:24,text:"match number 23"},{line:25,text:"match number 24"},{line:26,text:"match number 25"},{line:27,text:"match number 26"},{line:28,text:"match number 27"},{line:29,text:"match number 28"},{line:30,text:"match number 29"}]
 @131027dd = [{line:1,text:"match number 0"},{line:2,text:"match number 1"},{line:3,text:"match number 2"},{line:4,text:"match number 3"},{line:5,text:"match number 4"},{line:6,text:"match number 5"}]
 @484dd585 = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
-@54f87b2d = "LANGUAGE RULE: Reply ONLY in the language of the user's latest message for this turn (ignore languages used in earlier turns). Never reply in Chinese and never repeat or echo the user's message."
-@ba672a70 = "LANGUAGE RULE: The user's latest message is in Hebrew (\u05e2\u05d1\u05e8\u05d9\u05ea). Reply ONLY in natural Hebrew (\u05e2\u05d1\u05e8\u05d9\u05ea) for this turn (ignore languages used in earlier turns). Never reply in Chinese and never repeat or echo the user's message. (Inside <think>, you may think briefly in English or Hebrew.)"
 
 == toolCallKey(name, args)
 search with only a query "search_document" {document_id:"log",query:"ERROR"}
@@ -231,21 +229,21 @@ empty ""
 blank "  \n "
   -> ""
 English "How many errors are there?"
-  -> "LANGUAGE RULE: The user's latest message is in English. Reply ONLY in English for this turn (ignore languages used in earlier turns). Never reply in Chinese."
+  -> $488bf37d
 accented Latin "\u00bfQu\u00e9 tal est\u00e1?"
-  -> @54f87b2d
+  -> $36e44ffd
 Hebrew "\u05de\u05d4 \u05e0\u05e9\u05de\u05e2"
-  -> @ba672a70
+  -> $16c9292e
 Hebrew with English "\u05de\u05d4 \u05d6\u05d4 README"
-  -> @ba672a70
+  -> $16c9292e
 Arabic "\u0645\u0631\u062d\u0628\u0627"
-  -> "LANGUAGE RULE: The user's latest message is in Arabic (\u0627\u0644\u0639\u0631\u0628\u064a\u0629). Reply ONLY in natural Arabic (\u0627\u0644\u0639\u0631\u0628\u064a\u0629) for this turn (ignore languages used in earlier turns). Never reply in Chinese and never repeat or echo the user's message. (Inside <think>, you may think briefly in English or Arabic.)"
+  -> $12b85031
 Persian "\u0686\u0637\u0648\u0631\u06cc"
-  -> @54f87b2d
+  -> $36e44ffd
 Russian "\u041f\u0440\u0438\u0432\u0435\u0442"
-  -> "LANGUAGE RULE: The user's latest message is in Russian (\u0440\u0443\u0441\u0441\u043a\u0438\u0439). Reply ONLY in natural Russian (\u0440\u0443\u0441\u0441\u043a\u0438\u0439) for this turn (ignore languages used in earlier turns). Never reply in Chinese and never repeat or echo the user's message. (Inside <think>, you may think briefly in English or Russian.)"
+  -> $88569090
 Ukrainian "\u041f\u0440\u0438\u0432\u0456\u0442"
-  -> @54f87b2d
+  -> $36e44ffd
 Chinese "\u4f60\u597d\u5417"
   -> ""
 Japanese "\u3053\u3093\u306b\u3061\u306f"

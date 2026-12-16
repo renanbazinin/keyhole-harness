@@ -10,7 +10,8 @@ import {
   type HarnessEvent,
 } from "../../src/index.js";
 import { scriptedModel, type RecordedSend, type ScriptedModelOptions, type ScriptedStep } from "../../src/testing/index.js";
-import { capture, hash, plain, renderFile, type Line } from "./golden.js";
+import { capture, hash, plain, type Line } from "./golden.js";
+import { expectGolden } from "./golden-store.js";
 
 /** Every ask starts at this time; the clock then moves 1 ms at each recorded line. */
 export const START = 1_750_000_000_000;
@@ -274,11 +275,10 @@ export function group(name: string) {
       return { result, error, requests: scripted.requests };
     },
 
-    /** Compares the whole record with the golden file, byte for byte. */
+    /** Compares the whole record with the golden file, byte for byte, and its prompt texts with the store. */
     async end(): Promise<void> {
       lines.push(`totals: ${totals.asks} asks, ${totals.requests} requests, ${totals.events} events`);
-      // The path is taken from the test file, which is in test/.
-      await expect(renderFile(name, lines)).toMatchFileSnapshot(`./golden/${name}.txt`);
+      await expectGolden(name, lines);
     },
   };
 }

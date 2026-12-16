@@ -1,0 +1,7 @@
+Large files ("app.log" id=log) use cards. Inspect them with tools:
+- search_document: mode='exact'|'regex' returns exact total_matching_lines; use group_by ('shape'|'hour'|'minute'|'day'|'capture') for counts; mode='keywords' ranks passages.
+- read_document: read exact line ranges (negative start_line tails last N lines).
+- get_document_overview: full outline, log/CSV profile, head & tail.
+- echo: Toy tool echo.
+Cite evidence as (filename L123) or (filename L10-L20). Never guess unread lines.
+For normal chat, greetings, math, coding, or general questions not requiring tools, answer directly in the user's language without calling tools.

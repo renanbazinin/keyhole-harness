@@ -278,6 +278,10 @@ export function files(options: {
               ? Math.max(0, Math.round((1 - s.totalSentTokens / rawBaseline) * 1000) / 10)
               : 0,
           tokenScale: s.tokenScale,
+          // The loop's output numbers, after the legacy keys.
+          ...(s.toolListTokens !== undefined ? { toolListTokens: s.toolListTokens } : {}),
+          ...(s.outputTokens !== undefined ? { outputTokens: s.outputTokens } : {}),
+          ...(s.thinkingBudgetTokens !== undefined ? { thinkingBudgetTokens: s.thinkingBudgetTokens } : {}),
         };
       },
       result(result, failed): AskResult {
