@@ -1,6 +1,9 @@
 // Weighted character-class token estimator (zero node: imports).
-// Fitted against modern subword tokenizers (Qwen, Llama, Gemini) across prose, logs, CSV, JSON, code, and non-ASCII scripts.
-const WORD = 1.1;
+// Checked against the tokenizers of four in-browser models (Qwen 3.5, Qwen 2.5, Gemma 3, Gemma 2) on
+// prompts, tool lists, logs, CSV, JSON tool results, Markdown, code and seven languages: the samples
+// and their real counts are in test/fixtures/token-counts.json, the bounds the estimate keeps in
+// test/token-counts.test.ts.
+const WORD = 1.05;
 const CASE_CHANGE = 1.3;
 const LONG_LETTER = 0.18;
 const LONG_AFTER = 6;
@@ -9,7 +12,8 @@ const VERY_LONG_LETTER = 0.5;
 const VERY_LONG_AFTER = 20;
 const DIGIT = 1.05;
 const PUNCTUATION = 0.85;
-const NEWLINE = 2.0;
+// A line break is one token or less (a blank line is one); the rest covers the indentation after it.
+const NEWLINE = 1.2;
 const TAB = 1.0;
 const LOOSE_SPACE = 0.2;
 const SPACE_RUN = 16;

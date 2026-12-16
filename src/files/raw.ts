@@ -1,4 +1,13 @@
-import { estimateMessageTokens, toInitialMessages } from "../core/harness.js";
+import {
+  REPLY_TOKENS,
+  calibratedTokenScale,
+  estimateMessageTokens,
+  estimateSystemTokens,
+  estimateToolCallTokens,
+  estimateToolResultTokens,
+  startingTokenScale,
+  toInitialMessages,
+} from "../core/harness.js";
 import { modelErrorOf, safeErrorMessage, withRetry } from "../core/errors.js";
 import { detectLanguageDirective } from "../core/language.js";
 import { sliceWhole } from "../core/text-utils.js";
@@ -74,9 +83,22 @@ export async function askRaw(options: AskOptions): Promise<AskResult> {
     .find((m): m is ModelTextMessage => m.role === "user");
   const latestUserText = lastUserMsg ? lastUserMsg.parts.map((p) => p.text).join("\n") : "";
   const languageDirective = detectLanguageDirective(latestUserText);
-  const historyBaseTokens = baseMessages
-    .filter((m) => m.role !== "tools")
-    .reduce((sum, m) => sum + estimateMessageTokens(m), 0);
+  // The chat's text messages, and the opening of the reply that the chat format adds to the request.
+  const historyBaseTokens =
+    baseMessages.filter((m) => m.role !== "tools").reduce((sum, m) => sum + estimateMessageTokens(m), 0) +
+    REPLY_TOKENS;
+  // The chat's tool rounds, sent as they are: as the adapter writes them, and the stand-ins apart.
+  let toolRoundsBaseTokens = 0;
+  let standInsBaseTokens = 0;
+  for (const m of baseMessages) {
+    if (m.role !== "tools") continue;
+    m.calls.forEach((c, i) => (toolRoundsBaseTokens += estimateToolCallTokens(c, i, model.capabilities)));
+    m.answers.forEach((a, i) => {
+      const tok = estimateToolResultTokens(a.call, a.result, i, model.capabilities);
+      if (a.result.dropped === true) standInsBaseTokens += tok;
+      else toolRoundsBaseTokens += tok;
+    });
+  }
   const rawDocumentsTokens = plan.totalDocumentTokens;
 
   const usageTotals: ModelUsage & { requests: number } = {
@@ -86,10 +108,7 @@ export async function askRaw(options: AskOptions): Promise<AskResult> {
     outputTokens: 0,
     thoughtTokens: 0,
   };
-  let tokenScale =
-    model.capabilities.tokenScale && model.capabilities.tokenScale > 0
-      ? model.capabilities.tokenScale
-      : 1;
+  let tokenScale = startingTokenScale(options.tokenScale, model);
 
   const budgetSnapshots: TurnBudgetSnapshot[] = [];
   const steps: ToolStepRecord[] = [];
@@ -104,14 +123,7 @@ export async function askRaw(options: AskOptions): Promise<AskResult> {
       usageTotals.cachedInputTokens += reply.usage.cachedInputTokens ?? 0;
       usageTotals.outputTokens += reply.usage.outputTokens ?? 0;
       usageTotals.thoughtTokens += reply.usage.thoughtTokens ?? 0;
-      const reported = reply.usage.inputTokens;
-      if (typeof reported === "number" && reported > 0 && estimatedSentTokens > 0) {
-        const rawEstimate = estimatedSentTokens / tokenScale;
-        if (rawEstimate > 0) {
-          const observedRatio = Math.max(0.5, Math.min(2.5, reported / rawEstimate));
-          tokenScale = Math.round((0.7 * tokenScale + 0.3 * observedRatio) * 1000) / 1000;
-        }
-      }
+      tokenScale = calibratedTokenScale(tokenScale, estimatedSentTokens, reply.usage.inputTokens);
     }
   };
 
@@ -121,11 +133,12 @@ export async function askRaw(options: AskOptions): Promise<AskResult> {
   ]
     .filter(Boolean)
     .join("\n\n");
-  const systemTokens = Math.ceil(estimateTokens(rawSystem) * tokenScale);
-  const availableDocTokens = Math.max(
-    256,
-    budget.contextTokens - budget.reservedTokens - systemTokens - historyBaseTokens,
-  );
+  const systemTokens = Math.ceil(estimateSystemTokens(rawSystem) * tokenScale);
+  const historyTokens = Math.ceil(historyBaseTokens * tokenScale);
+  const activeToolsTokens = Math.ceil(toolRoundsBaseTokens * tokenScale);
+  const standInsTokens = Math.ceil(standInsBaseTokens * tokenScale);
+  const chatTokens = historyTokens + activeToolsTokens + standInsTokens;
+  const availableDocTokens = Math.max(256, budget.contextTokens - budget.reservedTokens - systemTokens - chatTokens);
 
   const rawBlocks: string[] = [];
   let usedDocTokens = 0;
@@ -162,17 +175,17 @@ export async function askRaw(options: AskOptions): Promise<AskResult> {
     }
   }
 
-  const totalSentTokens = systemTokens + usedDocTokens + historyBaseTokens;
-  const rawBaseline = rawDocumentsTokens + systemTokens + historyBaseTokens;
+  const totalSentTokens = systemTokens + usedDocTokens + chatTokens;
+  const rawBaseline = rawDocumentsTokens + systemTokens + chatTokens;
   const snapshot: TurnBudgetSnapshot = {
     turn: 1,
     contextTokens: budget.contextTokens,
     systemTokens,
     inlineDocsTokens: usedDocTokens,
     docCardsTokens: 0,
-    historyTokens: historyBaseTokens,
-    activeToolsTokens: 0,
-    standInsTokens: 0,
+    historyTokens,
+    activeToolsTokens,
+    standInsTokens,
     totalSentTokens,
     freeTokens: Math.max(0, budget.contextTokens - totalSentTokens),
     rawDocumentsTokens,

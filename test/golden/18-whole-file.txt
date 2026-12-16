@@ -2,169 +2,169 @@
 # Format: test/helpers/golden.ts. @id is an entry of the table; $id is test/golden/store/<id>.txt; <...> is a marker.
 
 ## table
-@2d4fdc33 = {inline:[],searchable:@fa512336,inlineTokens:0,inlineBytes:0,totalDocumentTokens:1600,inlineThreshold:1000,cards:{short:$50c78641},decisions:@a2fa2200}
-@fa512336 = [{id:"short",name:"short.log",mimeType:"text/plain",format:"log",bytes:2879,textBytes:2879,jsonBytes:2920,characters:2879,lines:40,estimatedTokens:1600,wrappedLines:0,outline:[],logProfile:{levels:{INFO:36,WARN:3,ERROR:1},firstTimestamp:"2026-03-01T10:00:01Z",lastTimestamp:"2026-03-01T10:00:40Z",topIssues:[{template:"ERROR payment failed for order <n> code=E<n>",level:"ERROR",count:1,firstLine:29,lastLine:29},{template:"WARN slow query took <n>ms on shard <n>",level:"WARN",count:3,firstLine:13,lastLine:39}]},previewLines:["2026-03-01T10:00:01Z INFO request 1 served path=/api/items/1 status=200","2026-03-01T10:00:02Z INFO request 2 served path=/api/items/2 status=200","2026-03-01T10:00:03Z INFO request 3 served path=/api/items/3 status=200","2026-03-01T10:00:04Z INFO request 4 served path=/api/items/4 status=200","2026-03-01T10:00:05Z INFO request 5 served path=/api/items/5 status=200","2026-03-01T10:00:06Z INFO request 6 served path=/api/items/6 status=200","2026-03-01T10:00:07Z INFO request 7 served path=/api/items/7 status=200","2026-03-01T10:00:08Z INFO request 8 served path=/api/items/8 status=200","2026-03-01T10:00:09Z INFO request 9 served path=/api/items/9 status=200","2026-03-01T10:00:10Z INFO request 10 served path=/api/items/10 status=200","2026-03-01T10:00:11Z INFO request 11 served path=/api/items/11 status=200","2026-03-01T10:00:12Z INFO request 12 served path=/api/items/12 status=200","2026-03-01T10:00:13Z WARN slow query took 113ms on shard 3","2026-03-01T10:00:14Z INFO request 14 served path=/api/items/14 status=200","2026-03-01T10:00:15Z INFO request 15 served path=/api/items/15 status=200","2026-03-01T10:00:16Z INFO request 16 served path=/api/items/16 status=200","2026-03-01T10:00:17Z INFO request 17 served path=/api/items/17 status=200","2026-03-01T10:00:18Z INFO request 18 served path=/api/items/18 status=200","2026-03-01T10:00:19Z INFO request 19 served path=/api/items/19 status=200","2026-03-01T10:00:20Z INFO request 20 served path=/api/items/20 status=200","2026-03-01T10:00:21Z INFO request 21 served path=/api/items/21 status=200","2026-03-01T10:00:22Z INFO request 22 served path=/api/items/22 status=200","2026-03-01T10:00:23Z INFO request 23 served path=/api/items/0 status=200","2026-03-01T10:00:24Z INFO request 24 served path=/api/items/1 status=200","2026-03-01T10:00:25Z INFO request 25 served path=/api/items/2 status=200"],createdAt:"2026-01-01T00:00:00.000Z"}]
-@a2fa2200 = [{documentId:"short",name:"short.log",format:"log",lines:40,estimatedTokens:1600,placement:"card",reason:"> 1,000 tok threshold (1,600 tok)"}]
+@b8a6c403 = {inline:[],searchable:@0c6cfd2e,inlineTokens:0,inlineBytes:0,totalDocumentTokens:1550,inlineThreshold:1000,cards:{short:$b72e0ff5},decisions:@f7b9b2fc}
+@0c6cfd2e = [{id:"short",name:"short.log",mimeType:"text/plain",format:"log",bytes:2879,textBytes:2879,jsonBytes:2920,characters:2879,lines:40,estimatedTokens:1550,wrappedLines:0,outline:[],logProfile:{levels:{INFO:36,WARN:3,ERROR:1},firstTimestamp:"2026-03-01T10:00:01Z",lastTimestamp:"2026-03-01T10:00:40Z",topIssues:[{template:"ERROR payment failed for order <n> code=E<n>",level:"ERROR",count:1,firstLine:29,lastLine:29},{template:"WARN slow query took <n>ms on shard <n>",level:"WARN",count:3,firstLine:13,lastLine:39}]},previewLines:["2026-03-01T10:00:01Z INFO request 1 served path=/api/items/1 status=200","2026-03-01T10:00:02Z INFO request 2 served path=/api/items/2 status=200","2026-03-01T10:00:03Z INFO request 3 served path=/api/items/3 status=200","2026-03-01T10:00:04Z INFO request 4 served path=/api/items/4 status=200","2026-03-01T10:00:05Z INFO request 5 served path=/api/items/5 status=200","2026-03-01T10:00:06Z INFO request 6 served path=/api/items/6 status=200","2026-03-01T10:00:07Z INFO request 7 served path=/api/items/7 status=200","2026-03-01T10:00:08Z INFO request 8 served path=/api/items/8 status=200","2026-03-01T10:00:09Z INFO request 9 served path=/api/items/9 status=200","2026-03-01T10:00:10Z INFO request 10 served path=/api/items/10 status=200","2026-03-01T10:00:11Z INFO request 11 served path=/api/items/11 status=200","2026-03-01T10:00:12Z INFO request 12 served path=/api/items/12 status=200","2026-03-01T10:00:13Z WARN slow query took 113ms on shard 3","2026-03-01T10:00:14Z INFO request 14 served path=/api/items/14 status=200","2026-03-01T10:00:15Z INFO request 15 served path=/api/items/15 status=200","2026-03-01T10:00:16Z INFO request 16 served path=/api/items/16 status=200","2026-03-01T10:00:17Z INFO request 17 served path=/api/items/17 status=200","2026-03-01T10:00:18Z INFO request 18 served path=/api/items/18 status=200","2026-03-01T10:00:19Z INFO request 19 served path=/api/items/19 status=200","2026-03-01T10:00:20Z INFO request 20 served path=/api/items/20 status=200","2026-03-01T10:00:21Z INFO request 21 served path=/api/items/21 status=200","2026-03-01T10:00:22Z INFO request 22 served path=/api/items/22 status=200","2026-03-01T10:00:23Z INFO request 23 served path=/api/items/0 status=200","2026-03-01T10:00:24Z INFO request 24 served path=/api/items/1 status=200","2026-03-01T10:00:25Z INFO request 25 served path=/api/items/2 status=200"],createdAt:"2026-01-01T00:00:00.000Z"}]
+@f7b9b2fc = [{documentId:"short",name:"short.log",format:"log",lines:40,estimatedTokens:1550,placement:"card",reason:"> 1,000 tok threshold (1,550 tok)"}]
 @09476f42 = {short:{documentId:"short",name:"short.log",totalLines:40,placement:"card",matchedLines:[],readLines:[],citedLines:[]}}
-@84d0eda4 = {turn:1,contextTokens:8192,systemTokens:300,inlineDocsTokens:0,docCardsTokens:517,historyTokens:12,activeToolsTokens:0,standInsTokens:0,totalSentTokens:1606,freeTokens:6586,rawDocumentsTokens:1600,savingsPercent:16,tokenScale:1,toolListTokens:777,outputTokens:6422}
-@7dd33c77 = [@5f08a827]
-@5f08a827 = {role:"user",parts:[{text:$50c78641},{text:"What failed?"}]}
+@9cbff6df = {turn:1,contextTokens:8192,systemTokens:289,inlineDocsTokens:0,docCardsTokens:497,historyTokens:13,activeToolsTokens:0,standInsTokens:0,totalSentTokens:1555,freeTokens:6637,rawDocumentsTokens:1550,savingsPercent:16,tokenScale:1,toolListTokens:756,outputTokens:6473}
+@7e57cc6b = [@26f740ef]
+@26f740ef = {role:"user",parts:[{text:$b72e0ff5},{text:"What failed?"}]}
 @40ceba3e = [@f9592a96,@e020d82d,@02d7dee5,{name:"analyze_whole_document",description:$482bce90,parameters:{type:"object",properties:{document_id:{type:"string",description:$69bf72ea},task:{type:"string",description:$779cc135},output:{type:"string",enum:["answer","items"]},labels:{type:"array",items:{type:"string"}},lines_matching:{type:"object",description:$4ea7c3da,properties:{query:{type:"string"},mode:{type:"string",enum:["exact","regex","keywords"]},context_lines:{type:"integer"}},required:["query"]}},required:["document_id","task"]}}]
 @f9592a96 = {name:"search_document",description:$2da742e2,parameters:{type:"object",properties:{document_id:{type:"string",description:$69bf72ea},query:{type:"string",description:$0b6c9520},mode:{type:"string",enum:["keywords","exact","regex"],description:$c737be46},max_results:{type:"integer",description:$1479f284},context_lines:{type:"integer",description:$e6958dfc},case_sensitive:{type:"boolean",description:$1db1aa2e},whole_word:{type:"boolean",description:$8f6f021e},from_line:{type:"integer",description:$54c2466d},to_line:{type:"integer",description:$0cf65aeb},order:{type:"string",enum:["first","last"],description:$2d580201},group_by:{type:"string",enum:["capture","minute","hour","day","shape"],description:$996f9fcb}},required:["document_id","query"]}}
 @e020d82d = {name:"read_document",description:$964bef2d,parameters:{type:"object",properties:{document_id:{type:"string",description:$69bf72ea},start_line:{type:"integer",description:$b42bd50f},end_line:{type:"integer",description:$ff434781}},required:["document_id","start_line"]}}
 @02d7dee5 = {name:"get_document_overview",description:$90b7214f,parameters:{type:"object",properties:{document_id:{type:"string",description:$69bf72ea}},required:["document_id"]}}
-@a99de4c6 = {id:"w1",turn:1,name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},describe:"Analyze whole short.log",summary:"3 parts",startedAt:1750000000007,durationMs:5,resultChars:3412,resultTokens:840,result:@951c5e84}
+@808f6958 = {id:"w1",turn:1,name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},describe:"Analyze whole short.log",summary:"3 parts",startedAt:1750000000007,durationMs:5,resultChars:3412,resultTokens:819,result:@951c5e84}
 @951c5e84 = {document:"short.log",answer:@af3ab35e,parts_read:3,relevant_parts:1,lines_considered:40}
 @af3ab35e = "Final summary: one payment failed (L29). Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail."
-@379002de = {turn:2,contextTokens:8192,systemTokens:300,inlineDocsTokens:0,docCardsTokens:517,historyTokens:12,activeToolsTokens:876,standInsTokens:0,totalSentTokens:2482,freeTokens:5710,rawDocumentsTokens:1600,savingsPercent:0,tokenScale:1,toolListTokens:777,outputTokens:5546}
+@9c51a33d = {turn:2,contextTokens:8192,systemTokens:289,inlineDocsTokens:0,docCardsTokens:497,historyTokens:13,activeToolsTokens:854,standInsTokens:0,totalSentTokens:2409,freeTokens:5783,rawDocumentsTokens:1550,savingsPercent:0,tokenScale:1,toolListTokens:756,outputTokens:5619}
 @e7bab8c0 = {role:"tools",calls:@de5c5675,answers:[{call:@a525bcd9,result:@951c5e84}]}
 @de5c5675 = [@a525bcd9]
 @a525bcd9 = {id:"w1",name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},source:"native"}
-@246f16dd = {id:"w2",turn:2,name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors",output:"items",labels:["error","warn","info"]},describe:"Analyze whole short.log",summary:"40 items",startedAt:1750000000018,durationMs:4,resultChars:3738,resultTokens:1127,result:@60b934bb}
+@4d17bbf8 = {id:"w2",turn:2,name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors",output:"items",labels:["error","warn","info"]},describe:"Analyze whole short.log",summary:"40 items",startedAt:1750000000018,durationMs:4,resultChars:3738,resultTokens:1104,result:@60b934bb}
 @60b934bb = {document:"short.log",total_items:40,counts_by_label:{info:36,warn:3,error:1},items:[{line:1,label:"info",value:"request",quote:"request 1 served path=/api/items/1"},{line:2,label:"info",value:"request",quote:"request 2 served path=/api/items/2"},{line:3,label:"info",value:"request",quote:"request 3 served path=/api/items/3"},{line:4,label:"info",value:"request",quote:"request 4 served path=/api/items/4"},{line:5,label:"info",value:"request",quote:"request 5 served path=/api/items/5"},{line:6,label:"info",value:"request",quote:"request 6 served path=/api/items/6"},{line:7,label:"info",value:"request",quote:"request 7 served path=/api/items/7"},{line:8,label:"info",value:"request",quote:"request 8 served path=/api/items/8"},{line:9,label:"info",value:"request",quote:"request 9 served path=/api/items/9"},{line:10,label:"info",value:"request",quote:"request 10 served path=/api/items/10"},{line:11,label:"info",value:"request",quote:"request 11 served path=/api/items/11"},{line:12,label:"info",value:"request",quote:"request 12 served path=/api/items/12"},{line:13,label:"warn",value:"slow",quote:"slow query took 113ms"},{line:14,label:"info",value:"request",quote:"request 14 served path=/api/items/14"},{line:15,label:"info",value:"request",quote:"request 15 served path=/api/items/15"},{line:16,label:"info",value:"request",quote:"request 16 served path=/api/items/16"},{line:17,label:"info",value:"request",quote:"request 17 served path=/api/items/17"},{line:18,label:"info",value:"request",quote:"request 18 served path=/api/items/18"},{line:19,label:"info",value:"request",quote:"request 19 served path=/api/items/19"},{line:20,label:"info",value:"request",quote:"request 20 served path=/api/items/20"},{line:21,label:"info",value:"request",quote:"request 21 served path=/api/items/21"},{line:22,label:"info",value:"request",quote:"request 22 served path=/api/items/22"},{line:23,label:"info",value:"request",quote:"request 23 served path=/api/items/0"},{line:24,label:"info",value:"request",quote:"request 24 served path=/api/items/1"},{line:25,label:"info",value:"request",quote:"request 25 served path=/api/items/2"},{line:26,label:"warn",value:"slow",quote:"slow query took 126ms"},{line:27,label:"info",value:"request",quote:"request 27 served path=/api/items/4"},{line:28,label:"info",value:"request",quote:"request 28 served path=/api/items/5"},{line:29,label:"error",value:"payment",quote:"payment failed for order"},{line:30,label:"info",value:"request",quote:"request 30 served path=/api/items/7"},{line:31,label:"info",value:"request",quote:"request 31 served path=/api/items/8"},{line:32,label:"info",value:"request",quote:"request 32 served path=/api/items/9"},{line:33,label:"info",value:"request",quote:"request 33 served path=/api/items/10"},{line:34,label:"info",value:"request",quote:"request 34 served path=/api/items/11"},{line:35,label:"info",value:"request",quote:"request 35 served path=/api/items/12"},{line:36,label:"info",value:"request",quote:"request 36 served path=/api/items/13"},{line:37,label:"info",value:"request",quote:"request 37 served path=/api/items/14"},{line:38,label:"info",value:"request",quote:"request 38 served path=/api/items/15"},{line:39,label:"warn",value:"slow",quote:"slow query took 139ms"},{line:40,label:"info",value:"request",quote:"request 40 served path=/api/items/17"}],unverified_items:3,parts_read:3,lines_considered:40}
 @5ec0ec3f = {short:{documentId:"short",name:"short.log",totalLines:40,placement:"card",matchedLines:[],readLines:[[1,40]],citedLines:[]}}
-@35201dae = {turn:3,contextTokens:8192,systemTokens:300,inlineDocsTokens:0,docCardsTokens:517,historyTokens:12,activeToolsTokens:2050,standInsTokens:0,totalSentTokens:3656,freeTokens:4536,rawDocumentsTokens:1600,savingsPercent:0,tokenScale:1,toolListTokens:777,outputTokens:4372}
+@804241d2 = {turn:3,contextTokens:8192,systemTokens:289,inlineDocsTokens:0,docCardsTokens:497,historyTokens:13,activeToolsTokens:2005,standInsTokens:0,totalSentTokens:3560,freeTokens:4632,rawDocumentsTokens:1550,savingsPercent:0,tokenScale:1,toolListTokens:756,outputTokens:4468}
 @0a815517 = {role:"tools",calls:@fb1634d4,answers:[{call:@9d2763ae,result:@60b934bb}]}
 @fb1634d4 = [@9d2763ae]
 @9d2763ae = {id:"w2",name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors",output:"items",labels:["error","warn","info"]},source:"native"}
-@f5bf7d84 = {id:"w3",turn:3,name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},describe:"Analyze whole short.log",summary:@3bca46d4,startedAt:1750000000028,durationMs:1,resultChars:125,resultTokens:34,error:@933c4e59,result:@e03cbcb8}
+@f66c5e47 = {id:"w3",turn:3,name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},describe:"Analyze whole short.log",summary:@3bca46d4,startedAt:1750000000028,durationMs:1,resultChars:125,resultTokens:33,error:@933c4e59,result:@e03cbcb8}
 @3bca46d4 = "failed: Whole-document read limit (2) reached for short.log. Use search_document or read_document."
 @933c4e59 = "Whole-document read limit (2) reached for short.log. Use search_document or read_document."
 @e03cbcb8 = {document:"short.log",error:@933c4e59}
 @07d630f7 = {id:"w4",turn:3,name:"analyze_whole_document",args:{document_id:"short",task:" "},describe:"Analyze whole short.log",summary:"failed: task is required.",startedAt:1750000000031,durationMs:1,resultChars:29,resultTokens:8,error:"task is required.",result:{error:"task is required."}}
 @f9e7da76 = {document_id:"short",task:"Summarize the errors",labels:["label 1","label 2","label 3","label 4","label 5","label 6","label 7","label 8","label 9","label 10","label 11","label 12","label 13"]}
-@4a647ceb = {id:"w5",turn:3,name:"analyze_whole_document",args:@f9e7da76,describe:"Analyze whole short.log",summary:@3bca46d4,startedAt:1750000000034,durationMs:1,resultChars:125,resultTokens:34,error:@933c4e59,result:@e03cbcb8}
-@a01f2fe9 = {turn:4,contextTokens:8192,systemTokens:300,inlineDocsTokens:0,docCardsTokens:517,historyTokens:12,activeToolsTokens:1429,standInsTokens:632,totalSentTokens:3667,freeTokens:4525,rawDocumentsTokens:1600,savingsPercent:0,tokenScale:1,toolListTokens:777,outputTokens:4361}
+@40fae840 = {id:"w5",turn:3,name:"analyze_whole_document",args:@f9e7da76,describe:"Analyze whole short.log",summary:@3bca46d4,startedAt:1750000000034,durationMs:1,resultChars:125,resultTokens:33,error:@933c4e59,result:@e03cbcb8}
+@eb5faf21 = {turn:4,contextTokens:8192,systemTokens:289,inlineDocsTokens:0,docCardsTokens:497,historyTokens:13,activeToolsTokens:1401,standInsTokens:617,totalSentTokens:3573,freeTokens:4619,rawDocumentsTokens:1550,savingsPercent:0,tokenScale:1,toolListTokens:756,outputTokens:4455}
 @128df3d3 = {role:"tools",calls:@de5c5675,answers:[{call:@a525bcd9,result:{document:"short.log",dropped:true,parts_read:3,answer:"Final summary: one payment failed (L29). Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail. Detail.\u2026",note:"Masked stand-in: start of whole-file analysis preserved."}}]}
 @9231b73f = {role:"tools",calls:[@ed8c88bf,{id:"w4",name:"analyze_whole_document",args:{document_id:"short",task:" "},source:"native"},@057422c9],answers:[{call:@ed8c88bf,result:@e03cbcb8},{call:{id:"w4",name:"analyze_whole_document",args:{document_id:"short",task:" "},source:"native"},result:{error:"task is required."}},{call:@057422c9,result:@e03cbcb8}]}
 @ed8c88bf = {id:"w3",name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},source:"native"}
 @057422c9 = {id:"w5",name:"analyze_whole_document",args:@f9e7da76,source:"native"}
-@7d4c8921 = {id:"w6",turn:4,name:"read_document",args:{document_id:"short",start_line:1,end_line:2},describe:"Read short.log L1-2",summary:"lines 1-2",startedAt:1750000000042,durationMs:2,resultChars:218,resultTokens:104,result:@fc741cdc}
+@04c7e637 = {id:"w6",turn:4,name:"read_document",args:{document_id:"short",start_line:1,end_line:2},describe:"Read short.log L1-2",summary:"lines 1-2",startedAt:1750000000042,durationMs:2,resultChars:218,resultTokens:102,result:@fc741cdc}
 @fc741cdc = {document:"short.log",lines:"1-2",total_lines:40,content:"1| 2026-03-01T10:00:01Z INFO request 1 served path=/api/items/1 status=200\n2| 2026-03-01T10:00:02Z INFO request 2 served path=/api/items/2 status=200"}
-@4c5365cf = {turn:5,contextTokens:8192,systemTokens:300,inlineDocsTokens:0,docCardsTokens:517,historyTokens:12,activeToolsTokens:437,standInsTokens:1085,totalSentTokens:3128,freeTokens:5064,rawDocumentsTokens:1600,savingsPercent:0,tokenScale:1,toolListTokens:777,outputTokens:4900}
+@93e6eeb8 = {turn:5,contextTokens:8192,systemTokens:289,inlineDocsTokens:0,docCardsTokens:497,historyTokens:13,activeToolsTokens:429,standInsTokens:1061,totalSentTokens:3045,freeTokens:5147,rawDocumentsTokens:1550,savingsPercent:0,tokenScale:1,toolListTokens:756,outputTokens:4983}
 @b47696b3 = {role:"tools",calls:@fb1634d4,answers:[{call:@9d2763ae,result:{document:"short.log",dropped:true,total_items:40,counts_by_label:{info:36,warn:3,error:1},items:[{line:1,label:"info",value:"request",quote:"request 1 served path=/api/items/1"},{line:2,label:"info",value:"request",quote:"request 2 served path=/api/items/2"},{line:3,label:"info",value:"request",quote:"request 3 served path=/api/items/3"},{line:4,label:"info",value:"request",quote:"request 4 served path=/api/items/4"},{line:5,label:"info",value:"request",quote:"request 5 served path=/api/items/5"},{line:6,label:"info",value:"request",quote:"request 6 served path=/api/items/6"},{line:7,label:"info",value:"request",quote:"request 7 served path=/api/items/7"},{line:8,label:"info",value:"request",quote:"request 8 served path=/api/items/8"},{line:9,label:"info",value:"request",quote:"request 9 served path=/api/items/9"},{line:10,label:"info",value:"request",quote:"request 10 served path=/api/items/10"},{line:11,label:"info",value:"request",quote:"request 11 served path=/api/items/11"},{line:12,label:"info",value:"request",quote:"request 12 served path=/api/items/12"},{line:13,label:"warn",value:"slow",quote:"slow query took 113ms"},{line:14,label:"info",value:"request",quote:"request 14 served path=/api/items/14"},{line:15,label:"info",value:"request",quote:"request 15 served path=/api/items/15"}],note:"Masked stand-in: item counts and first items preserved."}}]}
 @44eeb214 = {role:"tools",calls:[{id:"w6",name:"read_document",args:{document_id:"short",start_line:1,end_line:2},source:"native"}],answers:[{call:{id:"w6",name:"read_document",args:{document_id:"short",start_line:1,end_line:2},source:"native"},result:@fc741cdc}]}
-@6f654f81 = {id:"w7",turn:5,name:"read_document",args:{document_id:"short",start_line:3,end_line:4},describe:"Read short.log L3-4",summary:"lines 3-4",startedAt:1750000000051,durationMs:2,resultChars:218,resultTokens:104,result:@3f716bf4}
+@7a0684bf = {id:"w7",turn:5,name:"read_document",args:{document_id:"short",start_line:3,end_line:4},describe:"Read short.log L3-4",summary:"lines 3-4",startedAt:1750000000051,durationMs:2,resultChars:218,resultTokens:102,result:@3f716bf4}
 @3f716bf4 = {document:"short.log",lines:"3-4",total_lines:40,content:"3| 2026-03-01T10:00:03Z INFO request 3 served path=/api/items/3 status=200\n4| 2026-03-01T10:00:04Z INFO request 4 served path=/api/items/4 status=200"}
-@fb44d92d = {turn:6,contextTokens:8192,systemTokens:300,inlineDocsTokens:0,docCardsTokens:517,historyTokens:12,activeToolsTokens:580,standInsTokens:1085,totalSentTokens:3271,freeTokens:4921,rawDocumentsTokens:1600,savingsPercent:0,tokenScale:1,toolListTokens:777,outputTokens:4757}
+@34d9e6f5 = {turn:6,contextTokens:8192,systemTokens:289,inlineDocsTokens:0,docCardsTokens:497,historyTokens:13,activeToolsTokens:569,standInsTokens:1061,totalSentTokens:3185,freeTokens:5007,rawDocumentsTokens:1550,savingsPercent:0,tokenScale:1,toolListTokens:756,outputTokens:4843}
 @d0db91ad = {checked:1,supported:1,unchecked:0,unsupported:[],citations:[{document:"short.log",documentId:"short",from:29,to:29,form:"line",status:"supported"}]}
 @cb6af74b = {short:{documentId:"short",name:"short.log",totalLines:40,placement:"card",matchedLines:[],readLines:[[1,40]],citedLines:[[29,29]]}}
 @2cb8f4e0 = {contextTokens:8192,maxRequestBytes:2000000,inlineTokens:1000,reservedTokens:2048,mapChunkTokens:700,maxMapChunks:20,toolResultCharacters:3200}
 @17870b45 = {id:"l1",turn:1,name:"analyze_whole_document",args:@f9e7da76,describe:"Analyze whole short.log",summary:"failed: labels takes up to 12 labels, each <= 40 chars.",startedAt:1750000000007,durationMs:1,resultChars:59,resultTokens:18,error:"labels takes up to 12 labels, each <= 40 chars.",result:{error:"labels takes up to 12 labels, each <= 40 chars."}}
-@6fd9d61e = {id:"l2",turn:1,name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},describe:"Analyze whole short.log",summary:"failed: Whole-document read limit (1) reached for short.log. Use search_document or read_document.",startedAt:1750000000010,durationMs:1,resultChars:125,resultTokens:34,error:@8e2bdcee,result:@0c5a8605}
+@16692d1d = {id:"l2",turn:1,name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},describe:"Analyze whole short.log",summary:"failed: Whole-document read limit (1) reached for short.log. Use search_document or read_document.",startedAt:1750000000010,durationMs:1,resultChars:125,resultTokens:33,error:@8e2bdcee,result:@0c5a8605}
 @8e2bdcee = "Whole-document read limit (1) reached for short.log. Use search_document or read_document."
 @0c5a8605 = {document:"short.log",error:@8e2bdcee}
-@bf15d125 = {turn:2,contextTokens:8192,systemTokens:300,inlineDocsTokens:0,docCardsTokens:517,historyTokens:12,activeToolsTokens:171,standInsTokens:0,totalSentTokens:1777,freeTokens:6415,rawDocumentsTokens:1600,savingsPercent:7.1,tokenScale:1,toolListTokens:777,outputTokens:6251}
+@f166b045 = {turn:2,contextTokens:8192,systemTokens:289,inlineDocsTokens:0,docCardsTokens:497,historyTokens:13,activeToolsTokens:168,standInsTokens:0,totalSentTokens:1723,freeTokens:6469,rawDocumentsTokens:1550,savingsPercent:7,tokenScale:1,toolListTokens:756,outputTokens:6305}
 @e284a1aa = {id:"l1",name:"analyze_whole_document",args:@f9e7da76,source:"native"}
 @103f31af = {id:"l2",name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},source:"native"}
 @f69aecba = {document_id:"short",task:"Summarize the errors",output:"items",lines_matching:{query:"WARN|ERROR",mode:"regex",context_lines:1}}
-@587b6c7e = {id:"f1",turn:1,name:"analyze_whole_document",args:@f69aecba,describe:"Analyze whole short.log",summary:"12 items",startedAt:1750000000007,durationMs:2,resultChars:1192,resultTokens:366,result:@3f4df36e}
+@1ff5eec0 = {id:"f1",turn:1,name:"analyze_whole_document",args:@f69aecba,describe:"Analyze whole short.log",summary:"12 items",startedAt:1750000000007,durationMs:2,resultChars:1192,resultTokens:359,result:@3f4df36e}
 @3f4df36e = {document:"short.log",total_items:12,counts_by_label:{info:8,warn:3,error:1},items:[{line:12,label:"info",value:"request",quote:"request 12 served path=/api/items/12"},{line:13,label:"warn",value:"slow",quote:"slow query took 113ms"},{line:14,label:"info",value:"request",quote:"request 14 served path=/api/items/14"},{line:25,label:"info",value:"request",quote:"request 25 served path=/api/items/2"},{line:26,label:"warn",value:"slow",quote:"slow query took 126ms"},{line:27,label:"info",value:"request",quote:"request 27 served path=/api/items/4"},{line:28,label:"info",value:"request",quote:"request 28 served path=/api/items/5"},{line:29,label:"error",value:"payment",quote:"payment failed for order"},{line:30,label:"info",value:"request",quote:"request 30 served path=/api/items/7"},{line:38,label:"info",value:"request",quote:"request 38 served path=/api/items/15"},{line:39,label:"warn",value:"slow",quote:"slow query took 139ms"},{line:40,label:"info",value:"request",quote:"request 40 served path=/api/items/17"}],unverified_items:1,parts_read:1,lines_considered:12}
-@ea901f01 = {turn:2,contextTokens:8192,systemTokens:300,inlineDocsTokens:0,docCardsTokens:517,historyTokens:12,activeToolsTokens:426,standInsTokens:0,totalSentTokens:2032,freeTokens:6160,rawDocumentsTokens:1600,savingsPercent:0,tokenScale:1,toolListTokens:777,outputTokens:5996}
+@7556e088 = {turn:2,contextTokens:8192,systemTokens:289,inlineDocsTokens:0,docCardsTokens:497,historyTokens:13,activeToolsTokens:418,standInsTokens:0,totalSentTokens:1973,freeTokens:6219,rawDocumentsTokens:1550,savingsPercent:0,tokenScale:1,toolListTokens:756,outputTokens:6055}
 @45265ee4 = {role:"tools",calls:[@0be23256],answers:[{call:@0be23256,result:@3f4df36e}]}
 @0be23256 = {id:"f1",name:"analyze_whole_document",args:@f69aecba,source:"native"}
-@2cf118ca = {id:"f2",turn:2,name:"read_document",args:{document_id:"short",start_line:1,end_line:2},describe:"Read short.log L1-2",summary:"lines 1-2",startedAt:1750000000015,durationMs:2,resultChars:218,resultTokens:104,result:@fc741cdc}
-@9eb074c1 = {turn:3,contextTokens:8192,systemTokens:300,inlineDocsTokens:0,docCardsTokens:517,historyTokens:12,activeToolsTokens:569,standInsTokens:0,totalSentTokens:2175,freeTokens:6017,rawDocumentsTokens:1600,savingsPercent:0,tokenScale:1,toolListTokens:777,outputTokens:5853}
+@f8042774 = {id:"f2",turn:2,name:"read_document",args:{document_id:"short",start_line:1,end_line:2},describe:"Read short.log L1-2",summary:"lines 1-2",startedAt:1750000000015,durationMs:2,resultChars:218,resultTokens:102,result:@fc741cdc}
+@cc51f2e7 = {turn:3,contextTokens:8192,systemTokens:289,inlineDocsTokens:0,docCardsTokens:497,historyTokens:13,activeToolsTokens:558,standInsTokens:0,totalSentTokens:2113,freeTokens:6079,rawDocumentsTokens:1550,savingsPercent:0,tokenScale:1,toolListTokens:756,outputTokens:5915}
 @9e75f14c = {role:"tools",calls:[{id:"f2",name:"read_document",args:{document_id:"short",start_line:1,end_line:2},source:"native"}],answers:[{call:{id:"f2",name:"read_document",args:{document_id:"short",start_line:1,end_line:2},source:"native"},result:@fc741cdc}]}
-@cbc36cd5 = {id:"f3",turn:3,name:"read_document",args:{document_id:"short",start_line:3,end_line:4},describe:"Read short.log L3-4",summary:"lines 3-4",startedAt:1750000000023,durationMs:2,resultChars:218,resultTokens:104,result:@3f716bf4}
+@3fac3e5b = {id:"f3",turn:3,name:"read_document",args:{document_id:"short",start_line:3,end_line:4},describe:"Read short.log L3-4",summary:"lines 3-4",startedAt:1750000000023,durationMs:2,resultChars:218,resultTokens:102,result:@3f716bf4}
 @102377fa = {short:{documentId:"short",name:"short.log",totalLines:40,placement:"card",matchedLines:[],readLines:[[1,4],[12,14],[25,30],[38,40]],citedLines:[]}}
-@58a58dc1 = {turn:4,contextTokens:8192,systemTokens:300,inlineDocsTokens:0,docCardsTokens:517,historyTokens:12,activeToolsTokens:712,standInsTokens:0,totalSentTokens:2318,freeTokens:5874,rawDocumentsTokens:1600,savingsPercent:0,tokenScale:1,toolListTokens:777,outputTokens:5710}
-@2d0acdfc = {turn:1,contextTokens:8192,systemTokens:271,inlineDocsTokens:0,docCardsTokens:517,historyTokens:12,activeToolsTokens:0,standInsTokens:0,totalSentTokens:1392,freeTokens:6800,rawDocumentsTokens:1600,savingsPercent:26.1,tokenScale:1,toolListTokens:592,outputTokens:6636}
+@f072b1dc = {turn:4,contextTokens:8192,systemTokens:289,inlineDocsTokens:0,docCardsTokens:497,historyTokens:13,activeToolsTokens:698,standInsTokens:0,totalSentTokens:2253,freeTokens:5939,rawDocumentsTokens:1550,savingsPercent:0,tokenScale:1,toolListTokens:756,outputTokens:5775}
+@a4348266 = {turn:1,contextTokens:8192,systemTokens:261,inlineDocsTokens:0,docCardsTokens:497,historyTokens:13,activeToolsTokens:0,standInsTokens:0,totalSentTokens:1348,freeTokens:6844,rawDocumentsTokens:1550,savingsPercent:26.1,tokenScale:1,toolListTokens:577,outputTokens:6680}
 @2f2f32b0 = [@f9592a96,@e020d82d,@02d7dee5]
-@eb14861b = {id:"n1",turn:1,name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},describe:"Analyze whole short.log",summary:"3 parts",startedAt:1750000000007,durationMs:5,resultChars:3412,resultTokens:840,result:@951c5e84}
-@2f1b0f8b = {turn:2,contextTokens:8192,systemTokens:271,inlineDocsTokens:0,docCardsTokens:517,historyTokens:12,activeToolsTokens:876,standInsTokens:0,totalSentTokens:2268,freeTokens:5924,rawDocumentsTokens:1600,savingsPercent:0,tokenScale:1,toolListTokens:592,outputTokens:5760}
+@8ce63bf9 = {id:"n1",turn:1,name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},describe:"Analyze whole short.log",summary:"3 parts",startedAt:1750000000007,durationMs:5,resultChars:3412,resultTokens:819,result:@951c5e84}
+@2912cffb = {turn:2,contextTokens:8192,systemTokens:261,inlineDocsTokens:0,docCardsTokens:497,historyTokens:13,activeToolsTokens:854,standInsTokens:0,totalSentTokens:2202,freeTokens:5990,rawDocumentsTokens:1550,savingsPercent:0,tokenScale:1,toolListTokens:577,outputTokens:5826}
 @a938723e = {id:"n1",name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},source:"native"}
 @ced56e4c = {short:{documentId:"short",name:"short.log",totalLines:40,placement:"card",matchedLines:[],readLines:[],citedLines:[[29,29]]}}
-@dcb97e56 = {id:"g1",turn:1,name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},describe:"Analyze whole short.log",summary:"failed: analyze_whole_document is unavailable: model adapter does not implement generateText.",startedAt:1750000000007,durationMs:0,resultChars:97,resultTokens:23,error:@f3df6864,result:{error:@f3df6864}}
+@ba6f28cd = {id:"g1",turn:1,name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},describe:"Analyze whole short.log",summary:"failed: analyze_whole_document is unavailable: model adapter does not implement generateText.",startedAt:1750000000007,durationMs:0,resultChars:97,resultTokens:22,error:@f3df6864,result:{error:@f3df6864}}
 @f3df6864 = "analyze_whole_document is unavailable: model adapter does not implement generateText."
-@cce9a2f5 = {turn:2,contextTokens:8192,systemTokens:271,inlineDocsTokens:0,docCardsTokens:517,historyTokens:12,activeToolsTokens:59,standInsTokens:0,totalSentTokens:1451,freeTokens:6741,rawDocumentsTokens:1600,savingsPercent:22.9,tokenScale:1,toolListTokens:592,outputTokens:6577}
+@848afbee = {turn:2,contextTokens:8192,systemTokens:261,inlineDocsTokens:0,docCardsTokens:497,historyTokens:13,activeToolsTokens:57,standInsTokens:0,totalSentTokens:1405,freeTokens:6787,rawDocumentsTokens:1550,savingsPercent:23,tokenScale:1,toolListTokens:577,outputTokens:6623}
 @d8108969 = {id:"g1",name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},source:"native"}
-@f67ff24f = {inline:[],searchable:@fa512336,inlineTokens:0,inlineBytes:0,totalDocumentTokens:1600,inlineThreshold:1000,cards:{short:$2cab35c5},decisions:@a2fa2200}
-@165e9fa8 = {turn:1,contextTokens:8192,systemTokens:271,inlineDocsTokens:0,docCardsTokens:521,historyTokens:12,activeToolsTokens:0,standInsTokens:0,totalSentTokens:1396,freeTokens:6796,rawDocumentsTokens:1600,savingsPercent:25.9,tokenScale:1,toolListTokens:592,outputTokens:6632}
-@9f8e4c7b = {role:"user",parts:[{text:$2cab35c5},{text:"What failed?"}]}
-@3519b461 = {id:"c1",turn:1,name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},describe:"Analyze whole short.log",summary:"failed: Reading short.log requires 3 parts, exceeding maxMapChunks (1). Use search_document or lines_matching to filter first.",startedAt:1750000000007,durationMs:1,resultChars:130,resultTokens:34,error:@984d2c5a,result:@bc1a7d9c}
+@f08a4c67 = {inline:[],searchable:@0c6cfd2e,inlineTokens:0,inlineBytes:0,totalDocumentTokens:1550,inlineThreshold:1000,cards:{short:$fa8d6941},decisions:@f7b9b2fc}
+@f76ccf77 = {turn:1,contextTokens:8192,systemTokens:261,inlineDocsTokens:0,docCardsTokens:500,historyTokens:13,activeToolsTokens:0,standInsTokens:0,totalSentTokens:1351,freeTokens:6841,rawDocumentsTokens:1550,savingsPercent:25.9,tokenScale:1,toolListTokens:577,outputTokens:6677}
+@aaadd5a3 = {role:"user",parts:[{text:$fa8d6941},{text:"What failed?"}]}
+@ca90369c = {id:"c1",turn:1,name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},describe:"Analyze whole short.log",summary:"failed: Reading short.log requires 3 parts, exceeding maxMapChunks (1). Use search_document or lines_matching to filter first.",startedAt:1750000000007,durationMs:1,resultChars:130,resultTokens:33,error:@984d2c5a,result:@bc1a7d9c}
 @984d2c5a = "Reading short.log requires 3 parts, exceeding maxMapChunks (1). Use search_document or lines_matching to filter first."
 @bc1a7d9c = {error:@984d2c5a}
-@7be7e9ac = {turn:2,contextTokens:8192,systemTokens:271,inlineDocsTokens:0,docCardsTokens:521,historyTokens:12,activeToolsTokens:70,standInsTokens:0,totalSentTokens:1466,freeTokens:6726,rawDocumentsTokens:1600,savingsPercent:22.1,tokenScale:1,toolListTokens:592,outputTokens:6562}
+@57b052ba = {turn:2,contextTokens:8192,systemTokens:261,inlineDocsTokens:0,docCardsTokens:500,historyTokens:13,activeToolsTokens:68,standInsTokens:0,totalSentTokens:1419,freeTokens:6773,rawDocumentsTokens:1550,savingsPercent:22.2,tokenScale:1,toolListTokens:577,outputTokens:6609}
 @fa16badd = {id:"c1",name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},source:"native"}
-@5339f56c = {id:"u1",turn:1,name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},describe:"Analyze whole short.log",summary:"3 parts",startedAt:1750000000007,durationMs:5,resultChars:3412,resultTokens:840,result:@951c5e84}
+@8a9b503e = {id:"u1",turn:1,name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},describe:"Analyze whole short.log",summary:"3 parts",startedAt:1750000000007,durationMs:5,resultChars:3412,resultTokens:819,result:@951c5e84}
 @c14d540b = {id:"u1",name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},source:"native"}
-@3015692f = [@84d0eda4,@379002de]
-@0b4f78c2 = {id:"k1",turn:1,name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},describe:"Analyze whole short.log",summary:"3 parts",startedAt:1750000000007,durationMs:5,resultChars:3412,resultTokens:840,result:@951c5e84}
+@f7e46029 = [@9cbff6df,@9c51a33d]
+@07a30d5c = {id:"k1",turn:1,name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},describe:"Analyze whole short.log",summary:"3 parts",startedAt:1750000000007,durationMs:5,resultChars:3412,resultTokens:819,result:@951c5e84}
 @179b8055 = {id:"k1",name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},source:"native"}
-@2b608be0 = {id:"q1",turn:1,name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},describe:"Analyze whole short.log",summary:"3 parts",startedAt:1750000000007,durationMs:5,resultChars:3412,resultTokens:840,result:@951c5e84}
+@4223974a = {id:"q1",turn:1,name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},describe:"Analyze whole short.log",summary:"3 parts",startedAt:1750000000007,durationMs:5,resultChars:3412,resultTokens:819,result:@951c5e84}
 @b497ec2f = {id:"q1",name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},source:"native"}
-@d241c60a = {id:"p1",turn:1,name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},describe:"Analyze whole short.log",summary:"3 parts",startedAt:1750000000007,durationMs:5,resultChars:3429,resultTokens:846,result:@3bb492a1}
+@41615939 = {id:"p1",turn:1,name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},describe:"Analyze whole short.log",summary:"3 parts",startedAt:1750000000007,durationMs:5,resultChars:3429,resultTokens:825,result:@3bb492a1}
 @3bb492a1 = {document:"short.log",answer:@af3ab35e,parts_read:3,relevant_parts:1,lines_considered:40,failed_parts:1}
-@254283d0 = {turn:2,contextTokens:8192,systemTokens:300,inlineDocsTokens:0,docCardsTokens:517,historyTokens:12,activeToolsTokens:882,standInsTokens:0,totalSentTokens:2488,freeTokens:5704,rawDocumentsTokens:1600,savingsPercent:0,tokenScale:1,toolListTokens:777,outputTokens:5540}
+@d99b1622 = {turn:2,contextTokens:8192,systemTokens:289,inlineDocsTokens:0,docCardsTokens:497,historyTokens:13,activeToolsTokens:860,standInsTokens:0,totalSentTokens:2415,freeTokens:5777,rawDocumentsTokens:1550,savingsPercent:0,tokenScale:1,toolListTokens:756,outputTokens:5613}
 @27b482c4 = {id:"p1",name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},source:"native"}
 
 == an answer, then items; a third read, an empty task and too many labels; two more rounds so that the first two are replaced
 store.get "short"
-e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@2d4fdc33,bypassHarness:false}
-e2 before=d9e5abf5 {type:"coverage_update",timestamp:1750000000002,coverage:@09476f42}
-e3 before=f23ad7cf {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
-e4 before=8520db27 {type:"token_budget",timestamp:1750000000004,snapshot:@84d0eda4}
-send 1 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$aaf6f75a,messages:@7dd33c77,tools:@40ceba3e,toolChoice:"auto",maxOutputTokens:6422}
-e5 before=8d04e6d8 {type:"tool_call_start",timestamp:1750000000006,turn:1,callId:"w1",name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},describe:"Analyze whole short.log"}
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@b8a6c403,bypassHarness:false}
+e2 before=87232579 {type:"coverage_update",timestamp:1750000000002,coverage:@09476f42}
+e3 before=18c94ac3 {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
+e4 before=496a97bb {type:"token_budget",timestamp:1750000000004,snapshot:@9cbff6df}
+send 1 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$aaf6f75a,messages:@7e57cc6b,tools:@40ceba3e,toolChoice:"auto",maxOutputTokens:6473}
+e5 before=2617a9f9 {type:"tool_call_start",timestamp:1750000000006,turn:1,callId:"w1",name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},describe:"Analyze whole short.log"}
 store.get "short"
 generateText 1 keys=system,prompt,maxOutputTokens,signal,onTruncated,onUsage hooks=signal:undefined,onTruncated:function,onUsage:function this=other {system:$eb96a7ad,prompt:$656ff94b,maxOutputTokens:2048}
 generateText 2 keys=system,prompt,maxOutputTokens,signal,onTruncated,onUsage hooks=signal:undefined,onTruncated:function,onUsage:function this=other {system:$eb96a7ad,prompt:$34ec0c0e,maxOutputTokens:2048}
 generateText 3 keys=system,prompt,maxOutputTokens,signal,onTruncated,onUsage hooks=signal:undefined,onTruncated:function,onUsage:function this=other {system:$eb96a7ad,prompt:$0466f5f8,maxOutputTokens:2048}
 generateText 4 keys=system,prompt,maxOutputTokens,signal,onTruncated,onUsage hooks=signal:undefined,onTruncated:function,onUsage:function this=other {system:$629b814e,prompt:$9093aa28,maxOutputTokens:2048}
-e6 before=cb980d0d {type:"tool_call_end",timestamp:1750000000012,step:@a99de4c6}
-e7 before=22798603 {type:"coverage_update",timestamp:1750000000013,coverage:@09476f42}
-e8 before=3a3425f7 {type:"turn_start",timestamp:1750000000014,turn:2,maxTurns:8,phase:"tools"}
-e9 before=a8773032 {type:"token_budget",timestamp:1750000000015,snapshot:@379002de}
-send 2 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$aaf6f75a,messages:[@5f08a827,@e7bab8c0],tools:@40ceba3e,toolChoice:"auto",maxOutputTokens:5546}
-e10 before=ccfa002f {type:"tool_call_start",timestamp:1750000000017,turn:2,callId:"w2",name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors",output:"items",labels:["error","warn","info"]},describe:"Analyze whole short.log"}
+e6 before=b69e4924 {type:"tool_call_end",timestamp:1750000000012,step:@808f6958}
+e7 before=facfa16c {type:"coverage_update",timestamp:1750000000013,coverage:@09476f42}
+e8 before=e8f2ef30 {type:"turn_start",timestamp:1750000000014,turn:2,maxTurns:8,phase:"tools"}
+e9 before=4349bf1d {type:"token_budget",timestamp:1750000000015,snapshot:@9c51a33d}
+send 2 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$aaf6f75a,messages:[@26f740ef,@e7bab8c0],tools:@40ceba3e,toolChoice:"auto",maxOutputTokens:5619}
+e10 before=835f1315 {type:"tool_call_start",timestamp:1750000000017,turn:2,callId:"w2",name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors",output:"items",labels:["error","warn","info"]},describe:"Analyze whole short.log"}
 store.get "short"
 generateText 5 keys=system,prompt,maxOutputTokens,signal,onTruncated,onUsage hooks=signal:undefined,onTruncated:function,onUsage:function this=other {system:$eb96a7ad,prompt:$820c591a,maxOutputTokens:2048}
 generateText 6 keys=system,prompt,maxOutputTokens,signal,onTruncated,onUsage hooks=signal:undefined,onTruncated:function,onUsage:function this=other {system:$eb96a7ad,prompt:$86f29bfa,maxOutputTokens:2048}
 generateText 7 keys=system,prompt,maxOutputTokens,signal,onTruncated,onUsage hooks=signal:undefined,onTruncated:function,onUsage:function this=other {system:$eb96a7ad,prompt:$c790793d,maxOutputTokens:2048}
-e11 before=9b6fcf64 changed=e2,e7 {type:"tool_call_end",timestamp:1750000000022,step:@246f16dd}
-e12 before=4f90d49c {type:"coverage_update",timestamp:1750000000023,coverage:@5ec0ec3f}
-e13 before=cf8c675c {type:"turn_start",timestamp:1750000000024,turn:3,maxTurns:8,phase:"tools"}
-e14 before=2d30552f {type:"token_budget",timestamp:1750000000025,snapshot:@35201dae}
-send 3 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$aaf6f75a,messages:[@5f08a827,@e7bab8c0,@0a815517],tools:@40ceba3e,toolChoice:"auto",maxOutputTokens:4372}
-e15 before=ebddeb3f {type:"tool_call_start",timestamp:1750000000027,turn:3,callId:"w3",name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},describe:"Analyze whole short.log"}
+e11 before=0627c9be changed=e2,e7 {type:"tool_call_end",timestamp:1750000000022,step:@4d17bbf8}
+e12 before=132f2511 {type:"coverage_update",timestamp:1750000000023,coverage:@5ec0ec3f}
+e13 before=6804da31 {type:"turn_start",timestamp:1750000000024,turn:3,maxTurns:8,phase:"tools"}
+e14 before=e5611036 {type:"token_budget",timestamp:1750000000025,snapshot:@804241d2}
+send 3 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$aaf6f75a,messages:[@26f740ef,@e7bab8c0,@0a815517],tools:@40ceba3e,toolChoice:"auto",maxOutputTokens:4468}
+e15 before=50478708 {type:"tool_call_start",timestamp:1750000000027,turn:3,callId:"w3",name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},describe:"Analyze whole short.log"}
 store.get "short"
-e16 before=c7053cef {type:"tool_call_end",timestamp:1750000000029,step:@f5bf7d84}
-e17 before=aed4d917 {type:"tool_call_start",timestamp:1750000000030,turn:3,callId:"w4",name:"analyze_whole_document",args:{document_id:"short",task:" "},describe:"Analyze whole short.log"}
+e16 before=689b699c {type:"tool_call_end",timestamp:1750000000029,step:@f66c5e47}
+e17 before=b8b0af13 {type:"tool_call_start",timestamp:1750000000030,turn:3,callId:"w4",name:"analyze_whole_document",args:{document_id:"short",task:" "},describe:"Analyze whole short.log"}
 store.get "short"
-e18 before=b9f4a629 {type:"tool_call_end",timestamp:1750000000032,step:@07d630f7}
-e19 before=e2b8b356 {type:"tool_call_start",timestamp:1750000000033,turn:3,callId:"w5",name:"analyze_whole_document",args:@f9e7da76,describe:"Analyze whole short.log"}
+e18 before=3f444b3d {type:"tool_call_end",timestamp:1750000000032,step:@07d630f7}
+e19 before=33752bda {type:"tool_call_start",timestamp:1750000000033,turn:3,callId:"w5",name:"analyze_whole_document",args:@f9e7da76,describe:"Analyze whole short.log"}
 store.get "short"
-e20 before=1350cfab {type:"tool_call_end",timestamp:1750000000035,step:@4a647ceb}
-e21 before=a885f175 {type:"coverage_update",timestamp:1750000000036,coverage:@5ec0ec3f}
-e22 before=f6e0fd1f {type:"turn_start",timestamp:1750000000037,turn:4,maxTurns:8,phase:"tools"}
-e23 before=a6e54edd {type:"masking_applied",timestamp:1750000000038,turn:4,roundsMasked:1,tokensFreed:216,keepFullRounds:2}
-e24 before=a0d9cd35 {type:"token_budget",timestamp:1750000000039,snapshot:@a01f2fe9}
-send 4 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$aaf6f75a,messages:[@5f08a827,@128df3d3,@0a815517,@9231b73f],tools:@40ceba3e,toolChoice:"auto",maxOutputTokens:4361}
-e25 before=ecf93fdd {type:"tool_call_start",timestamp:1750000000041,turn:4,callId:"w6",name:"read_document",args:{document_id:"short",start_line:1,end_line:2},describe:"Read short.log L1-2"}
+e20 before=b1f01b57 {type:"tool_call_end",timestamp:1750000000035,step:@40fae840}
+e21 before=9b06008c {type:"coverage_update",timestamp:1750000000036,coverage:@5ec0ec3f}
+e22 before=2e5031ca {type:"turn_start",timestamp:1750000000037,turn:4,maxTurns:8,phase:"tools"}
+e23 before=2c043800 {type:"masking_applied",timestamp:1750000000038,turn:4,roundsMasked:1,tokensFreed:210,keepFullRounds:2}
+e24 before=3f9b7b6e {type:"token_budget",timestamp:1750000000039,snapshot:@eb5faf21}
+send 4 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$aaf6f75a,messages:[@26f740ef,@128df3d3,@0a815517,@9231b73f],tools:@40ceba3e,toolChoice:"auto",maxOutputTokens:4455}
+e25 before=1fec6504 {type:"tool_call_start",timestamp:1750000000041,turn:4,callId:"w6",name:"read_document",args:{document_id:"short",start_line:1,end_line:2},describe:"Read short.log L1-2"}
 store.get "short"
 store.readLines "short" 1 2
-e26 before=2665d412 {type:"tool_call_end",timestamp:1750000000044,step:@7d4c8921}
-e27 before=6581c0f8 {type:"coverage_update",timestamp:1750000000045,coverage:@5ec0ec3f}
-e28 before=ab2eed04 {type:"turn_start",timestamp:1750000000046,turn:5,maxTurns:8,phase:"tools"}
-e29 before=3c07c0a9 {type:"masking_applied",timestamp:1750000000047,turn:5,roundsMasked:2,tokensFreed:898,keepFullRounds:2}
-e30 before=f5294737 {type:"token_budget",timestamp:1750000000048,snapshot:@4c5365cf}
-send 5 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$aaf6f75a,messages:[@5f08a827,@128df3d3,@b47696b3,@9231b73f,@44eeb214],tools:@40ceba3e,toolChoice:"auto",maxOutputTokens:4900}
-e31 before=570725a5 {type:"tool_call_start",timestamp:1750000000050,turn:5,callId:"w7",name:"read_document",args:{document_id:"short",start_line:3,end_line:4},describe:"Read short.log L3-4"}
+e26 before=d2355181 {type:"tool_call_end",timestamp:1750000000044,step:@04c7e637}
+e27 before=14152911 {type:"coverage_update",timestamp:1750000000045,coverage:@5ec0ec3f}
+e28 before=d2fe1761 {type:"turn_start",timestamp:1750000000046,turn:5,maxTurns:8,phase:"tools"}
+e29 before=5c6a7dc8 {type:"masking_applied",timestamp:1750000000047,turn:5,roundsMasked:2,tokensFreed:878,keepFullRounds:2}
+e30 before=65c5df64 {type:"token_budget",timestamp:1750000000048,snapshot:@93e6eeb8}
+send 5 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$aaf6f75a,messages:[@26f740ef,@128df3d3,@b47696b3,@9231b73f,@44eeb214],tools:@40ceba3e,toolChoice:"auto",maxOutputTokens:4983}
+e31 before=2babb94d {type:"tool_call_start",timestamp:1750000000050,turn:5,callId:"w7",name:"read_document",args:{document_id:"short",start_line:3,end_line:4},describe:"Read short.log L3-4"}
 store.get "short"
 store.readLines "short" 3 4
-e32 before=ed239a5e {type:"tool_call_end",timestamp:1750000000053,step:@6f654f81}
-e33 before=46725dec {type:"coverage_update",timestamp:1750000000054,coverage:@5ec0ec3f}
-e34 before=8557139e {type:"turn_start",timestamp:1750000000055,turn:6,maxTurns:8,phase:"tools"}
-e35 before=636307b6 {type:"masking_applied",timestamp:1750000000056,turn:6,roundsMasked:2,tokensFreed:898,keepFullRounds:2}
-e36 before=42aca85d {type:"token_budget",timestamp:1750000000057,snapshot:@fb44d92d}
-send 6 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$aaf6f75a,messages:[@5f08a827,@128df3d3,@b47696b3,@9231b73f,@44eeb214,{role:"tools",calls:[{id:"w7",name:"read_document",args:{document_id:"short",start_line:3,end_line:4},source:"native"}],answers:[{call:{id:"w7",name:"read_document",args:{document_id:"short",start_line:3,end_line:4},source:"native"},result:@3f716bf4}]}],tools:@40ceba3e,toolChoice:"auto",maxOutputTokens:4757}
+e32 before=88e10b76 {type:"tool_call_end",timestamp:1750000000053,step:@7a0684bf}
+e33 before=69181296 {type:"coverage_update",timestamp:1750000000054,coverage:@5ec0ec3f}
+e34 before=4368fa98 {type:"turn_start",timestamp:1750000000055,turn:6,maxTurns:8,phase:"tools"}
+e35 before=cba625a8 {type:"masking_applied",timestamp:1750000000056,turn:6,roundsMasked:2,tokensFreed:878,keepFullRounds:2}
+e36 before=30626c91 {type:"token_budget",timestamp:1750000000057,snapshot:@34d9e6f5}
+send 6 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$aaf6f75a,messages:[@26f740ef,@128df3d3,@b47696b3,@9231b73f,@44eeb214,{role:"tools",calls:[{id:"w7",name:"read_document",args:{document_id:"short",start_line:3,end_line:4},source:"native"}],answers:[{call:{id:"w7",name:"read_document",args:{document_id:"short",start_line:3,end_line:4},source:"native"},result:@3f716bf4}]}],tools:@40ceba3e,toolChoice:"auto",maxOutputTokens:4843}
 onText "One payment failed (short.log L29)."
-e37 before=30e04cfd {type:"text_delta",timestamp:1750000000060,turn:6,delta:"One payment failed (short.log L29)."}
-e38 before=e2b85ee0 changed=e2,e7,e12,e21,e27,e33 {type:"citations_verified",timestamp:1750000000061,report:@d0db91ad}
-e39 before=388e530b {type:"coverage_update",timestamp:1750000000062,coverage:@cb6af74b}
-e40 before=da844dd4 {type:"complete",timestamp:1750000000063,result:<result>}
-returned (the result of e40) {text:"One payment failed (short.log L29).",answered:true,bypassed:false,plan:@2d4fdc33,budget:@2cb8f4e0,turns:6,finishReason:undefined,usage:{requests:13,inputTokens:960,cachedInputTokens:30,outputTokens:550,thoughtTokens:15},evidence:[{tool:"analyze_whole_document",documentId:"short",document:"short.log",callId:"w1",whole:true,query:"Summarize the errors"},{tool:"analyze_whole_document",documentId:"short",document:"short.log",callId:"w2",lines:[[1,40]],whole:true,query:"Summarize the errors"},{tool:"read_document",documentId:"short",document:"short.log",callId:"w6",lines:[[1,2]]},{tool:"read_document",documentId:"short",document:"short.log",callId:"w7",lines:[[3,4]]}],citations:@d0db91ad,coverage:@cb6af74b,toolTurns:[{role:"tools",calls:[{id:"w1",name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},source:"native",result:@951c5e84}]},{role:"tools",calls:[{id:"w2",name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors",output:"items",labels:["error","warn","info"]},source:"native",result:@60b934bb}]},{role:"tools",calls:[{id:"w3",name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},source:"native",result:@e03cbcb8},{id:"w4",name:"analyze_whole_document",args:{document_id:"short",task:" "},source:"native",result:{error:"task is required."}},{id:"w5",name:"analyze_whole_document",args:@f9e7da76,source:"native",result:@e03cbcb8}]},{role:"tools",calls:[{id:"w6",name:"read_document",args:{document_id:"short",start_line:1,end_line:2},source:"native",result:@fc741cdc}]},{role:"tools",calls:[{id:"w7",name:"read_document",args:{document_id:"short",start_line:3,end_line:4},source:"native",result:@3f716bf4}]}],steps:[@a99de4c6,@246f16dd,@f5bf7d84,@07d630f7,@4a647ceb,@7d4c8921,@6f654f81],budgetSnapshots:[@84d0eda4,@379002de,@35201dae,@a01f2fe9,@4c5365cf,@fb44d92d],events:<e1..e40>,rawDocumentsTokens:1600,finalSentTokens:3271,savingsPercent:0,tokenScale:1}
+e37 before=933f7bc1 {type:"text_delta",timestamp:1750000000060,turn:6,delta:"One payment failed (short.log L29)."}
+e38 before=91bacef4 changed=e2,e7,e12,e21,e27,e33 {type:"citations_verified",timestamp:1750000000061,report:@d0db91ad}
+e39 before=202dc27f {type:"coverage_update",timestamp:1750000000062,coverage:@cb6af74b}
+e40 before=7ecce1a0 {type:"complete",timestamp:1750000000063,result:<result>}
+returned (the result of e40) {text:"One payment failed (short.log L29).",answered:true,bypassed:false,plan:@b8a6c403,budget:@2cb8f4e0,turns:6,finishReason:undefined,usage:{requests:13,inputTokens:960,cachedInputTokens:30,outputTokens:550,thoughtTokens:15},evidence:[{tool:"analyze_whole_document",documentId:"short",document:"short.log",callId:"w1",whole:true,query:"Summarize the errors"},{tool:"analyze_whole_document",documentId:"short",document:"short.log",callId:"w2",lines:[[1,40]],whole:true,query:"Summarize the errors"},{tool:"read_document",documentId:"short",document:"short.log",callId:"w6",lines:[[1,2]]},{tool:"read_document",documentId:"short",document:"short.log",callId:"w7",lines:[[3,4]]}],citations:@d0db91ad,coverage:@cb6af74b,toolTurns:[{role:"tools",calls:[{id:"w1",name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},source:"native",result:@951c5e84}]},{role:"tools",calls:[{id:"w2",name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors",output:"items",labels:["error","warn","info"]},source:"native",result:@60b934bb}]},{role:"tools",calls:[{id:"w3",name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},source:"native",result:@e03cbcb8},{id:"w4",name:"analyze_whole_document",args:{document_id:"short",task:" "},source:"native",result:{error:"task is required."}},{id:"w5",name:"analyze_whole_document",args:@f9e7da76,source:"native",result:@e03cbcb8}]},{role:"tools",calls:[{id:"w6",name:"read_document",args:{document_id:"short",start_line:1,end_line:2},source:"native",result:@fc741cdc}]},{role:"tools",calls:[{id:"w7",name:"read_document",args:{document_id:"short",start_line:3,end_line:4},source:"native",result:@3f716bf4}]}],steps:[@808f6958,@4d17bbf8,@f66c5e47,@07d630f7,@40fae840,@04c7e637,@7a0684bf],budgetSnapshots:[@9cbff6df,@9c51a33d,@804241d2,@eb5faf21,@93e6eeb8,@34d9e6f5],events:<e1..e40>,rawDocumentsTokens:1550,finalSentTokens:3185,savingsPercent:0,tokenScale:1}
 e2 at the end {type:"coverage_update",timestamp:1750000000002,coverage:@cb6af74b}
 e7 at the end {type:"coverage_update",timestamp:1750000000013,coverage:@cb6af74b}
 e12 at the end {type:"coverage_update",timestamp:1750000000023,coverage:@cb6af74b}
@@ -206,27 +206,27 @@ counts: 6 requests, 40 events, 0 scripted replies left
 
 == a call refused for its labels still uses up a read (limit 1.9 counts as 1)
 store.get "short"
-e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@2d4fdc33,bypassHarness:false}
-e2 before=d9e5abf5 {type:"coverage_update",timestamp:1750000000002,coverage:@09476f42}
-e3 before=f23ad7cf {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
-e4 before=8520db27 {type:"token_budget",timestamp:1750000000004,snapshot:@84d0eda4}
-send 1 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$aaf6f75a,messages:@7dd33c77,tools:@40ceba3e,toolChoice:"auto",maxOutputTokens:6422}
-e5 before=8d04e6d8 {type:"tool_call_start",timestamp:1750000000006,turn:1,callId:"l1",name:"analyze_whole_document",args:@f9e7da76,describe:"Analyze whole short.log"}
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@b8a6c403,bypassHarness:false}
+e2 before=87232579 {type:"coverage_update",timestamp:1750000000002,coverage:@09476f42}
+e3 before=18c94ac3 {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
+e4 before=496a97bb {type:"token_budget",timestamp:1750000000004,snapshot:@9cbff6df}
+send 1 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$aaf6f75a,messages:@7e57cc6b,tools:@40ceba3e,toolChoice:"auto",maxOutputTokens:6473}
+e5 before=2617a9f9 {type:"tool_call_start",timestamp:1750000000006,turn:1,callId:"l1",name:"analyze_whole_document",args:@f9e7da76,describe:"Analyze whole short.log"}
 store.get "short"
-e6 before=c1f81a02 {type:"tool_call_end",timestamp:1750000000008,step:@17870b45}
-e7 before=fc4f2254 {type:"tool_call_start",timestamp:1750000000009,turn:1,callId:"l2",name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},describe:"Analyze whole short.log"}
+e6 before=f4d3a061 {type:"tool_call_end",timestamp:1750000000008,step:@17870b45}
+e7 before=b355442d {type:"tool_call_start",timestamp:1750000000009,turn:1,callId:"l2",name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},describe:"Analyze whole short.log"}
 store.get "short"
-e8 before=ad7a44ea {type:"tool_call_end",timestamp:1750000000011,step:@6fd9d61e}
-e9 before=6c5af72b {type:"coverage_update",timestamp:1750000000012,coverage:@09476f42}
-e10 before=07b43c88 {type:"turn_start",timestamp:1750000000013,turn:2,maxTurns:8,phase:"tools"}
-e11 before=534de69a {type:"token_budget",timestamp:1750000000014,snapshot:@bf15d125}
-send 2 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$aaf6f75a,messages:[@5f08a827,{role:"tools",calls:[@e284a1aa,@103f31af],answers:[{call:@e284a1aa,result:{error:"labels takes up to 12 labels, each <= 40 chars."}},{call:@103f31af,result:@0c5a8605}]}],tools:@40ceba3e,toolChoice:"auto",maxOutputTokens:6251}
+e8 before=304ac623 {type:"tool_call_end",timestamp:1750000000011,step:@16692d1d}
+e9 before=dbb50879 {type:"coverage_update",timestamp:1750000000012,coverage:@09476f42}
+e10 before=36c5c216 {type:"turn_start",timestamp:1750000000013,turn:2,maxTurns:8,phase:"tools"}
+e11 before=d00c7af4 {type:"token_budget",timestamp:1750000000014,snapshot:@f166b045}
+send 2 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$aaf6f75a,messages:[@26f740ef,{role:"tools",calls:[@e284a1aa,@103f31af],answers:[{call:@e284a1aa,result:{error:"labels takes up to 12 labels, each <= 40 chars."}},{call:@103f31af,result:@0c5a8605}]}],tools:@40ceba3e,toolChoice:"auto",maxOutputTokens:6305}
 onText "Nothing."
-e12 before=8ce2ac8b {type:"text_delta",timestamp:1750000000017,turn:2,delta:"Nothing."}
-e13 before=c21e6860 {type:"citations_verified",timestamp:1750000000018,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
-e14 before=dc49541f {type:"coverage_update",timestamp:1750000000019,coverage:@09476f42}
-e15 before=316e8f99 {type:"complete",timestamp:1750000000020,result:<result>}
-returned (the result of e15) {text:"Nothing.",answered:true,bypassed:false,plan:@2d4fdc33,budget:@2cb8f4e0,turns:2,finishReason:undefined,usage:{requests:2,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:@09476f42,toolTurns:[{role:"tools",calls:[{id:"l1",name:"analyze_whole_document",args:@f9e7da76,source:"native",result:{error:"labels takes up to 12 labels, each <= 40 chars."}},{id:"l2",name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},source:"native",result:@0c5a8605}]}],steps:[@17870b45,@6fd9d61e],budgetSnapshots:[@84d0eda4,@bf15d125],events:<e1..e15>,rawDocumentsTokens:1600,finalSentTokens:1777,savingsPercent:7.1,tokenScale:1}
+e12 before=cd174fd9 {type:"text_delta",timestamp:1750000000017,turn:2,delta:"Nothing."}
+e13 before=f8de30b6 {type:"citations_verified",timestamp:1750000000018,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
+e14 before=fd9fa9f1 {type:"coverage_update",timestamp:1750000000019,coverage:@09476f42}
+e15 before=dfa5b7c7 {type:"complete",timestamp:1750000000020,result:<result>}
+returned (the result of e15) {text:"Nothing.",answered:true,bypassed:false,plan:@b8a6c403,budget:@2cb8f4e0,turns:2,finishReason:undefined,usage:{requests:2,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:@09476f42,toolTurns:[{role:"tools",calls:[{id:"l1",name:"analyze_whole_document",args:@f9e7da76,source:"native",result:{error:"labels takes up to 12 labels, each <= 40 chars."}},{id:"l2",name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},source:"native",result:@0c5a8605}]}],steps:[@17870b45,@16692d1d],budgetSnapshots:[@9cbff6df,@f166b045],events:<e1..e15>,rawDocumentsTokens:1550,finalSentTokens:1723,savingsPercent:7,tokenScale:1}
 same: result e15.result
 same: e1.plan result.plan
 same: e2.coverage.short e9.coverage.short e14.coverage.short result.coverage.short
@@ -243,41 +243,41 @@ counts: 2 requests, 15 events, 0 scripted replies left
 
 == items from the lines that match a filter: a stand-in would not be shorter, so the result stays
 store.get "short"
-e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@2d4fdc33,bypassHarness:false}
-e2 before=d9e5abf5 {type:"coverage_update",timestamp:1750000000002,coverage:@09476f42}
-e3 before=f23ad7cf {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
-e4 before=8520db27 {type:"token_budget",timestamp:1750000000004,snapshot:@84d0eda4}
-send 1 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$aaf6f75a,messages:@7dd33c77,tools:@40ceba3e,toolChoice:"auto",maxOutputTokens:6422}
-e5 before=8d04e6d8 {type:"tool_call_start",timestamp:1750000000006,turn:1,callId:"f1",name:"analyze_whole_document",args:@f69aecba,describe:"Analyze whole short.log"}
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@b8a6c403,bypassHarness:false}
+e2 before=87232579 {type:"coverage_update",timestamp:1750000000002,coverage:@09476f42}
+e3 before=18c94ac3 {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
+e4 before=496a97bb {type:"token_budget",timestamp:1750000000004,snapshot:@9cbff6df}
+send 1 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$aaf6f75a,messages:@7e57cc6b,tools:@40ceba3e,toolChoice:"auto",maxOutputTokens:6473}
+e5 before=2617a9f9 {type:"tool_call_start",timestamp:1750000000006,turn:1,callId:"f1",name:"analyze_whole_document",args:@f69aecba,describe:"Analyze whole short.log"}
 store.get "short"
 generateText 1 keys=system,prompt,maxOutputTokens,signal,onTruncated,onUsage hooks=signal:undefined,onTruncated:function,onUsage:function this=other {system:$eb96a7ad,prompt:$06cbbdf5,maxOutputTokens:2048}
-e6 before=a377b88d changed=e2 {type:"tool_call_end",timestamp:1750000000009,step:@587b6c7e}
-e7 before=9729a527 {type:"coverage_update",timestamp:1750000000010,coverage:{short:{documentId:"short",name:"short.log",totalLines:40,placement:"card",matchedLines:[],readLines:[[12,14],[25,30],[38,40]],citedLines:[]}}}
-e8 before=9975533f {type:"turn_start",timestamp:1750000000011,turn:2,maxTurns:8,phase:"tools"}
-e9 before=dd09974b {type:"token_budget",timestamp:1750000000012,snapshot:@ea901f01}
-send 2 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$aaf6f75a,messages:[@5f08a827,@45265ee4],tools:@40ceba3e,toolChoice:"auto",maxOutputTokens:5996}
-e10 before=331fe444 {type:"tool_call_start",timestamp:1750000000014,turn:2,callId:"f2",name:"read_document",args:{document_id:"short",start_line:1,end_line:2},describe:"Read short.log L1-2"}
+e6 before=977bb46c changed=e2 {type:"tool_call_end",timestamp:1750000000009,step:@1ff5eec0}
+e7 before=5152b9ba {type:"coverage_update",timestamp:1750000000010,coverage:{short:{documentId:"short",name:"short.log",totalLines:40,placement:"card",matchedLines:[],readLines:[[12,14],[25,30],[38,40]],citedLines:[]}}}
+e8 before=6e7108f4 {type:"turn_start",timestamp:1750000000011,turn:2,maxTurns:8,phase:"tools"}
+e9 before=c9be9ae0 {type:"token_budget",timestamp:1750000000012,snapshot:@7556e088}
+send 2 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$aaf6f75a,messages:[@26f740ef,@45265ee4],tools:@40ceba3e,toolChoice:"auto",maxOutputTokens:6055}
+e10 before=53786ba4 {type:"tool_call_start",timestamp:1750000000014,turn:2,callId:"f2",name:"read_document",args:{document_id:"short",start_line:1,end_line:2},describe:"Read short.log L1-2"}
 store.get "short"
 store.readLines "short" 1 2
-e11 before=3773455c changed=e2,e7 {type:"tool_call_end",timestamp:1750000000017,step:@2cf118ca}
-e12 before=dd0526d7 {type:"coverage_update",timestamp:1750000000018,coverage:{short:{documentId:"short",name:"short.log",totalLines:40,placement:"card",matchedLines:[],readLines:[[1,2],[12,14],[25,30],[38,40]],citedLines:[]}}}
-e13 before=85f1c7d2 {type:"turn_start",timestamp:1750000000019,turn:3,maxTurns:8,phase:"tools"}
-e14 before=fe91f311 {type:"token_budget",timestamp:1750000000020,snapshot:@9eb074c1}
-send 3 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$aaf6f75a,messages:[@5f08a827,@45265ee4,@9e75f14c],tools:@40ceba3e,toolChoice:"auto",maxOutputTokens:5853}
-e15 before=04c59525 {type:"tool_call_start",timestamp:1750000000022,turn:3,callId:"f3",name:"read_document",args:{document_id:"short",start_line:3,end_line:4},describe:"Read short.log L3-4"}
+e11 before=02711aa4 changed=e2,e7 {type:"tool_call_end",timestamp:1750000000017,step:@f8042774}
+e12 before=952911f9 {type:"coverage_update",timestamp:1750000000018,coverage:{short:{documentId:"short",name:"short.log",totalLines:40,placement:"card",matchedLines:[],readLines:[[1,2],[12,14],[25,30],[38,40]],citedLines:[]}}}
+e13 before=d5e1d4b0 {type:"turn_start",timestamp:1750000000019,turn:3,maxTurns:8,phase:"tools"}
+e14 before=5a259d87 {type:"token_budget",timestamp:1750000000020,snapshot:@cc51f2e7}
+send 3 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$aaf6f75a,messages:[@26f740ef,@45265ee4,@9e75f14c],tools:@40ceba3e,toolChoice:"auto",maxOutputTokens:5915}
+e15 before=5bb77c3d {type:"tool_call_start",timestamp:1750000000022,turn:3,callId:"f3",name:"read_document",args:{document_id:"short",start_line:3,end_line:4},describe:"Read short.log L3-4"}
 store.get "short"
 store.readLines "short" 3 4
-e16 before=8d1c84fe changed=e2,e7,e12 {type:"tool_call_end",timestamp:1750000000025,step:@cbc36cd5}
-e17 before=5cbd668d {type:"coverage_update",timestamp:1750000000026,coverage:@102377fa}
-e18 before=8934b5f9 {type:"turn_start",timestamp:1750000000027,turn:4,maxTurns:8,phase:"tools"}
-e19 before=4d0201b8 {type:"token_budget",timestamp:1750000000028,snapshot:@58a58dc1}
-send 4 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$aaf6f75a,messages:[@5f08a827,@45265ee4,@9e75f14c,{role:"tools",calls:[{id:"f3",name:"read_document",args:{document_id:"short",start_line:3,end_line:4},source:"native"}],answers:[{call:{id:"f3",name:"read_document",args:{document_id:"short",start_line:3,end_line:4},source:"native"},result:@3f716bf4}]}],tools:@40ceba3e,toolChoice:"auto",maxOutputTokens:5710}
+e16 before=7e24cad6 changed=e2,e7,e12 {type:"tool_call_end",timestamp:1750000000025,step:@3fac3e5b}
+e17 before=f61fa9b3 {type:"coverage_update",timestamp:1750000000026,coverage:@102377fa}
+e18 before=987d0557 {type:"turn_start",timestamp:1750000000027,turn:4,maxTurns:8,phase:"tools"}
+e19 before=b728e582 {type:"token_budget",timestamp:1750000000028,snapshot:@f072b1dc}
+send 4 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$aaf6f75a,messages:[@26f740ef,@45265ee4,@9e75f14c,{role:"tools",calls:[{id:"f3",name:"read_document",args:{document_id:"short",start_line:3,end_line:4},source:"native"}],answers:[{call:{id:"f3",name:"read_document",args:{document_id:"short",start_line:3,end_line:4},source:"native"},result:@3f716bf4}]}],tools:@40ceba3e,toolChoice:"auto",maxOutputTokens:5775}
 onText "Twelve lines."
-e20 before=b2d4a630 {type:"text_delta",timestamp:1750000000031,turn:4,delta:"Twelve lines."}
-e21 before=d0e38c36 {type:"citations_verified",timestamp:1750000000032,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
-e22 before=af098145 {type:"coverage_update",timestamp:1750000000033,coverage:@102377fa}
-e23 before=8dded92b {type:"complete",timestamp:1750000000034,result:<result>}
-returned (the result of e23) {text:"Twelve lines.",answered:true,bypassed:false,plan:@2d4fdc33,budget:@2cb8f4e0,turns:4,finishReason:undefined,usage:{requests:5,inputTokens:120,cachedInputTokens:0,outputTokens:30,thoughtTokens:0},evidence:[{tool:"analyze_whole_document",documentId:"short",document:"short.log",callId:"f1",lines:[[12,14],[25,30],[38,40]],whole:true,query:"Summarize the errors"},{tool:"read_document",documentId:"short",document:"short.log",callId:"f2",lines:[[1,2]]},{tool:"read_document",documentId:"short",document:"short.log",callId:"f3",lines:[[3,4]]}],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:@102377fa,toolTurns:[{role:"tools",calls:[{id:"f1",name:"analyze_whole_document",args:@f69aecba,source:"native",result:@3f4df36e}]},{role:"tools",calls:[{id:"f2",name:"read_document",args:{document_id:"short",start_line:1,end_line:2},source:"native",result:@fc741cdc}]},{role:"tools",calls:[{id:"f3",name:"read_document",args:{document_id:"short",start_line:3,end_line:4},source:"native",result:@3f716bf4}]}],steps:[@587b6c7e,@2cf118ca,@cbc36cd5],budgetSnapshots:[@84d0eda4,@ea901f01,@9eb074c1,@58a58dc1],events:<e1..e23>,rawDocumentsTokens:1600,finalSentTokens:2318,savingsPercent:0,tokenScale:1}
+e20 before=b8628419 {type:"text_delta",timestamp:1750000000031,turn:4,delta:"Twelve lines."}
+e21 before=fa1ae061 {type:"citations_verified",timestamp:1750000000032,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
+e22 before=871e7b7c {type:"coverage_update",timestamp:1750000000033,coverage:@102377fa}
+e23 before=6d076ca0 {type:"complete",timestamp:1750000000034,result:<result>}
+returned (the result of e23) {text:"Twelve lines.",answered:true,bypassed:false,plan:@b8a6c403,budget:@2cb8f4e0,turns:4,finishReason:undefined,usage:{requests:5,inputTokens:120,cachedInputTokens:0,outputTokens:30,thoughtTokens:0},evidence:[{tool:"analyze_whole_document",documentId:"short",document:"short.log",callId:"f1",lines:[[12,14],[25,30],[38,40]],whole:true,query:"Summarize the errors"},{tool:"read_document",documentId:"short",document:"short.log",callId:"f2",lines:[[1,2]]},{tool:"read_document",documentId:"short",document:"short.log",callId:"f3",lines:[[3,4]]}],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:@102377fa,toolTurns:[{role:"tools",calls:[{id:"f1",name:"analyze_whole_document",args:@f69aecba,source:"native",result:@3f4df36e}]},{role:"tools",calls:[{id:"f2",name:"read_document",args:{document_id:"short",start_line:1,end_line:2},source:"native",result:@fc741cdc}]},{role:"tools",calls:[{id:"f3",name:"read_document",args:{document_id:"short",start_line:3,end_line:4},source:"native",result:@3f716bf4}]}],steps:[@1ff5eec0,@f8042774,@3fac3e5b],budgetSnapshots:[@9cbff6df,@7556e088,@cc51f2e7,@f072b1dc],events:<e1..e23>,rawDocumentsTokens:1550,finalSentTokens:2253,savingsPercent:0,tokenScale:1}
 e2 at the end {type:"coverage_update",timestamp:1750000000002,coverage:@102377fa}
 e7 at the end {type:"coverage_update",timestamp:1750000000010,coverage:@102377fa}
 e12 at the end {type:"coverage_update",timestamp:1750000000018,coverage:@102377fa}
@@ -302,28 +302,28 @@ counts: 4 requests, 23 events, 0 scripted replies left
 
 == wholeDocumentAnalysis false: the tool is not declared, a call to it runs all the same; a signal reaches generateText
 store.get "short"
-e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@2d4fdc33,bypassHarness:false}
-e2 before=d9e5abf5 {type:"coverage_update",timestamp:1750000000002,coverage:@09476f42}
-e3 before=f23ad7cf {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
-e4 before=8520db27 {type:"token_budget",timestamp:1750000000004,snapshot:@2d0acdfc}
-send 1 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$ddd11d4d,messages:@7dd33c77,tools:@2f2f32b0,toolChoice:"auto",maxOutputTokens:6636}
-e5 before=a28fcc20 {type:"tool_call_start",timestamp:1750000000006,turn:1,callId:"n1",name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},describe:"Analyze whole short.log"}
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@b8a6c403,bypassHarness:false}
+e2 before=87232579 {type:"coverage_update",timestamp:1750000000002,coverage:@09476f42}
+e3 before=18c94ac3 {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
+e4 before=496a97bb {type:"token_budget",timestamp:1750000000004,snapshot:@a4348266}
+send 1 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$ddd11d4d,messages:@7e57cc6b,tools:@2f2f32b0,toolChoice:"auto",maxOutputTokens:6680}
+e5 before=0d4ef99e {type:"tool_call_start",timestamp:1750000000006,turn:1,callId:"n1",name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},describe:"Analyze whole short.log"}
 store.get "short"
 generateText 1 keys=system,prompt,maxOutputTokens,signal,onTruncated,onUsage hooks=signal:object,onTruncated:function,onUsage:function this=other {system:$eb96a7ad,prompt:$656ff94b,maxOutputTokens:2048}
 generateText 2 keys=system,prompt,maxOutputTokens,signal,onTruncated,onUsage hooks=signal:object,onTruncated:function,onUsage:function this=other {system:$eb96a7ad,prompt:$34ec0c0e,maxOutputTokens:2048}
 generateText 3 keys=system,prompt,maxOutputTokens,signal,onTruncated,onUsage hooks=signal:object,onTruncated:function,onUsage:function this=other {system:$eb96a7ad,prompt:$0466f5f8,maxOutputTokens:2048}
 generateText 4 keys=system,prompt,maxOutputTokens,signal,onTruncated,onUsage hooks=signal:object,onTruncated:function,onUsage:function this=other {system:$629b814e,prompt:$9093aa28,maxOutputTokens:2048}
-e6 before=3f1ace08 {type:"tool_call_end",timestamp:1750000000012,step:@eb14861b}
-e7 before=6aacd561 {type:"coverage_update",timestamp:1750000000013,coverage:@09476f42}
-e8 before=ecf1ba7d {type:"turn_start",timestamp:1750000000014,turn:2,maxTurns:8,phase:"tools"}
-e9 before=4ef80198 {type:"token_budget",timestamp:1750000000015,snapshot:@2f1b0f8b}
-send 2 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$ddd11d4d,messages:[@5f08a827,{role:"tools",calls:[@a938723e],answers:[{call:@a938723e,result:@951c5e84}]}],tools:@2f2f32b0,toolChoice:"auto",maxOutputTokens:5760}
+e6 before=7cc18166 {type:"tool_call_end",timestamp:1750000000012,step:@8ce63bf9}
+e7 before=a3819785 {type:"coverage_update",timestamp:1750000000013,coverage:@09476f42}
+e8 before=73ba62b1 {type:"turn_start",timestamp:1750000000014,turn:2,maxTurns:8,phase:"tools"}
+e9 before=bec85114 {type:"token_budget",timestamp:1750000000015,snapshot:@2912cffb}
+send 2 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$ddd11d4d,messages:[@26f740ef,{role:"tools",calls:[@a938723e],answers:[{call:@a938723e,result:@951c5e84}]}],tools:@2f2f32b0,toolChoice:"auto",maxOutputTokens:5826}
 onText "One payment failed (short.log L29)."
-e10 before=cdc9db72 {type:"text_delta",timestamp:1750000000018,turn:2,delta:"One payment failed (short.log L29)."}
-e11 before=ff51a002 changed=e2,e7 {type:"citations_verified",timestamp:1750000000019,report:@d0db91ad}
-e12 before=01439b32 {type:"coverage_update",timestamp:1750000000020,coverage:@ced56e4c}
-e13 before=c2b00cf0 {type:"complete",timestamp:1750000000021,result:<result>}
-returned (the result of e13) {text:"One payment failed (short.log L29).",answered:true,bypassed:false,plan:@2d4fdc33,budget:@2cb8f4e0,turns:2,finishReason:undefined,usage:{requests:6,inputTokens:600,cachedInputTokens:30,outputTokens:460,thoughtTokens:15},evidence:[{tool:"analyze_whole_document",documentId:"short",document:"short.log",callId:"n1",whole:true,query:"Summarize the errors"}],citations:@d0db91ad,coverage:@ced56e4c,toolTurns:[{role:"tools",calls:[{id:"n1",name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},source:"native",result:@951c5e84}]}],steps:[@eb14861b],budgetSnapshots:[@2d0acdfc,@2f1b0f8b],events:<e1..e13>,rawDocumentsTokens:1600,finalSentTokens:2268,savingsPercent:0,tokenScale:1}
+e10 before=86a37366 {type:"text_delta",timestamp:1750000000018,turn:2,delta:"One payment failed (short.log L29)."}
+e11 before=dc7d622a changed=e2,e7 {type:"citations_verified",timestamp:1750000000019,report:@d0db91ad}
+e12 before=269a64ea {type:"coverage_update",timestamp:1750000000020,coverage:@ced56e4c}
+e13 before=ea281a28 {type:"complete",timestamp:1750000000021,result:<result>}
+returned (the result of e13) {text:"One payment failed (short.log L29).",answered:true,bypassed:false,plan:@b8a6c403,budget:@2cb8f4e0,turns:2,finishReason:undefined,usage:{requests:6,inputTokens:600,cachedInputTokens:30,outputTokens:460,thoughtTokens:15},evidence:[{tool:"analyze_whole_document",documentId:"short",document:"short.log",callId:"n1",whole:true,query:"Summarize the errors"}],citations:@d0db91ad,coverage:@ced56e4c,toolTurns:[{role:"tools",calls:[{id:"n1",name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},source:"native",result:@951c5e84}]}],steps:[@8ce63bf9],budgetSnapshots:[@a4348266,@2912cffb],events:<e1..e13>,rawDocumentsTokens:1550,finalSentTokens:2202,savingsPercent:0,tokenScale:1}
 e2 at the end {type:"coverage_update",timestamp:1750000000002,coverage:@ced56e4c}
 e7 at the end {type:"coverage_update",timestamp:1750000000013,coverage:@ced56e4c}
 same: result e13.result
@@ -339,23 +339,23 @@ counts: 2 requests, 13 events, 0 scripted replies left
 
 == a model without generateText: the card still offers the whole read
 store.get "short"
-e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@2d4fdc33,bypassHarness:false}
-e2 before=d9e5abf5 {type:"coverage_update",timestamp:1750000000002,coverage:@09476f42}
-e3 before=f23ad7cf {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
-e4 before=8520db27 {type:"token_budget",timestamp:1750000000004,snapshot:@2d0acdfc}
-send 1 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$ddd11d4d,messages:@7dd33c77,tools:@2f2f32b0,toolChoice:"auto",maxOutputTokens:6636}
-e5 before=a28fcc20 {type:"tool_call_start",timestamp:1750000000006,turn:1,callId:"g1",name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},describe:"Analyze whole short.log"}
-e6 before=24ea07d5 {type:"tool_call_end",timestamp:1750000000007,step:@dcb97e56}
-e7 before=441ddcc5 {type:"coverage_update",timestamp:1750000000008,coverage:@09476f42}
-e8 before=3b89cf95 {type:"turn_start",timestamp:1750000000009,turn:2,maxTurns:8,phase:"tools"}
-e9 before=bf7d3fda {type:"token_budget",timestamp:1750000000010,snapshot:@cce9a2f5}
-send 2 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$ddd11d4d,messages:[@5f08a827,{role:"tools",calls:[@d8108969],answers:[{call:@d8108969,result:{error:@f3df6864}}]}],tools:@2f2f32b0,toolChoice:"auto",maxOutputTokens:6577}
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@b8a6c403,bypassHarness:false}
+e2 before=87232579 {type:"coverage_update",timestamp:1750000000002,coverage:@09476f42}
+e3 before=18c94ac3 {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
+e4 before=496a97bb {type:"token_budget",timestamp:1750000000004,snapshot:@a4348266}
+send 1 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$ddd11d4d,messages:@7e57cc6b,tools:@2f2f32b0,toolChoice:"auto",maxOutputTokens:6680}
+e5 before=0d4ef99e {type:"tool_call_start",timestamp:1750000000006,turn:1,callId:"g1",name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},describe:"Analyze whole short.log"}
+e6 before=666a7a9b {type:"tool_call_end",timestamp:1750000000007,step:@ba6f28cd}
+e7 before=311307a6 {type:"coverage_update",timestamp:1750000000008,coverage:@09476f42}
+e8 before=d2bc3172 {type:"turn_start",timestamp:1750000000009,turn:2,maxTurns:8,phase:"tools"}
+e9 before=995f7735 {type:"token_budget",timestamp:1750000000010,snapshot:@848afbee}
+send 2 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$ddd11d4d,messages:[@26f740ef,{role:"tools",calls:[@d8108969],answers:[{call:@d8108969,result:{error:@f3df6864}}]}],tools:@2f2f32b0,toolChoice:"auto",maxOutputTokens:6623}
 onText "Not possible."
-e10 before=560c6857 {type:"text_delta",timestamp:1750000000013,turn:2,delta:"Not possible."}
-e11 before=af463f6b {type:"citations_verified",timestamp:1750000000014,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
-e12 before=43ed4e46 {type:"coverage_update",timestamp:1750000000015,coverage:@09476f42}
-e13 before=e3c62e90 {type:"complete",timestamp:1750000000016,result:<result>}
-returned (the result of e13) {text:"Not possible.",answered:true,bypassed:false,plan:@2d4fdc33,budget:@2cb8f4e0,turns:2,finishReason:undefined,usage:{requests:2,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:@09476f42,toolTurns:[{role:"tools",calls:[{id:"g1",name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},source:"native",result:{error:@f3df6864}}]}],steps:[@dcb97e56],budgetSnapshots:[@2d0acdfc,@cce9a2f5],events:<e1..e13>,rawDocumentsTokens:1600,finalSentTokens:1451,savingsPercent:22.9,tokenScale:1}
+e10 before=18b6cd05 {type:"text_delta",timestamp:1750000000013,turn:2,delta:"Not possible."}
+e11 before=2ae84fa5 {type:"citations_verified",timestamp:1750000000014,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
+e12 before=43be5564 {type:"coverage_update",timestamp:1750000000015,coverage:@09476f42}
+e13 before=dfcb8352 {type:"complete",timestamp:1750000000016,result:<result>}
+returned (the result of e13) {text:"Not possible.",answered:true,bypassed:false,plan:@b8a6c403,budget:@2cb8f4e0,turns:2,finishReason:undefined,usage:{requests:2,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:@09476f42,toolTurns:[{role:"tools",calls:[{id:"g1",name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},source:"native",result:{error:@f3df6864}}]}],steps:[@ba6f28cd],budgetSnapshots:[@a4348266,@848afbee],events:<e1..e13>,rawDocumentsTokens:1550,finalSentTokens:1405,savingsPercent:23,tokenScale:1}
 same: result e13.result
 same: e1.plan result.plan
 same: e2.coverage.short e7.coverage.short e12.coverage.short result.coverage.short
@@ -369,24 +369,24 @@ counts: 2 requests, 13 events, 0 scripted replies left
 
 == maxMapChunks 1: the card says too large, the tool is not declared, a call is refused
 store.get "short"
-e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@f67ff24f,bypassHarness:false}
-e2 before=f253e245 {type:"coverage_update",timestamp:1750000000002,coverage:@09476f42}
-e3 before=c636ce9f {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
-e4 before=9b9471d7 {type:"token_budget",timestamp:1750000000004,snapshot:@165e9fa8}
-send 1 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$ddd11d4d,messages:[@9f8e4c7b],tools:@2f2f32b0,toolChoice:"auto",maxOutputTokens:6632}
-e5 before=088a764c {type:"tool_call_start",timestamp:1750000000006,turn:1,callId:"c1",name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},describe:"Analyze whole short.log"}
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@f08a4c67,bypassHarness:false}
+e2 before=87aa1881 {type:"coverage_update",timestamp:1750000000002,coverage:@09476f42}
+e3 before=74bf372b {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
+e4 before=ac409053 {type:"token_budget",timestamp:1750000000004,snapshot:@f76ccf77}
+send 1 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$ddd11d4d,messages:[@aaadd5a3],tools:@2f2f32b0,toolChoice:"auto",maxOutputTokens:6677}
+e5 before=6fdd0ba5 {type:"tool_call_start",timestamp:1750000000006,turn:1,callId:"c1",name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},describe:"Analyze whole short.log"}
 store.get "short"
-e6 before=9abe8315 {type:"tool_call_end",timestamp:1750000000008,step:@3519b461}
-e7 before=b0b6e9a5 {type:"coverage_update",timestamp:1750000000009,coverage:@09476f42}
-e8 before=7872fd96 {type:"turn_start",timestamp:1750000000010,turn:2,maxTurns:8,phase:"tools"}
-e9 before=f2c600f7 {type:"token_budget",timestamp:1750000000011,snapshot:@7be7e9ac}
-send 2 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$ddd11d4d,messages:[@9f8e4c7b,{role:"tools",calls:[@fa16badd],answers:[{call:@fa16badd,result:@bc1a7d9c}]}],tools:@2f2f32b0,toolChoice:"auto",maxOutputTokens:6562}
+e6 before=9308344c {type:"tool_call_end",timestamp:1750000000008,step:@ca90369c}
+e7 before=bee464d7 {type:"coverage_update",timestamp:1750000000009,coverage:@09476f42}
+e8 before=0aa19cbc {type:"turn_start",timestamp:1750000000010,turn:2,maxTurns:8,phase:"tools"}
+e9 before=783171e5 {type:"token_budget",timestamp:1750000000011,snapshot:@57b052ba}
+send 2 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$ddd11d4d,messages:[@aaadd5a3,{role:"tools",calls:[@fa16badd],answers:[{call:@fa16badd,result:@bc1a7d9c}]}],tools:@2f2f32b0,toolChoice:"auto",maxOutputTokens:6609}
 onText "Too large."
-e10 before=00ebbc60 {type:"text_delta",timestamp:1750000000014,turn:2,delta:"Too large."}
-e11 before=774d9634 {type:"citations_verified",timestamp:1750000000015,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
-e12 before=4fa1f780 {type:"coverage_update",timestamp:1750000000016,coverage:@09476f42}
-e13 before=b35f1ea7 {type:"complete",timestamp:1750000000017,result:<result>}
-returned (the result of e13) {text:"Too large.",answered:true,bypassed:false,plan:@f67ff24f,budget:{contextTokens:8192,maxRequestBytes:2000000,inlineTokens:1000,reservedTokens:2048,mapChunkTokens:700,maxMapChunks:1,toolResultCharacters:3200},turns:2,finishReason:undefined,usage:{requests:2,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:@09476f42,toolTurns:[{role:"tools",calls:[{id:"c1",name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},source:"native",result:@bc1a7d9c}]}],steps:[@3519b461],budgetSnapshots:[@165e9fa8,@7be7e9ac],events:<e1..e13>,rawDocumentsTokens:1600,finalSentTokens:1466,savingsPercent:22.1,tokenScale:1}
+e10 before=4d4e0800 {type:"text_delta",timestamp:1750000000014,turn:2,delta:"Too large."}
+e11 before=87f30694 {type:"citations_verified",timestamp:1750000000015,report:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]}}
+e12 before=a775cbe0 {type:"coverage_update",timestamp:1750000000016,coverage:@09476f42}
+e13 before=a477e147 {type:"complete",timestamp:1750000000017,result:<result>}
+returned (the result of e13) {text:"Too large.",answered:true,bypassed:false,plan:@f08a4c67,budget:{contextTokens:8192,maxRequestBytes:2000000,inlineTokens:1000,reservedTokens:2048,mapChunkTokens:700,maxMapChunks:1,toolResultCharacters:3200},turns:2,finishReason:undefined,usage:{requests:2,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[],citations:{checked:0,supported:0,unchecked:0,unsupported:[],citations:[]},coverage:@09476f42,toolTurns:[{role:"tools",calls:[{id:"c1",name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},source:"native",result:@bc1a7d9c}]}],steps:[@ca90369c],budgetSnapshots:[@f76ccf77,@57b052ba],events:<e1..e13>,rawDocumentsTokens:1550,finalSentTokens:1419,savingsPercent:22.2,tokenScale:1}
 same: result e13.result
 same: e1.plan result.plan
 same: e2.coverage.short e7.coverage.short e12.coverage.short result.coverage.short
@@ -400,28 +400,28 @@ counts: 2 requests, 13 events, 0 scripted replies left
 
 == a generateText that reports no usage adds nothing to the usage
 store.get "short"
-e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@2d4fdc33,bypassHarness:false}
-e2 before=d9e5abf5 {type:"coverage_update",timestamp:1750000000002,coverage:@09476f42}
-e3 before=f23ad7cf {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
-e4 before=8520db27 {type:"token_budget",timestamp:1750000000004,snapshot:@84d0eda4}
-send 1 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$aaf6f75a,messages:@7dd33c77,tools:@40ceba3e,toolChoice:"auto",maxOutputTokens:6422}
-e5 before=8d04e6d8 {type:"tool_call_start",timestamp:1750000000006,turn:1,callId:"u1",name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},describe:"Analyze whole short.log"}
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@b8a6c403,bypassHarness:false}
+e2 before=87232579 {type:"coverage_update",timestamp:1750000000002,coverage:@09476f42}
+e3 before=18c94ac3 {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
+e4 before=496a97bb {type:"token_budget",timestamp:1750000000004,snapshot:@9cbff6df}
+send 1 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$aaf6f75a,messages:@7e57cc6b,tools:@40ceba3e,toolChoice:"auto",maxOutputTokens:6473}
+e5 before=2617a9f9 {type:"tool_call_start",timestamp:1750000000006,turn:1,callId:"u1",name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},describe:"Analyze whole short.log"}
 store.get "short"
 generateText 1 keys=system,prompt,maxOutputTokens,signal,onTruncated,onUsage hooks=signal:undefined,onTruncated:function,onUsage:function this=other {system:$eb96a7ad,prompt:$656ff94b,maxOutputTokens:2048}
 generateText 2 keys=system,prompt,maxOutputTokens,signal,onTruncated,onUsage hooks=signal:undefined,onTruncated:function,onUsage:function this=other {system:$eb96a7ad,prompt:$34ec0c0e,maxOutputTokens:2048}
 generateText 3 keys=system,prompt,maxOutputTokens,signal,onTruncated,onUsage hooks=signal:undefined,onTruncated:function,onUsage:function this=other {system:$eb96a7ad,prompt:$0466f5f8,maxOutputTokens:2048}
 generateText 4 keys=system,prompt,maxOutputTokens,signal,onTruncated,onUsage hooks=signal:undefined,onTruncated:function,onUsage:function this=other {system:$629b814e,prompt:$9093aa28,maxOutputTokens:2048}
-e6 before=d850afaf {type:"tool_call_end",timestamp:1750000000012,step:@5339f56c}
-e7 before=8fe2591f {type:"coverage_update",timestamp:1750000000013,coverage:@09476f42}
-e8 before=de6c9173 {type:"turn_start",timestamp:1750000000014,turn:2,maxTurns:8,phase:"tools"}
-e9 before=f76de616 {type:"token_budget",timestamp:1750000000015,snapshot:@379002de}
-send 2 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$aaf6f75a,messages:[@5f08a827,{role:"tools",calls:[@c14d540b],answers:[{call:@c14d540b,result:@951c5e84}]}],tools:@40ceba3e,toolChoice:"auto",maxOutputTokens:5546}
+e6 before=832eccfe {type:"tool_call_end",timestamp:1750000000012,step:@8a9b503e}
+e7 before=c40a6724 {type:"coverage_update",timestamp:1750000000013,coverage:@09476f42}
+e8 before=70600d28 {type:"turn_start",timestamp:1750000000014,turn:2,maxTurns:8,phase:"tools"}
+e9 before=2514f3a5 {type:"token_budget",timestamp:1750000000015,snapshot:@9c51a33d}
+send 2 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$aaf6f75a,messages:[@26f740ef,{role:"tools",calls:[@c14d540b],answers:[{call:@c14d540b,result:@951c5e84}]}],tools:@40ceba3e,toolChoice:"auto",maxOutputTokens:5619}
 onText "One payment failed (short.log L29)."
-e10 before=404a430b {type:"text_delta",timestamp:1750000000018,turn:2,delta:"One payment failed (short.log L29)."}
-e11 before=429f675d changed=e2,e7 {type:"citations_verified",timestamp:1750000000019,report:@d0db91ad}
-e12 before=413806ab {type:"coverage_update",timestamp:1750000000020,coverage:@ced56e4c}
-e13 before=9457cc2b {type:"complete",timestamp:1750000000021,result:<result>}
-returned (the result of e13) {text:"One payment failed (short.log L29).",answered:true,bypassed:false,plan:@2d4fdc33,budget:@2cb8f4e0,turns:2,finishReason:undefined,usage:{requests:2,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[{tool:"analyze_whole_document",documentId:"short",document:"short.log",callId:"u1",whole:true,query:"Summarize the errors"}],citations:@d0db91ad,coverage:@ced56e4c,toolTurns:[{role:"tools",calls:[{id:"u1",name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},source:"native",result:@951c5e84}]}],steps:[@5339f56c],budgetSnapshots:@3015692f,events:<e1..e13>,rawDocumentsTokens:1600,finalSentTokens:2482,savingsPercent:0,tokenScale:1}
+e10 before=986b7b5d {type:"text_delta",timestamp:1750000000018,turn:2,delta:"One payment failed (short.log L29)."}
+e11 before=b759d361 changed=e2,e7 {type:"citations_verified",timestamp:1750000000019,report:@d0db91ad}
+e12 before=8f8a97a7 {type:"coverage_update",timestamp:1750000000020,coverage:@ced56e4c}
+e13 before=0dbb8c8f {type:"complete",timestamp:1750000000021,result:<result>}
+returned (the result of e13) {text:"One payment failed (short.log L29).",answered:true,bypassed:false,plan:@b8a6c403,budget:@2cb8f4e0,turns:2,finishReason:undefined,usage:{requests:2,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[{tool:"analyze_whole_document",documentId:"short",document:"short.log",callId:"u1",whole:true,query:"Summarize the errors"}],citations:@d0db91ad,coverage:@ced56e4c,toolTurns:[{role:"tools",calls:[{id:"u1",name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},source:"native",result:@951c5e84}]}],steps:[@8a9b503e],budgetSnapshots:@f7e46029,events:<e1..e13>,rawDocumentsTokens:1550,finalSentTokens:2409,savingsPercent:0,tokenScale:1}
 e2 at the end {type:"coverage_update",timestamp:1750000000002,coverage:@ced56e4c}
 e7 at the end {type:"coverage_update",timestamp:1750000000013,coverage:@ced56e4c}
 same: result e13.result
@@ -437,28 +437,28 @@ counts: 2 requests, 13 events, 0 scripted replies left
 
 == a generateText that reports only cached and thought tokens
 store.get "short"
-e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@2d4fdc33,bypassHarness:false}
-e2 before=d9e5abf5 {type:"coverage_update",timestamp:1750000000002,coverage:@09476f42}
-e3 before=f23ad7cf {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
-e4 before=8520db27 {type:"token_budget",timestamp:1750000000004,snapshot:@84d0eda4}
-send 1 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$aaf6f75a,messages:@7dd33c77,tools:@40ceba3e,toolChoice:"auto",maxOutputTokens:6422}
-e5 before=8d04e6d8 {type:"tool_call_start",timestamp:1750000000006,turn:1,callId:"k1",name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},describe:"Analyze whole short.log"}
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@b8a6c403,bypassHarness:false}
+e2 before=87232579 {type:"coverage_update",timestamp:1750000000002,coverage:@09476f42}
+e3 before=18c94ac3 {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
+e4 before=496a97bb {type:"token_budget",timestamp:1750000000004,snapshot:@9cbff6df}
+send 1 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$aaf6f75a,messages:@7e57cc6b,tools:@40ceba3e,toolChoice:"auto",maxOutputTokens:6473}
+e5 before=2617a9f9 {type:"tool_call_start",timestamp:1750000000006,turn:1,callId:"k1",name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},describe:"Analyze whole short.log"}
 store.get "short"
 generateText 1 keys=system,prompt,maxOutputTokens,signal,onTruncated,onUsage hooks=signal:undefined,onTruncated:function,onUsage:function this=other {system:$eb96a7ad,prompt:$656ff94b,maxOutputTokens:2048}
 generateText 2 keys=system,prompt,maxOutputTokens,signal,onTruncated,onUsage hooks=signal:undefined,onTruncated:function,onUsage:function this=other {system:$eb96a7ad,prompt:$34ec0c0e,maxOutputTokens:2048}
 generateText 3 keys=system,prompt,maxOutputTokens,signal,onTruncated,onUsage hooks=signal:undefined,onTruncated:function,onUsage:function this=other {system:$eb96a7ad,prompt:$0466f5f8,maxOutputTokens:2048}
 generateText 4 keys=system,prompt,maxOutputTokens,signal,onTruncated,onUsage hooks=signal:undefined,onTruncated:function,onUsage:function this=other {system:$629b814e,prompt:$9093aa28,maxOutputTokens:2048}
-e6 before=e68834e1 {type:"tool_call_end",timestamp:1750000000012,step:@0b4f78c2}
-e7 before=5c51a423 {type:"coverage_update",timestamp:1750000000013,coverage:@09476f42}
-e8 before=2ec23cd7 {type:"turn_start",timestamp:1750000000014,turn:2,maxTurns:8,phase:"tools"}
-e9 before=edb5e252 {type:"token_budget",timestamp:1750000000015,snapshot:@379002de}
-send 2 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$aaf6f75a,messages:[@5f08a827,{role:"tools",calls:[@179b8055],answers:[{call:@179b8055,result:@951c5e84}]}],tools:@40ceba3e,toolChoice:"auto",maxOutputTokens:5546}
+e6 before=c77c1420 {type:"tool_call_end",timestamp:1750000000012,step:@07a30d5c}
+e7 before=11ee9eac {type:"coverage_update",timestamp:1750000000013,coverage:@09476f42}
+e8 before=5b458e70 {type:"turn_start",timestamp:1750000000014,turn:2,maxTurns:8,phase:"tools"}
+e9 before=0f4ae5dd {type:"token_budget",timestamp:1750000000015,snapshot:@9c51a33d}
+send 2 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$aaf6f75a,messages:[@26f740ef,{role:"tools",calls:[@179b8055],answers:[{call:@179b8055,result:@951c5e84}]}],tools:@40ceba3e,toolChoice:"auto",maxOutputTokens:5619}
 onText "One payment failed (short.log L29)."
-e10 before=fcca938f {type:"text_delta",timestamp:1750000000018,turn:2,delta:"One payment failed (short.log L29)."}
-e11 before=4a064929 changed=e2,e7 {type:"citations_verified",timestamp:1750000000019,report:@d0db91ad}
-e12 before=aaed543f {type:"coverage_update",timestamp:1750000000020,coverage:@ced56e4c}
-e13 before=a58d06e7 {type:"complete",timestamp:1750000000021,result:<result>}
-returned (the result of e13) {text:"One payment failed (short.log L29).",answered:true,bypassed:false,plan:@2d4fdc33,budget:@2cb8f4e0,turns:2,finishReason:undefined,usage:{requests:6,inputTokens:0,cachedInputTokens:28,outputTokens:0,thoughtTokens:12},evidence:[{tool:"analyze_whole_document",documentId:"short",document:"short.log",callId:"k1",whole:true,query:"Summarize the errors"}],citations:@d0db91ad,coverage:@ced56e4c,toolTurns:[{role:"tools",calls:[{id:"k1",name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},source:"native",result:@951c5e84}]}],steps:[@0b4f78c2],budgetSnapshots:@3015692f,events:<e1..e13>,rawDocumentsTokens:1600,finalSentTokens:2482,savingsPercent:0,tokenScale:1}
+e10 before=67b9cd55 {type:"text_delta",timestamp:1750000000018,turn:2,delta:"One payment failed (short.log L29)."}
+e11 before=26ab0039 changed=e2,e7 {type:"citations_verified",timestamp:1750000000019,report:@d0db91ad}
+e12 before=2c5c8a6f {type:"coverage_update",timestamp:1750000000020,coverage:@ced56e4c}
+e13 before=fa05eb77 {type:"complete",timestamp:1750000000021,result:<result>}
+returned (the result of e13) {text:"One payment failed (short.log L29).",answered:true,bypassed:false,plan:@b8a6c403,budget:@2cb8f4e0,turns:2,finishReason:undefined,usage:{requests:6,inputTokens:0,cachedInputTokens:28,outputTokens:0,thoughtTokens:12},evidence:[{tool:"analyze_whole_document",documentId:"short",document:"short.log",callId:"k1",whole:true,query:"Summarize the errors"}],citations:@d0db91ad,coverage:@ced56e4c,toolTurns:[{role:"tools",calls:[{id:"k1",name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},source:"native",result:@951c5e84}]}],steps:[@07a30d5c],budgetSnapshots:@f7e46029,events:<e1..e13>,rawDocumentsTokens:1550,finalSentTokens:2409,savingsPercent:0,tokenScale:1}
 e2 at the end {type:"coverage_update",timestamp:1750000000002,coverage:@ced56e4c}
 e7 at the end {type:"coverage_update",timestamp:1750000000013,coverage:@ced56e4c}
 same: result e13.result
@@ -474,28 +474,28 @@ counts: 2 requests, 13 events, 0 scripted replies left
 
 == limits.maxRequests 1 is not looked at: the read still makes all its requests
 store.get "short"
-e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@2d4fdc33,bypassHarness:false}
-e2 before=d9e5abf5 {type:"coverage_update",timestamp:1750000000002,coverage:@09476f42}
-e3 before=f23ad7cf {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
-e4 before=8520db27 {type:"token_budget",timestamp:1750000000004,snapshot:@84d0eda4}
-send 1 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$aaf6f75a,messages:@7dd33c77,tools:@40ceba3e,toolChoice:"auto",maxOutputTokens:6422}
-e5 before=8d04e6d8 {type:"tool_call_start",timestamp:1750000000006,turn:1,callId:"q1",name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},describe:"Analyze whole short.log"}
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@b8a6c403,bypassHarness:false}
+e2 before=87232579 {type:"coverage_update",timestamp:1750000000002,coverage:@09476f42}
+e3 before=18c94ac3 {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
+e4 before=496a97bb {type:"token_budget",timestamp:1750000000004,snapshot:@9cbff6df}
+send 1 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$aaf6f75a,messages:@7e57cc6b,tools:@40ceba3e,toolChoice:"auto",maxOutputTokens:6473}
+e5 before=2617a9f9 {type:"tool_call_start",timestamp:1750000000006,turn:1,callId:"q1",name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},describe:"Analyze whole short.log"}
 store.get "short"
 generateText 1 keys=system,prompt,maxOutputTokens,signal,onTruncated,onUsage hooks=signal:undefined,onTruncated:function,onUsage:function this=other {system:$eb96a7ad,prompt:$656ff94b,maxOutputTokens:2048}
 generateText 2 keys=system,prompt,maxOutputTokens,signal,onTruncated,onUsage hooks=signal:undefined,onTruncated:function,onUsage:function this=other {system:$eb96a7ad,prompt:$34ec0c0e,maxOutputTokens:2048}
 generateText 3 keys=system,prompt,maxOutputTokens,signal,onTruncated,onUsage hooks=signal:undefined,onTruncated:function,onUsage:function this=other {system:$eb96a7ad,prompt:$0466f5f8,maxOutputTokens:2048}
 generateText 4 keys=system,prompt,maxOutputTokens,signal,onTruncated,onUsage hooks=signal:undefined,onTruncated:function,onUsage:function this=other {system:$629b814e,prompt:$9093aa28,maxOutputTokens:2048}
-e6 before=00efe92b {type:"tool_call_end",timestamp:1750000000012,step:@2b608be0}
-e7 before=9e7bdbe7 {type:"coverage_update",timestamp:1750000000013,coverage:@09476f42}
-e8 before=a3d9143b {type:"turn_start",timestamp:1750000000014,turn:2,maxTurns:8,phase:"tools"}
-e9 before=4f513f4e {type:"token_budget",timestamp:1750000000015,snapshot:@379002de}
-send 2 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$aaf6f75a,messages:[@5f08a827,{role:"tools",calls:[@b497ec2f],answers:[{call:@b497ec2f,result:@951c5e84}]}],tools:@40ceba3e,toolChoice:"auto",maxOutputTokens:5546}
+e6 before=ccf739d2 {type:"tool_call_end",timestamp:1750000000012,step:@4223974a}
+e7 before=7aca9314 {type:"coverage_update",timestamp:1750000000013,coverage:@09476f42}
+e8 before=49a97d98 {type:"turn_start",timestamp:1750000000014,turn:2,maxTurns:8,phase:"tools"}
+e9 before=f6e1fe75 {type:"token_budget",timestamp:1750000000015,snapshot:@9c51a33d}
+send 2 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$aaf6f75a,messages:[@26f740ef,{role:"tools",calls:[@b497ec2f],answers:[{call:@b497ec2f,result:@951c5e84}]}],tools:@40ceba3e,toolChoice:"auto",maxOutputTokens:5619}
 onText "One payment failed (short.log L29)."
-e10 before=0ca75873 {type:"text_delta",timestamp:1750000000018,turn:2,delta:"One payment failed (short.log L29)."}
-e11 before=2a74b82d changed=e2,e7 {type:"citations_verified",timestamp:1750000000019,report:@d0db91ad}
-e12 before=df70815b {type:"coverage_update",timestamp:1750000000020,coverage:@ced56e4c}
-e13 before=bc1c5d3b {type:"complete",timestamp:1750000000021,result:<result>}
-returned (the result of e13) {text:"One payment failed (short.log L29).",answered:true,bypassed:false,plan:@2d4fdc33,budget:@2cb8f4e0,turns:2,finishReason:undefined,usage:{requests:6,inputTokens:600,cachedInputTokens:30,outputTokens:460,thoughtTokens:15},evidence:[{tool:"analyze_whole_document",documentId:"short",document:"short.log",callId:"q1",whole:true,query:"Summarize the errors"}],citations:@d0db91ad,coverage:@ced56e4c,toolTurns:[{role:"tools",calls:[{id:"q1",name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},source:"native",result:@951c5e84}]}],steps:[@2b608be0],budgetSnapshots:@3015692f,events:<e1..e13>,rawDocumentsTokens:1600,finalSentTokens:2482,savingsPercent:0,tokenScale:1}
+e10 before=f0db2bcd {type:"text_delta",timestamp:1750000000018,turn:2,delta:"One payment failed (short.log L29)."}
+e11 before=f1998651 changed=e2,e7 {type:"citations_verified",timestamp:1750000000019,report:@d0db91ad}
+e12 before=a3b5c877 {type:"coverage_update",timestamp:1750000000020,coverage:@ced56e4c}
+e13 before=d2e4a27f {type:"complete",timestamp:1750000000021,result:<result>}
+returned (the result of e13) {text:"One payment failed (short.log L29).",answered:true,bypassed:false,plan:@b8a6c403,budget:@2cb8f4e0,turns:2,finishReason:undefined,usage:{requests:6,inputTokens:600,cachedInputTokens:30,outputTokens:460,thoughtTokens:15},evidence:[{tool:"analyze_whole_document",documentId:"short",document:"short.log",callId:"q1",whole:true,query:"Summarize the errors"}],citations:@d0db91ad,coverage:@ced56e4c,toolTurns:[{role:"tools",calls:[{id:"q1",name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},source:"native",result:@951c5e84}]}],steps:[@4223974a],budgetSnapshots:@f7e46029,events:<e1..e13>,rawDocumentsTokens:1550,finalSentTokens:2409,savingsPercent:0,tokenScale:1}
 e2 at the end {type:"coverage_update",timestamp:1750000000002,coverage:@ced56e4c}
 e7 at the end {type:"coverage_update",timestamp:1750000000013,coverage:@ced56e4c}
 same: result e13.result
@@ -511,28 +511,28 @@ counts: 2 requests, 13 events, 0 scripted replies left
 
 == the first part fails
 store.get "short"
-e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@2d4fdc33,bypassHarness:false}
-e2 before=d9e5abf5 {type:"coverage_update",timestamp:1750000000002,coverage:@09476f42}
-e3 before=f23ad7cf {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
-e4 before=8520db27 {type:"token_budget",timestamp:1750000000004,snapshot:@84d0eda4}
-send 1 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$aaf6f75a,messages:@7dd33c77,tools:@40ceba3e,toolChoice:"auto",maxOutputTokens:6422}
-e5 before=8d04e6d8 {type:"tool_call_start",timestamp:1750000000006,turn:1,callId:"p1",name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},describe:"Analyze whole short.log"}
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@b8a6c403,bypassHarness:false}
+e2 before=87232579 {type:"coverage_update",timestamp:1750000000002,coverage:@09476f42}
+e3 before=18c94ac3 {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
+e4 before=496a97bb {type:"token_budget",timestamp:1750000000004,snapshot:@9cbff6df}
+send 1 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$aaf6f75a,messages:@7e57cc6b,tools:@40ceba3e,toolChoice:"auto",maxOutputTokens:6473}
+e5 before=2617a9f9 {type:"tool_call_start",timestamp:1750000000006,turn:1,callId:"p1",name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},describe:"Analyze whole short.log"}
 store.get "short"
 generateText 1 keys=system,prompt,maxOutputTokens,signal,onTruncated,onUsage hooks=signal:undefined,onTruncated:function,onUsage:function this=other {system:$eb96a7ad,prompt:$656ff94b,maxOutputTokens:2048}
 generateText 2 keys=system,prompt,maxOutputTokens,signal,onTruncated,onUsage hooks=signal:undefined,onTruncated:function,onUsage:function this=other {system:$eb96a7ad,prompt:$34ec0c0e,maxOutputTokens:2048}
 generateText 3 keys=system,prompt,maxOutputTokens,signal,onTruncated,onUsage hooks=signal:undefined,onTruncated:function,onUsage:function this=other {system:$eb96a7ad,prompt:$0466f5f8,maxOutputTokens:2048}
 generateText 4 keys=system,prompt,maxOutputTokens,signal,onTruncated,onUsage hooks=signal:undefined,onTruncated:function,onUsage:function this=other {system:$629b814e,prompt:$576689e0,maxOutputTokens:2048}
-e6 before=2a06643e {type:"tool_call_end",timestamp:1750000000012,step:@d241c60a}
-e7 before=db539bb6 {type:"coverage_update",timestamp:1750000000013,coverage:@09476f42}
-e8 before=2d8496ca {type:"turn_start",timestamp:1750000000014,turn:2,maxTurns:8,phase:"tools"}
-e9 before=7dec34e7 {type:"token_budget",timestamp:1750000000015,snapshot:@254283d0}
-send 2 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$aaf6f75a,messages:[@5f08a827,{role:"tools",calls:[@27b482c4],answers:[{call:@27b482c4,result:@3bb492a1}]}],tools:@40ceba3e,toolChoice:"auto",maxOutputTokens:5540}
+e6 before=17cd546f {type:"tool_call_end",timestamp:1750000000012,step:@41615939}
+e7 before=84a9f55c {type:"coverage_update",timestamp:1750000000013,coverage:@09476f42}
+e8 before=d2db3a20 {type:"turn_start",timestamp:1750000000014,turn:2,maxTurns:8,phase:"tools"}
+e9 before=c08c93ed {type:"token_budget",timestamp:1750000000015,snapshot:@d99b1622}
+send 2 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$aaf6f75a,messages:[@26f740ef,{role:"tools",calls:[@27b482c4],answers:[{call:@27b482c4,result:@3bb492a1}]}],tools:@40ceba3e,toolChoice:"auto",maxOutputTokens:5613}
 onText "One payment failed (short.log L29)."
-e10 before=d95b9d64 {type:"text_delta",timestamp:1750000000018,turn:2,delta:"One payment failed (short.log L29)."}
-e11 before=68df56c2 changed=e2,e7 {type:"citations_verified",timestamp:1750000000019,report:@d0db91ad}
-e12 before=e500a272 {type:"coverage_update",timestamp:1750000000020,coverage:@ced56e4c}
-e13 before=511163b0 {type:"complete",timestamp:1750000000021,result:<result>}
-returned (the result of e13) {text:"One payment failed (short.log L29).",answered:true,bypassed:false,plan:@2d4fdc33,budget:@2cb8f4e0,turns:2,finishReason:undefined,usage:{requests:5,inputTokens:500,cachedInputTokens:20,outputTokens:440,thoughtTokens:10},evidence:[{tool:"analyze_whole_document",documentId:"short",document:"short.log",callId:"p1",whole:true,query:"Summarize the errors"}],citations:@d0db91ad,coverage:@ced56e4c,toolTurns:[{role:"tools",calls:[{id:"p1",name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},source:"native",result:@3bb492a1}]}],steps:[@d241c60a],budgetSnapshots:[@84d0eda4,@254283d0],events:<e1..e13>,rawDocumentsTokens:1600,finalSentTokens:2488,savingsPercent:0,tokenScale:1}
+e10 before=6a17f110 {type:"text_delta",timestamp:1750000000018,turn:2,delta:"One payment failed (short.log L29)."}
+e11 before=c6edec7e changed=e2,e7 {type:"citations_verified",timestamp:1750000000019,report:@d0db91ad}
+e12 before=2e831636 {type:"coverage_update",timestamp:1750000000020,coverage:@ced56e4c}
+e13 before=422953fc {type:"complete",timestamp:1750000000021,result:<result>}
+returned (the result of e13) {text:"One payment failed (short.log L29).",answered:true,bypassed:false,plan:@b8a6c403,budget:@2cb8f4e0,turns:2,finishReason:undefined,usage:{requests:5,inputTokens:500,cachedInputTokens:20,outputTokens:440,thoughtTokens:10},evidence:[{tool:"analyze_whole_document",documentId:"short",document:"short.log",callId:"p1",whole:true,query:"Summarize the errors"}],citations:@d0db91ad,coverage:@ced56e4c,toolTurns:[{role:"tools",calls:[{id:"p1",name:"analyze_whole_document",args:{document_id:"short",task:"Summarize the errors"},source:"native",result:@3bb492a1}]}],steps:[@41615939],budgetSnapshots:[@9cbff6df,@d99b1622],events:<e1..e13>,rawDocumentsTokens:1550,finalSentTokens:2415,savingsPercent:0,tokenScale:1}
 e2 at the end {type:"coverage_update",timestamp:1750000000002,coverage:@ced56e4c}
 e7 at the end {type:"coverage_update",timestamp:1750000000013,coverage:@ced56e4c}
 same: result e13.result

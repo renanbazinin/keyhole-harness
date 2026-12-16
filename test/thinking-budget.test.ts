@@ -4,7 +4,7 @@
 // The fakes below stream as real adapters do and misbehave on purpose.
 import { describe, expect, it } from "vitest";
 import { createOpenAiAdapter } from "../src/adapters/openai.js";
-import { estimateMessageTokens } from "../src/core/harness.js";
+import { REPLY_TOKENS, estimateMessageTokens, estimateSystemTokens } from "../src/core/harness.js";
 import {
   askWithHarness,
   createHarness,
@@ -644,10 +644,10 @@ const filler = (tokens: number) => {
   return text;
 };
 
-/** What a request holds, counted with the loop's own estimators: its system text, each message, and
- *  its tool list as the adapter writes it (else as JSON). */
+/** What a request holds, counted with the loop's own estimators: its system text, each message, the
+ *  opening of the reply, and its tool list as the adapter writes it (else as JSON). */
 function sentTokens(request: ModelRequest, toolListText?: ModelCapabilities["toolListText"]): number {
-  let tokens = estimateTokens(request.system);
+  let tokens = estimateSystemTokens(request.system) + REPLY_TOKENS;
   for (const message of request.messages) tokens += estimateMessageTokens(message);
   if (request.tools?.length) {
     tokens += estimateTokens(toolListText ? toolListText(request.tools, request.toolChoice ?? "auto") : JSON.stringify(request.tools));

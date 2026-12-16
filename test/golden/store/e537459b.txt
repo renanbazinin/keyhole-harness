@@ -1,5 +1,5 @@
 --- Large file: sales.csv (document_id: sales) ---
-csv · 46 B · 5 lines · ~26 tokens
+csv · 46 B · 5 lines · ~22 tokens
 NOT in context. Use tools to search, read lines, or analyze whole.
 CSV (4 rows, 2 cols, sep=","):
   region (string) e.g. north, south
@@ -13,7 +13,7 @@ Preview:
 --- End file card: sales.csv ---
 
 --- Large file: notes.txt (document_id: notes) ---
-text · 123 B · 6 lines · ~45 tokens
+text · 123 B · 6 lines · ~40 tokens
 NOT in context. Use tools to search, read lines, or analyze whole.
 Preview:
   1| Project notes

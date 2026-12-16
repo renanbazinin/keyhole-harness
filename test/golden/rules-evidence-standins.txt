@@ -121,13 +121,13 @@ one argument: the two newest rounds stay
 2
   -> {messages:@ca240884,roundsMasked:1,tokensFreed:195,maskedRoundIndices:Set[1]}
 1
-  -> {messages:@1f497fa4,roundsMasked:2,tokensFreed:396,maskedRoundIndices:Set[1,5]}
+  -> {messages:@1f497fa4,roundsMasked:2,tokensFreed:397,maskedRoundIndices:Set[1,5]}
 0
-  -> {messages:@870b0255,roundsMasked:3,tokensFreed:600,maskedRoundIndices:Set[1,5,6]}
+  -> {messages:@870b0255,roundsMasked:3,tokensFreed:601,maskedRoundIndices:Set[1,5,6]}
 1.9 counts as 1
-  -> {messages:@1f497fa4,roundsMasked:2,tokensFreed:396,maskedRoundIndices:Set[1,5]}
+  -> {messages:@1f497fa4,roundsMasked:2,tokensFreed:397,maskedRoundIndices:Set[1,5]}
 -1 counts as 0
-  -> {messages:@870b0255,roundsMasked:3,tokensFreed:600,maskedRoundIndices:Set[1,5,6]}
+  -> {messages:@870b0255,roundsMasked:3,tokensFreed:601,maskedRoundIndices:Set[1,5,6]}
 99
   -> {messages:@7d4a79aa,roundsMasked:0,tokensFreed:0,maskedRoundIndices:Set[]}
 NaN: nothing is replaced

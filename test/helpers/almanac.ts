@@ -1,7 +1,7 @@
 /**
- * A made-up almanac page for the web eval: deterministic HTML that comes to about 30,000 tokens of
- * text, with one fact to find (the year the Varrow Point lighthouse was first lit) and a few
- * lighthouses with other years around it.
+ * A made-up almanac page for the web eval: deterministic HTML that comes to about 28,000 tokens of
+ * text by the harness's estimate, with one fact to find (the year the Varrow Point lighthouse was
+ * first lit) and a few lighthouses with other years around it.
  */
 export const ALMANAC_URL = "https://almanac.example.org/veldmar";
 export const ALMANAC_QUESTION =

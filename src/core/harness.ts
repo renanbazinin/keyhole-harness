@@ -14,6 +14,8 @@ import type {
   HarnessConfig,
   HarnessResult,
   LoopEvent,
+  ModelAdapter,
+  ModelCapabilities,
   ModelMessage,
   ModelReply,
   ModelRequest,
@@ -48,6 +50,22 @@ const MIN_OUTPUT_TOKENS = 64;
 const MIN_THINKING_TOKENS = 128;
 /** The stream is checked for a loop at most once per this many new characters. */
 const LOOP_CHECK_CHARACTERS = 32;
+/** What the chat format adds for each message: its role's markers, 5 tokens in ChatML (Qwen) and in
+ *  Gemma's turns. */
+const MESSAGE_TOKENS = 5;
+/** What the chat format adds to every request: the opening of the reply (3 tokens in ChatML and in
+ *  Gemma's turns), and the token that starts a prompt in the formats that have one. */
+export const REPLY_TOKENS = 4;
+/** A reply's count of its request, against the estimate before the scale, outside which it teaches
+ *  nothing about the scale. Under half, it is likely the count of only the part a server read anew
+ *  after reusing a cached prompt; over two and a half times, of a template's fixed text around a
+ *  small request. A starting scale is kept inside the same range. */
+const MIN_OBSERVED_RATIO = 0.5;
+const MAX_OBSERVED_RATIO = 2.5;
+/** How far under a request's count the estimate can be, as a share of the estimate: the pre-send
+ *  guard keeps this room too, so the answer keeps its own. The largest miss on an English, code or
+ *  data text of 600 characters or more in test/fixtures/token-counts.json is under it. */
+export const ESTIMATE_ERROR_SHARE = 0.08;
 
 export function toInitialMessages(given: readonly ChatMessage[]): ModelMessage[] {
   const out: ModelMessage[] = given.map((msg): ModelMessage => {
@@ -71,16 +89,80 @@ export function toInitialMessages(given: readonly ChatMessage[]): ModelMessage[]
   return out;
 }
 
-export function estimateMessageTokens(msg: ModelMessage): number {
+/**
+ * A tool round's call in tokens, as sent. With the adapter's `toolCallText`, that text: the round's
+ * first call carries the markers of the message the calls make (5 tokens), and each later one the
+ * line that joins it to the one before. Without it, the call's name and arguments, and 8 tokens.
+ */
+export function estimateToolCallTokens(call: ToolCall, index: number, capabilities?: ModelCapabilities): number {
+  const write = capabilities?.toolCallText;
+  if (!write) return estimateTokens(`${call.name}${JSON.stringify(call.args)}`) + 8;
+  return estimateTokens(write(call)) + (index === 0 ? MESSAGE_TOKENS : 1);
+}
+
+/** A tool round's result in tokens, as sent: as `estimateToolCallTokens`, with the adapter's
+ *  `toolResultText` and the message the results make; without it, the result's JSON and 8 tokens. */
+export function estimateToolResultTokens(
+  call: ToolCall,
+  result: ToolResult,
+  index: number,
+  capabilities?: ModelCapabilities,
+): number {
+  const write = capabilities?.toolResultText;
+  if (!write) return estimateTokens(JSON.stringify(result)) + 8;
+  return estimateTokens(write(call, result)) + (index === 0 ? MESSAGE_TOKENS : 1);
+}
+
+/**
+ * A message in tokens, as sent: its text, the chat format's markers (5 tokens), and a token for the
+ * blank line that joins two of its parts. A tool round counts its calls and results as the adapter
+ * writes them (`estimateToolCallTokens`, `estimateToolResultTokens`).
+ */
+export function estimateMessageTokens(msg: ModelMessage, capabilities?: ModelCapabilities): number {
   if (msg.role === "tools") {
     let tok = 0;
-    for (const c of msg.calls) tok += estimateTokens(`${c.name}${JSON.stringify(c.args)}`) + 8;
-    for (const a of msg.answers) tok += estimateTokens(JSON.stringify(a.result)) + 8;
+    msg.calls.forEach((c, i) => (tok += estimateToolCallTokens(c, i, capabilities)));
+    msg.answers.forEach((a, i) => (tok += estimateToolResultTokens(a.call, a.result, i, capabilities)));
     return tok;
   }
-  let tok = 0;
-  for (const p of msg.parts) tok += estimateTokens(p.text) + 4;
+  let tok = MESSAGE_TOKENS + Math.max(0, msg.parts.length - 1);
+  for (const p of msg.parts) tok += estimateTokens(p.text);
   return tok;
+}
+
+/** The system text in tokens, as sent: the text and the chat format's markers. None without text. */
+export function estimateSystemTokens(system: string): number {
+  return system ? estimateTokens(system) + MESSAGE_TOKENS : 0;
+}
+
+/**
+ * The token scale a question starts from: `given` (the last question's `tokenScale` with the same
+ * model, so what its usage reports taught the loop carries over), else the adapter's
+ * `capabilities.tokenScale`, else 1. A given scale outside what the replies' counts can teach (0.5 to
+ * 2.5) is brought inside it.
+ */
+export function startingTokenScale(given: number | undefined, model: ModelAdapter): number {
+  if (given !== undefined) {
+    if (typeof given !== "number" || !Number.isFinite(given) || given <= 0) {
+      throw new Error(`tokenScale must be a positive finite number, got ${String(given)}.`);
+    }
+    return Math.min(MAX_OBSERVED_RATIO, Math.max(MIN_OBSERVED_RATIO, given));
+  }
+  const own = model.capabilities.tokenScale;
+  return typeof own === "number" && Number.isFinite(own) && own > 0 ? own : 1;
+}
+
+/**
+ * The scale after a reply that counted its request: 70% the scale, 30% the reply's count over the
+ * estimate before the scale. A count far from the estimate (under half, over two and a half times) is
+ * left out: it is likely not a count of the whole request, or not of its text. An adapter whose
+ * server reads only the new part of a request reports the whole count all the same (WebLLM does).
+ */
+export function calibratedTokenScale(scale: number, estimatedSentTokens: number, reportedInputTokens: number | undefined): number {
+  if (typeof reportedInputTokens !== "number" || !(reportedInputTokens > 0) || !(estimatedSentTokens > 0)) return scale;
+  const observed = reportedInputTokens / (estimatedSentTokens / scale);
+  if (!(observed >= MIN_OBSERVED_RATIO && observed <= MAX_OBSERVED_RATIO)) return scale;
+  return Math.round((0.7 * scale + 0.3 * observed) * 1000) / 1000;
 }
 
 function shrinkActiveRoundResults(
@@ -153,11 +235,16 @@ export function createHarness(config: HarnessConfig): Harness {
 
       const contextTokens = windowOf(config);
       const thinkingShare = thinkingShareOf(config);
+      // What the estimates are multiplied by, learned from the replies' counts of their requests.
+      let tokenScale = startingTokenScale(config.tokenScale, model);
       // Room kept free for the answer: a request that fills the window leaves the model nothing to
       // write with, and its answer is cut off. An eighth of the window, at least 512 tokens (about 380
       // words) and at most 2,048, but never more than a quarter of it: in 4,096 tokens, 512.
       const answerRoom = Math.min(Math.floor(contextTokens / 4), 2_048, Math.max(512, Math.floor(contextTokens / 8)));
-      const requestTokens = contextTokens - answerRoom;
+      // The largest request the pre-send guard lets through: the rest of the window, less the room for
+      // the estimate being under the request's count (ESTIMATE_ERROR_SHARE of it), so that an
+      // estimate that far under still leaves the answer its room. In 4,096 tokens, 3,318.
+      const requestTokens = Math.floor((contextTokens - answerRoom) / (1 + ESTIMATE_ERROR_SHARE));
 
       // What the model may write in a request: the rest of the window, less a margin for the error of
       // the estimate. At least 64 tokens, and never more than the model's own output limit.
@@ -221,11 +308,6 @@ export function createHarness(config: HarnessConfig): Harness {
       const baseMessages = toInitialMessages(question.messages);
       const languageDirective = detectLanguageDirective(latestUserText);
 
-      let tokenScale =
-        model.capabilities.tokenScale && model.capabilities.tokenScale > 0
-          ? model.capabilities.tokenScale
-          : 1;
-
       const budgetSnapshots: BudgetSnapshot[] = [];
       const steps: ToolStepRecord[] = [];
       const toolTurns: ToolTurn[] = [];
@@ -238,14 +320,7 @@ export function createHarness(config: HarnessConfig): Harness {
           usageTotals.cachedInputTokens += reply.usage.cachedInputTokens ?? 0;
           usageTotals.outputTokens += reply.usage.outputTokens ?? 0;
           usageTotals.thoughtTokens += reply.usage.thoughtTokens ?? 0;
-          const reported = reply.usage.inputTokens;
-          if (typeof reported === "number" && reported > 0 && estimatedSentTokens > 0) {
-            const rawEstimate = estimatedSentTokens / tokenScale;
-            if (rawEstimate > 0) {
-              const observedRatio = Math.max(0.5, Math.min(2.5, reported / rawEstimate));
-              tokenScale = Math.round((0.7 * tokenScale + 0.3 * observedRatio) * 1000) / 1000;
-            }
-          }
+          tokenScale = calibratedTokenScale(tokenScale, estimatedSentTokens, reply.usage.inputTokens);
         }
       };
 
@@ -270,7 +345,7 @@ export function createHarness(config: HarnessConfig): Harness {
         }
       }
 
-      const systemTokensBase = estimateTokens(system);
+      const systemTokensBase = estimateSystemTokens(system);
       const blockTokensBases = firstUserBlocks.map((text) => estimateTokens(text));
       const allBlocksTokensBase = blockTokensBases.reduce((sum, tokens) => sum + tokens, 0);
 
@@ -330,25 +405,27 @@ export function createHarness(config: HarnessConfig): Harness {
         for (const base of blockTokensBases) blocksTokens += Math.ceil(base * tokenScale);
         // Every text message sent: the chat, the notes the loop added, and a nudge. The plugins'
         // first-user blocks, in the first user message, are blocksTokens; the rest of their part (its
-        // place in the message, the blank lines between blocks) is history.
+        // place in the message, the blank lines between blocks) is history, and so is the opening of
+        // the reply that the chat format adds to the request.
         let textTokens = 0;
         for (const m of sentMsgs) {
           if (m.role !== "tools") textTokens += estimateMessageTokens(m);
         }
-        const historyTokens = Math.ceil((textTokens - allBlocksTokensBase) * tokenScale);
+        const historyTokens = Math.ceil((textTokens - allBlocksTokensBase + REPLY_TOKENS) * tokenScale);
 
+        // Tool rounds, as the adapter writes them. A stand-in's markers count with it.
         let activeToolsTokens = 0;
         let standInsTokens = 0;
         for (const m of sentMsgs) {
           if (m.role !== "tools") continue;
-          for (const c of m.calls) {
-            activeToolsTokens += Math.ceil((estimateTokens(`${c.name}${JSON.stringify(c.args)}`) + 8) * tokenScale);
-          }
-          for (const a of m.answers) {
-            const tok = Math.ceil((estimateTokens(JSON.stringify(a.result)) + 8) * tokenScale);
+          m.calls.forEach((c, i) => {
+            activeToolsTokens += Math.ceil(estimateToolCallTokens(c, i, model.capabilities) * tokenScale);
+          });
+          m.answers.forEach((a, i) => {
+            const tok = Math.ceil(estimateToolResultTokens(a.call, a.result, i, model.capabilities) * tokenScale);
             if (a.result.dropped === true) standInsTokens += tok;
             else activeToolsTokens += tok;
-          }
+          });
         }
 
         const toolListTokens = Math.ceil(toolListTokensBase[phase === "final" ? "none" : "auto"] * tokenScale);

@@ -285,6 +285,11 @@ function joinConsecutiveUserTurns(messages: WireMessage[]): WireMessage[] {
   return out;
 }
 
+/** The tools as the request body carries them. */
+function wireTools(tools: readonly ToolDeclaration[]): Array<{ type: "function"; function: ToolDeclaration }> {
+  return tools.map((decl) => ({ type: "function", function: decl }));
+}
+
 function toWireMessages(request: ModelRequest, systemRole: "system" | "developer"): WireMessage[] {
   const out: WireMessage[] = [];
   if (request.system) {
@@ -674,6 +679,10 @@ export function createOpenAiAdapter(options: OpenAiAdapterOptions): ModelAdapter
     ...(options.outputTokens ? { outputTokens: options.outputTokens } : {}),
     supportsTools: true,
     supportsStreaming: options.stream !== false,
+    // The tools as they go: each declaration in its `{"type":"function","function":…}`. The words
+    // the server's chat template puts around the list are not here; the loop learns them from the
+    // replies' counts of their requests.
+    toolListText: (tools) => JSON.stringify(wireTools(tools)),
   };
 
   const buildBody = (
@@ -689,10 +698,7 @@ export function createOpenAiAdapter(options: OpenAiAdapterOptions): ModelAdapter
       messages: toWireMessages(request, systemRole),
       ...(hasTools
         ? {
-            tools: request.tools!.map((decl: ToolDeclaration) => ({
-              type: "function",
-              function: decl,
-            })),
+            tools: wireTools(request.tools!),
             ...(mustAnswer ? { tool_choice: "none" } : { tool_choice: "auto" }),
           }
         : {}),

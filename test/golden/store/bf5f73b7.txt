@@ -1,5 +1,5 @@
 --- Large file: orders.csv (document_id: csv) ---
-csv · 8 KB · 261 lines · ~6,009 tokens
+csv · 8 KB · 261 lines · ~5,775 tokens
 NOT in context. Use tools to search, read lines, or analyze whole.
 CSV (260 rows, 5 cols, sep=","):
   id (number [1..260]) e.g. 1, 2

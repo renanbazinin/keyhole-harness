@@ -1,5 +1,5 @@
 --- Large file: app.log (document_id: log) ---
-log · 11 KB · 160 lines · ~6,491 tokens
+log · 11 KB · 160 lines · ~6,291 tokens
 NOT in context. Use tools to search or read lines (too large for whole-read).
 Levels: INFO:143 WARN:12 ERROR:5
 Span: 2026-03-01T10:00:01Z -> 2026-03-01T10:02:40Z

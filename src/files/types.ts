@@ -192,8 +192,9 @@ export type TurnBudgetSnapshot = {
   systemTokens: number;
   inlineDocsTokens: number;
   docCardsTokens: number;
-  /** The text messages sent: the chat, and the notes the loop adds. Not the plugins' first-user
-   *  blocks, such as the files sent whole and the cards (inlineDocsTokens, docCardsTokens). */
+  /** The text messages sent: the chat, the notes the loop adds, and the opening of the reply that the
+   *  chat format adds. Not the plugins' first-user blocks, such as the files sent whole and the cards
+   *  (inlineDocsTokens, docCardsTokens). */
   historyTokens: number;
   activeToolsTokens: number;
   standInsTokens: number;
@@ -289,6 +290,9 @@ export type AskOptions = {
    *  (`capabilities.switchesThinkingOff`); with any other adapter only thinking that loops is stopped.
    *  Passed to the loop (`HarnessConfig.thinkingShare`). */
   thinkingShare?: number;
+  /** The token scale to start from: give the last question's `AskResult.tokenScale` with the same
+   *  model. Passed to the loop (`HarnessConfig.tokenScale`), and used by the bypass path too. */
+  tokenScale?: number;
   wholeDocumentAnalysis?: boolean;
   extraTools?: ExtraToolDefinition[];
   /** More plugins, after the files plugin (for example `web()` from `keyhole-harness/web`). When there

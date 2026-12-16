@@ -1,5 +1,5 @@
 --- Large file: notes.txt (document_id: notes) ---
-text · 123 B · 6 lines · ~45 tokens
+text · 123 B · 6 lines · ~40 tokens
 NOT in context. Use tools to search, read lines, or analyze whole.
 Preview:
   1| Project notes
