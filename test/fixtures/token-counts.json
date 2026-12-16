@@ -1,0 +1,396 @@
+{
+  "about": "Texts and their token counts by the tokenizers of four models that run in the browser, as WebLLM loads them (tokenizer.json of the MLC builds named here), without special tokens. test/token-counts.test.ts checks the estimate against them.",
+  "tokenizers": {
+    "qwen3.5": "Qwen3.5-4B-q4f16_1-MLC",
+    "qwen2.5": "Qwen2.5-3B-Instruct-q4f16_1-MLC",
+    "gemma3": "gemma3-1b-it-q4f16_1-MLC",
+    "gemma2": "gemma-2-2b-it-q4f16_1-MLC"
+  },
+  "samples": [
+    {
+      "kind": "system text",
+      "source": "a system text of the Studio, as WebLLM got it",
+      "text": "You are a helpful, concise AI assistant. Reply in the same language as the user. For normal conversation, greetings, or general questions that do not need the attached files, reply directly without calling tools.\n\nLANGUAGE RULE: The user's latest message is in English. Reply ONLY in English for this turn (ignore languages used in earlier turns). Never reply in Chinese.\n\nOptional tools (use only if computation or execution is needed):\n- run_js_sandbox: Execute JavaScript calculations in an isolated Web Worker sandbox (no DOM or network, 2s hard timeout). Use for math, percentages, timestamp\nFor normal chat, greetings, math, coding, or general questions not requiring tools, answer directly in the user's language without calling tools.",
+      "tokens": {
+        "qwen3.5": 151,
+        "qwen2.5": 148,
+        "gemma3": 154,
+        "gemma2": 154
+      }
+    },
+    {
+      "kind": "system text",
+      "source": "a system text of the Studio, as WebLLM got it",
+      "text": "You are a helpful, concise AI assistant. Reply in the same language as the user. For normal conversation, greetings, or general questions that do not need the attached files, reply directly without calling tools.\n\nLANGUAGE RULE: The user's latest message is in English. Reply ONLY in English for this turn (ignore languages used in earlier turns). Never reply in Chinese.\n\nLarge files (\"outage.log\" id=outage.log-fe4b0bce) use cards. Inspect them with tools:\n- search_document: mode='exact'|'regex' returns exact total_matching_lines; use group_by ('shape'|'hour'|'minute'|'day'|'capture') for counts; mode='keywords' ranks passages.\n- read_document: read exact line ranges (negative start_line tails last N lines).\n- get_document_overview: full outline, log/CSV profile, head & tail.\n- run_js_sandbox: Execute JavaScript calculations in an isolated Web Worker sandbox (no DOM or network, 2s hard timeout). Use for math, percentages, timestamp\nCite evidence as (filename L123) or (filename L10-L20). Never guess unread lines.\nFor normal chat, greetings, math, coding, or general questions not requiring tools, answer directly in the user's language without calling tools.",
+      "tokens": {
+        "qwen3.5": 276,
+        "qwen2.5": 269,
+        "gemma3": 295,
+        "gemma2": 289
+      }
+    },
+    {
+      "kind": "tool list",
+      "source": "a system text of the Studio, as WebLLM got it",
+      "text": "\n\nAvailable tools:\n- run_js_sandbox(code (string, required)): Execute JavaScript calculations in an isolated Web Worker sandbox (no DOM or network, 2s hard timeout). Use for math, percentages, timestamps, or custom verification. Return a value or log with console.log().\nOnly call a tool when needed, using valid JSON: <tool_call>{\"name\": \"run_js_sandbox\", \"arguments\": {...}}</tool_call>\nYou may emit multiple <tool_call> blocks if needed, otherwise answer directly in plain text.",
+      "tokens": {
+        "qwen3.5": 105,
+        "qwen2.5": 103,
+        "gemma3": 119,
+        "gemma2": 117
+      }
+    },
+    {
+      "kind": "tool list",
+      "source": "a system text of the Studio, as WebLLM got it",
+      "text": "\n\nAvailable tools:\n- search_document(document_id (string, required), query (string, required), mode (string:keywords|exact|regex), max_results (integer), context_lines (integer), case_sensitive (boolean), whole_word (boolean), from_line (integer), to_line (integer), order (string:first|last), group_by (string:capture|minute|hour|day|shape)): Search a file. mode='exact' or 'regex' counts every matching line in total_matching_lines (with auto-context boost when 1-3 matches). Pass group_by ('minute'|'hour'|'day'|'shape'|'capture') for grouped counts. mode='keywords' ranks passages with BM25. Use from_line/to_line or next_from_line to page, order='last' for trailing matches.\n- read_document(document_id (string, required), start_line (integer, required), end_line (integer)): Read numbered lines from a file. Supports negative start_line (e.g. -50) to tail the last N lines.\n- get_document_overview(document_id (string, required)): Get full outline (headings or code symbols), log/CSV profile, and first & last lines of a file.\n- run_js_sandbox(code (string, required)): Execute JavaScript calculations in an isolated Web Worker sandbox (no DOM or network, 2s hard timeout). Use for math, percentages, timestamps, or custom verification. Return a value or log with console.log().\nOnly call a tool when needed, using valid JSON: <tool_call>{\"name\": \"search_document\", \"arguments\": {...}}</tool_call>\nYou may emit multiple <tool_call> blocks if needed, otherwise answer directly in plain text.",
+      "tokens": {
+        "qwen3.5": 353,
+        "qwen2.5": 348,
+        "gemma3": 400,
+        "gemma2": 394
+      }
+    },
+    {
+      "kind": "markdown",
+      "source": "a sample file of the Studio",
+      "text": "# Atlas Distributed Platform — Architecture Handbook (v4.2)\n\nDocument Status: Approved Production Specification\nOwner: Core Platform Architecture Group\nLast Updated: 2026-10-12\n\nThis handbook defines the service topology, storage contracts, reliability SLOs, rate limiting, retry semantics, observability standards, and operational runbooks for the Atlas Distributed Platform.\n\n## 1. System Overview & Control Plane\n\nAtlas serves multi-tenant real-time inference, ingestion, and analytical workloads across three active availability zones per region (`eu-west-1`, `us-east-1`, `ap-southeast-1`). Every stateless edge service communicates over mutual TLS (mTLS 1.3) using gRPC with Protobuf v3 schemas and strict deadline propagation.\n\n### 1.1 Core Services\n- **api-gateway**: Envoy-based L7 ingress performing JWT verification, tenant routing, and token-bucket rate enforcement.\n- **checkout-svc**: Transactional order coordinator backed by PostgreSQL serializable isolation and outbox event publishing.\n- **payment-svc**: Idempotent payment gateway adapter isolating third-party acquirer latency behind adaptive circuit breakers.\n- **auth-proxy**: Low-latency session resolver backed by clustered Redis with read-through fallback to the identity store.\n- **ledger-sync**: Asynchronous double-entry reconciliation consumer reading from Kafka topic `atlas.ledger.events.v2`.\n\n### 1.2 Request Lifecycle\n1. Client sends HTTPS/2 request to Edge Anycast VIP.\n2. `api-gateway` validates the OAuth2 bearer token against cached JWKS keys (rotated every 6 hours, 24-hour grace overlap).",
+      "tokens": {
+        "qwen3.5": 353,
+        "qwen2.5": 344,
+        "gemma3": 354,
+        "gemma2": 354
+      }
+    },
+    {
+      "kind": "markdown",
+      "source": "a test file of the Studio",
+      "text": "Summary of the rollout:\n• Canary at 5% for 30 minutes\n• Then 25%, 50% and 100%\n● Roll back if the error rate passes 2%\n▪ Owner: release team\n\nDetails\n---\nThe rollout uses the `progressive` strategy.\n***\nFinal notes\n===\nNothing else to add.\n",
+      "tokens": {
+        "qwen3.5": 81,
+        "qwen2.5": 73,
+        "gemma3": 80,
+        "gemma2": 80
+      }
+    },
+    {
+      "kind": "markdown",
+      "source": "a test file of the Studio",
+      "text": "Citations in the forms small models write:\n\n- Plain: the pool was exhausted (prod-outage.log L12).\n- Backticked name: (`prod-outage.log` L14)\n- Bold name: (**prod-outage.log** L16)\n- Python package file: (__init__.py L3)\n- En-dash range: (prod-outage.log L20–L24)\n- Em-dash range: (prod-outage.log L30—L31)\n- Space after L: (prod-outage.log L 12)\n- Lines word: (architecture-handbook.md lines 3-5)\n- Rows: (sales-2026.csv row 4)\n- Reversed range: (prod-outage.log L25-L21)\n- Two references: (prod-outage.log L5, L9)\n- Two files: (prod-outage.log L5; architecture-handbook.md L44)\n- Thousands: (prod-outage.log L1,234)\n- Name with spaces: (Q3 report.csv L5)\n- Hebrew locator: (prod-outage.log שורות 31-33)\n- Square brackets: [prod-outage.log L40]\n- Inside a link: [see (prod-outage.log L12)](https://example.com/logs)\n- Inside code: `(prod-outage.log L12)` stays code.\n- Not a citation: (see the log), (L12 alone), [link](https://example.com/a.log L12)\n\n| Finding | Source |\n|---|---|\n| Pool exhausted | (prod-outage.log L12) |\n| Failover | (prod-outage.log L31-L33) |\n",
+      "tokens": {
+        "qwen3.5": 394,
+        "qwen2.5": 370,
+        "gemma3": 437,
+        "gemma2": 436
+      }
+    },
+    {
+      "kind": "code",
+      "source": "keyhole-harness source",
+      "text": "import { modelErrorOf, safeErrorMessage, withRetry } from \"./errors.js\";\nimport { detectLanguageDirective } from \"./language.js\";\nimport { defaultStandIn, maskRounds, plainCut } from \"./masking.js\";\nimport { detectRepetition, trimRepeatedTail } from \"./repetition.js\";\nimport { stepLine } from \"./text-utils.js\";\nimport { estimateTokens } from \"./tokens.js\";\nimport { parseToolCallsFromText } from \"./tool-parser.js\";\nimport type {\n  BudgetSnapshot,\n  ChatMessage,\n  ChatTurn,\n  ContextBlock,\n  Harness,\n  HarnessConfig,\n  HarnessResult,\n  LoopEvent,\n  ModelMessage,\n  ModelReply,\n  ModelRequest,\n  ModelTextMessage,\n  ModelToolRound,\n  ModelUsage,\n  PluginEvent,\n  Question,\n  QuestionContext,\n  QuestionHooks,\n  SendHooks,\n  ToolAnswer,\n  ToolCall,\n  ToolDefinition,\n  ToolResult,\n  ToolStepRecord,\n  ToolTurn,\n} from \"./types.js\";\n\nconst DEFAULT_MAX_TURNS = 8;\nconst DEFAULT_CALLS_PER_TURN = 8;\nconst DEFAULT_KEEP_FULL_ROUNDS = 2;\nconst DEFAULT_CONTEXT_TOKENS = 8_192;\nconst DEFAULT_THINKING_SHARE = 0.5;\n/** Room kept between the request and the end of the window, for the error of the estimate: 2% of\n *  the window, at least 32 tokens. */\nconst MARGIN_SHARE = 0.02;\nconst MIN_MARGIN_TOKENS = 32;\n/** The fewest output tokens a request asks for, even when the request fills the window. */\nconst MIN_OUTPUT_TOKENS = 64;\n/** A thinking budget under this is no thinking at all: the request asks for none. */\nconst MIN_THINKING_TOKENS = 128;\n/** The stream is checked for a loop at most once per this many new characters. */\nconst LOOP_CHECK_CHARACTERS = 32;\n",
+      "tokens": {
+        "qwen3.5": 461,
+        "qwen2.5": 413,
+        "gemma3": 492,
+        "gemma2": 483
+      }
+    },
+    {
+      "kind": "code",
+      "source": "keyhole-harness source",
+      "text": "import { numberLines, plural, sliceWhole, splitLines, wellFormed } from \"../core/text-utils.js\";\nimport type { ExtraToolDefinition } from \"../core/types.js\";\nimport type {\n  Budget,\n  DocumentFormat,\n  DocumentMeta,\n  DocumentPlan,\n  DocumentPlanDecision,\n  OutlineEntry,\n  StoredDocument,\n} from \"./types.js\";\n\n/** Total character count of decimal line numbers 1..count. */\nfunction digitsUpTo(count: number): number {\n  let digits = 0;\n  for (let width = 1, first = 1; first <= count; width++, first *= 10) {\n    digits += (Math.min(count, first * 10 - 1) - first + 1) * width;\n  }\n  return digits;\n}\n\n/**\n * Estimates tokens and bytes when a document's lines are prefixed with `\"123| \"`.\n */\nexport function numberedSize(\n  meta: Pick<DocumentMeta, \"estimatedTokens\" | \"lines\" | \"textBytes\" | \"jsonBytes\">,\n): { tokens: number; bytes: number } {\n  const lines = Math.max(1, meta.lines);\n  const digits = digitsUpTo(lines);\n  return {\n    tokens: Math.ceil(meta.estimatedTokens + 1.1 * digits + 1.5 * lines),\n    bytes: Math.ceil((meta.jsonBytes ?? meta.textBytes * 1.08) + digits + 4 * lines),\n  };\n}\n\nexport const REQUEST_BYTES_MARGIN = 64 * 1024;\nconst CARD_PREVIEW_LINES = 8;\nconst CARD_OUTLINE_ENTRIES = 12;\n\nexport const TABLE_FORMATS: ReadonlySet<DocumentFormat> = new Set<DocumentFormat>([\"csv\", \"markdown\"]);\n\nexport function formatCount(value: number): string {\n  if (value >= 1_000_000 || Math.round(value / 1_000) >= 1_000) return `${(value / 1_000_000).toFixed(1)}M`;\n  if (value >= 10_000) return `${Math.round(value / 1_000)}K`;\n  return value.toLocaleString(\"en-US\");\n}\n",
+      "tokens": {
+        "qwen3.5": 511,
+        "qwen2.5": 470,
+        "gemma3": 548,
+        "gemma2": 548
+      }
+    },
+    {
+      "kind": "code",
+      "source": "keyhole-harness source",
+      "text": "import { ModelRequestError } from \"../core/errors.js\";\nimport {\n  createThinkStreamFilter,\n  extractThinkingAndText,\n  stripThinkTags,\n} from \"../core/thinking.js\";\nimport { parseToolCallsFromText } from \"../core/tool-parser.js\";\nimport { isChunkLoadError, isOffline } from \"./chunk-load.js\";\n\nexport { stripThinkTags };\nimport type {\n  GenerateText,\n  GenerateTextUsage,\n  ModelAdapter,\n  ModelCapabilities,\n  ModelErrorKind,\n  ModelReply,\n  ModelRequest,\n  ModelUsage,\n  SendHooks,\n  ToolCall,\n  ToolDeclaration,\n} from \"../core/types.js\";\n\n/** Why loading an in-browser (WebGPU) model failed. */\nexport type LoadErrorCode =\n  | \"webgpu-unsupported\"\n  | \"shader-f16-unsupported\"\n  | \"out-of-memory\"\n  | \"device-lost\"\n  /**\n   * The download broke off after some weights arrived (the saved parts are kept). `classifyLoadError`\n   * gives this for every network failure; the app makes it \"unreachable\" when none had arrived.\n   */\n  | \"network\"\n  /** A network failure before any weights arrived: the download server could not be reached. */\n  | \"unreachable\"\n  | \"storage-full\"\n  | \"worker-failed\"\n  /**\n   * The app's own code for loading models could not be fetched: a newer version was deployed since\n   * this page opened, and the old files are gone. Trying again in this page fails again; reloading\n   * the page helps.\n   */\n  | \"app-updated\"\n  | \"unknown\";\n\n/** A code a UI can translate, with the raw technical message as `detail`. */\nexport type CodedError<C extends string> = {\n  code: C;\n  /** Raw technical message (English, from the browser / server / library). */\n  detail?: string;",
+      "tokens": {
+        "qwen3.5": 443,
+        "qwen2.5": 397,
+        "gemma3": 461,
+        "gemma2": 460
+      }
+    },
+    {
+      "kind": "markdown with code",
+      "source": "a test file of the Studio",
+      "text": "Three ways to cap the pool:\n\n```tsx\nexport function PoolLimit({ max }: { max: number }) {\n  return <span className=\"limit\">{Math.min(max, 20)}</span>;\n}\n```\n\n```py\ndef cap(requested: int) -> int:\n    return min(requested, 20)\n```\n\n~~~sh\nhelm upgrade api ./chart --set pool.max=20\n~~~\n\n````markdown\n```json\n{\"pool\": {\"max\": 20}}\n```\n````\n\n```diff\n- max_pool_size: 200\n+ max_pool_size: 20\n```\n\n```\nplain fence without a language\n```\n\n```\nunknown-but-harmless\n```\n\nInline: `SELECT count(*) FROM pg_stat_activity;` and ``a `tick` inside``.\n",
+      "tokens": {
+        "qwen3.5": 184,
+        "qwen2.5": 175,
+        "gemma3": 191,
+        "gemma2": 189
+      }
+    },
+    {
+      "kind": "markdown with code",
+      "source": "a test file of the Studio",
+      "text": "<|python_tag|>{\"name\": \"search_document\", \"parameters\": {\"document\": \"prod-outage.log\", \"query\": \"ERROR\"}}<|eom_id|>\nI found **42** `ERROR` lines in prod-outage.log. They fall into three shapes:\n\n1. Connection refused by the database\n   ```text\n   ERROR db: connect ECONNREFUSED 10.0.4.12:5432\n   ```\n   First seen at (prod-outage.log L12).\n2. Timeouts from the API gateway\n   - `upstream request timeout` (prod-outage.log L20)\n   - `504 Gateway Timeout` (prod-outage.log L22-L24)\n3. Health check failures\n\nTo count them yourself:\n\n```bash\ngrep -c \"ERROR\" prod-outage.log\ngrep \"ERROR\" prod-outage.log | sed -E 's/[0-9]+/N/g' | sort | uniq -c | sort -rn\n```\n\n```python\nimport re\nfrom collections import Counter\n\nshapes = Counter(re.sub(r\"\\d+\", \"N\", line) for line in open(\"prod-outage.log\") if \"ERROR\" in line)\nprint(shapes.most_common(3))\n```<|eot_id|>\n",
+      "tokens": {
+        "qwen3.5": 288,
+        "qwen2.5": 278,
+        "gemma3": 310,
+        "gemma2": 311
+      }
+    },
+    {
+      "kind": "csv",
+      "source": "a sample file of the Studio",
+      "text": "order_id,region,quarter,product,units,revenue,channel\nO1,Europe,Q1,HarnessPro,12,7800,Partner\nO2,APAC,Q1,HarnessPro,4,2600,Direct\nO3,LATAM,Q1,StreamCore,9,1620,Direct\nO4,North America,Q1,HarnessPro,1,650,Self-Serve\nO5,Europe,Q1,HarnessPro,3,1950,Self-Serve\nO6,APAC,Q1,HarnessPro,2,1300,Self-Serve\nO7,LATAM,Q1,HarnessPro,9,5850,Partner\nO8,North America,Q1,VectorCache,5,1450,Partner\nO9,Europe,Q1,StreamCore,9,1620,Direct\nO10,APAC,Q1,VectorCache,12,3480,Partner\nO11,LATAM,Q1,StreamCore,13,2340,Direct\nO12,North America,Q1,EdgeGateway,12,5040,Direct\nO13,Europe,Q1,EdgeGateway,9,3780,Partner\nO14,APAC,Q1,HarnessPro,1,650,Direct\nO15,LATAM,Q1,VectorCache,10,2900,Partner\nO16,North America,Q1,HarnessPro,8,5200,Direct\nO17,Europe,Q1,EdgeGateway,11,4620,Partner\nO18,APAC,Q1,EdgeGateway,2,840,Self-Serve\nO19,LATAM,Q1,HarnessPro,9,5850,Partner\nO20,North America,Q1,VectorCache,4,1160,Direct\nO21,Europe,Q1,VectorCache,9,2610,Direct\nO22,APAC,Q1,VectorCache,6,1740,Partner\nO23,LATAM,Q1,StreamCore,5,900,Partner\nO24,North America,Q1,HarnessPro,1,650,Partner\nO25,Europe,Q1,EdgeGateway,5,2100,Direct\nO26,APAC,Q1,VectorCache,3,870,Self-Serve\nO27,LATAM,Q1,EdgeGateway,8,3360,Self-Serve\nO28,North America,Q1,StreamCore,4,720,Self-Serve\nO29,Europe,Q1,StreamCore,11,1980,Partner\nO30,APAC,Q1,EdgeGateway,1,420,Partner\nO31,LATAM,Q1,StreamCore,8,1440,Direct\nO32,North America,Q1,HarnessPro,14,9100,Partner\nO33,Europe,Q1,VectorCache,13,3770,Partner\nO34,APAC,Q1,StreamCore,3,540,Partner\nO35,LATAM,Q1,VectorCache,1,290,Direct\nO36,North America,Q1,VectorCache,6,1740,Direct\nO37,Europe,Q1,HarnessPro,12,7800,Partner",
+      "tokens": {
+        "qwen3.5": 786,
+        "qwen2.5": 786,
+        "gemma3": 827,
+        "gemma2": 824
+      }
+    },
+    {
+      "kind": "csv",
+      "source": "a sample file of the Studio",
+      "text": "O38,APAC,Q1,EdgeGateway,4,1680,Direct\nO39,LATAM,Q1,StreamCore,7,1260,Partner\nO40,North America,Q1,HarnessPro,8,5200,Direct\nO41,Europe,Q1,VectorCache,12,3480,Self-Serve\nO42,APAC,Q1,VectorCache,9,2610,Direct\nO43,LATAM,Q1,HarnessPro,6,3900,Partner\nO44,North America,Q1,VectorCache,3,870,Self-Serve\nO45,Europe,Q1,EdgeGateway,10,4200,Partner\nO46,APAC,Q1,EdgeGateway,8,3360,Direct\nO47,LATAM,Q1,VectorCache,4,1160,Direct\nO48,North America,Q1,VectorCache,8,2320,Self-Serve\nO49,Europe,Q1,HarnessPro,12,7800,Partner\nO50,APAC,Q1,HarnessPro,3,1950,Self-Serve\nO51,LATAM,Q1,HarnessPro,5,3250,Self-Serve\nO52,North America,Q1,VectorCache,1,290,Self-Serve\nO53,Europe,Q1,EdgeGateway,3,1260,Self-Serve\nO54,APAC,Q1,VectorCache,8,2320,Self-Serve\nO55,LATAM,Q1,HarnessPro,10,6500,Self-Serve\nO56,North America,Q1,VectorCache,1,290,Direct\nO57,Europe,Q1,HarnessPro,1,650,Partner\nO58,APAC,Q1,StreamCore,12,2160,Partner\nO59,LATAM,Q1,HarnessPro,1,650,Direct\nO60,North America,Q1,EdgeGateway,10,4200,Partner\nO61,Europe,Q1,VectorCache,3,870,Partner\nO62,APAC,Q1,HarnessPro,6,3900,Self-Serve\nO63,LATAM,Q1,VectorCache,2,580,Self-Serve\nO64,North America,Q1,HarnessPro,6,3900,Partner\nO65,Europe,Q1,VectorCache,7,2030,Direct\nO66,APAC,Q1,StreamCore,9,1620,Direct\nO67,LATAM,Q1,VectorCache,13,3770,Self-Serve\nO68,North America,Q1,EdgeGateway,5,2100,Partner\nO69,Europe,Q1,HarnessPro,10,6500,Partner\nO70,APAC,Q1,VectorCache,14,4060,Direct\nO71,LATAM,Q1,HarnessPro,1,650,Direct\nO72,North America,Q1,HarnessPro,2,1300,Self-Serve\nO73,Europe,Q1,EdgeGateway,6,2520,Partner\nO74,APAC,Q1,VectorCache,13,3770,Direct",
+      "tokens": {
+        "qwen3.5": 795,
+        "qwen2.5": 795,
+        "gemma3": 835,
+        "gemma2": 832
+      }
+    },
+    {
+      "kind": "log",
+      "source": "a sample file of the Studio",
+      "text": "2026-11-18T02:00:01.238Z INFO [api-gateway] az=eu-west-1a req=0x40cf5f1f8fff route=/v2/orders status=200 latency_ms=96 bytes=512 msg=\"Handled request cleanly\"\n2026-11-18T02:00:03.375Z INFO [checkout-svc] az=eu-west-1b req=0x9dd367dfbfff route=/v2/payments/authorize status=200 latency_ms=57 bytes=640 msg=\"Handled request cleanly\"\n2026-11-18T02:00:06.361Z ERROR [checkout-svc] az=eu-west-1c req=0x4ae02f1e0fff order=ord_79248 attempts=3 msg=\"Retry budget exhausted for order ord_79248 against pg-primary-rw\"\n2026-11-18T02:00:10.451Z INFO [inventory-worker] az=eu-west-1a req=0xc13e2f96dfff route=/v2/inventory/reserve status=200 latency_ms=75 bytes=896 msg=\"Handled request cleanly\"\n2026-11-18T02:00:14.702Z INFO [ledger-sync] az=eu-west-1b req=0xc5101ef48fff route=/v2/session/verify status=200 latency_ms=57 bytes=1024 msg=\"Handled request cleanly\"\n2026-11-18T02:00:17.887Z INFO [api-gateway] az=eu-west-1c req=0x91fc82f94fff route=/v2/orders status=200 latency_ms=48 bytes=1152 msg=\"Handled request cleanly\"\n2026-11-18T02:00:21.362Z INFO [checkout-svc] az=eu-west-1a req=0xd2cc3c70efff route=/v2/payments/authorize status=200 latency_ms=64 bytes=1280 msg=\"Handled request cleanly\"\n2026-11-18T02:00:22.256Z INFO [auth-proxy] az=eu-west-1b req=0x5fb7e7466fff route=/v2/cart/sync status=200 latency_ms=35 bytes=1408 msg=\"Handled request cleanly\"\n2026-11-18T02:00:25.823Z INFO [inventory-worker] az=eu-west-1c req=0x18768ce4ffff route=/v2/inventory/reserve status=200 latency_ms=69 bytes=512 msg=\"Handled request cleanly\"",
+      "tokens": {
+        "qwen3.5": 710,
+        "qwen2.5": 702,
+        "gemma3": 744,
+        "gemma2": 736
+      }
+    },
+    {
+      "kind": "log",
+      "source": "a sample file of the Studio",
+      "text": "2026-11-18T02:00:26.393Z INFO [ledger-sync] az=eu-west-1a req=0x1aba94825fff route=/v2/session/verify status=200 latency_ms=101 bytes=640 msg=\"Handled request cleanly\"\n2026-11-18T02:00:29.027Z INFO [api-gateway] az=eu-west-1b req=0x500d889b6fff route=/v2/orders status=200 latency_ms=84 bytes=768 msg=\"Handled request cleanly\"\n2026-11-18T02:00:30.883Z INFO [checkout-svc] az=eu-west-1c req=0xbb4a301c8fff route=/v2/payments/authorize status=200 latency_ms=25 bytes=896 msg=\"Handled request cleanly\"\n2026-11-18T02:00:33.878Z WARN [auth-proxy] az=eu-west-1a req=0xe02277a12fff route=/v2/cart/sync latency_ms=889 queue_depth=24 msg=\"Slow downstream response detected\"\n2026-11-18T02:00:34.791Z INFO [inventory-worker] az=eu-west-1b req=0xe52f41469fff route=/v2/inventory/reserve status=200 latency_ms=35 bytes=1152 msg=\"Handled request cleanly\"\n2026-11-18T02:00:36.479Z WARN [ledger-sync] az=eu-west-1c req=0x84671c967fff route=/v2/session/verify latency_ms=1084 queue_depth=26 msg=\"Slow downstream response detected\"\n2026-11-18T02:00:40.720Z INFO [api-gateway] az=eu-west-1a req=0xdcd7f6996fff route=/v2/orders status=200 latency_ms=80 bytes=1408 msg=\"Handled request cleanly\"\n2026-11-18T02:00:43.089Z INFO [checkout-svc] az=eu-west-1b req=0x959a3515dfff route=/v2/payments/authorize status=200 latency_ms=45 bytes=512 msg=\"Handled request cleanly\"\n2026-11-18T02:00:47.527Z WARN [auth-proxy] az=eu-west-1c req=0xb1ac851edfff route=/v2/cart/sync latency_ms=651 queue_depth=29 msg=\"Slow downstream response detected\"",
+      "tokens": {
+        "qwen3.5": 697,
+        "qwen2.5": 689,
+        "gemma3": 739,
+        "gemma2": 729
+      }
+    },
+    {
+      "kind": "web page",
+      "source": "the page of the web eval (test/helpers/almanac.ts) as text: three of its towns",
+      "text": "## Ithven\n\nIthven lies on the River Kald, 25 km from the coast road. It was founded in 1191 and counted 6,493 people in the census of 1901. The town is known for its slate tiles and its smoked eel, and its market opens on Mondays.\n\nMost families work as weavers or fishers. The parish church of St. Sagal dates from 1200, and the bridge over the Kald was rebuilt in 1784 after the floods.\n\n- Harbor depth: 8 m at low tide.\n- Nearest town: Osner, 31 km.\n- Landmark: the stone quay of Ithven.\n\n## Nerpacor\n\nNerpacor lies on the River Kald, 89 km from the coast road. It was founded in 1251 and counted 9,627 people in the census of 1901. The town is known for its wool cloth and its slate tiles, and its market opens on Saturdays.\n\nMost families work as smiths or coopers. The parish church of St. Katorfen dates from 1564, and the bridge over the Kald was rebuilt in 1765 after the floods.\n\n- Harbor depth: 9 m at low tide.\n- Nearest town: Ostrel, 12 km.\n- Landmark: the market cross of Nerpacor.\n\n## Sasa\n\nSasa lies on the River Sutt, 29 km from the coast road. It was founded in 1312 and counted 17,988 people in the census of 1901. The town is known for its rope and its oak barrels, and its market opens on Thursdays.\n\nMost families work as coopers or salt makers. The parish church of St. Marfenven dates from 1256, and the bridge over the Sutt was rebuilt in 1743 after the floods.\n\n- Harbor depth: 9 m at low tide.\n- Nearest town: Dunsadra, 9 km.\n- Landmark: the stone quay of Sasa.",
+      "tokens": {
+        "qwen3.5": 474,
+        "qwen2.5": 466,
+        "gemma3": 460,
+        "gemma2": 462
+      }
+    },
+    {
+      "kind": "card",
+      "source": "a file's card in the Studio",
+      "text": "--- Large file: outage.log (document_id: outage.log-fe4b0bce) ---\nlog · 93 KB · 560 lines · ~48K tokens\nNOT in context. Use tools to search or read lines (too large for whole-read).\nLevels: INFO:437 ERROR:61 WARN:61 FATAL:1\nSpan: 2026-11-18T02:00:01.238Z -> 2026-11-18T02:28:01.348Z\nTop issues:\n  [FATAL x1 L368] FATAL [db-router] incident=INC-<n> node=pg-prod-eu-<n> replication_lag_ms=<n> threshold_ms=<n> \n  [ERROR x24 L29] ERROR [auth-proxy] az=eu-west-<n>b req=<hex> key=sess_<n> timeout_ms=<n> msg=<s>\n  [ERROR x16 L3] ERROR [checkout-svc] az=eu-west-<n>c req=<hex> order=ord_<n> attempts=<n> msg=<s>\n  [ERROR x6 L139] ERROR [inventory-worker] az=eu-west-<n>a req=<hex> upstream=<ip> timeout_ms=<n> msg=<s>\n  [ERROR x4 L103] ERROR [auth-proxy] az=eu-west-<n>a req=<hex> upstream=<ip> timeout_ms=<n> msg=<s>\nPreview:\n  1| 2026-11-18T02:00:01.238Z INFO [api-gateway] az=eu-west-1a req=0x40cf5f1f8fff route=/v2/orders status=200 latency_ms=96 b\n  2| 2026-11-18T02:00:03.375Z INFO [checkout-svc] az=eu-west-1b req=0x9dd367dfbfff route=/v2/payments/authorize status=200 la\n  3| 2026-11-18T02:00:06.361Z ERROR [checkout-svc] az=eu-west-1c req=0x4ae02f1e0fff order=ord_79248 attempts=3 msg=\"Retry bud\n  4| 2026-11-18T02:00:10.451Z INFO [inventory-worker] az=eu-west-1a req=0xc13e2f96dfff route=/v2/inventory/reserve status=200\n  5| 2026-11-18T02:00:14.702Z INFO [ledger-sync] az=eu-west-1b req=0xc5101ef48fff route=/v2/session/verify status=200 latency\n  6| 2026-11-18T02:00:17.887Z INFO [api-gateway] az=eu-west-1c req=0x91fc82f94fff route=/v2/orders status=200 latency_ms=48 b\n  7| 2026-11-18T02:00:21.362Z INFO [checkout-svc] az=eu-west-1a req=0xd2cc3c70efff route=/v2/payments/authorize status=200 la\n  8| 2026-11-18T02:00:22.256Z INFO [auth-proxy] az=eu-west-1b req=0x5fb7e7466fff route=/v2/cart/sync status=200 latency_ms=35\n--- End file card: outage.log ---\n\nWhich database node failed in this log, and what was the root cause? Give the line number.",
+      "tokens": {
+        "qwen3.5": 945,
+        "qwen2.5": 937,
+        "gemma3": 970,
+        "gemma2": 968
+      }
+    },
+    {
+      "kind": "tool result",
+      "source": "a tool result in the Studio",
+      "text": "<tool_response name=\"search_document\">\n{\"document\":\"outage.log\",\"mode\":\"exact\",\"query\":\"FATAL.*db-router\",\"total_matching_lines\":0,\"matches\":[]}\n</tool_response>",
+      "tokens": {
+        "qwen3.5": 39,
+        "qwen2.5": 41,
+        "gemma3": 49,
+        "gemma2": 48
+      }
+    },
+    {
+      "kind": "tool result",
+      "source": "a tool result in the Studio",
+      "text": "<tool_response name=\"read_document\">\n{\"document\":\"outage.log\",\"lines\":\"28-30\",\"total_lines\":560,\"content\":\"28| 2026-11-18T02:01:26.030Z INFO [auth-proxy] az=eu-west-1a req=0xe03f355a5fff route=/v2/cart/sync status=200 latency_ms=38 bytes=896 msg=\\\"Handled request cleanly\\\"\\n29| 2026-11-18T02:01:29.915Z ERROR [auth-proxy] az=eu-west-1b req=0xdd72dd11cfff key=sess_993468 timeout_ms=1250 msg=\\\"Redis read timeout waiting for session key sess_993468\\\"\\n30| 2026-11-18T02:01:34.132Z INFO [ledger-sync] az=eu-west-1c req=0x816f19cdafff route=/v2/session/verify status=200 latency_ms=62 bytes=1152 msg=\\\"Handled request cleanly\\\"\"}\n</tool_response>\n",
+      "tokens": {
+        "qwen3.5": 288,
+        "qwen2.5": 288,
+        "gemma3": 310,
+        "gemma2": 306
+      }
+    },
+    {
+      "kind": "tool result",
+      "source": "a tool result in the Studio",
+      "text": "<tool_response name=\"search_document\">\n{\"document\":\"outage.log\",\"mode\":\"regex\",\"query\":\"\\\\b(?:ERROR|ERR|FATAL|CRIT(?:ICAL)?|EMERG|PANIC)\\\\b|(?:\\\\[|\\\\b(?:level|lvl|severity)=\\\\s*\\\"?|\\\"(?:level|severity)\\\"\\\\s*:\\\\s*\\\")(?:fatal|critical|crit|emerg|alert|ALERT|error|err|panic)\\\\b|\\\"level\\\"\\\\s*:\\\\s*[56]0\\\\b|^[EF]\\\\d{4} \\\\d{2}:\\\\d{2}:\\\\d{2}\",\"group_by\":\"shape\",\"total_matching_lines\":62,\"total_groups\":9,\"groups\":[{\"key\":\"ERROR [auth-proxy] az=eu-west-<n>b req=<hex> key=sess_<n> timeout_ms=<n> msg=<s>\",\"count\":24,\"first_line\":29,\"last_line\":542},{\"key\":\"ERROR [checkout-svc] az=eu-west-<n>c req=<hex> order=ord_<n> attempts=<n> msg=<s>\",\"count\":16,\"first_line\":3,\"last_line\":462},{\"key\":\"ERROR [inventory-worker] az=eu-west-<n>a req=<hex> upstream=<ip> timeout_ms=<n> msg=<s>\",\"count\":6,\"first_line\":139,\"last_line\":514},{\"key\":\"ERROR [auth-proxy] az=eu-west-<n>a req=<hex> upstream=<ip> timeout_ms=<n> msg=<s>\",\"count\":4,\"first_line\":103,\"last_line\":388},{\"key\":\"ERROR [ledger-sync] az=eu-west-<n>a req=<hex> upstream=<ip> timeout_ms=<n> msg=<s>\",\"count\":4,\"first_line\":220,\"last_line\":475},{\"key\":\"ERROR [checkout-svc] az=eu-west-<n>a req=<hex> upstream=<ip> timeout_ms=<n> msg=<s>\",\"count\":3,\"first_line\":67,\"last_line\":322},{\"key\":\"ERROR [api-gateway] az=eu-west-<n>a req=<hex> upstream=<ip> timeout_ms=<n> msg=<s>\",\"count\":3,\"first_line\":331,\"last_line\":511},{\"key\":\"ERROR [db-health] node=pg-prod-eu-<n> ip=<ip> rtt_ms=<n> msg=<s>\",\"count\":1,\"first_line\":367,\"last_line\":367},{\"key\":\"FATAL [db-router] incident=INC-<n> node=pg-prod-eu-<n> replication_lag_ms=<n> threshold_ms=<n> msg=<s>\",\"count\":1,\"first_line\":368,\"last_line\":368}]}\n</tool_response>\n",
+      "tokens": {
+        "qwen3.5": 638,
+        "qwen2.5": 641,
+        "gemma3": 673,
+        "gemma2": 679
+      }
+    },
+    {
+      "kind": "question",
+      "source": "a question of the Studio's test chats",
+      "text": "What is the capital of Australia? Answer in one short sentence.",
+      "tokens": {
+        "qwen3.5": 13,
+        "qwen2.5": 13,
+        "gemma3": 13,
+        "gemma2": 13
+      }
+    },
+    {
+      "kind": "question",
+      "source": "a question of the Studio's test chats",
+      "text": "Pens cost $2 for a pack of 3. How much do 12 pens cost?",
+      "tokens": {
+        "qwen3.5": 21,
+        "qwen2.5": 21,
+        "gemma3": 20,
+        "gemma2": 20
+      }
+    },
+    {
+      "kind": "tool call",
+      "source": "a tool call as Qwen 3.5 4B wrote it",
+      "text": "<tool_call>{\"name\":\"search_document\",\"arguments\":{\"document_id\":\"outage.log-fe4b0bce\",\"query\":\"FATAL.*db-router.*node=pg-prod-eu\",\"mode\":\"exact\",\"max_results\":5,\"context_lines\":3}}</tool_call>",
+      "tokens": {
+        "qwen3.5": 53,
+        "qwen2.5": 53,
+        "gemma3": 68,
+        "gemma2": 65
+      }
+    },
+    {
+      "kind": "tool call",
+      "source": "a tool call as Qwen 3.5 4B wrote it",
+      "text": "<tool_call>{\"name\":\"search_document\",\"arguments\":{\"document_id\":\"outage.log-fe4b0bce\",\"query\":\"FATAL\",\"mode\":\"exact\",\"max_results\":1}}</tool_call>",
+      "tokens": {
+        "qwen3.5": 37,
+        "qwen2.5": 37,
+        "gemma3": 50,
+        "gemma2": 47
+      }
+    },
+    {
+      "kind": "math",
+      "source": "a test file of the Studio",
+      "text": "Inline forms: \\(a_1 + a_2\\), $x^2 + y^2 = r^2$ and $$E = mc^2$$.\n\nMoney stays text: it costs $5 and $10, or $3.50 vs $4, and `$HOME` is a variable.\n\n\\[\n\\int_0^1 x^2 \\, dx = \\frac{1}{3}\n\\]\n\n$$\\sum_{i=1}^{n} i = \\frac{n(n+1)}{2}$$\n\n$$\n\\begin{aligned}\np &= \\frac{k}{n} \\\\\n\\sigma &= \\sqrt{\\frac{p(1-p)}{n}}\n\\end{aligned}\n$$\n\nMath syntax in code is left alone: `\\(x\\)` and\n\n```latex\n\\[ \\alpha + \\beta \\]\n```\n\n| Quantity | Formula |\n|---|---|\n| Mean | $\\bar{x} = \\frac{1}{n}\\sum x_i$ |\n| Abs | $|x|^2$ |\n",
+      "tokens": {
+        "qwen3.5": 235,
+        "qwen2.5": 222,
+        "gemma3": 230,
+        "gemma2": 230
+      }
+    },
+    {
+      "kind": "arabic",
+      "source": "a test file of the Studio",
+      "text": "### ملخص المبيعات\n\nبلغ إجمالي الإيرادات **4,120,250.75** دولار من 1,290 طلبًا (sales-2026.csv L2-L40).\n\n- منطقة EMEA: 412 طلبًا\n- منطقة APAC: 377 طلبًا\n- منطقة AMER: 501 طلبًا (sales-2026.csv row 12)\n\n| المنطقة | الطلبات | الإيرادات |\n|:--|--:|--:|\n| EMEA | 412 | 1,284,300.50 |\n| APAC | 377 | 1,102,940.00 |\n| AMER | 501 | 1,733,010.25 |\n\n**ملاحظة:** الأرقام مأخوذة من الملف `sales-2026.csv` فقط.\n\nمتوسط قيمة الطلب هو $$\\bar{x} \\approx 3194$$ دولار.\n",
+      "tokens": {
+        "qwen3.5": 234,
+        "qwen2.5": 238,
+        "gemma3": 242,
+        "gemma2": 248
+      }
+    },
+    {
+      "kind": "hebrew with english",
+      "source": "a test file of the Studio",
+      "text": "## סיכום התקלה\n\nהתקלה התחילה בשעה 14:02 אחרי הפריסה של `v2.31.0` (prod-outage.log L8).\n\n- מאגר החיבורים התמלא תוך שלוש דקות (prod-outage.log L12–L18).\n- המעבר האוטומטי ל-`pg-prod-eu-02` הסתיים ב-14:11 (prod-outage.log שורות 31-33).\n- `max_pool_size` הוגדל מ-20 ל-200 לכל pod.\n- Error rate returned below 1% at 14:26.\n\n| שלב | שעה | מקור |\n|---|---:|---|\n| פריסה | 14:02 | (prod-outage.log L8) |\n| כשל | 14:05 | (prod-outage.log L12) |\n| התאוששות | 14:26 | (prod-outage.log L57) |\n\n> הערה: הנתונים מבוססים רק על הקובץ שצורף.\n\n1. להגביל את גודל המאגר.\n2. להוסיף התראה ב-80%.\n\n`retry_backoff` הוא הפרמטר שכדאי לבדוק קודם, ראו גם (דוח-רבעוני.csv row 4).\n\n```yaml\npool:\n  max_size: 20\n```\n",
+      "tokens": {
+        "qwen3.5": 351,
+        "qwen2.5": 311,
+        "gemma3": 364,
+        "gemma2": 351
+      }
+    },
+    {
+      "kind": "language: de",
+      "source": "written for this test",
+      "text": "Die Bereitstellung der neuen Version erfolgt am Samstag zwischen drei und halb vier Uhr morgens. Während des Wartungsfensters werden die Datenbankverbindungen schrittweise umgeleitet, damit keine Anfragen verloren gehen. Die Überwachungsdienste melden Fehlerraten, Antwortzeiten und Speicherverbrauch an das zentrale Dashboard. Falls die Fehlerrate über zwei Prozent steigt, wird die Aktualisierung automatisch zurückgerollt und das Bereitschaftsteam benachrichtigt. Nach erfolgreicher Inbetriebnahme prüfen wir die Protokolldateien auf Warnungen und dokumentieren alle Abweichungen im Änderungsprotokoll.",
+      "tokens": {
+        "qwen3.5": 124,
+        "qwen2.5": 161,
+        "gemma3": 124,
+        "gemma2": 115
+      }
+    },
+    {
+      "kind": "language: fr",
+      "source": "written for this test",
+      "text": "Le déploiement de la nouvelle version aura lieu samedi entre trois heures et trois heures et demie du matin. Pendant la fenêtre de maintenance, les connexions à la base de données seront redirigées progressivement afin qu'aucune requête ne soit perdue. Les services de surveillance transmettent les taux d'erreur, les temps de réponse et la consommation de mémoire au tableau de bord central. Si le taux d'erreur dépasse deux pour cent, la mise à jour est annulée automatiquement et l'équipe d'astreinte est prévenue.",
+      "tokens": {
+        "qwen3.5": 118,
+        "qwen2.5": 128,
+        "gemma3": 110,
+        "gemma2": 109
+      }
+    },
+    {
+      "kind": "language: es",
+      "source": "written for this test",
+      "text": "El despliegue de la nueva versión se realizará el sábado entre las tres y las tres y media de la mañana. Durante la ventana de mantenimiento, las conexiones a la base de datos se redirigirán de forma gradual para que no se pierda ninguna solicitud. Los servicios de monitorización envían las tasas de error, los tiempos de respuesta y el consumo de memoria al panel central. Si la tasa de error supera el dos por ciento, la actualización se revierte automáticamente y se avisa al equipo de guardia.",
+      "tokens": {
+        "qwen3.5": 107,
+        "qwen2.5": 119,
+        "gemma3": 104,
+        "gemma2": 104
+      }
+    },
+    {
+      "kind": "language: ru",
+      "source": "written for this test",
+      "text": "Развертывание новой версии пройдет в субботу с трех до половины четвертого утра. Во время окна обслуживания подключения к базе данных будут постепенно перенаправлены, чтобы ни один запрос не был потерян. Службы мониторинга передают на центральную панель частоту ошибок, время отклика и потребление памяти. Если частота ошибок превысит два процента, обновление автоматически откатывается, а дежурная команда получает уведомление.",
+      "tokens": {
+        "qwen3.5": 92,
+        "qwen2.5": 140,
+        "gemma3": 93,
+        "gemma2": 97
+      }
+    },
+    {
+      "kind": "language: zh",
+      "source": "written for this test",
+      "text": "新版本将于周六凌晨三点至三点半之间部署。在维护窗口期间，数据库连接将逐步切换，以确保不会丢失任何请求。监控服务会将错误率、响应时间和内存使用情况发送到中央仪表板。如果错误率超过百分之二，更新将自动回滚，并通知值班团队。部署成功后，我们会检查日志文件中的警告，并在变更记录中记录所有偏差。",
+      "tokens": {
+        "qwen3.5": 78,
+        "qwen2.5": 85,
+        "gemma3": 89,
+        "gemma2": 91
+      }
+    },
+    {
+      "kind": "language: ja",
+      "source": "written for this test",
+      "text": "新しいバージョンは土曜日の午前三時から三時半の間に展開されます。メンテナンス時間中、データベース接続は段階的に切り替えられ、リクエストが失われることはありません。監視サービスはエラー率、応答時間、メモリ使用量を中央のダッシュボードに送信します。エラー率が二パーセントを超えた場合、更新は自動的にロールバックされ、当番チームに通知されます。",
+      "tokens": {
+        "qwen3.5": 81,
+        "qwen2.5": 108,
+        "gemma3": 84,
+        "gemma2": 82
+      }
+    },
+    {
+      "kind": "language: he",
+      "source": "written for this test",
+      "text": "הפריסה של הגרסה החדשה תתבצע ביום שבת בין שלוש לשלוש וחצי לפנות בוקר. במהלך חלון התחזוקה החיבורים למסד הנתונים יועברו בהדרגה כדי שאף בקשה לא תאבד. שירותי הניטור שולחים את שיעורי השגיאות, זמני התגובה וצריכת הזיכרון ללוח הבקרה המרכזי. אם שיעור השגיאות עולה על שני אחוזים, העדכון מבוטל אוטומטית וצוות הכוננות מקבל התראה.",
+      "tokens": {
+        "qwen3.5": 154,
+        "qwen2.5": 121,
+        "gemma3": 144,
+        "gemma2": 137
+      }
+    }
+  ]
+}

@@ -1071,6 +1071,45 @@ function compactToolBlock(tools: readonly ToolDeclaration[]): string {
 /** The line added after the last user message of an answer request (toolChoice "none"). */
 const ANSWER_NOTE = "Do not call any tools. Write your final grounded answer now with (filename Lnnn) citations.";
 
+/** A tool call as `send` writes it for a model without native tools. */
+function toolCallLine(call: ToolCall): string {
+  return `<tool_call>${JSON.stringify({ name: call.name, arguments: call.args ?? {} })}</tool_call>`;
+}
+
+/** A call's result as `send` writes it for a model without native tools. */
+function toolResponseBlock(call: ToolCall, result: unknown): string {
+  return `<tool_response name="${call.name}">\n${JSON.stringify(result)}\n</tool_response>`;
+}
+
+/**
+ * The conversation an engine holds after a chat request that ended well: the messages sent (as JSON),
+ * the text the model wrote as WebLLM keeps it (every streamed piece, think tags and all), and the
+ * request's whole count with the reply's.
+ */
+type HeldChat = { engine: WebLlmEngineLike; messages: string[]; output: string; tokens: number };
+
+/**
+ * Whether WebLLM goes on from `held` for `messages`, as its compareConversationObject finds: the same
+ * messages, then the reply as the model wrote it, then one more. It then reads only that last message
+ * (and the reply's end), and its `usage.prompt_tokens` counts only that.
+ */
+function continuesHeldChat(held: HeldChat, messages: readonly WebLlmMessage[]): boolean {
+  const n = held.messages.length;
+  if (messages.length !== n + 2) return false;
+  for (let i = 0; i < n; i++) {
+    if (JSON.stringify(messages[i]) !== held.messages[i]) return false;
+  }
+  const reply = messages[n]!;
+  return reply.role === "assistant" && !reply.tool_calls && reply.content === held.output;
+}
+
+/** A reply's usage, with the part of the request WebLLM did not read again added back: the whole
+ *  request's count, as other servers report it, and that part as cached. */
+function wholeUsage(usage: Partial<ModelUsage> | undefined, reusedTokens: number): Partial<ModelUsage> | undefined {
+  if (!usage || usage.inputTokens === undefined || reusedTokens <= 0) return usage;
+  return { ...usage, inputTokens: usage.inputTokens + reusedTokens, cachedInputTokens: reusedTokens };
+}
+
 function buildMessages(
   request: ModelRequest,
   useNativeTools: boolean,
@@ -1120,14 +1159,10 @@ function buildMessages(
         });
       }
     } else {
-      const callText = msg.calls
-        .map((c) => `<tool_call>${JSON.stringify({ name: c.name, arguments: c.args ?? {} })}</tool_call>`)
-        .join("\n");
+      const callText = msg.calls.map(toolCallLine).join("\n");
       out.push({ role: "assistant", content: callText });
 
-      const resultText = msg.answers
-        .map((a) => `<tool_response name="${a.call.name}">\n${JSON.stringify(a.result)}\n</tool_response>`)
-        .join("\n");
+      const resultText = msg.answers.map((a) => toolResponseBlock(a.call, a.result)).join("\n");
       const last = out[out.length - 1];
       if (last && last.role === "user") {
         last.content = [last.content ?? "", resultText].filter(Boolean).join("\n\n");
@@ -1372,12 +1407,17 @@ export function createWebLlmAdapter(options: WebLlmAdapterOptions = {}): WebLlmA
   /** Aborted by unload() so in-flight requests settle instead of waiting on a dead worker. */
   let session = new AbortController();
   let nativeFcIds: readonly string[] = options.nativeFunctionCallingModels ?? [];
+  /** What the engine holds after the last chat request, when it ended well (`HeldChat`). */
+  let heldChat: HeldChat | null = null;
 
   const capabilities: ModelCapabilities = {
     contextTokens,
     supportsTools: true,
     supportsStreaming: true,
-    tokenScale: 1.05,
+    // No tokenScale. The harness's estimate is checked against the tokenizers of Qwen 3.5, Qwen 2.5
+    // (which Qwen 3 and Qwen 2.5 Coder share), Gemma 3 and Gemma 2 (test/fixtures/token-counts.json),
+    // not against Llama 3's (Llama 3.2, Hermes 3) or Gemma 4's. The loop learns the rest from each
+    // reply's count of its request, which `send` reports whole.
     // The harness sizes every request's output itself, and never asks for more than this.
     ...(options.maxOutputTokens ? { outputTokens: options.maxOutputTokens } : {}),
     // A request's `thinking: "off"` is sent as `enable_thinking: false`, and only to the models
@@ -1396,6 +1436,11 @@ export function createWebLlmAdapter(options: WebLlmAdapterOptions = {}): WebLlmA
           : `\n\n${compactToolBlock(tools)}`;
       return toolChoice === "none" ? `${list}\n\n${ANSWER_NOTE}` : list;
     },
+    // What `send` writes for a tool round: the tagged lines, or for a model with native tools the
+    // call's name and arguments, and the result, as JSON in their fields.
+    toolCallText: (call) =>
+      supportsNativeTools() ? JSON.stringify({ name: call.name, arguments: call.args ?? {} }) : toolCallLine(call),
+    toolResultText: (call, result) => (supportsNativeTools() ? JSON.stringify(result) : toolResponseBlock(call, result)),
   };
 
   function asLoadError(err: unknown): WebLlmLoadError {
@@ -1616,6 +1661,8 @@ export function createWebLlmAdapter(options: WebLlmAdapterOptions = {}): WebLlmA
   const generateText: GenerateText = async ({ system, prompt, maxOutputTokens, signal, onTruncated, onUsage }) => {
     const live = session.signal;
     const active = await engineFor(live);
+    // Its own conversation takes the engine's place.
+    heldChat = null;
     const onAbort = () => {
       quietly(() => active.interruptGenerate?.());
     };
@@ -1677,6 +1724,10 @@ export function createWebLlmAdapter(options: WebLlmAdapterOptions = {}): WebLlmA
       const active = await engineFor(live);
       const useNative = supportsNativeTools() && Boolean(request.tools?.length);
       const messages = buildMessages(request, useNative);
+      // What WebLLM does not read again, when this request goes on from the conversation it holds.
+      const reusedTokens =
+        heldChat && heldChat.engine === active && continuesHeldChat(heldChat, messages) ? heldChat.tokens : 0;
+      heldChat = null;
       const declaredNames = new Set((request.tools ?? []).map((t) => t.name));
       // Thinking for this request: on for the adapter, and not switched off by the request. Only a
       // model that gets `enable_thinking` is switched off: any other thinks as it would, and its
@@ -1704,6 +1755,9 @@ export function createWebLlmAdapter(options: WebLlmAdapterOptions = {}): WebLlmA
 
       try {
         let rawText = "";
+        // Everything the model wrote, as WebLLM keeps it; and whether it sent thinking apart from it.
+        let output = "";
+        let separateThinking = false;
         let thinkingText = "";
         let finishReason: string | undefined;
         let usageRaw: unknown;
@@ -1771,12 +1825,14 @@ export function createWebLlmAdapter(options: WebLlmAdapterOptions = {}): WebLlmA
                     ? choice.delta.thinking
                     : "";
             if (reasoningPiece) {
+              separateThinking = true;
               thinkingText += reasoningPiece;
               if (thinkingOn) hooks.onThinking?.(reasoningPiece);
             }
 
             const delta = choice.delta?.content;
             if (typeof delta === "string" && delta.length > 0) {
+              output += delta;
               thinkFilter.push(delta);
             }
             if (Array.isArray(choice.delta?.tool_calls)) {
@@ -1813,7 +1869,8 @@ export function createWebLlmAdapter(options: WebLlmAdapterOptions = {}): WebLlmA
             engineUnloadedError,
           )) as Completion;
           const first = completion.choices?.[0];
-          const extracted = extractThinkingAndText(first?.message?.content ?? "", { startInsideThink });
+          output = first?.message?.content ?? "";
+          const extracted = extractThinkingAndText(output, { startInsideThink });
           const explicitReasoning =
             typeof first?.message?.reasoning_content === "string"
               ? first.message.reasoning_content
@@ -1822,6 +1879,7 @@ export function createWebLlmAdapter(options: WebLlmAdapterOptions = {}): WebLlmA
                 : typeof first?.message?.thinking === "string"
                   ? first.message.thinking
                   : "";
+          separateThinking = explicitReasoning !== "";
           thinkingText = [explicitReasoning, extracted.thinking].filter(Boolean).join("\n\n");
           rawText = extracted.text;
           finishReason = first?.finish_reason ?? undefined;
@@ -1852,7 +1910,22 @@ export function createWebLlmAdapter(options: WebLlmAdapterOptions = {}): WebLlmA
 
         const calls = parsed.calls.filter((c) => c.source !== "raw_json" || declaredNames.has(c.name));
         const finalText = calls.length > 0 ? parsed.cleanedText : rawText;
-        const usage = extractUsage(usageRaw);
+        const usage = wholeUsage(extractUsage(usageRaw), reusedTokens);
+        // A reply that ended well is what WebLLM may go on from. One whose thinking came apart from its
+        // text is not: what WebLLM keeps of it is not known.
+        if (
+          finishReason === "stop" &&
+          !separateThinking &&
+          usage?.inputTokens !== undefined &&
+          usage.outputTokens !== undefined
+        ) {
+          heldChat = {
+            engine: active,
+            messages: messages.map((m) => JSON.stringify(m)),
+            output,
+            tokens: usage.inputTokens + usage.outputTokens,
+          };
+        }
         const trimmedThinking = thinkingOn ? thinkingText.trim() : "";
 
         const finish: ModelReply["finish"] =

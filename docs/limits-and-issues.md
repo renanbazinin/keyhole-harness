@@ -1,6 +1,6 @@
 # Limits and known issues
 
-What keyhole-harness cannot do, and bugs that are known but not fixed. As of 2026-12-15.
+What keyhole-harness cannot do, and bugs that are known but not fixed. As of 2026-12-16.
 Numbers come from runs in the TinyHarness Studio unless a line says otherwise.
 
 ## Known issues
@@ -23,6 +23,29 @@ LFM2.5 writes Python-style calls: their calls are shown as the answer instead of
 
 - Every request asks for an output room: the window, minus the request, minus a margin. The tool
   list counts in every request's size, as the adapter writes it.
+- A request's size is an estimate. On all the English text, code and data of
+  `test/token-counts.test.ts` together it is about right for the Gemma 2 and Gemma 3 tokenizers and
+  5–8% over for Qwen 3.5's and Qwen 2.5's; text by text it is within 12% under and 25% over the
+  count. Text dense in names and numbers counts low: a web page of made-up towns is 3–6% under on
+  all four, and a JSON tool result 7% under on Gemma 2. Other languages are further off: German is
+  24% under on Qwen 2.5, Russian up to 78% over. Llama 3's tokenizer (Llama 3.2, Hermes 3) and Gemma
+  4's are not measured. The chat format's markers are counted (5 tokens a message, 4 a request), and
+  a tool round as the adapter writes it (`toolCallText`, `toolResultText`), but not the
+  instructions a server's chat template puts around a tool list it writes itself.
+- The loop learns a scale for its estimates from each reply's count of its request. To keep it
+  across questions, pass the last result's `tokenScale` to the next question with the same model
+  (`tokenScale` in `HarnessConfig` or in `askWithHarness`'s options). The scale is one number for
+  the whole request, so a request unlike the ones before it can still be 5–8% under its count, or
+  more in another language. The WebLLM adapter reports each request's whole count, also when WebLLM
+  read only its new part; an OpenAI-compatible server is taken to report the whole prompt too.
+- The pre-send guard keeps room for a count up to 8% over the estimate: in a 4,096-token window it
+  lets a request through up to 3,318 estimated tokens, which leaves the answer its 512 even then.
+  The output room each request asks for keeps a smaller margin (2% of the window, 82 tokens in
+  4,096), so a request whose estimate is further under asks for more than the window has left.
+  WebLLM then stops the answer at its window (finish "length"); a server that refuses the request
+  costs one request more (see below). Only a prompt that is itself over the window is a context
+  overflow: the loop then masks older tool rounds and cuts tool results, and a request with no tool
+  round to cut is sent again as it was.
 - The thinking budget (`thinkingShare`) and the answer step apply only with an adapter that switches
   thinking off: WebLLM, for the models it sends `enable_thinking` to (the Qwen 3, Qwen 3.5 and
   SmolLM3 builds). With the OpenAI-compatible adapter only thinking that loops is stopped: a model

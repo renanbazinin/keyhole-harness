@@ -2,7 +2,7 @@
 // test chats; a fake is a set of switches, and a plan says what a careful model would call and answer
 // for one question. Later steps prove the loop against models that misbehave on purpose.
 // Imports only the core: no document code, no test framework, nothing from Node.
-import { estimateMessageTokens } from "../core/harness.js";
+import { REPLY_TOKENS, estimateMessageTokens, estimateSystemTokens } from "../core/harness.js";
 import { createThinkStreamFilter } from "../core/thinking.js";
 import { estimateTokens } from "../core/tokens.js";
 import type {
@@ -87,7 +87,7 @@ const DEFAULT_CONTEXT_TOKENS = 8_192;
 const DEFAULT_CHUNK_CHARACTERS = 8;
 const DEFAULT_INVENTED_NUMBER = "7777";
 const DEFAULT_MAX_TOKENS = 2_048;
-/** No character adds more than 2.2 to `estimateTokens` (a newline after a space). While this bound
+/** No character adds more than 1.4 to `estimateTokens` (a newline after a space). While this bound
  *  says the cap is far off, the exact count, a pass over all the output, is skipped. */
 const MOST_TOKENS_PER_CHARACTER = 3;
 
@@ -221,7 +221,7 @@ function* chunksOf(pieces: Iterable<string>, size: number): Generator<string> {
 
 /** The request in tokens, estimated the way the loop does, with the tool list too. */
 function requestTokens(request: ModelRequest): number {
-  let tokens = estimateTokens(request.system);
+  let tokens = estimateSystemTokens(request.system) + REPLY_TOKENS;
   for (const message of request.messages) tokens += estimateMessageTokens(message);
   if (request.tools?.length) tokens += estimateTokens(JSON.stringify(request.tools));
   return tokens;

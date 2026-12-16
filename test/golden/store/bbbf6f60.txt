@@ -1,5 +1,13 @@
+--- Attached file [mark 869c16b7]: "sales.csv" (csv, 5 lines; document_id sales; ends at mark 869c16b7) ---
+1| region,amount
+2| north,10
+3| south,20
+4| north,5
+5| east,7
+--- End attached file [mark 869c16b7] ---
+
 --- Large file: app.log (document_id: log) ---
-log · 11 KB · 160 lines · ~6,491 tokens
+log · 11 KB · 160 lines · ~6,291 tokens
 NOT in context. Use tools to search, read lines, or analyze whole.
 Levels: INFO:143 WARN:12 ERROR:5
 Span: 2026-03-01T10:00:01Z -> 2026-03-01T10:02:40Z

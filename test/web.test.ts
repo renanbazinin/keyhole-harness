@@ -900,7 +900,7 @@ describe("pages in the files plugin's store", () => {
     expect([first.id, second.id]).toEqual(["web-1", "note-2"]);
     expect(first.card.split("\n").slice(0, 3)).toEqual([
       "--- Large file: https://example.com/a (document_id: web-1) ---",
-      "markdown · 7 KB · 300 lines · ~2,789 tokens",
+      "markdown · 7 KB · 300 lines · ~2,505 tokens",
       "NOT in context. Use tools to search or read lines.",
     ]);
     expect(second.card.split("\n")[0]).toBe("--- Large file: notes (document_id: note-2) ---");

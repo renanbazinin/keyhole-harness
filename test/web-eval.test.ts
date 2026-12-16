@@ -7,7 +7,11 @@
 // KEYHOLE_RECORD each request must equal its recording and gets the recorded reply. When a change
 // alters a request, record again and look at what the model does now.
 // The max_tokens of the requests with tools were added by hand when every request began to carry
-// one (step 1): each recorded reply is far shorter, so the replies stand. Record again when you can.
+// one (step 1), and set by hand again when the request estimate changed, as was the size the page's
+// card gives in web-28k-page ("~30K tokens" to "~28K tokens"): each recorded reply is far shorter
+// than its max_tokens, so the replies stand. Record again when you can.
+// Each request is checked against the window twice: its prompt and the reply the model wrote, and its
+// prompt and the max_tokens it asked for (OVER_ASKED gives where that is past the window).
 import { describe, expect, it } from "vitest";
 import { createOpenAiAdapter } from "../src/adapters/openai.js";
 import { estimateTokens } from "../src/core/tokens.js";
@@ -15,7 +19,7 @@ import { askWithHarness, MemoryDocumentStore } from "../src/index.js";
 import { htmlToText } from "../src/web/html.js";
 import { web, type SearchProvider } from "../src/web/index.js";
 import { ALMANAC_ANSWER, ALMANAC_QUESTION, ALMANAC_URL, almanacHtml } from "./helpers/almanac.js";
-import pageRecording from "./replays/web-30k-page.json" with { type: "json" };
+import pageRecording from "./replays/web-28k-page.json" with { type: "json" };
 import newsRecording from "./replays/web-news.json" with { type: "json" };
 import searchRecording from "./replays/web-search-fetch.json" with { type: "json" };
 
@@ -24,6 +28,11 @@ type Exchange = { request: string; response: string };
 const RECORD = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env?.KEYHOLE_RECORD;
 const MODEL = "qwen2.5-fixed";
 const WINDOW = 4096;
+/** How far a recorded request asks past the window, prompt and max_tokens together: where the estimate
+ *  is under the count by more than the margin (82 tokens). In web-28k-page's second request it is 87
+ *  under (1,489 estimated, 1,576 counted): the fetched page is counted low. WebLLM stops a reply at its
+ *  window; a server that refuses such a request costs one request more (docs/limits-and-issues.md). */
+const OVER_ASKED: Readonly<Record<string, number>> = { "web-28k-page 2": 5 };
 // The day the recordings were made, for the line of system text that gives the date.
 const now = () => new Date(2026, 11, 6, 12); // local noon: the 6th in every time zone
 // A recording runs the model on the CPU: give it time.
@@ -118,20 +127,24 @@ async function run(
     expect(replay.calls()).toBe(recorded.length);
   }
   const exchanges = RECORD ? log : recorded;
-  for (const exchange of exchanges) {
+  for (const [index, exchange] of exchanges.entries()) {
     const { prompt, completion } = usageOf(exchange.response);
     expect(prompt + completion).toBeLessThanOrEqual(WINDOW);
+    const asked = (JSON.parse(exchange.request) as { max_tokens?: number }).max_tokens;
+    const label = `${name} ${index + 1}`;
+    expect(asked, label).toBeTypeOf("number");
+    expect(prompt + asked!, label).toBeLessThanOrEqual(WINDOW + (OVER_ASKED[label] ?? 0));
   }
   return result;
 }
 
 describe("web eval, replayed", () => {
-  it("answers a question from a 30,000-token page inside a 4,096-token window", async () => {
+  it("answers a question from a 28,000-token page inside a 4,096-token window", async () => {
     const html = almanacHtml();
-    expect(estimateTokens(htmlToText(html).text)).toBeGreaterThanOrEqual(30_000);
+    expect(estimateTokens(htmlToText(html).text)).toBeGreaterThanOrEqual(28_000);
     const fetched: string[] = [];
     const approved: string[] = [];
-    const result = await run("web-30k-page", pageRecording, ALMANAC_QUESTION, {
+    const result = await run("web-28k-page", pageRecording, ALMANAC_QUESTION, {
       fetchImpl: siteFetch({ [ALMANAC_URL]: html }, fetched),
       approveUrl: (url) => {
         approved.push(url);

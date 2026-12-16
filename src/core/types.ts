@@ -60,8 +60,14 @@ export type ModelCapabilities = {
   switchesThinkingOff?: boolean;
   /** The text the adapter adds to a request for its tools: the list, and any line about them; ""
    *  when it adds none. The loop counts it in the request. Without it, the loop counts the
-   *  declarations as JSON, as a server that renders them would see them. */
+   *  declarations as JSON. */
   toolListText?: (tools: readonly ToolDeclaration[], toolChoice: "auto" | "none") => string;
+  /** The text the adapter sends for a tool call, and for a call's result: what a tool round takes in
+   *  the request. The loop counts it, with the chat format's markers for the round's two messages (its
+   *  calls, then their results, each item on its own line). Without them, the loop counts a call as
+   *  its name and arguments and a result as its JSON, with 8 tokens apiece for the markers. */
+  toolCallText?: (call: ToolCall) => string;
+  toolResultText?: (call: ToolCall, result: ToolResult) => string;
 };
 
 export type ModelPart = { text: string };
@@ -217,6 +223,10 @@ export type HarnessConfig = {
    *  and the answer keeps its room, only with an adapter that switches thinking off
    *  (`capabilities.switchesThinkingOff`); with any other adapter only thinking that loops is stopped. */
   thinkingShare?: number;
+  /** The token scale to start from: what the estimates are multiplied by. Give the last question's
+   *  `HarnessResult.tokenScale` with the same model, and the loop keeps what the replies' counts of
+   *  their requests taught it. Default `model.capabilities.tokenScale`, else 1. */
+  tokenScale?: number;
 };
 
 export type LoopNotes = {
@@ -245,8 +255,8 @@ export type BudgetSnapshot = {
   turn: number;
   contextTokens: number;
   systemTokens: number;
-  /** The text messages sent: the chat, and the notes the loop adds. Not the plugins' first-user
-   *  blocks, which totalSentTokens holds too. */
+  /** The text messages sent: the chat, the notes the loop adds, and the opening of the reply that the
+   *  chat format adds. Not the plugins' first-user blocks, which totalSentTokens holds too. */
   historyTokens: number;
   activeToolsTokens: number;
   standInsTokens: number;
@@ -281,6 +291,8 @@ export type HarnessResult = {
   budgetSnapshots: BudgetSnapshot[];
   events: Array<LoopEvent | PluginEvent>;
   finalSentTokens: number;
+  /** The token scale after the question: give it as the next question's `tokenScale` (in
+   *  `HarnessConfig`) with the same model. */
   tokenScale: number;
 };
 

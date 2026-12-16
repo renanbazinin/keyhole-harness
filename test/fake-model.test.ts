@@ -1,7 +1,7 @@
 // fakeModel, switch by switch: what it streams, how it splits thinking from text, how it writes calls,
 // which number and language it answers with, and when it stops.
 import { describe, expect, it } from "vitest";
-import { estimateMessageTokens } from "../src/core/harness.js";
+import { REPLY_TOKENS, estimateMessageTokens, estimateSystemTokens } from "../src/core/harness.js";
 import {
   estimateTokens,
   parseToolCallsFromText,
@@ -113,7 +113,7 @@ describe("fakeModel: streaming", () => {
     const reply = await fakeModel({ behavior: { thinking: "short" }, plan: plain }).send(given);
     const messages = given.messages.reduce((sum, message) => sum + estimateMessageTokens(message), 0);
     expect(reply.usage).toEqual({
-      inputTokens: estimateTokens(given.system) + messages + estimateTokens(JSON.stringify(given.tools)),
+      inputTokens: estimateSystemTokens(given.system) + REPLY_TOKENS + messages + estimateTokens(JSON.stringify(given.tools)),
       outputTokens: estimateTokens(`<think>${reply.thinking}</think>${ANSWER}`),
     });
   });
