@@ -30,7 +30,7 @@ describe("WebLLM model catalog & worker freeze guards", () => {
 
     const presetIds = new Set(WEBLLM_PRESETS.map((p) => p.id));
     expect(presetIds.has("Qwen3.5-0.8B-q4f16_1-MLC")).toBe(true);
-    expect(presetIds.has("Qwen3.5-0.8B-q4f32_1-MLC")).toBe(true);
+    expect(presetIds.has("gemma3-1b-it-q4f16_1-MLC")).toBe(true);
     expect(presetIds.has("Qwen3.5-2B-q4f16_1-MLC")).toBe(true);
 
     for (const preset of WEBLLM_PRESETS) {
