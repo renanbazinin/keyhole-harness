@@ -2,8 +2,8 @@
 csv · 46 B · 5 lines · ~22 tokens
 NOT in context. Use tools to search, read lines, or analyze whole.
 CSV (4 rows, 2 cols, sep=","):
-  region (string) e.g. north, south
-  amount (number [5..20]) e.g. 10, 20
+  region (string, 3 distinct)
+  amount (number [5..20])
 Preview:
   1| region,amount
   2| north,10

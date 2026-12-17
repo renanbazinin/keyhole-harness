@@ -21,8 +21,20 @@ export {
   ingestDocument,
   detectFormat,
   createBrowserFiles,
+  withTableProfiles,
   type IngestInput,
 } from "./ingest.js";
+export {
+  valueKey,
+  resolveColumn,
+  hasTable,
+  isTable,
+  buildTableProfiles,
+  type ColumnRef,
+  type DatePart,
+} from "./tables.js";
+export { parseSkill } from "./skills/parse.js";
+export { BUILTIN_SKILLS, TABLE_NUMBER_SKILL } from "./skills/builtin.js";
 export { MemoryDocumentStore, IndexedDbDocumentStore } from "./store.js";
 export {
   planDocuments,

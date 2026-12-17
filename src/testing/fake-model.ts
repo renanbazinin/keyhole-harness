@@ -52,6 +52,13 @@ export type FakeBehavior = {
    *  `capabilities.switchesThinkingOff` false, as an adapter that cannot switch thinking off would.
    *  Default false. */
   ignoresThinkingOff?: boolean;
+  /** How it fills in a form (a request with `purpose: "form"`). "fills": the lines of `plan.picks`, or
+   *  "operation: none" when the plan has none. "bad-once": the first form of a question answers its
+   *  first field with a word that is on no list ("total"), and the form asked again is filled.
+   *  "bad-twice": both are. "broken": a sentence, with no form line. "none": "operation: none".
+   *  Default "fills". The other switches apply as to any reply: it thinks only when thinking is not
+   *  off or it ignores that, copies the prompt, and stops half way. */
+  form?: "fills" | "bad-once" | "bad-twice" | "broken" | "none";
 };
 
 /** What a careful model would do with one question. The behavior decides how much of it a fake does. */
@@ -63,6 +70,8 @@ export type FakePlan = {
   answer(number: string | undefined): string | { question: string; english: string };
   /** Picks the number from the latest tool results. Default: the first number in their values. */
   evidenceNumber?(results: ToolResult[]): string | undefined;
+  /** The answers a careful model writes in a form for this question: a field's answer, or its lines. */
+  picks?: Record<string, string | readonly string[]>;
 };
 
 /** The options of {@link fakeModel}. */
@@ -219,6 +228,29 @@ function* chunksOf(pieces: Iterable<string>, size: number): Generator<string> {
   if (buffer) yield buffer;
 }
 
+/** A form's lines: "field: answer", one per line, a list field one line per answer. */
+function formLines(picks: Readonly<Record<string, string | readonly string[]>>): string {
+  return Object.entries(picks)
+    .flatMap(([field, answer]) =>
+      typeof answer === "string" ? [`${field}: ${answer}`] : answer.length > 0 ? answer.map((item) => `${field}: ${item}`) : [`${field}: none`],
+    )
+    .join("\n");
+}
+
+/** What it writes in a form: the request holds one user message the first time, and three (the
+ *  form, its reply and the note) when the form is asked again. */
+function formReply(request: ModelRequest, behavior: FakeBehavior, plan: FakePlan): string {
+  const kind = behavior.form ?? "fills";
+  const again = request.messages.filter((message) => message.role === "user").length > 1;
+  if (kind === "broken") return "I think the table can answer that.";
+  if (kind === "none" || !plan.picks) return kind === "bad-twice" || (kind === "bad-once" && !again) ? "operation: total" : "operation: none";
+  if (kind === "bad-twice" || (kind === "bad-once" && !again)) {
+    const [first, ...rest] = Object.entries(plan.picks);
+    return formLines(Object.fromEntries(first ? [[first[0], "total"], ...rest] : rest));
+  }
+  return formLines(plan.picks);
+}
+
 /** The request in tokens, estimated the way the loop does, with the tool list too. */
 function requestTokens(request: ModelRequest): number {
   let tokens = estimateSystemTokens(request.system) + REPLY_TOKENS;
@@ -246,7 +278,8 @@ function countOf(value: number | undefined, fallback: number, least: number, nam
  * - Thinking is on when `behavior.thinking` is not "none", unless the request says `thinking: "off"`
  *   and the behavior does not ignore that.
  * - The text is a call (in `behavior.callFormat`) when the request offers tools and the behavior wants
- *   to call now, else the answer from `plan.answer`.
+ *   to call now, else the answer from `plan.answer`. A form (`purpose: "form"`) gets the form's lines
+ *   (`behavior.form`, `plan.picks`).
  * - The raw output goes through the core's think filter in chunks of `chunkCharacters`, with a
  *   microtask between chunks. A `</think>` outside thinking turns the text streamed so far into
  *   thinking (`onTextRetract`, then `onThinking`), as the OpenAI adapter does.
@@ -284,8 +317,13 @@ export function fakeModel(options: FakeModelOptions): ModelAdapter & { readonly 
   };
 
   const answerFor = (request: ModelRequest, round: ModelToolRound | undefined): string => {
-    const given = plan.answer(numberFor(request, round));
-    let answer = typeof given === "string" ? given : behavior.language === "english" ? given.english : given.question;
+    let answer: string;
+    if (request.purpose === "form") {
+      answer = formReply(request, behavior, plan);
+    } else {
+      const given = plan.answer(numberFor(request, round));
+      answer = typeof given === "string" ? given : behavior.language === "english" ? given.english : given.question;
+    }
     const copied = behavior.copiesPrompt ? lastSentence(request.system) : undefined;
     if (copied) answer = `${copied} ${answer}`;
     return behavior.ending === "cut" ? firstHalf(answer) : answer;
@@ -313,7 +351,8 @@ export function fakeModel(options: FakeModelOptions): ModelAdapter & { readonly 
       const thinks = kind !== "none" && (request.thinking !== "off" || behavior.ignoresThinkingOff === true);
       const opened = thinks && behavior.opensThinking === true;
       const round = latestToolRound(request.messages);
-      const offered = (request.tools?.length ?? 0) > 0 && request.toolChoice !== "none";
+      // A form offers no tools: it is always filled in.
+      const offered = request.purpose !== "form" && (request.tools?.length ?? 0) > 0 && request.toolChoice !== "none";
       const call = offered && !round && behavior.tools !== "never" ? plan.call : undefined;
       const text = call ? callText(call, behavior.callFormat ?? "json") : answerFor(request, round);
       const thinking = kind !== "none" && thinks ? thinkingPart(kind, opened) : undefined;
@@ -414,4 +453,7 @@ export const fakeBehaviors = Object.freeze({
   /** A call in a form other than our JSON, which the harness does not read: like the broken call that
    *  "was silently dropped", it never runs, and its text becomes the answer. */
   oddCaller: preset({ callFormat: "function-tag" }),
+  /** "It made no tool call of its own", and nothing else: it answers from what it was shown, with the
+   *  number of a tool result the harness put in front of it, else with none. */
+  nonCaller: preset({ tools: "never" }),
 }) satisfies Readonly<Record<string, FakeBehavior>>;

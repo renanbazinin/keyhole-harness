@@ -231,3 +231,46 @@ test("a plugin's first calls run as turn 1, before the model's first request", a
   expect((await single.ask({ messages: [{ role: "user", text: "What time is it?" }] })).steps).toEqual([]);
   expect(scripted.requests[1]?.request.messages).toEqual([{ role: "user", parts: [{ text: "What time is it?" }] }]);
 });
+
+test("every first call runs in turn 1, however many: callsPerTurn holds the model's own replies", async () => {
+  const plugin: Plugin = {
+    name: "toy",
+    start: () => ({
+      tools: [{ declaration: declare("clock"), execute: async () => ({ time: "12:00" }) }],
+      firstCalls: () => [1, 2, 3].map((at) => ({ id: `f${at}`, name: "clock", args: {} })),
+    }),
+  };
+  const scripted = scriptedModel([{ text: "It is noon." }]);
+  const harness = createHarness({ model: scripted.model, plugins: [plugin], system: "You use tools.", notes, callsPerTurn: 1 });
+  const result = await harness.ask({ messages: [{ role: "user", text: "What time is it?" }] });
+  expect(result.steps.map((step) => [step.id, step.error])).toEqual([
+    ["f1", undefined],
+    ["f2", undefined],
+    ["f3", undefined],
+  ]);
+});
+
+test("a plugin reads the question's messages as a frozen copy", async () => {
+  const messages = [{ role: "user" as const, text: "What time is it?" }];
+  let edit: unknown;
+  const plugin: Plugin = {
+    name: "toy",
+    start: (question) => {
+      const first = question.messages?.[0];
+      expect(question.messages).not.toBe(messages);
+      expect([Object.isFrozen(question.messages), Object.isFrozen(first)]).toEqual([true, true]);
+      try {
+        if (first && "text" in first) (first as { text: string }).text = "EDITED";
+      } catch (error) {
+        edit = error;
+      }
+      return {};
+    },
+  };
+  const scripted = scriptedModel([{ text: "It is noon." }]);
+  const harness = createHarness({ model: scripted.model, plugins: [plugin], system: "You answer.", notes });
+  await harness.ask({ messages });
+  expect(edit).toBeInstanceOf(TypeError);
+  expect(messages[0]!.text).toBe("What time is it?");
+  expect(scripted.requests[0]?.request.messages).toEqual([{ role: "user", parts: [{ text: "What time is it?" }] }]);
+});

@@ -4,15 +4,18 @@
 // and sandbox tools, and what the WebLLM and OpenAI adapters add to a request on their own.
 //
 // Collected: system texts, every part of every message, tool declarations (names, descriptions,
-// parameter names and descriptions, allowed values), the loop's notes, and generateText's system and
-// prompt. Not collected: tool results. The files and the scripted replies here are plain text, so a
+// parameter names and descriptions, allowed values), the loop's notes, generateText's system and
+// prompt, the forms of the skills (a request with purpose "form" is marked "(form)") and the skills'
+// bodies. Not collected: tool results. The files and the scripted replies here are plain text, so a
 // violation that the lint finds comes from the harness.
 import { createOpenAiAdapter } from "../../src/adapters/openai.js";
 import { createWebLlmAdapter, type WebLlmEngineLike } from "../../src/adapters/webllm.js";
 import {
   askWithHarness,
   BUILTIN_DECLARATIONS,
+  BUILTIN_SKILLS,
   ingestDocument,
+  isTable,
   MemoryDocumentStore,
   type AskOptions,
   type AskResult,
@@ -172,7 +175,9 @@ async function ask(
   const result = await askWithHarness({ ...options, model: scripted.model });
   if (scripted.left() > 0) throw new Error(`prompt matrix: "${label}" left ${scripted.left()} scripted replies unused`);
   const where = `askWithHarness › ${label}`;
-  scripted.requests.forEach((record, at) => addRequest(texts, `${where} › request ${at + 1}`, record.request));
+  scripted.requests.forEach((record, at) =>
+    addRequest(texts, `${where} › request ${at + 1}${record.request.purpose === "form" ? " (form)" : ""}`, record.request),
+  );
   scripted.generateCalls.forEach((record, at) => {
     texts.add(`${where} › generateText ${at + 1} › system`, record.request.system);
     texts.add(`${where} › generateText ${at + 1} › prompt`, record.request.prompt);
@@ -211,7 +216,9 @@ async function askMatrix(texts: Texts): Promise<void> {
   for (const [label, placement, file] of files) {
     for (const language of ["en", "he"] as const) {
       const document = await file();
-      const { result } = await ask(texts, `${label} (${language})`, answer, {
+      // A table's skill asks its form first. With no operation picked, the question goes on as before.
+      const script = isTable(document) ? [{ text: "operation: none" }, ...answer] : answer;
+      const { result } = await ask(texts, `${label} (${language})`, script, {
         store: await storeOf(document),
         documentIds: [document.meta.id],
         messages: user(QUESTIONS[language]),
@@ -220,6 +227,34 @@ async function askMatrix(texts: Texts): Promise<void> {
       if (sent !== placement) throw new Error(`prompt matrix: "${label}" sent the file as ${sent ?? "nothing"}, not ${placement}`);
     }
   }
+  // The table skill: its form filled in at once; asked again after refused answers; and a follow-up
+  // about several tables, whose form quotes the earlier turn and asks which table.
+  const orders = await fixture("csv");
+  const total = "What is the total amount for the north region?";
+  const filled = "operation: sum\ncolumn: amount\nfilters: north\ngroup: none";
+  const withOrders = async () => ({ store: await storeOf(orders), documentIds: ["csv"], messages: user(total) });
+  await ask(texts, "table skill: filled", [{ text: filled }, { text: "Answer." }], await withOrders());
+  await ask(
+    texts,
+    "table skill: asked again",
+    [{ text: "operation: total\ncolumn: amounts total\nfilters: nort\ngroup: product id" }, { text: filled }, { text: "Answer." }],
+    await withOrders(),
+  );
+  // The other refusals: a column of the wrong type, a filter that is not one value, a second value
+  // of a column, a filter too many, and a group written under another label.
+  const refused = "operation: min\ncolumn: product\nfilters: region != north\nfilters: 2026-01-10\nfilters: 2026-02-11\nfilters: west\nsplit: product";
+  await ask(texts, "table skill: other refusals", [{ text: refused }, { text: filled }, { text: "Answer." }], await withOrders());
+  await ask(texts, "table skill: a follow-up about several tables", [{ text: "operation: none" }, { text: "Answer." }], {
+    store: await storeOf(orders, await fixture("sales"), await fixture("memo")),
+    documentIds: ["csv", "sales", "memo"],
+    messages: [
+      { role: "user", text: total },
+      { role: "assistant", text: "The total amount for the north region is 8,000." },
+      { role: "user", text: "And for the south region?" },
+    ],
+  });
+  for (const skill of BUILTIN_SKILLS) texts.add(`skill ${skill.name} › body`, skill.body);
+
   // Raw mode cuts a file that does not fit the window, and says so in the text: a log too long for it.
   const longLog = await ingestDocument({ id: "log", name: "service.log", text: serviceLog(900) });
   const raw = await ask(texts, "large log, raw text (bypassHarness)", answer, {

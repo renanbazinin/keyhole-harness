@@ -404,6 +404,50 @@ describe("fakeModel: stopping", () => {
   });
 });
 
+describe("fakeModel: forms", () => {
+  const picks = { operation: "sum", column: "revenue", filters: ["Europe", "Q1"], group: "none" };
+  const planned: FakePlan = { ...plain, call: CALL, picks };
+  const form = (more: Partial<ModelRequest> = {}): ModelRequest => ({
+    system: "You fill in forms. Reply with the form's lines only.",
+    messages: [user("The form.")],
+    thinking: "off",
+    purpose: "form",
+    ...more,
+  });
+  const again = form({ messages: [user("The form."), { role: "assistant", parts: [{ text: "operation: total" }] }, user("A note.")] });
+  const text = async (behavior: FakeBehavior, given: ModelRequest, plan: FakePlan = planned) =>
+    (await fakeModel({ behavior, plan }).send(given)).text;
+
+  it("fills in the plan's picks, one line per answer, and never calls a tool", async () => {
+    const lines = "operation: sum\ncolumn: revenue\nfilters: Europe\nfilters: Q1\ngroup: none";
+    expect(await text({}, form())).toBe(lines);
+    expect(await text({}, form({ tools: [lookup], toolChoice: "auto" }))).toBe(lines);
+    expect(await text({}, form(), { ...planned, picks: { operation: "count", filters: [] } })).toBe("operation: count\nfilters: none");
+    expect(await text({}, form(), plain)).toBe("operation: none");
+  });
+
+  it("\"bad-once\" answers the first field with a word on no list the first time, \"bad-twice\" both times", async () => {
+    expect(await text({ form: "bad-once" }, form())).toBe("operation: total\ncolumn: revenue\nfilters: Europe\nfilters: Q1\ngroup: none");
+    expect(await text({ form: "bad-once" }, again)).toMatch(/^operation: sum\n/);
+    expect(await text({ form: "bad-twice" }, again)).toMatch(/^operation: total\n/);
+    expect(await text({ form: "bad-once" }, form(), plain)).toBe("operation: total");
+    expect(await text({ form: "bad-once" }, again, plain)).toBe("operation: none");
+  });
+
+  it("\"broken\" writes no form line, \"none\" picks no operation", async () => {
+    expect(await text({ form: "broken" }, form())).toBe("I think the table can answer that.");
+    expect(await text({ form: "none" }, form())).toBe("operation: none");
+  });
+
+  it("thinks on a form only when it ignores thinking off, and copies the prompt as on any reply", async () => {
+    const endless = await fakeModel({ behavior: { thinking: "endless" }, plan: planned }).send(form());
+    expect(endless.thinking).toBeUndefined();
+    const ignoring = await fakeModel({ behavior: { thinking: "endless", ignoresThinkingOff: true }, plan: planned }).send(form({ maxOutputTokens: 64 }));
+    expect(ignoring).toMatchObject({ text: "", finish: "cut" });
+    expect(await text({ copiesPrompt: true }, form())).toMatch(/^Reply with the form's lines only\. operation: sum\n/);
+  });
+});
+
 describe("fakeBehaviors", () => {
   it("are the named presets, frozen", () => {
     expect(fakeBehaviors).toEqual({
@@ -415,6 +459,7 @@ describe("fakeBehaviors", () => {
       brokenCaller: { callFormat: "broken-json" },
       cutOff: { ending: "cut" },
       oddCaller: { callFormat: "function-tag" },
+      nonCaller: { tools: "never" },
     });
     expect(Object.isFrozen(fakeBehaviors)).toBe(true);
     for (const behavior of Object.values(fakeBehaviors)) expect(Object.isFrozen(behavior)).toBe(true);

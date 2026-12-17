@@ -1,14 +1,35 @@
 import { DocumentTextError } from "./errors.js";
-import { composed, foldCase, sliceWhole, splitLines } from "../core/text-utils.js";
+import { plural, sliceWhole, splitLines } from "../core/text-utils.js";
+import {
+  csvRecords,
+  csvSeparatorOf,
+  headerNames,
+  letterNumber,
+  listedName,
+  parseNumber,
+  pipeRows,
+  repeatsHeader,
+  resolveColumn,
+  valueKey,
+  type ColumnRef,
+  type DatePart,
+  type TableRecord,
+} from "./tables.js";
 import type { StoredDocument } from "./types.js";
+
+export { csvSeparator, parseNumber, pipeCells } from "./tables.js";
+export type { DatePart } from "./tables.js";
 
 export const MAX_AGGREGATE_GROUPS = 10_000;
 export const MAX_SHOWN_GROUPS = 200;
 export const MAX_DISTINCT_VALUES = 1_000_000;
 const CITED_LINES = 3;
-const MAX_COLUMNS = 1_024;
-const MAX_RECORD_LINES = 1_000;
-const MAX_VALUE = 500;
+/** The values a result with no rows lists for an "=" filter: those that contain the value asked for. */
+const MAX_CONTAINING = 10;
+/** How many of them are counted. */
+const MAX_CONTAINING_COUNTED = 1_000;
+const LISTED_TABLES = 10;
+const LISTED_COLUMNS = 8;
 
 export type AggregateOp = "count" | "sum" | "avg" | "min" | "max" | "count_distinct";
 export const AGGREGATE_OPS: readonly AggregateOp[] = ["count", "sum", "avg", "min", "max", "count_distinct"];
@@ -38,8 +59,6 @@ export const FILTER_OPS: readonly FilterOp[] = [
   "empty",
   "not_empty",
 ];
-
-export type DatePart = "year" | "month" | "day";
 
 export type AggregateRequest = {
   table?: string | number;
@@ -75,140 +94,21 @@ export type AggregateResult = {
   distinctCapped: boolean;
   notNumbers: Record<string, number>;
   compared?: Array<{ column: string; op: FilterOp; with: string }>;
+  /** When no row matched: each "=" filter whose value no row has, with the column's first 10 values
+   *  that contain it, and how many such values there are (counted up to 1,000). */
+  unmatched?: Array<{ column: string; value: string; containing: string[]; count: number }>;
 };
 
-export function parseNumber(raw: string): number | undefined {
-  let text = raw.trim();
-  if (!text || text.length > 64) return undefined;
-  let negative = false;
-  if (/^\(.*\)$/.test(text)) {
-    negative = true;
-    text = text.slice(1, -1).trim();
-  }
-  text = text
-    .replace(/^[-+]?\s*(?:[$€£¥₪₹]|USD|EUR|GBP|ILS|NIS|ש"ח|ש״ח)\s*/i, (found) =>
-      found.trim().startsWith("-") ? "-" : "",
-    )
-    .replace(/\s*(?:[$€£¥₪₹%]|USD|EUR|GBP|ILS|NIS|ש"ח|ש״ח)$/i, "");
-  if (text.startsWith("-")) {
-    negative = true;
-    text = text.slice(1).trim();
-  } else if (text.startsWith("+")) {
-    text = text.slice(1).trim();
-  }
-  if (/[\s']/.test(text)) {
-    if (!/^\d{1,3}(?:[\s']\d{3})+(?:[.,]\d+)?$/.test(text)) return undefined;
-    text = text.replace(/[\s']/g, "");
-  }
-  if (/^\d{1,3}(?:,\d{3})+(?:\.\d+)?$/.test(text)) text = text.replace(/,/g, "");
-  else if (/^\d{1,3}(?:\.\d{3})+,\d+$/.test(text)) text = text.replace(/\./g, "").replace(",", ".");
-  else if (/^\d+,\d+$/.test(text)) text = text.replace(",", ".");
-  if (!/^(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?$/i.test(text)) return undefined;
-  const value = Number(text);
-  return Number.isFinite(value) ? (negative ? -value : value) : undefined;
+/** A filter op as a model may write it: "==" is "=". */
+export function filterOpOf(op: string): FilterOp | undefined {
+  const text = op.trim().toLowerCase();
+  const named = text === "==" || text === "===" ? "=" : text === "!==" ? "!=" : text;
+  return (FILTER_OPS as readonly string[]).includes(named) ? (named as FilterOp) : undefined;
 }
 
-const valueKey = (value: string) =>
-  sliceWhole(foldCase(composed(value.replace(/\s+/g, " ").trim())), MAX_VALUE);
+const quotedOps = () => FILTER_OPS.map((op) => `"${op}"`).join(", ");
 
 const ISO_DATE = /^(\d{4})-(\d{2})-(\d{2})/;
-const SEPARATOR_ROW = /^\|(?:\s*:?-{3,}:?\s*\|)+\s*$/;
-
-export function pipeCells(line: string): string[] {
-  const body = line.trim().replace(/^\|/, "").replace(/\|$/, "");
-  const cells: string[] = [];
-  let current = "";
-  for (let at = 0; at < body.length; at++) {
-    const character = body[at]!;
-    if (character === "\\" && body[at + 1] === "|") {
-      current += "|";
-      at++;
-    } else if (character === "|") {
-      cells.push(current.trim());
-      current = "";
-      if (cells.length >= MAX_COLUMNS) return cells;
-    } else {
-      current += character;
-    }
-  }
-  cells.push(current.trim());
-  return cells;
-}
-
-function splitCsvLine(
-  line: string,
-  separator: string,
-  carry?: { fields: string[]; field: string },
-): { fields: string[]; open: boolean; field: string } {
-  const fields = carry ? [...carry.fields] : [];
-  let field = carry ? `${carry.field}\n` : "";
-  let quoted = carry !== undefined;
-  for (let at = 0; at < line.length; at++) {
-    const character = line[at]!;
-    if (quoted) {
-      if (character === "\"") {
-        if (line[at + 1] === "\"") {
-          field += "\"";
-          at++;
-        } else {
-          quoted = false;
-        }
-      } else {
-        field += character;
-      }
-    } else if (character === "\"" && field.trim() === "") {
-      quoted = true;
-      field = "";
-    } else if (character === separator) {
-      fields.push(field.trim());
-      field = "";
-      if (fields.length >= MAX_COLUMNS) return { fields, open: false, field: "" };
-    } else {
-      field += character;
-    }
-  }
-  if (quoted) return { fields, open: true, field };
-  fields.push(field.trim());
-  return { fields, open: false, field: "" };
-}
-
-function mode(values: number[]): number {
-  const counts = new Map<number, number>();
-  let best = values[0]!;
-  for (const value of values) {
-    const count = (counts.get(value) ?? 0) + 1;
-    counts.set(value, count);
-    if (count > (counts.get(best) ?? 0)) best = value;
-  }
-  return best;
-}
-
-export function csvSeparator(lines: string[]): string {
-  let best = ",";
-  let bestScore = -1;
-  for (const separator of [",", ";", "\t", "|"]) {
-    const counts = lines
-      .map((line) => splitCsvLine(line, separator).fields.length - 1)
-      .filter((count) => count > 0);
-    if (counts.length === 0) continue;
-    const common = mode(counts);
-    const score = counts.filter((count) => count === common).length * 1_000 + common;
-    if (score > bestScore) {
-      best = separator;
-      bestScore = score;
-    }
-  }
-  return best;
-}
-
-type ColumnRef = { index: number; name: string; datePart?: DatePart; byLetter?: boolean };
-
-function letterNumber(name: string): number | undefined {
-  if (!/^[A-Z]{1,3}$/i.test(name)) return undefined;
-  let number = 0;
-  for (const letter of name.toUpperCase()) number = number * 26 + letter.charCodeAt(0) - 64;
-  return number;
-}
 
 function columnLetter(index: number): string {
   let n = index;
@@ -219,45 +119,6 @@ function columnLetter(index: number): string {
     n = Math.floor(n / 26);
   }
   return out;
-}
-
-function columnOf(header: string[], given: string): ColumnRef {
-  let name = given.trim();
-  let datePart: DatePart | undefined;
-  const part = /:(year|month|day)$/i.exec(name);
-  if (part) {
-    datePart = part[1]!.toLowerCase() as DatePart;
-    name = name.slice(0, part.index).trim();
-  }
-  const wanted = valueKey(name);
-  let index = header.findIndex((column) => valueKey(column) === wanted);
-  let byLetter = false;
-  if (index === -1) {
-    const number = letterNumber(name);
-    if (number !== undefined && number <= header.length) {
-      index = number - 1;
-      byLetter = true;
-    }
-  }
-  if (index === -1 && /^\d+$/.test(name) && Number(name) >= 1 && Number(name) <= header.length) {
-    index = Number(name) - 1;
-  }
-  if (index === -1) {
-    const listed = header
-      .slice(0, 40)
-      .map((column) => JSON.stringify(column))
-      .join(", ");
-    throw new DocumentTextError(
-      `No column ${JSON.stringify(sliceWhole(name, 80))} in this table. Its columns are: ${listed}${header.length > 40 ? ", …" : ""}.`,
-      `No such column in this table (${header.length} columns).`,
-    );
-  }
-  return {
-    index,
-    name: header[index]!,
-    ...(datePart ? { datePart } : {}),
-    ...(byLetter ? { byLetter } : {}),
-  };
 }
 
 const ORDER_OPS: ReadonlySet<FilterOp> = new Set(["<", "<=", ">", ">="]);
@@ -302,6 +163,9 @@ type Filter = {
   key: string;
   against?: ColumnRef;
 };
+/** An "=" filter watched until a row matches: whether its value is in the column, and the values that
+ *  contain it (the first 10 listed, up to 1,000 counted). */
+type Probe = { filter: Filter; hits: number; containing: Map<string, string>; counted: Set<string> };
 type GroupState = {
   key: Record<string, string>;
   count: number;
@@ -309,6 +173,8 @@ type GroupState = {
   numbers: number[];
   minimums: Array<number | string | undefined>;
   maximums: Array<number | string | undefined>;
+  /** Per min or max metric: its cells that are not numbers. */
+  texts: number[];
   distinct: Array<Set<string> | undefined>;
   lines: number[];
 };
@@ -366,6 +232,131 @@ function dateValue(cell: string, part: DatePart): string {
   return `${m[1]}-${m[2]}-${m[3]}`;
 }
 
+const METRIC_OPS = "sum, avg, min, max and count_distinct";
+
+/** Column names for an error: the first few, quoted. */
+function columnsListed(header: readonly string[], most = LISTED_COLUMNS): string {
+  const listed = header.slice(0, most).map(listedName).join(", ");
+  return header.length > most ? `${listed}, …` : listed;
+}
+
+/** A metric of a request against the table's header. A wrong one says what to write instead. */
+function metricOf(
+  given: string,
+  header: readonly string[],
+  columnOf: (name: string) => ColumnRef = (name) => resolveColumn(header, name),
+): Metric {
+  const metric = given.trim();
+  if (metric.toLowerCase() === "count") return { name: "count", op: "count" };
+  const colon = metric.indexOf(":");
+  if (colon === -1) {
+    const op = metric.toLowerCase();
+    if ((AGGREGATE_OPS as readonly string[]).includes(op)) {
+      throw new DocumentTextError(
+        `Metric ${JSON.stringify(metric)} needs a column after a colon: "${op}:" and one of the columns ${columnsListed(header)}.`,
+        `Metric ${JSON.stringify(metric)} has no column.`,
+      );
+    }
+    const named = header.find((column) => valueKey(column) === valueKey(metric));
+    if (named !== undefined) {
+      throw new DocumentTextError(
+        `Metric ${JSON.stringify(metric)} is a column with no op. Write the op, a colon and the column, as in "sum:${named}"; the ops are ${METRIC_OPS}. "count" alone counts rows.`,
+        "A metric names a column with no op.",
+      );
+    }
+    throw new DocumentTextError(
+      `Metric ${JSON.stringify(metric)} is not "count" and has no colon. A metric is "count", or an op, a colon and a column; the ops are ${METRIC_OPS}.`,
+      "A metric has no op.",
+    );
+  }
+  const op = metric.slice(0, colon).trim().toLowerCase();
+  const columnName = metric.slice(colon + 1).trim();
+  if (op === "count") {
+    throw new DocumentTextError(
+      `Metric ${JSON.stringify(metric)}: "count" takes no column. Write "count" to count rows, or "count_distinct:${columnName}" to count the column's different values.`,
+      "A count metric has a column.",
+    );
+  }
+  if (!(AGGREGATE_OPS as readonly string[]).includes(op)) {
+    // "revenue:sum" is the op and the column the other way round.
+    const after = columnName.toLowerCase();
+    const example = (AGGREGATE_OPS as readonly string[]).includes(after)
+      ? after === "count" ? "count" : `${after}:${metric.slice(0, colon).trim()}`
+      : `sum:${columnName}`;
+    throw new DocumentTextError(
+      `Metric ${JSON.stringify(metric)} has the op ${JSON.stringify(op)}. The ops are ${METRIC_OPS}, as in ${JSON.stringify(example)}.`,
+      `Metric op ${JSON.stringify(op)} is not known.`,
+    );
+  }
+  const column = columnOf(columnName);
+  return { name: `${op}:${column.name}`, op: op as AggregateOp, column };
+}
+
+/** The table number a request asks for: 2, "2", "Table 2" or "#2". Not given: table 1. Any other
+ *  text: undefined. */
+function tableNumberOf(table: string | number | undefined): number | undefined {
+  if (table === undefined || table === "") return 1;
+  const number = /^(?:table|t)?\s*#?\s*(\d+)$/i.exec(String(table).trim());
+  return number ? Number(number[1]) : undefined;
+}
+
+/** The header row of each pipe table of a text. */
+function* tableHeaders(lines: readonly string[], continued?: readonly number[]): Generator<TableRecord> {
+  let last = 0;
+  for (const record of pipeRows(lines, continued)) {
+    if (record.table === last) continue;
+    last = record.table;
+    yield record;
+  }
+}
+
+/** The error for a table the text does not have (`given` as the request wrote it): it lists the tables there are. */
+function noTable(name: string, lines: readonly string[], given: string, continued?: readonly number[]): Error {
+  const listed: string[] = [];
+  let count = 0;
+  for (const record of tableHeaders(lines, continued)) {
+    count++;
+    if (listed.length < LISTED_TABLES) {
+      listed.push(`table ${record.table} (header on line ${record.line}: ${columnsListed(headerNames(record.cells))})`);
+    }
+  }
+  if (count === 0) {
+    return new Error(
+      `No table found in ${name}. aggregate_table reads CSV files and pipe tables, whose lines start and end with "|".`,
+    );
+  }
+  const more = count > listed.length ? `; and ${count - listed.length} more` : "";
+  return new DocumentTextError(
+    `No table ${given} in ${name}. It has ${count} ${plural(count, "table")}: ${listed.join("; ")}${more}. Pass one of their numbers as "table".`,
+    `No table ${given} in this file (${count} ${plural(count, "table")}).`,
+  );
+}
+
+/** The number of a text's only pipe table, for a request that names a table by text. */
+function onlyTable(name: string, lines: readonly string[], given: string, continued?: readonly number[]): number {
+  let count = 0;
+  for (const _header of tableHeaders(lines, continued)) if (++count > 1) break;
+  if (count !== 1) throw noTable(name, lines, JSON.stringify(sliceWhole(given.trim(), 60)), continued);
+  return 1;
+}
+
+/** A column error, with the other tables whose header has that column, by name. */
+function withOtherTables(error: unknown, given: string, lines: readonly string[], wanted: number, continued?: readonly number[]): unknown {
+  if (!(error instanceof DocumentTextError) || !error.message.startsWith("No column ")) return error;
+  const name = valueKey(given.replace(/:(?:year|month|day)$/i, ""));
+  const tables: number[] = [];
+  for (const record of tableHeaders(lines, continued)) {
+    if (record.table !== wanted && record.cells.some((cell) => valueKey(cell) === name)) tables.push(record.table);
+    if (tables.length === 3) break;
+  }
+  if (tables.length === 0) return error;
+  const which =
+    tables.length === 1
+      ? `Table ${tables[0]} has it: pass its number as "table".`
+      : `Tables ${tables.join(", ")} have it: pass one of their numbers as "table".`;
+  return new DocumentTextError(`${error.message} ${which}`, error.eventMessage);
+}
+
 /**
  * Exact aggregation engine over CSV/TSV files and Markdown `| cell |` tables.
  * Computes `count`, `sum:col`, `avg:col`, `min:col`, `max:col`, `count_distinct:col`
@@ -379,7 +370,6 @@ export async function aggregateTable(
   signal?.throwIfAborted();
   const format = document.meta.format;
   const kind: "csv" | "pipes" = format === "csv" ? "csv" : "pipes";
-  const wantedTable = request.table;
   const metricsGiven = request.metrics && request.metrics.length > 0 ? request.metrics : ["count"];
   const limit = Math.min(MAX_SHOWN_GROUPS, Math.max(1, Math.trunc(request.limit ?? 50)));
   const givenHeaderRows =
@@ -389,50 +379,59 @@ export async function aggregateTable(
   if ((request.groupBy?.length ?? 0) > 3) throw new Error("group_by takes at most 3 columns.");
 
   const allLines = splitLines(document.text);
+  const splits = document.meta.lineSplits;
+  // A table named by text, not by its number: a CSV's one table, or a file's only pipe table.
+  const wanted =
+    tableNumberOf(request.table) ?? (kind === "csv" ? 1 : onlyTable(document.meta.name, allLines, String(request.table), splits));
+  if (kind === "csv" && wanted !== 1) {
+    throw new Error(
+      `No table ${String(request.table)} in ${document.meta.name}: a CSV file is 1 table. Leave out "table", or pass 1.`,
+    );
+  }
 
-  let tableNumber = 0;
-  let chosen = false;
-  let inPipeTable = false;
   let header: string[] | undefined;
+  let headerKeys: string[] | undefined;
   let headerLine = 0;
-  let letters = false;
   let filters: Filter[] = [];
+  let probes: Probe[] = [];
   let groupColumns: ColumnRef[] = [];
   let metrics: Metric[] = [];
   const groups = new Map<string, GroupState>();
   let rowsRead = 0;
   let rowsMatched = 0;
   let otherRows = 0;
-  const pending: Array<{ row: string[]; line: number }> = [];
   let headerCount = 0;
   let repeatedHeaders = 0;
   let irregularRows = 0;
   let distinctValues = 0;
   let distinctCapped = false;
   let notNumbers: number[] = [];
-  let lastHeaderKey: string | undefined;
-
-  const isWanted = (num: number): boolean => {
-    if (wantedTable === undefined || wantedTable === "") return num === 1;
-    const given = String(wantedTable).trim();
-    if (/^\d+$/.test(given)) return Number(given) === num;
-    return num === 1;
-  };
 
   const resolve = (row: string[]) => {
-    header = row.map((cell, index) => cell || (letters ? columnLetter(index + 1) : `Column ${index + 1}`));
+    header = headerNames(row);
     const columns = header;
+    // A column this table lacks may be in another table of the file: the error names it.
+    const columnOf = (given: string): ColumnRef => {
+      try {
+        return resolveColumn(columns, given);
+      } catch (error) {
+        throw kind === "pipes" ? withOtherTables(error, given, allLines, wanted, splits) : error;
+      }
+    };
     filters = (request.filters ?? []).map((filter) => {
-      if (!FILTER_OPS.includes(filter.op)) {
-        throw new Error(`A filter's op must be one of ${FILTER_OPS.map((op) => `"${op}"`).join(", ")}.`);
+      const op = typeof filter.op === "string" ? filterOpOf(filter.op) : undefined;
+      if (!op) {
+        throw new Error(`Filter op ${JSON.stringify(filter.op ?? null)} is not one of ${quotedOps()}.`);
       }
       const value = filter.value === undefined || filter.value === null ? "" : String(filter.value);
-      if (value === "" && filter.op !== "empty" && filter.op !== "not_empty" && filter.op !== "=" && filter.op !== "!=") {
-        throw new Error(`The filter on ${JSON.stringify(filter.column)} needs a value.`);
+      if (value === "" && op !== "empty" && op !== "not_empty" && op !== "=" && op !== "!=") {
+        throw new Error(
+          `The filter on ${JSON.stringify(filter.column)} with op "${op}" needs a value. The ops that take none are "empty" and "not_empty".`,
+        );
       }
       const resolved: Filter = {
-        column: columnOf(columns, String(filter.column ?? "")),
-        op: filter.op,
+        column: columnOf(String(filter.column ?? "")),
+        op,
         value,
         number: parseNumber(value),
         key: valueKey(value),
@@ -443,34 +442,37 @@ export async function aggregateTable(
       }
       return resolved;
     });
-    groupColumns = (request.groupBy ?? []).map((col) => columnOf(columns, String(col)));
-    metrics = metricsGiven.map((rawMetric) => {
-      const m = String(rawMetric).trim();
-      if (m.toLowerCase() === "count") return { name: "count", op: "count" };
-      const colon = m.indexOf(":");
-      if (colon === -1) {
-        throw new Error(`Metric ${JSON.stringify(m)} must be "count" or "<op>:<column>".`);
-      }
-      const op = m.slice(0, colon).trim().toLowerCase() as AggregateOp;
-      const colName = m.slice(colon + 1).trim();
-      if (!AGGREGATE_OPS.includes(op) || op === "count") {
-        throw new Error(`Metric op ${JSON.stringify(op)} must be one of sum, avg, min, max, count_distinct.`);
-      }
-      const col = columnOf(columns, colName);
-      return { name: `${op}:${col.name}`, op, column: col };
-    });
+    probes = filters
+      .filter((filter) => filter.op === "=" && !filter.against && filter.key !== "")
+      .map((filter) => ({ filter, hits: 0, containing: new Map<string, string>(), counted: new Set<string>() }));
+    groupColumns = (request.groupBy ?? []).map((col) => columnOf(String(col)));
+    metrics = metricsGiven.map((metric) => metricOf(String(metric), columns, columnOf));
     notNumbers = metrics.map(() => 0);
   };
 
   const addRow = (row: string[], line: number) => {
     if (!header) return;
     if (row.length !== header.length) irregularRows++;
-    const key = row.map((c) => valueKey(c)).join("\0");
-    if (lastHeaderKey && key === lastHeaderKey) {
+    if (headerKeys && repeatsHeader(row, headerKeys)) {
       repeatedHeaders++;
       return;
     }
     rowsRead++;
+    // Until a row matches, each "=" filter notes whether its value is in the column at all, and
+    // which values contain it.
+    if (rowsMatched === 0) {
+      for (const probe of probes) {
+        const cell = row[probe.filter.column.index] ?? "";
+        if (compare(cell, probe.filter)) {
+          probe.hits++;
+        } else if (probe.hits === 0 && probe.counted.size < MAX_CONTAINING_COUNTED) {
+          const key = valueKey(cell);
+          if (!key.includes(probe.filter.key) || probe.counted.has(key)) continue;
+          probe.counted.add(key);
+          if (probe.containing.size < MAX_CONTAINING) probe.containing.set(key, cell.trim());
+        }
+      }
+    }
     for (const filter of filters) {
       const cell = row[filter.column.index] ?? "";
       if (filter.against) {
@@ -506,6 +508,7 @@ export async function aggregateTable(
         numbers: metrics.map(() => 0),
         minimums: metrics.map(() => undefined),
         maximums: metrics.map(() => undefined),
+        texts: metrics.map(() => 0),
         distinct: metrics.map((m) => (m.op === "count_distinct" ? new Set<string>() : undefined)),
         lines: [],
       };
@@ -543,118 +546,48 @@ export async function aggregateTable(
           state.numbers[i] = (state.numbers[i] ?? 0) + 1;
         }
       } else if (metric.op === "min" || metric.op === "max") {
-        const cmpVal: number | string | undefined = num ?? (cell.trim() || undefined);
-        if (cmpVal === undefined) continue;
-        const curMin = state.minimums[i];
-        const curMax = state.maximums[i];
-        if (metric.op === "min") {
-          if (
-            curMin === undefined ||
-            (typeof cmpVal === "number" && typeof curMin === "number"
-              ? cmpVal < curMin
-              : String(cmpVal) < String(curMin))
-          ) {
-            state.minimums[i] = cmpVal;
-          }
-        } else {
-          if (
-            curMax === undefined ||
-            (typeof cmpVal === "number" && typeof curMax === "number"
-              ? cmpVal > curMax
-              : String(cmpVal) > String(curMax))
-          ) {
-            state.maximums[i] = cmpVal;
-          }
-        }
+        const value: number | string | undefined = num ?? (cell.trim() || undefined);
+        if (value === undefined) continue;
+        if (typeof value === "string") state.texts[i] = (state.texts[i] ?? 0) + 1;
+        const kept = metric.op === "min" ? state.minimums : state.maximums;
+        const current = kept[i];
+        // A number wins over text: text is compared only in a group with no numbers.
+        const lower = metric.op === "min";
+        const better =
+          current === undefined ||
+          (typeof value === "number"
+            ? typeof current !== "number" || (lower ? value < current : value > current)
+            : typeof current === "string" && (lower ? value < current : value > current));
+        if (better) kept[i] = value;
       }
     }
   };
 
-  if (kind === "csv") {
-    tableNumber = 1;
-    chosen = isWanted(1);
-    if (!chosen) {
-      throw new Error(`No table ${String(wantedTable)} in ${document.meta.name} (this CSV has 1 table).`);
-    }
-    const separator = csvSeparator(allLines.slice(0, 15).filter((l) => l.trim().length > 0));
-    let open: { fields: string[]; field: string; line: number; lines: number } | undefined;
-    for (let i = 0; i < allLines.length; i++) {
-      const lineNum = i + 1;
-      const text = allLines[i]!;
-      if (!open && !text.trim()) continue;
-      const parsed = splitCsvLine(text, separator, open);
-      if (parsed.open) {
-        if (!open) open = { fields: parsed.fields, field: parsed.field, line: lineNum, lines: 1 };
-        else if (open.lines < MAX_RECORD_LINES) {
-          open.fields = parsed.fields;
-          open.field = parsed.field;
-          open.lines++;
-        } else {
-          open = undefined;
-        }
-        continue;
-      }
-      const startLine = open ? open.line : lineNum;
-      open = undefined;
-      if (!header) {
-        if (givenHeaderRows === 0) {
-          letters = true;
-          headerLine = startLine;
-          headerCount = 0;
-          resolve(parsed.fields.map((_, idx) => columnLetter(idx + 1)));
-          addRow(parsed.fields, startLine);
-        } else {
-          headerLine = startLine;
-          headerCount = 1;
-          lastHeaderKey = parsed.fields.map((c) => valueKey(c)).join("\0");
-          resolve(parsed.fields);
-        }
+  const records: Iterable<TableRecord> =
+    kind === "csv" ? csvRecords(allLines, csvSeparatorOf(allLines, splits), splits) : pipeRows(allLines, splits);
+  for (const record of records) {
+    if (record.table < wanted) continue;
+    if (record.table > wanted) break;
+    if (!header) {
+      headerLine = record.line;
+      if (givenHeaderRows === 0) {
+        headerCount = 0;
+        resolve(record.cells.map((_, idx) => (kind === "csv" ? columnLetter(idx + 1) : `Column ${idx + 1}`)));
+        addRow(record.cells, record.line);
       } else {
-        addRow(parsed.fields, startLine);
+        headerCount = 1;
+        headerKeys = record.cells.map(valueKey);
+        resolve(record.cells);
       }
-    }
-  } else {
-    // Markdown / pipe tables
-    for (let i = 0; i < allLines.length; i++) {
-      const lineNum = i + 1;
-      const trimmed = allLines[i]!.trim();
-      const isPipe = trimmed.length > 1 && trimmed.startsWith("|") && trimmed.endsWith("|");
-      if (!isPipe) {
-        if (inPipeTable && chosen) break;
-        inPipeTable = false;
-        continue;
-      }
-      if (!inPipeTable) {
-        inPipeTable = true;
-        tableNumber++;
-        chosen = isWanted(tableNumber);
-      }
-      if (!chosen) continue;
-      if (SEPARATOR_ROW.test(trimmed)) continue;
-      const cells = pipeCells(trimmed);
-      if (!header) {
-        pending.push({ row: cells, line: lineNum });
-        if (givenHeaderRows === 0) {
-          headerLine = lineNum;
-          headerCount = 0;
-          resolve(cells.map((_, idx) => `Column ${idx + 1}`));
-          for (const item of pending) addRow(item.row, item.line);
-          pending.length = 0;
-        } else {
-          headerLine = pending[0]!.line;
-          headerCount = 1;
-          lastHeaderKey = pending[0]!.row.map((c) => valueKey(c)).join("\0");
-          resolve(pending[0]!.row);
-          pending.length = 0;
-        }
-      } else {
-        addRow(cells, lineNum);
-      }
+    } else {
+      addRow(record.cells, record.line);
     }
   }
 
   if (!header) {
-    throw new Error(`No table found in ${document.meta.name}.`);
+    throw kind === "csv"
+      ? new Error(`No table found in ${document.meta.name}.`)
+      : noTable(document.meta.name, allLines, String(wanted), splits);
   }
 
   const outGroups: AggregateGroup[] = [...groups.values()].map((st) => {
@@ -664,9 +597,12 @@ export async function aggregateTable(
       if (m.op === "count") values[m.name] = st.count;
       else if (m.op === "sum") values[m.name] = st.numbers[i]! > 0 ? tidy(st.sums[i]!) : null;
       else if (m.op === "avg") values[m.name] = st.numbers[i]! > 0 ? tidy(st.sums[i]! / st.numbers[i]!) : null;
-      else if (m.op === "min") values[m.name] = st.minimums[i] ?? null;
-      else if (m.op === "max") values[m.name] = st.maximums[i] ?? null;
-      else if (m.op === "count_distinct") values[m.name] = st.distinct[i]?.size ?? 0;
+      else if (m.op === "min" || m.op === "max") {
+        const value = (m.op === "min" ? st.minimums[i] : st.maximums[i]) ?? null;
+        // Beside numbers, its text cells were skipped, as a sum skips them.
+        if (typeof value === "number") notNumbers[i] = (notNumbers[i] ?? 0) + (st.texts[i] ?? 0);
+        values[m.name] = value;
+      } else if (m.op === "count_distinct") values[m.name] = st.distinct[i]?.size ?? 0;
     }
     return {
       key: st.key,
@@ -700,10 +636,21 @@ export async function aggregateTable(
   const compared = filters
     .filter((f) => f.against !== undefined)
     .map((f) => ({ column: f.column.name, op: f.op, with: f.against!.name }));
+  const unmatched =
+    rowsMatched === 0
+      ? probes
+          .filter((probe) => probe.hits === 0)
+          .map((probe) => ({
+            column: probe.filter.column.name,
+            value: probe.filter.value,
+            containing: [...probe.containing.values()],
+            count: probe.counted.size,
+          }))
+      : [];
 
   return {
-    table: kind === "csv" ? `CSV (${document.meta.name})` : `Table ${tableNumber}`,
-    tables: tableNumber,
+    table: kind === "csv" ? `CSV (${document.meta.name})` : `Table ${wanted}`,
+    tables: wanted,
     columns: header,
     headerLine,
     rowsRead,
@@ -717,5 +664,6 @@ export async function aggregateTable(
     distinctCapped,
     notNumbers: notNumbersMap,
     ...(compared.length > 0 ? { compared } : {}),
+    ...(unmatched.length > 0 ? { unmatched } : {}),
   };
 }

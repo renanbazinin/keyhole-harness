@@ -77,15 +77,15 @@ test("04 files sent whole", async () => {
       { text: "", calls: [call("aggregate_table", { document_id: "sales", metrics: ["sum:amount"], group_by: ["region"] }, "a1")] },
       { text: "North total is 15 (sales.csv L2), see row 3." },
     ],
-    { store: await storeWith("sales"), documentIds: ["sales"], messages: user("Total per region?") },
+    { store: await storeWith("sales"), documentIds: ["sales"], messages: user("Total per region?"), skills: false },
   );
   await g.ask(
-    "a small Markdown file: aggregate_table is offered, though its block shows no document_id",
+    "a small Markdown file with a table: aggregate_table is offered, and its block shows its document_id",
     [
       { text: "", calls: [call("aggregate_table", { document_id: "memo", metrics: ["sum:tickets"], group_by: ["team"] }, "m1")] },
       { text: "Alpha has 15 tickets (memo.md L5)." },
     ],
-    { store: await storeWith("memo"), documentIds: ["memo"], messages: user("Tickets per team?") },
+    { store: await storeWith("memo"), documentIds: ["memo"], messages: user("Tickets per team?"), skills: false },
   );
   await g.ask(
     "an empty file and a text file",
@@ -122,6 +122,7 @@ test("21 system text and order of the files", async () => {
       documentIds: ["md", "log", "notes", "sales", "notes", "missing"],
       messages: user("מה כתוב בקבצים?"),
       system: "  Persona text.  ",
+      skills: false,
     },
   );
   await g.ask("Chinese question, blank system text", [{ text: "你好" }], {
@@ -146,6 +147,7 @@ test("21 system text and order of the files", async () => {
     documentIds: ["notes", "sales"],
     messages: user("Hi"),
     budget: { inlineTokens: 30 },
+    skills: false,
   });
   await g.ask(
     "the model's limits lower a given budget",

@@ -1,7 +1,11 @@
 import { numberLines, plural, sliceWhole, splitLines, wellFormed } from "../core/text-utils.js";
+import { estimateTokens } from "../core/tokens.js";
 import type { ExtraToolDefinition } from "../core/types.js";
+import { DEFAULT_BROWSER_BUDGET } from "./budget.js";
+import { cutText, hasTable } from "./tables.js";
 import type {
   Budget,
+  CsvColumnProfile,
   DocumentFormat,
   DocumentMeta,
   DocumentPlan,
@@ -36,8 +40,27 @@ export function numberedSize(
 export const REQUEST_BYTES_MARGIN = 64 * 1024;
 const CARD_PREVIEW_LINES = 8;
 const CARD_OUTLINE_ENTRIES = 12;
+const CARD_COLUMNS = 10;
+const CARD_TABLES = 3;
+const CARD_TABLE_COLUMNS = 6;
+/** A text column lists its values on the card when it has at most this many, */
+const CARD_VALUES = 12;
+/** whole values in at most this many characters; the rest are counted. */
+const CARD_VALUE_CHARACTERS = 120;
+/** How long a column name is on a card. */
+const CARD_NAME = 60;
+/** A card's tables (a CSV's columns and the pipe tables) get a 24th of the window, in tokens. */
+const CARD_TABLE_SHARE = 24;
 
+/**
+ * The formats that had tables before tables were found by content.
+ * @deprecated A file has a table by its content: use `hasTable(meta)`.
+ */
 export const TABLE_FORMATS: ReadonlySet<DocumentFormat> = new Set<DocumentFormat>(["csv", "markdown"]);
+
+/** The tokens a card gives its tables, by the window. */
+export const cardTableTokens = (budget: Pick<Budget, "contextTokens">): number =>
+  Math.max(64, Math.floor(budget.contextTokens / CARD_TABLE_SHARE));
 
 export function formatCount(value: number): string {
   if (value >= 1_000_000 || Math.round(value / 1_000) >= 1_000) return `${(value / 1_000_000).toFixed(1)}M`;
@@ -76,6 +99,83 @@ export function renderInline(meta: DocumentMeta, text: string, withId = false): 
   ].join("\n");
 }
 
+/** A column name on a card: on one line, and cut, with "…", when long. */
+const cardName = (name: string): string => cutText(name.replace(/[\s\u0000-\u001f]+/g, " ").trim(), CARD_NAME);
+
+/** A cell on a card: in quotes as it is (no escapes), its spaces and line breaks made one space. */
+const cardValue = (value: string): string => `"${value.replace(/[\s\u0000-\u001f]+/g, " ").trim()}"`;
+
+/**
+ * A table column on one card line: a number or date column shows its range. A text column lists its
+ * values when it has at most 12 (as many whole values as fit, then how many more); else, or without
+ * `values`, it shows how many it has, and two samples in a table of more than 12 rows. In a table of
+ * at most 12 rows a list as long as the table reads as its rows: a column lists its values only when
+ * they are its rows' values, one for each row. `detail` 1 lists no values, and 2 shows no samples.
+ */
+function columnLine(column: CsvColumnProfile, rows: number, detail: 0 | 1 | 2): string {
+  const name = cardName(column.name);
+  if (column.min !== undefined && column.max !== undefined) {
+    return `  ${name} (${column.type} [${column.min}..${column.max}])`;
+  }
+  if (column.type === "empty") return `  ${name} (empty)`;
+  const list = column.values;
+  const small = rows <= CARD_VALUES;
+  if (detail === 0 && list && list.length > 0 && list.length <= CARD_VALUES && (!small || (list.length === rows && column.nonEmpty === rows))) {
+    const shown: string[] = [];
+    let characters = 0;
+    for (const value of list) {
+      const quoted = cardValue(value);
+      characters += quoted.length + 2;
+      if (characters > CARD_VALUE_CHARACTERS + 2) break;
+      shown.push(quoted);
+    }
+    if (shown.length > 0) {
+      const more = list.length > shown.length ? `, +${list.length - shown.length} more` : "";
+      return `  ${name} (${column.type}): ${shown.join(", ")}${more}`;
+    }
+  }
+  const distinct = `${column.distinctEstimate.toLocaleString("en-US")}${column.distinctCapped ? "+" : ""} distinct`;
+  const samples = detail < 2 && !small ? column.samples.slice(0, 2).map(cardValue) : [];
+  return `  ${name} (${column.type}, ${distinct})${samples.length > 0 ? ` e.g. ${samples.join(", ")}` : ""}`;
+}
+
+/** How much a card says of its tables: column lines with values (0), with samples only (1), with
+ *  counts only (2); the column names on the table's line (3); the table's line alone (4). */
+type TableDetail = 0 | 1 | 2 | 3 | 4;
+
+/** The lines of a card about a file's tables: a CSV's columns and the first 3 pipe tables. */
+function tableLines(meta: DocumentMeta, detail: TableDetail): string[] {
+  const out: string[] = [];
+  const section = (title: string, rows: number, columns: readonly CsvColumnProfile[], most: number) => {
+    const more = columns.length > most ? columns.length - most : 0;
+    if (detail === 3 || detail === 4) {
+      const names = detail === 3 ? `: ${columns.slice(0, most).map((column) => cardName(column.name)).join(", ")}${more ? `, +${more} more` : ""}` : "";
+      out.push(`${title}${names}`);
+      return;
+    }
+    out.push(`${title}:`);
+    for (const column of columns.slice(0, most)) out.push(columnLine(column, rows, detail));
+    if (more) out.push(`  ... +${more} more columns`);
+  };
+  if (meta.csvProfile) {
+    const c = meta.csvProfile;
+    section(`CSV (${c.rowCount} rows, ${c.columnCount} cols, sep=${JSON.stringify(c.separator)})`, c.rowCount, c.columns, CARD_COLUMNS);
+  }
+  // Each pipe table by the number aggregate_table's `table` takes.
+  const tables = meta.tables ?? [];
+  for (const table of tables.slice(0, CARD_TABLES)) {
+    section(
+      `Table ${table.table} (lines ${table.line}-${table.lastLine}, ${table.rows} ${plural(table.rows, "row")}, ${table.columns.length} cols)`,
+      table.rows,
+      table.columns,
+      CARD_TABLE_COLUMNS,
+    );
+  }
+  const count = meta.tableCount ?? tables.length;
+  if (count > CARD_TABLES) out.push(`... +${count - CARD_TABLES} more tables`);
+  return out;
+}
+
 export function outlineLines(outline: OutlineEntry[]): string[] {
   let top = Number.POSITIVE_INFINITY;
   for (const entry of outline) if (entry.level < top) top = entry.level;
@@ -106,12 +206,14 @@ export function canBeReadWhole(
 
 /**
  * Renders a compact small-LLM-friendly card (~180–350 tokens) summarizing a document
- * that exceeded the inline threshold so the model can inspect it via tools.
+ * that exceeded the inline threshold so the model can inspect it via tools. Its tables get
+ * `tableTokens` (planDocuments gives a 24th of the window): with less, they show less detail.
  */
 export function renderCard(
   meta: DocumentMeta,
   headLines: readonly string[] = meta.previewLines,
   wholeRead: "offered" | "too_large" | "not_offered" = "offered",
+  tableTokens = cardTableTokens(DEFAULT_BROWSER_BUDGET),
 ): string {
   const how =
     wholeRead === "offered"
@@ -141,16 +243,13 @@ export function renderCard(
     }
   }
 
-  if (meta.csvProfile) {
-    const c = meta.csvProfile;
-    out.push(`CSV (${c.rowCount} rows, ${c.columnCount} cols, sep=${JSON.stringify(c.separator)}):`);
-    for (const col of c.columns.slice(0, 10)) {
-      const range = col.min !== undefined && col.max !== undefined ? ` [${col.min}..${col.max}]` : "";
-      const sample = col.samples.length > 0 ? ` e.g. ${col.samples.slice(0, 2).join(", ")}` : "";
-      out.push(`  ${col.name} (${col.type}${range})${sample}`);
-    }
-    if (c.columns.length > 10) out.push(`  ... +${c.columns.length - 10} more columns`);
+  // The tables, in as much detail as their share of the window holds.
+  let tables = tableLines(meta, 0);
+  for (const detail of [1, 2, 3, 4] as const) {
+    if (estimateTokens(tables.join("\n")) <= tableTokens) break;
+    tables = tableLines(meta, detail);
   }
+  out.push(...tables);
 
   if (meta.outline.length > 0) {
     const shown = meta.outline.slice(0, CARD_OUTLINE_ENTRIES);
@@ -257,7 +356,7 @@ export function planDocuments(
       inline.push(meta);
       inlineTokens += size.tokens;
       inlineBytes += size.bytes;
-      cards[meta.id] = renderInline(meta, text, meta.format === "csv");
+      cards[meta.id] = renderInline(meta, text, hasTable(meta));
       decisions.push({
         documentId: meta.id,
         name: meta.name,
@@ -270,7 +369,7 @@ export function planDocuments(
     } else {
       searchable.push(meta);
       const wholeMode = canBeReadWhole(meta, budget) ? "offered" : "too_large";
-      cards[meta.id] = renderCard(meta, meta.previewLines, wholeMode);
+      cards[meta.id] = renderCard(meta, meta.previewLines, wholeMode, cardTableTokens(budget));
       decisions.push({
         documentId: meta.id,
         name: meta.name,

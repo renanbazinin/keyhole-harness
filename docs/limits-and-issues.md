@@ -51,6 +51,46 @@ LFM2.5 writes Python-style calls: their calls are shown as the answer instead of
   SmolLM3 builds). With the OpenAI-compatible adapter only thinking that loops is stopped: a model
   can think until its output room is spent, and give no answer.
 
+### Table skills
+
+- A question about a file that is a table costs one or two short requests more before the loop: the
+  table skill's form (thinking off, no tools; 160 output tokens with an adapter that switches
+  thinking off, else up to 600). `skills: false` in `askWithHarness`'s options turns them off.
+- With an adapter that does not switch thinking off, a model can spend the form's output room
+  thinking: the form is given up, and the question runs as without it.
+- The form lists at most 5 tables, and a column's values only when its profile has them all (at
+  most 50, in 2,000 characters). An answer that names a value of another column is still looked up
+  in the rows.
+- A reply's answer is read as written first. One that is no choice as written is read by the choices
+  it names. Separators at its ends are left out: "count :" is count, and "none;" is none even where
+  the table has the value None; an answer of separators only, such as "?", is read as written. Its
+  parts, between ":", ";", "|", ", " or a spaced dash, are read the longest run of them first, so a
+  value or a column with a separator in it is read whole ("9:15: none" is 9:15), and "count: none" is
+  count. A value on the operation, column or group line is a filter when the form lists it in one
+  column only and the question names it. A filter answer of 3 characters or more that only one value
+  holds as whole words is that value, when the question names that value: "9012" is "Card ending
+  9012". A line that holds the lines of several fields ("operation: count; column: 2") is read as a
+  line for each, split only before the name of a field that is not a column's name too: with a column
+  "group", "filters: status: Open; group: B" is two filters. A form line copied with separators at
+  its end is no answer, as an exact copy is. An answer whose parts name two choices, or a part that
+  names nothing, is still refused and asked again. Among the parts of an answer that is no list of
+  values, a number is a value only after its column or as part of one value, and a column (by name,
+  letter or place) counts only when a value of that column follows it ("4: UMBRELLA INC"), and by its
+  place not before a number of that column ("9: 15" may be a time). A filter answer that is only a
+  column is refused: it is a column, not a value.
+- The one built-in skill, table-number, makes one aggregate_table call: a sum, count, average,
+  minimum or maximum, with up to 3 "=" filters and one column to group by. Several values of one
+  column group by it. A count of a column counts its rows with a value there. A last row that starts
+  with a total word ("Total", "סה"כ") and adds up a column of the rows above is left out. Other table
+  questions (a range, a ratio, a negation, two tables at once) are left to the model's own calls.
+- Skills are asked in order until one runs. Each table skill an app adds (`[...BUILTIN_SKILLS,
+  mine]`) can cost one or two more form requests on every question about a table, a greeting
+  included.
+- The skill's call is a first call (`QuestionHooks.firstCalls`). The first calls of all plugins run
+  together in turn 1, in plugin order, and `callsPerTurn` does not hold them. An app that makes
+  first calls of its own and sizes their round should count the skill's result too, or pass
+  `skills: false`.
+
 ### OpenAI-compatible servers
 
 - The adapter sends `max_tokens` on every request of the loop. When a server refuses the value

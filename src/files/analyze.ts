@@ -1,6 +1,6 @@
 import { sliceWhole } from "../core/text-utils.js";
+import { csvRecords, csvSeparatorOf, profileTables } from "./tables.js";
 import type {
-  CsvColumnProfile,
   CsvProfile,
   DocumentFormat,
   LogIssue,
@@ -420,149 +420,19 @@ export function buildOutline(lines: readonly string[], format: DocumentFormat): 
   return pickOutline(entries);
 }
 
-function splitCsvFields(line: string, separator: string): string[] {
-  const fields: string[] = [];
-  let field = "";
-  let quoted = false;
-  for (let i = 0; i < line.length; i++) {
-    const ch = line[i]!;
-    if (quoted) {
-      if (ch === "\"") {
-        if (line[i + 1] === "\"") {
-          field += "\"";
-          i++;
-        } else {
-          quoted = false;
-        }
-      } else {
-        field += ch;
-      }
-    } else if (ch === "\"" && field.trim() === "") {
-      quoted = true;
-      field = "";
-    } else if (ch === separator) {
-      fields.push(field.trim());
-      field = "";
-    } else {
-      field += ch;
-    }
-  }
-  fields.push(field.trim());
-  return fields;
-}
-
-function detectCsvSeparator(lines: readonly string[]): string {
-  const sample = lines.slice(0, 15).filter((l) => l.trim().length > 0);
-  let best = ",";
-  let bestScore = -1;
-  for (const sep of [",", ";", "\t", "|"]) {
-    const counts = sample.map((l) => splitCsvFields(l, sep).length - 1).filter((c) => c > 0);
-    if (counts.length === 0) continue;
-    const freq = new Map<number, number>();
-    let common = counts[0]!;
-    for (const c of counts) {
-      const n = (freq.get(c) ?? 0) + 1;
-      freq.set(c, n);
-      if (n > (freq.get(common) ?? 0)) common = c;
-    }
-    const score = counts.filter((c) => c === common).length * 1_000 + common;
-    if (score > bestScore) {
-      bestScore = score;
-      best = sep;
-    }
-  }
-  return best;
-}
-
-const ISO_DATE_VALUE = /^\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2})?)?/;
-const NUM_VALUE = /^[-+]?(?:[$€£¥₪]\s*)?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?%?$/;
-const BOOL_VALUE = /^(?:true|false|yes|no)$/i;
-
-function parseNumericCell(raw: string): number | undefined {
-  const cleaned = raw.trim().replace(/^[$€£¥₪]\s*/, "").replace(/%$/, "").replace(/,/g, "");
-  if (!cleaned) return undefined;
-  const n = Number(cleaned);
-  return Number.isFinite(n) ? n : undefined;
-}
-
-/** Builds a column/type/sample profile for a CSV or TSV file. */
-export function buildCsvProfile(lines: readonly string[]): CsvProfile | undefined {
-  const nonEmptyLines = lines.filter((l) => l.trim().length > 0);
-  if (nonEmptyLines.length === 0) return undefined;
-  const separator = detectCsvSeparator(nonEmptyLines);
-  const header = splitCsvFields(nonEmptyLines[0]!, separator).map((h, i) => h || `Column ${i + 1}`);
-  const dataLines = nonEmptyLines.slice(1);
-  const columnCount = header.length;
-
-  const states = header.map((name) => ({
-    name,
-    nonEmpty: 0,
-    numbers: 0,
-    dates: 0,
-    booleans: 0,
-    distinct: new Set<string>(),
-    samples: [] as string[],
-    minNum: undefined as number | undefined,
-    maxNum: undefined as number | undefined,
-    minStr: undefined as string | undefined,
-    maxStr: undefined as string | undefined,
-  }));
-
-  const maxSampledRows = Math.min(dataLines.length, 5_000);
-  for (let r = 0; r < maxSampledRows; r++) {
-    const cells = splitCsvFields(dataLines[r]!, separator);
-    for (let c = 0; c < columnCount; c++) {
-      const val = (cells[c] ?? "").trim();
-      if (!val) continue;
-      const st = states[c]!;
-      st.nonEmpty++;
-      if (st.distinct.size < 2_000) st.distinct.add(val);
-      if (st.samples.length < 3 && !st.samples.includes(val)) st.samples.push(sliceWhole(val, 40));
-      if (NUM_VALUE.test(val)) {
-        const num = parseNumericCell(val);
-        if (num !== undefined) {
-          st.numbers++;
-          st.minNum = st.minNum === undefined ? num : Math.min(st.minNum, num);
-          st.maxNum = st.maxNum === undefined ? num : Math.max(st.maxNum, num);
-        }
-      } else if (ISO_DATE_VALUE.test(val)) {
-        st.dates++;
-        st.minStr = st.minStr === undefined || val < st.minStr ? val : st.minStr;
-        st.maxStr = st.maxStr === undefined || val > st.maxStr ? val : st.maxStr;
-      } else if (BOOL_VALUE.test(val)) {
-        st.booleans++;
-      }
-    }
-  }
-
-  const columns: CsvColumnProfile[] = states.map((st) => {
-    let type: CsvColumnProfile["type"] = "string";
-    if (st.nonEmpty === 0) type = "empty";
-    else if (st.numbers / st.nonEmpty >= 0.85) type = "number";
-    else if (st.dates / st.nonEmpty >= 0.85) type = "date";
-    else if (st.booleans / st.nonEmpty >= 0.85) type = "boolean";
-
-    const col: CsvColumnProfile = {
-      name: st.name,
-      type,
-      nonEmpty: st.nonEmpty,
-      distinctEstimate: st.distinct.size,
-      samples: st.samples,
-    };
-    if (type === "number" && st.minNum !== undefined && st.maxNum !== undefined) {
-      col.min = st.minNum;
-      col.max = st.maxNum;
-    } else if (type === "date" && st.minStr !== undefined && st.maxStr !== undefined) {
-      col.min = st.minStr;
-      col.max = st.maxStr;
-    }
-    return col;
-  });
-
+/**
+ * Builds a column/type/value profile for a CSV or TSV file, over every row, read as aggregate_table
+ * reads it (the shared table reader). `continued`: the lines ingest cut (DocumentMeta.lineSplits).
+ */
+export function buildCsvProfile(lines: readonly string[], continued?: readonly number[]): CsvProfile | undefined {
+  const separator = csvSeparatorOf(lines, continued);
+  const [table] = profileTables(csvRecords(lines, separator, continued)).tables;
+  if (!table) return undefined;
   return {
     separator,
-    rowCount: dataLines.length,
-    columnCount,
-    columns,
+    rowCount: table.rows,
+    columnCount: table.columns.length,
+    columns: table.columns,
+    headerLine: table.line,
   };
 }

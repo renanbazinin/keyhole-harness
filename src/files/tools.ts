@@ -1,4 +1,14 @@
-import { aggregateTable, FILTER_OPS, MAX_SHOWN_GROUPS, type AggregateRequest, type FilterOp } from "./aggregate.js";
+import {
+  AGGREGATE_OPS,
+  aggregateTable,
+  FILTER_OPS,
+  filterOpOf,
+  MAX_SHOWN_GROUPS,
+  type AggregateRequest,
+  type AggregateResult,
+  type FilterOp,
+} from "./aggregate.js";
+import { withTableProfiles } from "./ingest.js";
 import { plainCut } from "../core/masking.js";
 import {
   analyzeWholeDocument,
@@ -8,9 +18,10 @@ import {
   type WholeDocumentResult,
   type WholeItemsResult,
 } from "./map-reduce.js";
-import { formatBytes, outlineLines, TABLE_FORMATS } from "./plan.js";
+import { formatBytes, outlineLines } from "./plan.js";
 import { MemoryDocumentStore } from "./store.js";
 import { GROUP_BY_VALUES, searchDocument, searchTerms, type GroupBy, type GroupResult, type LineMatch, type RankedPassage } from "./search.js";
+import { cutText } from "./tables.js";
 import { foldCase, LineIndex, numberLines, plural, sliceWhole, stepLine, wellFormedJson } from "../core/text-utils.js";
 import type {
   ExtraToolDefinition,
@@ -20,7 +31,7 @@ import type {
   ToolDeclaration,
   ToolResult,
 } from "../core/types.js";
-import type { Budget, DocumentStore, StoredDocument } from "./types.js";
+import type { Budget, CsvColumnProfile, DocumentStore, StoredDocument } from "./types.js";
 
 export const TOOL_NAMES = {
   search: "search_document",
@@ -175,10 +186,27 @@ function flag(value: unknown): boolean {
 function stringList(value: unknown, name: string): string[] | undefined {
   if (value === undefined || value === null || value === "") return undefined;
   const list = Array.isArray(value) ? value : [value];
-  return list.map((item) => {
-    if (typeof item !== "string" && typeof item !== "number") throw new Error(`${name} must be a list of strings.`);
-    return String(item);
+  return list.map((item, at) => {
+    if (typeof item === "string" || typeof item === "number") return String(item);
+    throw new Error(`${name} must be a list of strings, and item ${at + 1} is not a string.${name === "metrics" ? metricHint(item) : ""}`);
   });
+}
+
+const COLUMN_KEYS: readonly string[] = ["column", "col", "field", "column_name"];
+
+/** For a metric sent as an object, such as {"op": "sum", "column": "revenue"}: the string to send. The
+ *  column is the value of a column key, else the one text that is not the op; else there is no hint. */
+function metricHint(item: unknown): string {
+  if (item === null || typeof item !== "object") return "";
+  const entries = Object.entries(item).filter((entry): entry is [string, string] => typeof entry[1] === "string");
+  const isOp = (text: string) => (AGGREGATE_OPS as readonly string[]).includes(text.trim().toLowerCase());
+  const opEntry = entries.find(([key, text]) => !COLUMN_KEYS.includes(key.toLowerCase()) && isOp(text));
+  if (opEntry === undefined) return "";
+  const op = opEntry[1].trim().toLowerCase();
+  const others = entries.filter((entry) => entry !== opEntry);
+  const column = (others.find(([key]) => COLUMN_KEYS.includes(key.toLowerCase())) ?? (others.length === 1 ? others[0] : undefined))?.[1];
+  const metric = op === "count" ? "count" : column?.trim() ? `${op}:${column.trim()}` : "";
+  return metric ? ` Write it as the string ${JSON.stringify(metric)}.` : "";
 }
 
 function groupByOf(value: unknown): GroupBy | undefined {
@@ -412,6 +440,51 @@ function groupedResult(base: ToolResult, counted: GroupResult, shown: number, li
   return fit(build(kept, true), null, limit);
 }
 
+const FILTER_KEYS: readonly string[] = ["column", "op", "value"];
+const FILTER_KEYS_TEXT = 'A filter\'s keys are "column", "op" and "value".';
+
+/** One filter of an aggregate_table call. A wrong key or op is named, with what to send instead. */
+function filterOf(given: unknown, at: number): { column: string; op: FilterOp; value?: string | number } {
+  const which = `Filter ${at + 1}`;
+  const ops = `The ops are: ${FILTER_OPS.join(", ")}.`;
+  if (given === null || typeof given !== "object" || Array.isArray(given)) {
+    throw new Error(`${which} is not an object. ${FILTER_KEYS_TEXT}`);
+  }
+  const filter = given as Record<string, unknown>;
+  const present = (key: string) => filter[key] !== undefined && filter[key] !== null;
+  const opOf = (value: unknown) => (typeof value === "string" ? filterOpOf(value) : undefined);
+  const op = opOf(filter.op);
+  const missing = ["column", "op"].filter((key) => !present(key));
+  const unknown = Object.keys(filter).filter((key) => !FILTER_KEYS.includes(key));
+  // The op a filter means: under "op", or under the one key that is not a filter's.
+  const meant = op ?? (!present("op") && unknown.length === 1 ? opOf(filter[unknown[0]!]) : undefined);
+  // A key that is not a filter's, while a filter's key is missing, is that key misnamed.
+  if (!present("value") && meant !== "empty" && meant !== "not_empty" && unknown.length > 0) missing.push("value");
+  if (missing.length > 0 && unknown.length > 0) {
+    const named = (keys: string[]) => keys.map((key) => JSON.stringify(key)).join(", ");
+    if (missing.length === 1 && unknown.length === 1) {
+      const [wrong, right] = [unknown[0]!, missing[0]!];
+      const fixed = Object.fromEntries(Object.entries(filter).map(([key, value]) => [key === wrong ? right : key, value]));
+      const badOp = right === "op" && (typeof filter[wrong] !== "string" || !filterOpOf(filter[wrong] as string));
+      throw new Error(
+        `${which} has the key ${JSON.stringify(wrong)} where ${JSON.stringify(right)} belongs. Send it as ${JSON.stringify(fixed)}.${badOp ? ` ${ops}` : ""}`,
+      );
+    }
+    throw new Error(`${which} has the keys ${named(unknown)}, which a filter does not take, and lacks ${named(missing)}. ${FILTER_KEYS_TEXT}`);
+  }
+  if (!present("column")) throw new Error(`${which} has no "column". ${FILTER_KEYS_TEXT}`);
+  if (typeof filter.column !== "string" && typeof filter.column !== "number") {
+    throw new Error(`${which}'s "column" must be a column name, as a string.`);
+  }
+  if (!op) throw new Error(present("op") ? `${which} has the op ${JSON.stringify(filter.op)}. ${ops}` : `${which} has no "op". ${ops}`);
+  const value = filter.value;
+  return {
+    column: String(filter.column),
+    op,
+    ...(value !== undefined && value !== null ? { value: typeof value === "number" ? value : String(value) } : {}),
+  };
+}
+
 function aggregateRequest(args: Record<string, unknown>): AggregateRequest {
   const rawFilters =
     args.filters === undefined || args.filters === null
@@ -419,18 +492,7 @@ function aggregateRequest(args: Record<string, unknown>): AggregateRequest {
       : Array.isArray(args.filters)
         ? args.filters
         : [args.filters];
-  const filters = rawFilters.map((filter) => {
-    const { column, op, value } = (filter ?? {}) as { column?: unknown; op?: unknown; value?: unknown };
-    if (typeof column !== "string" && typeof column !== "number") throw new Error("Each filter needs a column.");
-    if (typeof op !== "string" || !(FILTER_OPS as readonly string[]).includes(op)) {
-      throw new Error(`Filter op must be one of ${FILTER_OPS.join(", ")}.`);
-    }
-    return {
-      column: String(column),
-      op: op as FilterOp,
-      ...(value !== undefined && value !== null ? { value: typeof value === "number" ? value : String(value) } : {}),
-    };
-  });
+  const filters = rawFilters.map(filterOf);
   const table =
     typeof args.table === "number" || (typeof args.table === "string" && args.table.trim())
       ? (args.table as string | number)
@@ -448,6 +510,51 @@ function aggregateRequest(args: Record<string, unknown>): AggregateRequest {
       ? { headerRows: integer(args.header_rows, 1, 0, 5) }
       : {}),
   };
+}
+
+const NOTE_VALUE = 80;
+const NOTE_VALUES = 600;
+
+/** A column or a value in a note: in quotes as it is (no escapes, as on the card), on one line. */
+const noteQuote = (text: string): string => `"${text.replace(/[\s\u0000-\u001f]+/g, " ").trim()}"`;
+
+/** The note of a result with no rows: for each "=" value that no row has, the column's values that
+ *  contain it. A long value is cut, so the note says to match part of a value instead. */
+function unmatchedNote(unmatched: NonNullable<AggregateResult["unmatched"]>): string {
+  return unmatched
+    .map(({ column, value, containing, count }) => {
+      const [named, given] = [noteQuote(column), noteQuote(cutText(value, NOTE_VALUE))];
+      if (containing.length === 0) return `No row has ${named} = ${given}, and no value of ${named} contains ${given}.`;
+      const listed: string[] = [];
+      let characters = 0;
+      let cut = false;
+      for (const text of containing) {
+        const shown = cutText(text, NOTE_VALUE);
+        if (listed.length > 0 && characters + shown.length > NOTE_VALUES) break;
+        cut ||= shown !== text;
+        characters += shown.length;
+        listed.push(noteQuote(shown));
+      }
+      const more = count > listed.length ? `, and ${count >= 1_000 ? "at least " : ""}${count - listed.length} more` : "";
+      const part = cut ? ` Long values are cut here: op "contains" matches part of a value.` : "";
+      return `No row has ${named} = ${given}. Values of ${named} that contain ${given}: ${listed.join(", ")}${more}.${part}`;
+    })
+    .join(" ");
+}
+
+const OVERVIEW_TABLES = 10;
+
+/** A table column in an overview: a column with a range shows no samples, as on the card, and a
+ *  column of at most 12 values lists them in place of samples. */
+function overviewColumn(column: CsvColumnProfile): Partial<CsvColumnProfile> {
+  const { values, ...rest } = column;
+  if (column.min !== undefined && column.max !== undefined) {
+    const { samples: _samples, ...ranged } = rest;
+    return ranged;
+  }
+  if (!values || values.length > 12) return rest;
+  const { samples: _samples, ...listed } = column;
+  return listed;
 }
 
 export function resolveReadRange(
@@ -665,7 +772,7 @@ export function createDocumentTools(options: {
     const doc = await storeOf(id).get(id);
     if (!doc) throw new Error(`Document ${id} is no longer in the store.`);
     names.set(id, doc.meta.name);
-    return doc;
+    return withTableProfiles(doc);
   }
 
   return {
@@ -864,7 +971,11 @@ export function createDocumentTools(options: {
           let headLimit = fullHead.length;
           let tailLimit = fullTail.length;
           let issueLimit = doc.meta.logProfile?.topIssues.length ?? 0;
+          const tables = doc.meta.tables ?? [];
+          const tableCount = doc.meta.tableCount ?? tables.length;
           let colLimit = doc.meta.csvProfile?.columns.length ?? 0;
+          let tableLimit = Math.min(OVERVIEW_TABLES, tables.length);
+          let tableColumns = tables.reduce((widest, table) => Math.max(widest, table.columns.length), 0);
 
           const buildOverview = (): ToolResult => {
             const logProfile =
@@ -878,9 +989,16 @@ export function createDocumentTools(options: {
               doc.meta.csvProfile && colLimit >= 0
                 ? {
                     ...doc.meta.csvProfile,
-                    columns: doc.meta.csvProfile.columns.slice(0, colLimit),
+                    columns: doc.meta.csvProfile.columns.slice(0, colLimit).map(overviewColumn),
                   }
                 : undefined;
+            const tableProfiles = tables
+              .slice(0, tableLimit)
+              .map(({ columns, ...table }) => ({
+                ...table,
+                columnCount: columns.length,
+                columns: columns.slice(0, tableColumns).map(overviewColumn),
+              }));
             const outline = outlineLimit > 0 ? fullOutline.slice(0, outlineLimit) : undefined;
             const head = fullHead.slice(0, headLimit);
             const tail = tailLimit > 0 ? fullTail.slice(-tailLimit) : [];
@@ -894,17 +1012,22 @@ export function createDocumentTools(options: {
               ...(outline && outline.length > 0 ? { outline } : {}),
               ...(logProfile ? { log_profile: logProfile } : {}),
               ...(csvProfile ? { csv_profile: csvProfile } : {}),
+              ...(tableCount > tableProfiles.length ? { table_count: tableCount } : {}),
+              ...(tableProfiles.length > 0 ? { tables: tableProfiles } : {}),
               head,
               ...(tail.length > 0 ? { tail } : {}),
             };
           };
 
+          // A file's tables are on its card: their columns go before its outline is cut to 8, and
+          // the list of tables (table_count stays) before head and tail are cut to 2 lines.
           const trimSteps: Array<() => void> = [
-            () => { outlineLimit = Math.min(outlineLimit, 15); },
+            () => { outlineLimit = Math.min(outlineLimit, 15); tableColumns = Math.min(tableColumns, 6); },
             () => { headLimit = Math.min(headLimit, 6); tailLimit = Math.min(tailLimit, 5); },
+            () => { tableColumns = 0; },
             () => { outlineLimit = Math.min(outlineLimit, 8); issueLimit = Math.min(issueLimit, 5); colLimit = Math.min(colLimit, 12); },
-            () => { headLimit = Math.min(headLimit, 3); tailLimit = Math.min(tailLimit, 2); },
-            () => { outlineLimit = 0; issueLimit = Math.min(issueLimit, 3); colLimit = Math.min(colLimit, 6); },
+            () => { headLimit = Math.min(headLimit, 3); tailLimit = Math.min(tailLimit, 2); tableLimit = Math.min(tableLimit, 3); },
+            () => { outlineLimit = 0; issueLimit = Math.min(issueLimit, 3); colLimit = Math.min(colLimit, 6); tableLimit = 0; },
             () => { headLimit = Math.min(headLimit, 2); tailLimit = Math.min(tailLimit, 2); issueLimit = 0; colLimit = 0; },
           ];
 
@@ -928,10 +1051,12 @@ export function createDocumentTools(options: {
             header_line: agg.headerLine,
             rows_read: agg.rowsRead,
             rows_matched: agg.rowsMatched,
+            ...(agg.compared ? { compared: agg.compared } : {}),
             total_groups: agg.totalGroups,
             groups: agg.groups,
             ...(agg.otherRows > 0 ? { other_rows: agg.otherRows } : {}),
             ...(Object.keys(agg.notNumbers).length > 0 ? { non_numeric_skipped: agg.notNumbers } : {}),
+            ...(agg.unmatched ? { note: unmatchedNote(agg.unmatched) } : {}),
           };
           return wellFormedJson(fit(result, "groups", charLimit));
         }
@@ -1027,4 +1152,3 @@ export function createDocumentTools(options: {
   };
 }
 
-export { TABLE_FORMATS };

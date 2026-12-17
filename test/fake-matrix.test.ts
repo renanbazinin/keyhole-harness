@@ -61,6 +61,8 @@ const QUESTIONS: Record<QuestionKey, Question> = {
       },
       answer: (number) =>
         number === undefined ? "I cannot tell the total without reading the file." : `The total revenue for Europe is ${number}.`,
+      // The table skill's form, as a careful model fills it in.
+      picks: { operation: "sum", column: "revenue", filters: ["Europe"], group: "none" },
     },
     expected: String(EUROPE_REVENUE),
     script: "latin",
@@ -85,29 +87,40 @@ const QUESTIONS: Record<QuestionKey, Question> = {
   },
 };
 
-/** Today's outcome of every preset on every question. */
+/**
+ * Today's outcome of every preset on every question. On the table question the table skill asks its
+ * form first (thinking off, no tools): a preset that fills it in gets the harness's aggregate_table
+ * call as turn 1, and answers with the sum in front of it, whatever its own calls would have been.
+ */
 const EXPECTED: Record<string, Record<QuestionKey, Outcome>> = {
   careful: { table: "correct", chat: "correct", hebrew: "correct" },
   // It starts with the system text's last sentence. On the Hebrew question that is the language
   // rule's "(Inside <think>, …)", whose <think> turns the rest of the reply into thinking: only
-  // "(Inside" is left.
+  // "(Inside" is left. On the table question the copied sentence spoils the form's first line,
+  // "operation: sum", twice: the skill is skipped, and the question runs as without it.
   previewReader: { table: "leaked-prompt", chat: "leaked-prompt", hebrew: "wrong-language" },
   // Thinking that never closes is stopped at its budget, and the same request is sent again with
   // thinking off: the chat and Hebrew answers come from that answer step. On the table question the
-  // answer step writes its call in the XML form, which the parser does not read: the call never
-  // runs, and its text becomes the answer.
-  endlessThinker: { table: "no-answer", chat: "correct", hebrew: "correct" },
+  // form, with thinking off, is filled in; the skill's call runs as turn 1, and the answer step
+  // answers from its result. (Without the skill: its own call in the XML form, which the parser does
+  // not read, became the answer: no-answer.)
+  endlessThinker: { table: "correct", chat: "correct", hebrew: "correct" },
   // Thinking that repeats itself is stopped as a loop, and the answer step answers.
   looper: { table: "correct", chat: "correct", hebrew: "correct" },
   // The fake retracts the text after its quoted </think> and sends it again as thinking, as the
   // OpenAI adapter does: the final text is clean, though the live stream showed the leak.
   closeQuoter: { table: "correct", chat: "correct", hebrew: "correct" },
-  // The parser drops the broken call, again after the nudge, and the raw call becomes the answer.
-  brokenCaller: { table: "no-answer", chat: "correct", hebrew: "correct" },
-  // Half an answer, with finishReason "length".
+  // The table skill's call runs as turn 1, so it writes no call of its own. (Without the skill: the
+  // parser dropped its broken call, again after the nudge, and the raw call became the answer.)
+  brokenCaller: { table: "correct", chat: "correct", hebrew: "correct" },
+  // Half an answer, with finishReason "length". Its form is cut off too, and the skill is skipped.
   cutOff: { table: "no-answer", chat: "no-answer", hebrew: "no-answer" },
-  // The parser does not read <function=…>: the call never runs, and its text becomes the answer.
-  oddCaller: { table: "no-answer", chat: "correct", hebrew: "correct" },
+  // As brokenCaller. (Without the skill: the parser does not read <function=…>, so its call never
+  // ran, and its text became the answer.)
+  oddCaller: { table: "correct", chat: "correct", hebrew: "correct" },
+  // It never calls a tool: it answers with the sum of the skill's call. (Without the skill: with no
+  // number at all, "I cannot tell the total without reading the file.": wrong-number.)
+  nonCaller: { table: "correct", chat: "correct", hebrew: "correct" },
 };
 
 type Run = { result?: AskResult; error?: unknown; requests: readonly ModelRequest[] };
@@ -164,7 +177,7 @@ beforeAll(async () => {
   await store.put(await ingestDocument({ id: "sales", name: "sales.csv", text: SALES }));
 });
 
-async function ask(behavior: FakeBehavior, question: Question): Promise<Run> {
+async function ask(behavior: FakeBehavior, question: Question, skills?: false): Promise<Run> {
   const model = fakeModel({ behavior, plan: question.plan });
   try {
     const result = await askWithHarness({
@@ -172,6 +185,7 @@ async function ask(behavior: FakeBehavior, question: Question): Promise<Run> {
       model,
       documentIds: question.documentIds,
       messages: [{ role: "user", text: question.text }],
+      ...(skills === false ? { skills } : {}),
     });
     return { result, requests: model.requests };
   } catch (error) {
@@ -200,6 +214,28 @@ describe("fake matrix: every preset through askWithHarness", () => {
   it.each(Object.entries(fakeBehaviors))("%s", async (name, behavior) => {
     const { row, replies } = await rowOf(behavior);
     expect(row, `replies: ${JSON.stringify(replies)}`).toEqual(EXPECTED[name]);
+  });
+
+  // The table question without the skills, as before them: the skill moves no preset to a worse
+  // outcome, and each move is the one EXPECTED explains.
+  it("without skills, the table question's outcomes are those before the skill", async () => {
+    const before: Record<string, Outcome> = {};
+    for (const [name, behavior] of Object.entries(fakeBehaviors)) before[name] = outcomeOf(QUESTIONS.table, await ask(behavior, QUESTIONS.table, false));
+    expect(before).toEqual({
+      careful: "correct",
+      previewReader: "leaked-prompt",
+      endlessThinker: "no-answer",
+      looper: "correct",
+      closeQuoter: "correct",
+      brokenCaller: "no-answer",
+      cutOff: "no-answer",
+      oddCaller: "no-answer",
+      nonCaller: "wrong-number",
+    });
+    const rank: Outcome[] = ["error", "no-answer", "leaked-prompt", "wrong-language", "wrong-number", "correct"];
+    for (const [name, outcome] of Object.entries(before)) {
+      expect(rank.indexOf(EXPECTED[name]!.table), name).toBeGreaterThanOrEqual(rank.indexOf(outcome));
+    }
   });
 
   // No preset reaches these two today: they show that both are read as defined.
