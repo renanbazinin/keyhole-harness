@@ -624,16 +624,27 @@ describe("WebLLM presets", () => {
     expect(getWebLlmPreset("Hermes-3-Llama-3.1-8B-q4f16_1-MLC")?.fit).toBe("heavy");
   });
 
-  it("keeps standalone FP32 builds out of lists but still resolves them", () => {
+  it("keeps hidden presets out of lists, and resolves an FP32 build to its preset", () => {
     const hidden = WEBLLM_PRESETS.filter((p) => p.hidden).map((p) => p.id);
-    expect(hidden).toEqual(["Qwen3.5-0.8B-q4f32_1-MLC", "Qwen3-4B-q4f16_1-MLC"]);
+    expect(hidden).toEqual(["Qwen3.5-0.8B-q4f16_1-MLC", "Qwen3-4B-q4f16_1-MLC"]);
     expect(VISIBLE_WEBLLM_PRESETS.some((p) => p.hidden)).toBe(false);
     expect(VISIBLE_WEBLLM_PRESETS).toHaveLength(WEBLLM_PRESETS.length - hidden.length);
-    expect(getWebLlmPreset("Qwen3.5-0.8B-q4f32_1-MLC")).toBeDefined();
-    expect(visiblePresetIdFor("Qwen3.5-0.8B-q4f32_1-MLC")).toBe("Qwen3.5-0.8B-q4f16_1-MLC");
     expect(visiblePresetIdFor("gemma-2-2b-it-q4f32_1-MLC")).toBe(DEFAULT_WEBLLM_MODEL);
     expect(visiblePresetIdFor(DEFAULT_WEBLLM_MODEL)).toBe(DEFAULT_WEBLLM_MODEL);
     expect(visiblePresetIdFor("not-a-model")).toBeUndefined();
+  });
+
+  it("keeps an FP32 build on its preset, never as a preset of its own (one card per model)", () => {
+    const f32Builds = new Set(WEBLLM_PRESETS.flatMap((p) => (p.f32VariantId ? [p.f32VariantId] : [])));
+    expect(WEBLLM_PRESETS.filter((p) => f32Builds.has(p.id)).map((p) => p.id)).toEqual([]);
+  });
+
+  it("lists Qwen 3.5 0.8B no more; either of its builds still resolves for saved or downloaded copies", () => {
+    for (const id of ["Qwen3.5-0.8B-q4f16_1-MLC", "Qwen3.5-0.8B-q4f32_1-MLC"]) {
+      expect(VISIBLE_WEBLLM_PRESETS.some((p) => p.id === id), id).toBe(false);
+      expect(getWebLlmPreset(id)?.id, id).toBe("Qwen3.5-0.8B-q4f16_1-MLC");
+      expect(visiblePresetIdFor(id), id).toBeUndefined();
+    }
   });
 
   it("lists Qwen 3.5 4B in place of Qwen 3 4B, which still resolves for saved or downloaded copies", () => {
@@ -643,11 +654,11 @@ describe("WebLLM presets", () => {
     expect(getWebLlmPreset("Qwen3.5-4B-q4f32_1-MLC")?.id).toBe("Qwen3.5-4B-q4f16_1-MLC");
   });
 
-  it("features Gemma 2 2B (recommended), Qwen 3.5 2B (thinking) and Qwen 3.5 0.8B (lightest), in that order", () => {
+  it("features Gemma 2 2B (recommended), Qwen 3.5 2B (thinking) and Gemma 3 1B (lightest), in that order", () => {
     expect(FEATURED_WEBLLM_PRESET_IDS).toEqual([
       DEFAULT_WEBLLM_MODEL,
       "Qwen3.5-2B-q4f16_1-MLC",
-      "Qwen3.5-0.8B-q4f16_1-MLC",
+      "gemma3-1b-it-q4f16_1-MLC",
     ]);
     expect(FEATURED_WEBLLM_PRESETS.map((p) => p.id)).toEqual(FEATURED_WEBLLM_PRESET_IDS);
     expect(
@@ -658,7 +669,7 @@ describe("WebLLM presets", () => {
     expect(WEBLLM_PRESETS.filter((p) => p.recommended).map((p) => p.id)).toEqual([DEFAULT_WEBLLM_MODEL]);
     expect(FEATURED_WEBLLM_PRESETS[1]?.features).toContain("thinking");
     const lightestFirst = [...FEATURED_WEBLLM_PRESETS].sort((a, b) => a.vramMB - b.vramMB);
-    expect(lightestFirst[0]?.id).toBe("Qwen3.5-0.8B-q4f16_1-MLC");
+    expect(lightestFirst[0]?.id).toBe("gemma3-1b-it-q4f16_1-MLC");
   });
 
   it("matches the web-llm catalog for FP32 builds and their VRAM", () => {
@@ -677,9 +688,11 @@ describe("WebLLM presets", () => {
   it("recommends a light model for phones and low-memory devices, Gemma 2 2B elsewhere", () => {
     expect(recommendPreset()).toBe(DEFAULT_WEBLLM_MODEL);
     expect(recommendPreset({ deviceMemoryGB: 8 })).toBe(DEFAULT_WEBLLM_MODEL);
-    expect(recommendPreset({ coarsePointer: true })).toBe("Qwen3.5-0.8B-q4f16_1-MLC");
-    expect(recommendPreset({ deviceMemoryGB: 4 })).toBe("Qwen3.5-0.8B-q4f16_1-MLC");
-    expect(recommendPreset({ deviceMemoryGB: 2, coarsePointer: false })).toBe("Qwen3.5-0.8B-q4f16_1-MLC");
+    expect(recommendPreset({ coarsePointer: true })).toBe("gemma3-1b-it-q4f16_1-MLC");
+    expect(recommendPreset({ deviceMemoryGB: 4 })).toBe("gemma3-1b-it-q4f16_1-MLC");
+    expect(recommendPreset({ deviceMemoryGB: 2, coarsePointer: false })).toBe("gemma3-1b-it-q4f16_1-MLC");
+    // Gemma 3 1B has no FP32 build, so a phone without shader-f16 gets Gemma 2 2B's.
+    expect(recommendPreset({ coarsePointer: true, hasShaderF16: false })).toBe(DEFAULT_WEBLLM_MODEL);
     expect(recommendPreset({ deviceMemoryGB: 0 })).toBe(DEFAULT_WEBLLM_MODEL);
     expect(recommendPreset({ deviceMemoryGB: Number.NaN })).toBe(DEFAULT_WEBLLM_MODEL);
     expect(recommendPreset({ hasShaderF16: false })).toBe(DEFAULT_WEBLLM_MODEL);
@@ -706,7 +719,9 @@ describe("WebLLM presets", () => {
   it("says whether a preset can load and which build to load", () => {
     const gemma2 = getWebLlmPreset(DEFAULT_WEBLLM_MODEL)!;
     const gemma3 = getWebLlmPreset("gemma3-1b-it-q4f16_1-MLC")!;
-    const qwenF32 = WEBLLM_PRESETS.find((p) => p.id === "Qwen3.5-0.8B-q4f32_1-MLC")!;
+    // A preset whose own build is FP32 (none is listed today) loads as itself on any GPU.
+    const f32Only = { ...gemma2, id: "gemma-2-2b-it-q4f32_1-MLC" };
+    delete (f32Only as { f32VariantId?: string }).f32VariantId;
     expect(presetAvailability(gemma2, null)).toEqual({ ok: false, reason: "checking" });
     expect(presetAvailability(gemma2, undefined)).toEqual({ ok: false, reason: "checking" });
     expect(presetAvailability(gemma2, NO_GPU)).toEqual({ ok: false, reason: "no-webgpu" });
@@ -714,7 +729,7 @@ describe("WebLLM presets", () => {
     expect(presetAvailability(gemma2, GPU_NO_F16)).toEqual({ ok: true, loadId: "gemma-2-2b-it-q4f32_1-MLC" });
     expect(presetAvailability(gemma3, GPU_NO_F16)).toEqual({ ok: false, reason: "no-f16" });
     expect(presetAvailability(gemma3, { supported: true })).toEqual({ ok: true, loadId: "gemma3-1b-it-q4f16_1-MLC" });
-    expect(presetAvailability(qwenF32, GPU_NO_F16)).toEqual({ ok: true, loadId: "Qwen3.5-0.8B-q4f32_1-MLC" });
+    expect(presetAvailability(f32Only, GPU_NO_F16)).toEqual({ ok: true, loadId: "gemma-2-2b-it-q4f32_1-MLC" });
   });
 
   it("agrees with resolveLoadableModelId whenever a preset can load", () => {

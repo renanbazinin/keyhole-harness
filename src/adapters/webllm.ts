@@ -85,9 +85,10 @@ export type WebLlmPreset = {
   /** Shown as a featured card on the onboarding launcher (`FEATURED_WEBLLM_PRESETS` holds the order). */
   featured?: boolean;
   /**
-   * Left out of model lists (standalone FP32 builds, and retired presets kept so saved or downloaded
-   * copies still load). `getWebLlmPreset` still resolves its id (to the listed preset it is the FP32
-   * build of, or to itself) and `visiblePresetIdFor` maps an FP32 build to that preset's id.
+   * Left out of model lists: a retired preset, kept so a saved or downloaded copy of either of its
+   * builds still loads and can be removed. `getWebLlmPreset` resolves its id and its `f32VariantId`
+   * to it, and `visiblePresetIdFor` returns undefined for both. An FP32 build is never a preset of
+   * its own, only a preset's `f32VariantId`.
    */
   hidden?: boolean;
   /** Hardware fit derived from `vramMB`. */
@@ -111,7 +112,7 @@ export type WebLlmPreset = {
 export const DEFAULT_WEBLLM_MODEL = "gemma-2-2b-it-q4f16_1-MLC";
 
 /** The lightest featured model, recommended for phones and low-memory devices. */
-const LIGHTEST_WEBLLM_MODEL = "Qwen3.5-0.8B-q4f16_1-MLC";
+const LIGHTEST_WEBLLM_MODEL = "gemma3-1b-it-q4f16_1-MLC";
 
 /** VRAM (MB) at or below which a build counts as "light" (phones, older laptops). */
 const LIGHT_MAX_VRAM_MB = 1700;
@@ -153,6 +154,7 @@ const PRESET_SPECS: readonly Omit<WebLlmPreset, "fit">[] = [
     id: "gemma3-1b-it-q4f16_1-MLC",
     shortName: "Gemma 3 1B",
     downloadMB: 600,
+    featured: true,
     pitch: "Ultra-light · quick answers on any laptop",
     features: ["fast"],
     label: "Gemma 3 1B Instruct (Ultra-Light)",
@@ -168,7 +170,10 @@ const PRESET_SPECS: readonly Omit<WebLlmPreset, "fit">[] = [
     id: "Qwen3.5-0.8B-q4f16_1-MLC",
     shortName: "Qwen 3.5 0.8B",
     downloadMB: 600,
-    featured: true,
+    // Dropped from lists: in the 2026-12-15 test chats it passed 2 of 8, mostly thinking until its
+    // token limit with no answer. Kept so a saved or downloaded copy (either build) still loads and
+    // can be removed.
+    hidden: true,
     pitch: "Smallest download · shows its thinking",
     features: ["thinking", "fast"],
     f32VariantId: "Qwen3.5-0.8B-q4f32_1-MLC",
@@ -181,22 +186,6 @@ const PRESET_SPECS: readonly Omit<WebLlmPreset, "fit">[] = [
     contextTokens: 4096,
     lowResource: true,
     description: "Tiny Qwen 3.5 reasoning model with live <think> trace (language-locked by harness).",
-  },
-  {
-    id: "Qwen3.5-0.8B-q4f32_1-MLC",
-    shortName: "Qwen 3.5 0.8B (f32)",
-    downloadMB: 600,
-    hidden: true,
-    pitch: "Thinking model for GPUs without FP16 shaders",
-    features: ["thinking", "fast"],
-    label: "Qwen 3.5 0.8B (No-FP16 GPU)",
-    tag: "f32 Compat",
-    vramLabel: "~1.9 GB VRAM",
-    sizeLabel: "~0.6 GB download",
-    vramMB: 1894,
-    contextTokens: 4096,
-    lowResource: true,
-    description: "FP32-shader Qwen 3.5 0.8B for older GPUs without WebGPU shader-f16 support.",
   },
   {
     id: "Qwen3.5-2B-q4f16_1-MLC",
@@ -350,7 +339,7 @@ export const VISIBLE_WEBLLM_PRESETS: readonly WebLlmPreset[] = WEBLLM_PRESETS.fi
 
 /**
  * The launcher's three picks in display order: Gemma 2 2B (recommended all-rounder), Qwen 3.5 2B
- * (shows its thinking) and Qwen 3.5 0.8B (lightest).
+ * (shows its thinking) and Gemma 3 1B (lightest).
  */
 export const FEATURED_WEBLLM_PRESET_IDS: readonly string[] = [
   DEFAULT_WEBLLM_MODEL,
@@ -371,7 +360,7 @@ export function getWebLlmPreset(modelId: string): WebLlmPreset | undefined {
 
 /**
  * The listed preset that loads `modelId`: the preset itself when it is visible, otherwise the
- * visible preset whose FP32 build it is (maps a saved hidden "…q4f32…" selection back to its card).
+ * visible preset whose FP32 build it is (maps a saved "…q4f32…" selection back to its card).
  */
 export function visiblePresetIdFor(modelId: string): string | undefined {
   const exact = WEBLLM_PRESETS.find((p) => p.id === modelId);
@@ -417,9 +406,10 @@ export type WebLlmDeviceHints = {
 };
 
 /**
- * "Best for this device": Qwen 3.5 0.8B on touch devices or with ≤ 4 GB of memory, otherwise
+ * "Best for this device": Gemma 3 1B on touch devices or with ≤ 4 GB of memory, otherwise
  * Gemma 2 2B. Never a preset that cannot run when `hasShaderF16 === false` (a q4f16 build with no
- * FP32 variant is skipped). Returns a preset id (resolve the build to load with `presetAvailability`).
+ * FP32 variant is skipped, so such a GPU gets Gemma 2 2B: Gemma 3 1B has no FP32 build). Returns a
+ * preset id (resolve the build to load with `presetAvailability`).
  */
 export function recommendPreset(hints: WebLlmDeviceHints = {}): string {
   const memory = hints.deviceMemoryGB;

@@ -90,10 +90,10 @@ const KNOWN: readonly Known[] = [
   {
     rule: "line-placeholder",
     text: "Write your final grounded answer now with (filename Lnnn) citations.",
-    source: "src/adapters/webllm.ts:1072",
+    source: "src/adapters/webllm.ts:1062",
     step: "step 4",
   },
-  { rule: "ellipsis-object", text: '"arguments": {...}}</tool_call>', source: "src/adapters/webllm.ts:1066", step: "none (step 3 was dropped)" },
+  { rule: "ellipsis-object", text: '"arguments": {...}}</tool_call>', source: "src/adapters/webllm.ts:1056", step: "none (step 3 was dropped)" },
   // Found by this lint, beyond the roadmap's list.
   {
     rule: "sample-citation",
