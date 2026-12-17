@@ -106,19 +106,80 @@ function rolesOf(skill: Skill): { roles: Roles; fields: SkillField[] } {
   return { roles, fields: ask.fields };
 }
 
-/** An answer that means nothing picked: none, a dash, n/a. */
+/** Separators at the ends of an answer, and the spaces next to them: no part of it ("count :" is count). */
+const EDGES = /^[\s:;,.!?]+|[\s:;,.!?]+$/g;
+
+/** An answer without the separators at its ends. */
+const edgeless = (answer: string): string => answer.replace(EDGES, "");
+
+/** How an answer is compared with the none words: without its edges. An answer of separators only is
+ *  compared as today, without a final "." or "!": "?" is no none word, and may be a value. */
+const noneKey = (answer: string): string => valueKey(edgeless(answer) || answer.replace(/[.!]+$/, ""));
+
+/** An answer that means nothing picked: none, a dash, n/a, the separators at its ends aside. */
 const isNone = (answer: string | undefined): boolean => {
   if (answer === undefined) return true;
-  const key = valueKey(answer.replace(/[.!]+$/, ""));
+  const key = noneKey(answer);
   return key === "" || key === "none" || key === "-" || key === "n/a";
 };
 
-/** An answer as written, and without the punctuation a sentence ends with. */
-function variants(answer: string): string[] {
+/** An answer as written, and without the punctuation a sentence ends with: as the check read it before
+ *  the separators at an answer's ends were left out. */
+function writtenVariants(answer: string): string[] {
   const text = answer.trim();
   const bare = text.replace(/[.,;!?]+$/, "").trim();
   return bare && bare !== text ? [text, bare] : [text];
 }
+
+/** An answer as written, without the punctuation a sentence ends with, and without its edges. */
+function variants(answer: string): string[] {
+  const written = writtenVariants(answer);
+  const bare = edgeless(answer.trim());
+  return bare && !written.includes(bare) ? [...written, bare] : written;
+}
+
+/** Where an answer that is no choice as written is split into parts: ":", ";", "|", ", " and a dash
+ *  with spaces around it. */
+const PART_SEPARATORS = /[:;|]|,\s+|\s+[-–—]\s+/g;
+
+/** A part's text: without its edges and the quotes around it. */
+const partText = (text: string): string => edgeless(text).replace(/^(["'“])(.*)(["'”])$/, "$2").trim();
+
+/**
+ * The parts of an answer, between its separators: their texts ("count: none" is "count" and "none"),
+ * and `run`, the text of the parts from `first` to `last` as written, with the separators between
+ * them ("9:15", "Pro - Annual").
+ */
+function piecesOf(answer: string): { texts: string[]; run: (first: number, last: number) => string } {
+  const source = answer.trim().replace(/^\[(.*)\]$/, "$1");
+  const spans: Array<[number, number]> = [];
+  let from = 0;
+  for (const found of source.matchAll(PART_SEPARATORS)) {
+    spans.push([from, found.index]);
+    from = found.index + found[0].length;
+  }
+  spans.push([from, source.length]);
+  const kept = spans.filter(([start, end]) => partText(source.slice(start, end)) !== "");
+  return {
+    texts: kept.map(([start, end]) => partText(source.slice(start, end))),
+    run: (first, last) => partText(source.slice(kept[first]![0], kept[last]![1])),
+  };
+}
+
+/** The parts of an answer, each without its edges and the quotes around it. */
+const answerParts = (answer: string): string[] => piecesOf(answer).texts;
+
+/** Every run of an answer's parts, as written: each part, and the parts it starts with the separators
+ *  between them. */
+function runsOf(answer: string): string[] {
+  const { texts, run } = piecesOf(answer);
+  return texts.flatMap((_, first) => texts.slice(first).map((__, after) => run(first, first + after)));
+}
+
+/** A pattern that finds `key` as whole words: where it starts and where it ends, the text ends or has a
+ *  character that is not a letter or a digit. */
+const wholeWords = (key: string): RegExp =>
+  new RegExp(`(?:^|[^\\p{L}\\p{N}])${key.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")}(?:$|[^\\p{L}\\p{N}])`, "u");
 
 /** A text on one line: line breaks and runs of spaces become one space. */
 const flat = (text: string): string => text.replace(/[\s\u0000-\u001f]+/g, " ").trim();
@@ -157,8 +218,14 @@ function* rowsOf(table: FormTable): Generator<string[]> {
 type Found = { exact: Map<number, string>; close: string[] };
 
 /** What a read of the rows found for an answer, in the columns without a full value list: the cell of
- *  each column that has it, and by column the cells that contain it and the cells it contains. */
-type Scanned = { exact: Map<number, string>; containing: Map<number, string[]>; contained: Map<number, string[]> };
+ *  each column that has it, and by column the cells that contain it, the cells it contains, and the
+ *  cells that hold it as whole words. */
+type Scanned = {
+  exact: Map<number, string>;
+  containing: Map<number, string[]>;
+  contained: Map<number, string[]>;
+  holding: Map<number, string[]>;
+};
 
 /** Whether `key` is close to a cell's key: the cell contains it, or it contains the cell. */
 function closeness(cellKey: string, key: string): "containing" | "contained" | undefined {
@@ -189,14 +256,15 @@ function valueFinder() {
   const scan = (table: FormTable, answers: readonly string[]): void => {
     let cache = scans.get(table);
     if (!cache) scans.set(table, (cache = new Map()));
-    const looks: Array<{ answer: string; key: string; number: number | undefined; columns: Set<number>; found: Scanned }> = [];
+    const looks: Array<{ answer: string; key: string; words: RegExp; number: number | undefined; columns: Set<number>; found: Scanned }> = [];
     for (const raw of answers) {
       const answer = raw.trim();
       if (!answer || cache.has(answer)) continue;
-      const found: Scanned = { exact: new Map(), containing: new Map(), contained: new Map() };
+      const found: Scanned = { exact: new Map(), containing: new Map(), contained: new Map(), holding: new Map() };
       cache.set(answer, found);
       const columns = scannable(table, answer);
-      if (columns.length > 0) looks.push({ answer, key: valueKey(answer), number: parseNumber(answer), columns: new Set(columns), found });
+      const key = valueKey(answer);
+      if (columns.length > 0) looks.push({ answer, key, words: wholeWords(key), number: parseNumber(answer), columns: new Set(columns), found });
     }
     if (looks.length === 0) return;
     const columns = [...new Set(looks.flatMap((look) => [...look.columns]))];
@@ -216,9 +284,12 @@ function valueFinder() {
           }
           const kind = closeness(cellKey, look.key);
           if (!kind) continue;
-          const list = look.found[kind].get(index) ?? [];
-          if (list.length < MAX_CHOICES && !list.some((item) => valueKey(item) === cellKey)) list.push(cell);
-          look.found[kind].set(index, list);
+          const kinds = kind === "containing" && look.words.test(cellKey) ? (["containing", "holding"] as const) : [kind];
+          for (const each of kinds) {
+            const list = look.found[each].get(index) ?? [];
+            if (list.length < MAX_CHOICES && !list.some((item) => valueKey(item) === cellKey)) list.push(cell);
+            look.found[each].set(index, list);
+          }
         }
       }
     }
@@ -270,7 +341,33 @@ function valueFinder() {
     return { exact, close: [...containing.values(), ...contained.values()] };
   };
 
-  return { scan, find };
+  /** The values that hold an answer as whole words, each once by valueKey with the columns that have
+   *  it: in the full value lists, and in the cells of the text columns without one. */
+  const holders = (table: FormTable, answer: string): Array<{ value: string; columns: number[] }> => {
+    const key = valueKey(answer);
+    const found = new Map<string, { value: string; columns: number[] }>();
+    if (!key) return [];
+    const add = (value: string, index: number) => {
+      const known = found.get(valueKey(value));
+      if (!known) found.set(valueKey(value), { value: value.trim(), columns: [index] });
+      else if (!known.columns.includes(index)) known.columns.push(index);
+    };
+    const words = wholeWords(key);
+    table.columns.forEach((column, index) => {
+      for (const value of column.values ?? []) {
+        const each = valueKey(value);
+        if (each !== key && each.includes(key) && words.test(each)) add(value, index);
+      }
+    });
+    scan(table, [answer]);
+    for (const [index, cells] of scans.get(table)?.get(answer.trim())?.holding ?? []) {
+      const type = table.columns[index]?.type;
+      if (type === "string" || type === "boolean") for (const cell of cells) add(cell, index);
+    }
+    return [...found.values()];
+  };
+
+  return { scan, find, holders };
 }
 
 /** The items whose key is in the question. */
@@ -349,22 +446,32 @@ function partsOf(answer: string): string[] {
   return parts.length > 1 ? parts : [];
 }
 
-/** The texts the check may look for to read a filter answer: the answer, a pair's value and the
- *  parts of a list, each also without a sentence's end. */
+/** The texts the check may look for to read a filter answer: the answer and its parts, as written and
+ *  without its edges, and the runs of its parts; a pair's value; each also without a sentence's end or
+ *  its edges. */
 const lookupsOf = (answers: readonly string[]): string[] =>
-  answers.flatMap((answer) =>
-    [answer, ...partsOf(answer)].flatMap((text) => {
+  answers.flatMap((answer) => {
+    const bare = edgeless(answer.trim());
+    return [answer, ...partsOf(answer), bare, ...partsOf(bare), ...runsOf(answer)].flatMap((text) => {
       const pair = PAIR.exec(text);
       return [...variants(text), ...(pair ? variants(pair[3]!) : [])];
-    }),
-  );
+    });
+  });
+
+/** A filter: the rows whose cell in the column is the value. */
+type Filter = { column: number; value: string };
+
+/** How far a filter answer is read: as written (a value, or a list of values), also without the
+ *  separators at its ends, or also by its parts. */
+type Reach = "written" | "edges" | "parts";
+const REACHES: readonly Reach[] = ["written", "edges", "parts"];
 
 /** What the answers pick, once checked. */
 type Picks = {
   operation: string;
   table?: FormTable;
   column?: number;
-  filters: Array<{ column: number; value: string }>;
+  filters: Filter[];
   /** The columns to group by: the one picked, then each given several filter values. */
   groups: number[];
 };
@@ -574,17 +681,45 @@ export function tableForm(skill: Skill, tables: readonly FormTable[], questionTe
 
   /** Whether a none word is a value the question asks about: "N/A" in "How many have the status N/A?". */
   const namedNone = (answer: string): boolean => {
-    const key = valueKey(answer.replace(/[.!]+$/, ""));
-    if (!/\p{L}/u.test(key)) return false;
-    const escaped = key.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&");
-    return new RegExp(`(?:^|[^\\p{L}\\p{N}])${escaped}(?:$|[^\\p{L}\\p{N}])`, "u").test(question);
+    const key = noneKey(answer);
+    return /\p{L}/u.test(key) && wholeWords(key).test(question);
+  };
+
+  // The answers of the form's own lines, by field; the lines of a column's values are the filters'.
+  // askForm leaves out a line a reply copies from the form, so it is no answer. A copy with separators
+  // at its ends ("group: 1 Item; none :") is that copy, and no answer either: without them, its parts
+  // would be a pick. A copy that askForm did not take for one (written with "="), refused as written,
+  // is not read by its parts. As in askForm, a line of one word, a colon and one word ("channel:
+  // Direct") may be an answer.
+  const copies = new Map<string, Set<string>>();
+  for (const line of form?.body.split("\n") ?? []) {
+    const text = line.trim();
+    const colon = text.indexOf(":");
+    if (colon <= 0 || (/^\S+$/.test(text.slice(0, colon).trim()) && /^\S+$/.test(text.slice(colon + 1).trim()))) continue;
+    const own = fields.find((field) => valueKey(field.name) === valueKey(text.slice(0, colon)));
+    const name = own?.name ?? roles.values;
+    if (!name) continue;
+    let keys = copies.get(name);
+    if (!keys) copies.set(name, (keys = new Set()));
+    keys.add(valueKey(edgeless(own ? text.slice(colon + 1) : text)));
+  }
+  /** Whether an answer of a field is one of the form's lines for it, the separators at its ends aside:
+   *  "edged" when it has some, "written" when it has none. */
+  const copied = (field: string | undefined, answer: string | undefined): "edged" | "written" | undefined => {
+    if (field === undefined || answer === undefined || !copies.get(field)?.has(valueKey(edgeless(answer)))) return undefined;
+    return edgeless(answer.trim()) === answer.trim() ? "written" : "edged";
   };
 
   const first = (answers: FormAnswers, name: string | undefined): string | undefined =>
     name === undefined ? undefined : answers[name]?.[0]?.trim();
 
-  /** A filter answer of one value, or "column = value": the column and the value, or a miss. */
-  const resolveOne = (table: FormTable, answer: string, field: string): { picked: Array<{ column: number; value: string }> } | { miss: FormMiss; found: boolean } => {
+  /** Every column of a table, by index. */
+  const everyColumn = (table: FormTable): number[] => table.header.map((_, index) => index);
+
+  /** A filter answer of one value, or "column = value": the column and the value, or a miss. With
+   *  `written`, the answer is read only as the check read it before an answer's edges were left out. */
+  const resolveOne = (table: FormTable, answer: string, field: string, written = false): { picked: Filter[] } | { miss: FormMiss; found: boolean } => {
+    const forms = written ? writtenVariants : variants;
     const named = (index: number) => shown(table.header[index] ?? "");
     const pair = PAIR.exec(answer);
     const pairColumn = pair ? columnNamed(table, pair[1]!) : undefined;
@@ -593,7 +728,7 @@ export function tableForm(skill: Skill, tables: readonly FormTable[], questionTe
         return { miss: { field, value: answer, reason: "is not one value: a filter keeps the rows that have one value" }, found: true };
       }
       let close: string[] = [];
-      for (const text of variants(pair[3]!)) {
+      for (const text of forms(pair[3]!)) {
         const found = finder.find(table, text, [pairColumn]);
         const value = found.exact.get(pairColumn);
         if (value !== undefined) return { picked: [{ column: pairColumn, value }] };
@@ -603,8 +738,8 @@ export function tableForm(skill: Skill, tables: readonly FormTable[], questionTe
       return { miss: { field, value: answer, reason: `is not a value of ${named(pairColumn)}`, ...(choices.length > 0 ? { choices } : {}) }, found: false };
     }
     let close: string[] = [];
-    const all = table.header.map((_, index) => index);
-    for (const text of variants(answer)) {
+    const all = everyColumn(table);
+    for (const text of forms(answer)) {
       const found = finder.find(table, text, all);
       if (found.exact.size === 1) {
         const [column, value] = [...found.exact][0]!;
@@ -629,19 +764,245 @@ export function tableForm(skill: Skill, tables: readonly FormTable[], questionTe
     return { miss: { field, value: answer, reason: `is not a value in ${table.label}`, ...(choices.length > 0 ? { choices } : {}) }, found: false };
   };
 
-  /** A filter answer: one value, or a list of values when the whole is none. */
-  const resolveFilter = (table: FormTable, answer: string, field: string): { picked: Array<{ column: number; value: string }> } | { miss: FormMiss } => {
-    const whole = resolveOne(table, answer, field);
-    if (!("miss" in whole) || whole.found) return whole;
-    const parts = partsOf(answer);
-    if (parts.length === 0) return { miss: whole.miss };
-    const picked: Array<{ column: number; value: string }> = [];
+  /** The values of a list (partsOf), each read by resolveOne: their filters, or the first part's miss;
+   *  undefined for an answer that is no list. */
+  const resolveList = (table: FormTable, parts: readonly string[], field: string, written = false): { picked: Filter[] } | { miss: FormMiss } | undefined => {
+    if (parts.length === 0) return undefined;
+    const picked: Filter[] = [];
     for (const part of parts) {
-      const one = resolveOne(table, part, field);
+      const one = resolveOne(table, part, field, written);
       if ("miss" in one) return { miss: one.miss };
       picked.push(...one.picked);
     }
     return { picked };
+  };
+
+  /** A value written on another field's line, as a filter: exactly one of the values the form lists, of
+   *  one column only, that the question names. A number names nothing. */
+  const namedValue = (table: FormTable, text: string): Filter | undefined => {
+    const key = valueKey(text);
+    if (!roles.values || !key || parseNumber(text) !== undefined || !question.includes(key)) return undefined;
+    const listed = valueColumns(table).flatMap((index) => {
+      const value = table.columns[index]?.values?.find((each) => valueKey(each) === key);
+      return value === undefined ? [] : [{ column: index, value }];
+    });
+    if (listed.length !== 1) return undefined;
+    const exact = finder.find(table, text, everyColumn(table)).exact;
+    return exact.size === 1 && exact.has(listed[0]!.column) ? listed[0] : undefined;
+  };
+
+  /** The runs of the answers of other lines that may be values the form lists (namedValue): what the
+   *  check's read of the rows looks for, for them. */
+  const lineLookups = (table: FormTable, answers: ReadonlyArray<string | undefined>): string[] => {
+    const listed = new Set(valueColumns(table).flatMap((index) => (table.columns[index]?.values ?? []).map(valueKey)));
+    return answers.flatMap((answer) => (answer ? runsOf(answer).filter((text) => listed.has(valueKey(text))) : []));
+  };
+
+  /**
+   * An answer that is no choice as written, read by what its parts name, the longest run of them first,
+   * so that a choice or a value with a separator in it ("Amount - USD", "Pro - Annual") is read whole:
+   * a none word is left out, `kindOf` reads a run as a choice of the field, and `valueOf` as a value
+   * (namedValue). The one choice they name, if any, and the values. undefined when two runs name
+   * different choices, a part names nothing, the answer has no part, or a none word is one the
+   * question asks about as a value. Without `valueOf` (the table not known yet), a part that names no
+   * choice is kept in `others`.
+   */
+  const readParts = <T>(
+    answer: string,
+    kindOf: (text: string) => T | undefined,
+    valueOf?: (text: string) => Filter | undefined,
+  ): { choice?: T; values: Filter[]; others: string[] } | undefined => {
+    const { texts, run } = piecesOf(answer);
+    if (texts.length === 0) return undefined;
+    let choice: T | undefined;
+    const values: Filter[] = [];
+    const others: string[] = [];
+    for (let at = 0; at < texts.length; ) {
+      let next = at;
+      for (let last = texts.length - 1; last >= at && next === at; last--) {
+        const text = run(at, last);
+        if (last === at && isNone(text)) {
+          if (namedNone(text)) return undefined;
+          next = last + 1;
+          continue;
+        }
+        const own = kindOf(text);
+        const value = own === undefined ? valueOf?.(text) : undefined;
+        if (own !== undefined) {
+          if (choice !== undefined && own !== choice) return undefined;
+          choice = own;
+          next = last + 1;
+        } else if (value) {
+          values.push(value);
+          next = last + 1;
+        } else if (last === at) {
+          if (valueOf) return undefined;
+          others.push(text);
+          next = last + 1;
+        }
+      }
+      at = next;
+    }
+    return { ...(choice !== undefined ? { choice } : {}), values, others };
+  };
+
+  /** The value of a column on another field's line, for readParts: none when the skill has no filters. */
+  const lineValue = (table: FormTable) => (text: string) => namedValue(table, text);
+
+  /**
+   * The one value that holds a text as whole words, for a text that is no value as written and has 3
+   * characters or more: when exactly one value holds it, in one column, and the question names that
+   * value. Also the values that hold it, for a note.
+   */
+  const heldBy = (table: FormTable, text: string): { value?: Filter; holders: string[] } => {
+    const key = valueKey(text);
+    if ([...key].length < 3 || finder.find(table, text, everyColumn(table)).exact.size > 0) return { holders: [] };
+    const found = finder.holders(table, text);
+    const only = found.length === 1 && found[0]!.columns.length === 1 ? found[0]! : undefined;
+    if (only && question.includes(valueKey(only.value))) return { value: { column: only.columns[0]!, value: only.value }, holders: [only.value] };
+    return { holders: found.map((each) => each.value) };
+  };
+
+  /** The value of a column that a text is: as written, or the one value that holds it. */
+  const valueIn = (table: FormTable, text: string, column: number): string | undefined => {
+    for (const variant of variants(text)) {
+      const value = finder.find(table, variant, [column]).exact.get(column);
+      if (value !== undefined) return value;
+    }
+    const held = heldBy(table, text).value;
+    return held?.column === column ? held.value : undefined;
+  };
+
+  /**
+   * A filter answer that is no value as written, read by its parts, the longest run of them first, so
+   * that a value or a column with a separator in it ("9:15", "Pro - Annual") is read whole: a none word
+   * is left out; a run that is a value as written is that value, unless it is a number; a column
+   * followed by a value of that column is that filter ("4: UMBRELLA INC"), unless the column is named by
+   * its place and the value is a number ("9: 15" may be the time 9:15); a part that is no value is
+   * the one value that holds it as whole words (heldBy), and a longer run that values hold is not split.
+   * A column with no value of it after it, a number, a value in two columns, a run that several values
+   * hold or a part that names nothing: the answer names nothing here, and the values that hold the run
+   * are given for a note.
+   */
+  const filterParts = (table: FormTable, answer: string, field: string): { picked: Filter[] } | { holders: string[] } => {
+    const { texts, run } = piecesOf(answer);
+    if (texts.length === 0) return { holders: [] };
+    const picked: Filter[] = [];
+    for (let at = 0; at < texts.length; ) {
+      let next = at;
+      for (let last = texts.length - 1; last >= at && next === at; last--) {
+        const text = run(at, last);
+        const one = last === at;
+        if (one && isNone(text)) {
+          if (namedNone(text)) return { holders: [] };
+          next = last + 1;
+          continue;
+        }
+        if (!one && parseNumber(text) === undefined) {
+          const whole = resolveOne(table, text, field);
+          if ("picked" in whole) {
+            picked.push(...whole.picked);
+            next = last + 1;
+            continue;
+          }
+          if (whole.found) return { holders: [] };
+        }
+        const column = columnOf(table, text);
+        if (column !== undefined) {
+          // A column's place and a number of that column after it may be one time or ratio ("9:15",
+          // "3:1"): no pair.
+          const place = parseNumber(text) !== undefined;
+          for (let end = texts.length - 1; end > last && next === at; end--) {
+            const value = valueIn(table, run(last + 1, end), column);
+            if (value === undefined || (place && parseNumber(value) !== undefined)) continue;
+            picked.push({ column, value });
+            next = end + 1;
+          }
+          if (next === at) return { holders: [] };
+          continue;
+        }
+        if (one && parseNumber(text) === undefined) {
+          const whole = resolveOne(table, text, field);
+          if ("picked" in whole) {
+            picked.push(...whole.picked);
+            next = last + 1;
+            continue;
+          }
+          if (whole.found) return { holders: [] };
+        }
+        const held = heldBy(table, text);
+        if (held.value) {
+          picked.push(held.value);
+          next = last + 1;
+        } else if (one || held.holders.length > 0) return { holders: held.holders };
+      }
+      at = next;
+    }
+    return { picked };
+  };
+
+  /** Whether an answer names only columns, and none words, by its runs, the longest first: "3", "4
+   *  product; none", "Amount - USD". */
+  const onlyColumns = (table: FormTable, answer: string): boolean => {
+    const { texts, run } = piecesOf(answer);
+    let columns = 0;
+    for (let at = 0; at < texts.length; ) {
+      let next = at;
+      for (let last = texts.length - 1; last >= at && next === at; last--) {
+        const text = run(at, last);
+        if (last === at && isNone(text)) next = last + 1;
+        else if (columnOf(table, text) !== undefined) {
+          columns++;
+          next = last + 1;
+        }
+      }
+      if (next === at) return false;
+      at = next;
+    }
+    return columns > 0;
+  };
+
+  /**
+   * A filter answer: as today, one value or a list of values (with `reach` "written", only so). Then,
+   * for an answer refused so: a line of the form's values copied with separators at its ends is no
+   * answer, as the copy itself is, and one copied as written stays refused; the answer without the
+   * separators at its ends, as a value or a list of values (with `reach` "edges", only so); and the
+   * answer read by its parts (filterParts). A refused answer is refused with today's reason; one that
+   * names only a column is a column, not a value, and the values that hold a part come first among the
+   * choices.
+   */
+  const resolveFilter = (table: FormTable, answer: string, field: string, reach: Reach = "parts"): { picked: Filter[] } | { miss: FormMiss } => {
+    const whole = resolveOne(table, answer, field, true);
+    if (!("miss" in whole) || whole.found) return whole;
+    let refused = whole.miss;
+    const listed = resolveList(table, partsOf(answer), field, true);
+    if (listed && "picked" in listed) return listed;
+    if (listed) refused = listed.miss;
+    if (reach === "written") return { miss: refused };
+    const copy = copied(roles.values, answer);
+    if (copy === "edged") return { picked: [] };
+    if (copy) return { miss: refused };
+    const bare = edgeless(answer.trim());
+    if (bare && bare !== answer.trim()) {
+      const one = resolveOne(table, bare, field);
+      if (!("miss" in one)) return one;
+      if (one.found) return { miss: { ...one.miss, value: answer } };
+      if (!listed) refused = { ...one.miss, value: answer };
+      const list = resolveList(table, partsOf(bare), field);
+      if (list && "picked" in list) return list;
+    }
+    if (reach === "edges") return { miss: refused };
+    const read = filterParts(table, answer, field);
+    if ("picked" in read) return read;
+    const column = onlyColumns(table, answer) && refused.reason === `is not a value in ${table.label}`;
+    const choices = read.holders.length > 1 ? choicesOf(read.holders, refused.choices ?? [], question) : refused.choices;
+    return {
+      miss: {
+        ...refused,
+        ...(column ? { reason: "is a column, not a value" } : {}),
+        ...(choices && choices.length > 0 ? { choices } : {}),
+      },
+    };
   };
 
   const check = (answers: FormAnswers, _ask = 1, unread: readonly string[] = []): FormCheck<Picks> => {
@@ -656,21 +1017,30 @@ export function tableForm(skill: Skill, tables: readonly FormTable[], questionTe
 
     // The operation: one of the list's words. "none" asks for nothing, whatever the other answers.
     const operationAnswer = first(answers, roles.operation.name);
-    const operation =
-      operationAnswer === undefined
-        ? undefined
-        : variants(operationAnswer)
-            .map(valueKey)
-            .map((key) => operations.find((word) => valueKey(word) === key))
-            .find((word) => word !== undefined);
+    const operationWord = (text: string): string | undefined => operations.find((word) => valueKey(word) === valueKey(text));
+    let operation = operationAnswer === undefined ? undefined : variants(operationAnswer).map(operationWord).find((word) => word !== undefined);
     if (operation === "none") return { picks: { operation: "none", filters: [], groups: [] } };
-    if (operation === undefined) {
-      if (operationAnswer === undefined || operationAnswer === "") miss(roles.operation.name, "", "no answer", operations);
+    if (operationAnswer === undefined || operationAnswer === "") miss(roles.operation.name, "", "no answer", operations);
+    /**
+     * An operation that is no word as written, read by its parts: the word among them, and, once the
+     * table is known, the values among them, which join the filters. The form's line copied is no
+     * answer, or refused as written. Without the table, only the misses that need no value are known.
+     */
+    const operationParts = (table: FormTable | undefined): Filter[] => {
+      if (operation !== undefined || !operationAnswer) return [];
+      const copy = copied(roles.operation.name, operationAnswer);
+      if (copy) {
+        if (copy === "edged") miss(roles.operation.name, "", "no answer", operations);
+        else miss(roles.operation.name, operationAnswer, "is not a choice", operations);
+        return [];
+      }
+      const read = readParts(operationAnswer, operationWord, table ? lineValue(table) : undefined);
+      if (!read) miss(roles.operation.name, operationAnswer, "is not a choice", operations);
+      else if (read.choice !== undefined) operation = read.choice;
+      else if (table || read.others.length === 0) miss(roles.operation.name, "", "no answer", operations);
       else miss(roles.operation.name, operationAnswer, "is not a choice", operations);
-    }
-    // Sum and average need a number column; min and max a number or a date column.
-    const types = operation === "min" || operation === "max" ? ["number", "date"] : operation !== undefined && operation in METRICS ? ["number"] : undefined;
-    const kind = types && types.length > 1 ? "a number or date column" : "a number column";
+      return read?.values ?? [];
+    };
 
     const columnAnswer = first(answers, roles.column);
     // The filter answers: a none word is none, unless the question asks about it as a value ("N/A").
@@ -684,7 +1054,7 @@ export function tableForm(skill: Skill, tables: readonly FormTable[], questionTe
     const groupAnswer = first(answers, roles.groups);
 
     // The table: the one there is, the one the answer names, or the only one where the column and
-    // the filter values are.
+    // the filter values are: read as written first, then without their edges, then by their parts.
     let table: FormTable | undefined = several ? undefined : tables[0];
     if (several) {
       const tableAnswer = first(answers, TABLE_FIELD);
@@ -692,23 +1062,40 @@ export function tableForm(skill: Skill, tables: readonly FormTable[], questionTe
         table = tableNamed(tableAnswer!);
         if (!table) miss(TABLE_FIELD, tableAnswer, "is not a table on the form", tables.map((each) => each.label));
       } else {
-        const fitting = tables.filter((each) => {
+        const fits = (each: FormTable, reach: Reach) => {
           if (!isNone(columnAnswer) && !variants(columnAnswer!).some((text) => columnNamed(each, text) !== undefined)) return false;
           finder.scan(each, lookupsOf(kept));
-          return kept.every((answer) => !("miss" in resolveFilter(each, answer, roles.values!)) || (isNone(answer) && namedNone(answer)));
-        });
+          return kept.every((answer) => !("miss" in resolveFilter(each, answer, roles.values!, reach)) || (isNone(answer) && namedNone(answer)));
+        };
+        let fitting: FormTable[] = [];
+        for (const reach of REACHES) {
+          fitting = tables.filter((each) => fits(each, reach));
+          if (fitting.length > 0) break;
+        }
         if (fitting.length === 1 && (!isNone(columnAnswer) || kept.length > 0)) table = fitting[0];
         else miss(TABLE_FIELD, "", "no answer", tables.map((each) => each.label));
       }
     }
-    if (!table) return missed();
+    if (!table) {
+      operationParts(undefined);
+      return missed();
+    }
     const at = table;
     const named = (index: number) => shown(at.header[index] ?? "");
 
+    // One read of the rows for what the check may look for: the filter answers, the lines of other
+    // labels, and the values on the lines of the operation, the column and the group.
+    const unreadAnswers = unread.map((line) => /^[^:=]*[:=]+\s*(.*)$/.exec(line)?.[1]?.trim() ?? "").filter(Boolean);
+    finder.scan(at, [...lookupsOf(kept), ...unreadAnswers.flatMap(variants), ...lineLookups(at, [operationAnswer, columnAnswer, groupAnswer])]);
+
+    // Values written on the lines of the operation, the column and the group, which join the filters.
+    const lineValues: Filter[] = operationParts(at);
+    // Sum and average need a number column; min and max a number or a date column.
+    const types = operation === "min" || operation === "max" ? ["number", "date"] : operation !== undefined && operation in METRICS ? ["number"] : undefined;
+    const kind = types && types.length > 1 ? "a number or date column" : "a number column";
+
     // A reply that left out the filters or the group, and has a line of another label whose answer
     // is a column or a text value of the table, may have written them so: asked again, not read as none.
-    const unreadAnswers = unread.map((line) => /^[^:=]*[:=]+\s*(.*)$/.exec(line)?.[1]?.trim() ?? "").filter(Boolean);
-    finder.scan(at, lookupsOf([...kept, ...unreadAnswers]));
     const all = at.header.map((_, index) => index);
     const meant = unreadAnswers.some(
       (answer) =>
@@ -736,9 +1123,23 @@ export function tableForm(skill: Skill, tables: readonly FormTable[], questionTe
           const key = valueKey(name);
           return key.includes(answerKey) || (key.length >= 3 && answerKey.includes(key));
         });
-        if (column === undefined) {
-          miss(roles.column, columnAnswer, "is not a column", choicesOf(close, types ? fitting : at.header, question));
-        } else if (types && !types.includes(at.columns[column]?.type ?? "")) {
+        const copy = column === undefined ? copied(roles.column, columnAnswer) : undefined;
+        if (copy === "edged") {
+          // The form's line, copied: no answer.
+          if (types) miss(roles.column, "", "no answer", fitting);
+        } else if (column === undefined) {
+          // No column as written: the one its parts name, and the values among them. The form's
+          // line, copied, is refused as written.
+          const read = copy ? undefined : readParts(columnAnswer!, (part) => columnOf(at, part), lineValue(at));
+          if (!read) {
+            miss(roles.column, columnAnswer, "is not a column", choicesOf(close, types ? fitting : at.header, question));
+          } else {
+            column = read.choice;
+            lineValues.push(...read.values);
+            if (column === undefined && types) miss(roles.column, "", "no answer", fitting);
+          }
+        }
+        if (column !== undefined && types && !types.includes(at.columns[column]?.type ?? "")) {
           miss(roles.column, columnAnswer, `is not ${kind}`, choicesOf(close.filter((name) => fitting.includes(shown(name))), fitting, question));
           column = undefined;
         }
@@ -749,21 +1150,22 @@ export function tableForm(skill: Skill, tables: readonly FormTable[], questionTe
 
     // The filters: each a value of exactly one column, by the lists and the rows; a list of values
     // when the whole answer is none. Several values of one column with a full value list group by it.
-    const filters: Picks["filters"] = [];
+    const filters: Filter[] = [];
     const spread: number[] = [];
+    const join = (pick: Filter, answer: string) => {
+      const same = filters.find((filter) => filter.column === pick.column);
+      if (!same) filters.push(pick);
+      else if (valueKey(same.value) === valueKey(pick.value) || spread.includes(pick.column)) return;
+      else if (groupColumns(at).includes(pick.column)) spread.push(pick.column);
+      else miss(roles.values!, answer, `is a second value of ${named(pick.column)}: a filter keeps one value of a column`);
+    };
     for (const answer of kept) {
       const resolved = resolveFilter(at, answer, roles.values!);
       if ("miss" in resolved) {
         if (!(isNone(answer) && namedNone(answer))) misses.push(resolved.miss);
         continue;
       }
-      for (const pick of resolved.picked) {
-        const same = filters.find((filter) => filter.column === pick.column);
-        if (!same) filters.push(pick);
-        else if (valueKey(same.value) === valueKey(pick.value) || spread.includes(pick.column)) continue;
-        else if (groupColumns(at).includes(pick.column)) spread.push(pick.column);
-        else miss(roles.values!, answer, `is a second value of ${named(pick.column)}: a filter keeps one value of a column`);
-      }
+      for (const pick of resolved.picked) join(pick, answer);
     }
 
     // The group: a column whose values are all listed.
@@ -771,11 +1173,25 @@ export function tableForm(skill: Skill, tables: readonly FormTable[], questionTe
     if (roles.groups && !isNone(groupAnswer)) {
       const groupable = groupColumns(at);
       const offered = [...listedOf(at, groupable), ...groupable.filter((index) => !listedOf(at, groupable).includes(index))].map(named);
-      const group = columnOf(at, groupAnswer!);
-      if (group === undefined) miss(roles.groups, groupAnswer, "is not a column", choicesOf([], offered, question));
-      else if (!groupable.includes(group)) miss(roles.groups, groupAnswer, "has too many values to group by", choicesOf([], offered, question));
-      else groups.push(group);
+      let group = columnOf(at, groupAnswer!);
+      let refused = false;
+      const copy = group === undefined ? copied(roles.groups, groupAnswer) : undefined;
+      if (group === undefined && copy !== "edged") {
+        // No column as written: the one its parts name, and the values among them. The form's line,
+        // copied, is no answer, or refused as written.
+        const read = copy ? undefined : readParts(groupAnswer!, (part) => columnOf(at, part), lineValue(at));
+        if (!read) refused = true;
+        else {
+          group = read.choice;
+          lineValues.push(...read.values);
+        }
+      }
+      if (refused) miss(roles.groups, groupAnswer, "is not a column", choicesOf([], offered, question));
+      else if (group !== undefined && !groupable.includes(group)) miss(roles.groups, groupAnswer, "has too many values to group by", choicesOf([], offered, question));
+      else if (group !== undefined) groups.push(group);
     }
+    // The values on the other lines join the filters after the filter lines' own.
+    for (const pick of lineValues) join(pick, pick.value);
     for (const index of spread) if (!groups.includes(index)) groups.push(index);
 
     if (misses.length > 0) return missed();

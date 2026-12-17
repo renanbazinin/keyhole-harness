@@ -11,10 +11,12 @@ import {
   ingestDocument,
   MemoryDocumentStore,
   parseSkill,
+  readFormReply,
   requestTokensFor,
   TABLE_NUMBER_SKILL,
   type AskOptions,
   type AskResult,
+  type FormField,
   type HarnessEvent,
   type ModelCapabilities,
   type ModelRequest,
@@ -22,6 +24,7 @@ import {
   type StoredDocument,
   type ToolResult,
 } from "../src/index.js";
+import { formTables, tableForm } from "../src/files/skills/table.js";
 import { fakeBehaviors, fakeModel, scriptedModel, type FakePlan, type ScriptedStep } from "../src/testing/index.js";
 
 const WINDOW = 4_096;
@@ -75,6 +78,34 @@ const CARDS = [
   "Card ending 5678,2026-01-15,Grocer,96.3",
   "Card ending 9012,2026-01-07,Airline,1250",
   "Card ending 9012,2026-01-21,Taxi,23.9",
+].join("\n");
+
+/** A broker's report of trades for a tax year, laid out as the live run's file (synthetic data):
+ *  22 trades, 3 of them of UMBRELLA INC, in the 4th column. */
+const TRADES = [
+  `אסמכתא,מס' בורסה,תאריך ביצוע,"שם נ""ע"`,
+  "10001111,71001201,06/05/25,ACME FOODS INC",
+  "90000002026,71002402,20/05/25,GLOBEX SYSTEMS",
+  "90000003039,71003603,20/05/25,INITECH CORP",
+  "90000004052,71004804,20/05/25,UMBRELLA INC",
+  "10005555,71002402,21/05/25,GLOBEX SYSTEMS",
+  "90000006078,100185,23/05/25,תעשיות דוגמה",
+  "90000007091,71007206,29/05/25,STARK AERO COR",
+  "90000008104,71004804,29/05/25,UMBRELLA INC",
+  "90000009117,71008407,02/07/25,CONTOSO INC-A",
+  "90000010130,71009608,04/07/25,NORTHWIND CO/THE",
+  "10012221,71010809,10/07/25,SMITH&SMITH",
+  "10013332,71012010,16/07/25,TAILSPIN ENERGY",
+  "10014443,71008407,16/07/25,CONTOSO INC-A",
+  "10015554,100185,19/07/25,תעשיות דוגמה",
+  "10016665,71013211,26/07/25,FABRIKAM INC",
+  "90000016208,71004804,26/07/25,UMBRELLA INC",
+  "90000017221,71003603,27/07/25,INITECH CORP",
+  "10019998,71014412,31/07/25,LITWARE DVD A E",
+  "10021109,71001201,31/07/25,ACME FOODS INC",
+  "10022220,71009608,01/08/25,NORTHWIND CO/THE",
+  "90000021273,71008407,08/08/25,CONTOSO INC-A",
+  "10024442,71015613,08/09/25,WOODGROVE SE",
 ].join("\n");
 
 /** Costs by month: a second CSV, for questions about several tables. */
@@ -208,7 +239,8 @@ describe("the table skill's form", () => {
 
   it("asks once more after a bad answer, offering the values that contain it first", async () => {
     const question = "What is the total amount charged on the card ending 9012?";
-    const first = lines("operation: sum", "column: Amount", "filters: 9012", "group: none");
+    // Each card's value holds "Card ending": no one value is meant.
+    const first = lines("operation: sum", "column: Amount", "filters: Card ending", "group: none");
     const second = lines("operation: sum", "column: Amount", "filters: Card ending 9012", "group: none");
     const { result, requests } = await ask([{ text: first }, { text: second }, { text: "1273.9" }], ["cards"], question);
     expect(requests.map((request) => request.purpose)).toEqual(["form", "form", undefined]);
@@ -222,7 +254,7 @@ describe("the table skill's form", () => {
         {
           text: lines(
             "These answers do not fit the form:",
-            '- filters: "9012" is not a value in cards.csv. Choose from: Card ending 9012; Card ending 1234; Card ending 5678; 2026-01-03; 2026-01-09; 2026-01-04; 2026-01-15; 2026-01-07.',
+            '- filters: "Card ending" is not a value in cards.csv. Choose from: Card ending 9012; Card ending 1234; Card ending 5678; 2026-01-03; 2026-01-09; 2026-01-04; 2026-01-15; 2026-01-07.',
             AGAIN,
           ),
         },
@@ -238,7 +270,7 @@ describe("the table skill's form", () => {
           {
             ask: 1,
             field: "filters",
-            value: "9012",
+            value: "Card ending",
             reason: "is not a value in cards.csv",
             choices: ["Card ending 9012", "Card ending 1234", "Card ending 5678", "2026-01-03", "2026-01-09", "2026-01-04", "2026-01-15", "2026-01-07"],
           },
@@ -571,7 +603,7 @@ describe("a reply as a small model writes it", () => {
   it("keeps the first reply's answers when the second fixes only the refused one", async () => {
     const question = "What is the total amount charged on the card ending 9012?";
     const { run, groups } = await askAbout("cards.csv", CARDS, question, [
-      lines("operation: sum", "column: Amount", "filters: 9012", "group: none"),
+      lines("operation: sum", "column: Amount", "filters: card 9012", "group: none"),
       "filters: Card ending 9012",
     ]);
     expect(run).toMatchObject({
@@ -594,6 +626,369 @@ describe("a reply as a small model writes it", () => {
     const shops = ["shop,amount", 'שופרסל בע"מ,250', "Café,65"].join("\n");
     const quoted = await askAbout("shops.csv", shops, "כמה שילמתי?", [lines("operation: sum", "column: amount", 'filters: שופרסל בע"מ סניף'), "operation: none"]);
     expect(noteOf(quoted.requests[1])).toContain('- filters: "שופרסל בע"מ סניף" is not a value in shops.csv.');
+  });
+});
+
+describe("the replies of a live run (Gemma 2 2B, temperature 0, 2026-12-17), read on the first ask", () => {
+  const HARNESS_PRO_QUESTION = "How many orders are for the product HarnessPro?";
+  const UMBRELLA_QUESTION = "How many trades of UMBRELLA INC are in the file?";
+  const CARD_QUESTION = "What is the total amount charged on the card ending 9012?";
+  const readAtOnce = async (name: string, text: string, question: string, reply: string) => {
+    const asked = await askAbout(name, text, question, [reply]);
+    expect(asked.run).toMatchObject({ outcome: "ran", asks: 1, misses: [] });
+    return asked;
+  };
+  const harnessPro = { document_id: "t", metrics: ["count"], filters: [{ column: "product", op: "=", value: "HarnessPro" }], group_by: ["product"] };
+  // A count of the column the reply names counts the rows with a value there: all 22.
+  const umbrella = {
+    document_id: "t",
+    metrics: ["count"],
+    filters: [
+      { column: 'שם נ"ע', op: "=", value: "UMBRELLA INC" },
+      { column: "מס' בורסה", op: "not_empty" },
+    ],
+    group_by: ['שם נ"ע'],
+  };
+
+  it("case 1: separators at the ends of answers, and the product's value on the column line", async () => {
+    const reply = "operation: count :\ncolumn: 4 product : HarnessPro :\nfilters: none :\ngroup: 4 product;  \n";
+    const { run, groups } = await readAtOnce("sales.csv", SALES, HARNESS_PRO_QUESTION, reply);
+    expect(run?.call?.args).toEqual(harnessPro);
+    expect(groups).toMatchObject([{ key: { product: "HarnessPro" }, count: HARNESS_PRO_ORDERS }]);
+  });
+
+  it("case 1, the second reply of an earlier run, as a first reply: a value and a none word on the filters line", async () => {
+    const reply = "operation: count :\ncolumn: product : HarnessPro :\nfilters: HarnessPro; none :\ngroup: 4 product;";
+    const { run, groups } = await readAtOnce("sales.csv", SALES, HARNESS_PRO_QUESTION, reply);
+    expect(run?.call?.args).toEqual(harnessPro);
+    expect(groups).toMatchObject([{ key: { product: "HarnessPro" }, count: HARNESS_PRO_ORDERS }]);
+  });
+
+  it("case 2: an operation, a column's place and a value, each with other parts", async () => {
+    const reply = "operation: count: none\ncolumn: 2: UMBRELLA INC\nfilters: UMBRELLA INC: none\ngroup: 4: UMBRELLA INC \n";
+    const { run, groups } = await readAtOnce("broker-tax-2025.xls", TRADES, UMBRELLA_QUESTION, reply);
+    expect(run?.call?.args).toEqual(umbrella);
+    expect(groups).toMatchObject([{ key: { 'שם נ"ע': "UMBRELLA INC" }, count: 3 }]);
+  });
+
+  it("case 2, the one line of an earlier run, as a first reply: a line for each field", async () => {
+    const { run, groups } = await readAtOnce("broker-tax-2025.xls", TRADES, UMBRELLA_QUESTION, "operation: count; column: 2; filters: UMBRELLA INC; group: 4");
+    expect(run?.picks).toEqual({ operation: "count", column: "2", filters: ["UMBRELLA INC"], group: "4" });
+    expect(run?.call?.args).toEqual(umbrella);
+    expect(groups).toMatchObject([{ key: { 'שם נ"ע': "UMBRELLA INC" }, count: 3 }]);
+  });
+
+  it("case 3: the one value that holds a filter answer as whole words, and a group line copied from the form", async () => {
+    const reply = "operation: sum\ncolumn: 4\nfilters: 9012 \ngroup: 1 Section; 2 Date; 3 Merchant; none \n";
+    const { run, groups } = await readAtOnce("cards.csv", CARDS, CARD_QUESTION, reply);
+    expect(run?.call?.args).toEqual({ document_id: "t", metrics: ["sum:Amount"], filters: [{ column: "Section", op: "=", value: "Card ending 9012" }] });
+    expect(groups?.[0]?.values["sum:Amount"]).toBe(1273.9);
+  });
+
+  it("case 4, read as before: a filter written with its column, and a group by it", async () => {
+    const { run, groups } = await readAtOnce("sales.csv", SALES, EUROPE_QUESTION, "operation: sum\ncolumn: 6\nfilters: region: Europe\ngroup: 2 region");
+    expect(run?.call?.args).toEqual({
+      document_id: "t",
+      metrics: ["sum:revenue"],
+      filters: [{ column: "region", op: "=", value: "Europe" }],
+      group_by: ["region"],
+    });
+    expect(groups).toMatchObject([{ key: { region: "Europe" }, values: { "sum:revenue": EUROPE_REVENUE } }]);
+  });
+});
+
+describe("an answer read by the choices it names", () => {
+  it("splits a line that holds several fields' lines, only before a field's label", () => {
+    const fields: FormField[] = [{ name: "operation" }, { name: "column" }, { name: "filters", lines: 3, otherLabels: ["region", "quarter"] }, { name: "group" }];
+    expect(readFormReply("operation: count; column: 2; filters: UMBRELLA INC; group: 4", fields)).toEqual({
+      operation: ["count"],
+      column: ["2"],
+      filters: ["UMBRELLA INC"],
+      group: ["4"],
+    });
+    expect(readFormReply("filters: Europe; Q1", fields)).toEqual({ filters: ["Europe; Q1"] });
+    expect(readFormReply("filters: region: Europe; quarter: Q1", fields)).toEqual({ filters: ["region: Europe; quarter: Q1"] });
+    // A column's line is a filter line: another field's label after it starts a line of its own.
+    expect(readFormReply("region: Europe; group: quarter", fields)).toEqual({ filters: ["region: Europe"], group: ["quarter"] });
+  });
+
+  it("reads a column followed by a value of that column as a filter", async () => {
+    const { run, groups } = await askAbout("broker-tax-2025.xls", TRADES, "How many trades of UMBRELLA INC are in the file?", [
+      lines("operation: count", "column: none", "filters: 4: UMBRELLA INC", "group: none"),
+    ]);
+    expect(run).toMatchObject({ outcome: "ran", asks: 1, call: { args: { document_id: "t", metrics: ["count"], filters: [{ column: 'שם נ"ע', op: "=", value: "UMBRELLA INC" }] } } });
+    expect(groups?.[0]?.count).toBe(3);
+  });
+
+  /** A first reply refused, then "operation: none": its misses, and the second ask's note. */
+  const refusedOnce = async (name: string, text: string, question: string, reply: string) => {
+    const { run, requests } = await askAbout(name, text, question, [reply, "operation: none"]);
+    expect(run).toMatchObject({ outcome: "none", asks: 2 });
+    return { misses: run?.misses ?? [], note: noteOf(requests[1]) };
+  };
+
+  it("refuses two choices of a field, and a value the question does not name on another line", async () => {
+    const two = await refusedOnce("sales.csv", SALES, "How many orders are for the product HarnessPro?", lines("operation: count: sum", "column: none", "filters: HarnessPro", "group: none"));
+    expect(two.misses).toEqual([{ ask: 1, field: "operation", value: "count: sum", reason: "is not a choice", choices: ["sum", "count", "average", "min", "max", "none"] }]);
+    const unnamed = await refusedOnce("sales.csv", SALES, EUROPE_QUESTION, lines("operation: sum", "column: revenue: APAC", "filters: Europe", "group: none"));
+    expect(unnamed.misses).toMatchObject([{ ask: 1, field: "column", value: "revenue: APAC", reason: "is not a column" }]);
+  });
+
+  it("refuses part of a value that several values hold, or that the question does not name", async () => {
+    const question = "What is the total amount charged on the card ending 9012?";
+    const several = await refusedOnce("cards.csv", CARDS, question, lines("operation: sum", "column: Amount", "filters: Card", "group: none"));
+    expect(several.misses).toMatchObject([{ ask: 1, field: "filters", value: "Card", reason: "is not a value in cards.csv" }]);
+    expect(several.misses[0]?.choices?.slice(0, 3)).toEqual(["Card ending 9012", "Card ending 1234", "Card ending 5678"]);
+    const other = await refusedOnce("cards.csv", CARDS, question, lines("operation: sum", "column: Amount", "filters: 5678", "group: none"));
+    expect(other.misses).toMatchObject([{ ask: 1, field: "filters", value: "5678", reason: "is not a value in cards.csv" }]);
+    const region = await refusedOnce("sales.csv", SALES, EUROPE_QUESTION, lines("operation: sum", "column: revenue", "filters: North", "group: none"));
+    expect(region.misses).toMatchObject([{ ask: 1, field: "filters", value: "North", reason: "is not a value in sales.csv" }]);
+  });
+
+  it("refuses a filter that is only a column: a column, not a value", async () => {
+    const { misses, note } = await refusedOnce("statement.md", STATEMENT, "מה הסכום הכולל בעמודת חובה?", lines("operation: sum", "column: 3", "filters: 3", "group: none"));
+    expect(misses).toMatchObject([{ ask: 1, field: "filters", value: "3", reason: "is a column, not a value", choices: expect.any(Array) }]);
+    expect(note).toContain('- filters: "3" is a column, not a value. Choose from: ');
+  });
+
+  it("refuses a part it cannot tell from none, a number, and a column with no value of it after", async () => {
+    const orders = ["id,status,amount", "1,Open,10", "2,N/A,20", "3,Closed,30", "4,N/A,5"].join("\n");
+    const none = await refusedOnce("orders.csv", orders, "How many orders have the status N/A?", lines("operation: count", "column: none", "filters: N/A: none"));
+    expect(none.misses).toMatchObject([{ ask: 1, field: "filters", value: "N/A: none" }]);
+    // 650 is a revenue: a number among other parts may be a mark, not a filter.
+    const number = await refusedOnce("sales.csv", SALES, "How many orders are for the product HarnessPro?", lines("operation: count", "filters: HarnessPro: 650"));
+    expect(number.misses).toMatchObject([{ ask: 1, field: "filters", value: "HarnessPro: 650" }]);
+    // Column 1 has no value Europe: "1" may number the line.
+    const numbered = await refusedOnce("sales.csv", SALES, EUROPE_QUESTION, lines("operation: sum", "column: revenue", "filters: 1: Europe"));
+    expect(numbered.misses).toMatchObject([{ ask: 1, field: "filters", value: "1: Europe" }]);
+    // A list of values is read as before: there a number is a value, revenue 650.
+    const listed = await askAbout("sales.csv", SALES, "How many orders are for the product HarnessPro?", [lines("operation: count", "filters: HarnessPro; 650")]);
+    expect(listed.run).toMatchObject({ outcome: "ran", asks: 1, call: { args: { filters: [{ column: "product", value: "HarnessPro" }, { column: "revenue", value: "650" }] } } });
+  });
+
+  const SCORES = ["name,status,group,score", "Ann,Open,A,10", "Bob,Closed,B,20", "Cid,Open,B,30", "Dan,Open,A,40", "Eve,Closed,A,50", "Fay,Open,B,60"].join("\n");
+  const HARNESS_PRO_QUESTION = "How many orders are for the product HarnessPro?";
+
+  it("splits a line only before a field's own name, not before a column named like a field or a value", () => {
+    const fields: FormField[] = [{ name: "operation" }, { name: "column" }, { name: "filters", lines: 3, otherLabels: ["status", "group", "operation", "column 2"] }, { name: "group" }];
+    expect(readFormReply("filters: status: Open; group: B", fields)).toEqual({ filters: ["status: Open; group: B"] });
+    expect(readFormReply("filters: status: Open; operation: Withdrawal", fields)).toEqual({ filters: ["status: Open; operation: Withdrawal"] });
+    expect(readFormReply("status: Open; group: B\ngroup: none", fields)).toEqual({ filters: ["status: Open; group: B"], group: ["none"] });
+    expect(readFormReply("operation: sum; column: score; filters: status: Open; group: B", fields)).toEqual({
+      operation: ["sum"],
+      column: ["score"],
+      filters: ["status: Open; group: B"],
+    });
+    // "Group 2" and "Column 3" are values here, not the group and column fields.
+    expect(readFormReply("filters: Group 1; Group 2: none", fields)).toEqual({ filters: ["Group 1; Group 2: none"] });
+    expect(readFormReply("filters: Europe; Column 3: none", fields)).toEqual({ filters: ["Europe; Column 3: none"] });
+  });
+
+  it("reads a filters line of pairs whose columns are named like fields, as before", async () => {
+    const openInB = { document_id: "t", metrics: ["sum:score"], filters: [{ column: "status", op: "=", value: "Open" }, { column: "group", op: "=", value: "B" }] };
+    for (const reply of [
+      lines("operation: sum", "column: score", "filters: status: Open; group: B", "group: none"),
+      lines("operation: sum", "column: score", "filters: status = Open; Group = B", "group: none"),
+      lines("operation: sum", "column: score", "filters: status: Open; group: B"),
+      "operation: sum; column: score; filters: status: Open; group: B",
+      lines("operation: sum", "column: score", "status: Open; group: B", "group: none"),
+    ]) {
+      const { run, groups } = await askAbout("scores.csv", SCORES, "What is the total score of open items in group B?", [reply]);
+      expect(run).toMatchObject({ outcome: "ran", asks: 1, misses: [], call: { args: openInB } });
+      expect(groups?.[0]?.values["sum:score"]).toBe(90);
+    }
+    const bank = ["date,month,operation,amount", "2026-03-01,March,Deposit,500", "2026-03-02,March,Withdrawal,120", "2026-03-09,March,Withdrawal,80", "2026-04-01,April,Withdrawal,300", "2026-04-03,April,Deposit,900"].join("\n");
+    const march = await askAbout("bank.csv", bank, "What is the total amount of withdrawals in March?", [
+      lines("operation: sum", "column: amount", "filters: month: March; operation: Withdrawal", "group: none"),
+    ]);
+    expect(march.run).toMatchObject({ outcome: "ran", asks: 1, misses: [] });
+    expect(march.groups?.[0]?.values["sum:amount"]).toBe(200);
+    const teams = ["id,group,region,amount", "1,alpha,Europe,10", "2,beta,Europe,20", "3,alpha,APAC,40", "4,alpha,Europe,5", "5,gamma,Europe,100"].join("\n");
+    const alpha = await askAbout("teams.csv", teams, "What is the total amount of group alpha in Europe?", [
+      lines("operation: sum", "column: amount", "filters: region: Europe; group: alpha", "group: none"),
+    ]);
+    expect(alpha.run).toMatchObject({ outcome: "ran", asks: 1, misses: [] });
+    expect(alpha.groups?.[0]?.values["sum:amount"]).toBe(15);
+    const spent = ["Date,Operation,Category,Amount", "2026-01-02,Withdrawal,Food,30", "2026-01-03,Deposit,Salary,5000", "2026-01-05,Withdrawal,Rent,1200", "2026-01-09,Withdrawal,Food,45", "2026-01-11,Deposit,Food,12"].join("\n");
+    const food = await askAbout("bank.csv", spent, "How much did I spend on Food withdrawals?", [
+      lines("operation: sum", "column: Amount", "filters: Category: Food; Operation: Withdrawal", "group: none"),
+    ]);
+    expect(food.run).toMatchObject({ outcome: "ran", asks: 1, misses: [] });
+    expect(food.groups?.[0]?.values["sum:Amount"]).toBe(75);
+    // Columns named as headerNames names empty header cells.
+    const grid = ["Column 1,Column 2,Column 3", "A,B,10", "A,C,20", "B,B,30", "A,B,40"].join("\n");
+    const cells = await askAbout("grid.csv", grid, "How many rows have A in Column 1 and B in Column 2?", [
+      lines("operation: count", "column: none", "filters: Column 1: A; Column 2: B", "group: none"),
+    ]);
+    expect(cells.run).toMatchObject({ outcome: "ran", asks: 1, misses: [], call: { args: { metrics: ["count"], filters: [{ column: "Column 1", value: "A" }, { column: "Column 2", value: "B" }] } } });
+    expect(cells.groups?.[0]?.count).toBe(2);
+  });
+
+  it("reads values named like a field after a \";\" as one filters answer", async () => {
+    const trial = ["patient,cohort,dose", "1,Group 1,10", "2,Group 2,20", "3,Group 1,10", "4,Group 3,30", "5,Group 2,20", "6,Group 2,25"].join("\n");
+    const { run, groups } = await askAbout("trial.csv", trial, "How many patients are in Group 1 and Group 2?", [lines("operation: count", "column: none", "filters: Group 1; Group 2: none")]);
+    expect(run).toMatchObject({ outcome: "ran", asks: 1, misses: [], call: { args: { metrics: ["count"], group_by: ["cohort"] } } });
+    expect(groups).toEqual(expect.arrayContaining([expect.objectContaining({ key: { cohort: "Group 1" }, count: 2 }), expect.objectContaining({ key: { cohort: "Group 2" }, count: 3 })]));
+  });
+
+  it("leaves out a form line copied with separators at its end, as an exact copy", async () => {
+    const invoice = ["# Invoice", "", "| Item | Qty | Amount |", "| --- | --- | --- |", "| Pens | 10 | 25.00 |", "| Paper | 5 | 40.00 |", "| Ink | 2 | 35.00 |", "| **Total** | 17 | 100.00 |"].join("\n");
+    for (const group of ["1 Item; none :", "1 Item; none;", "1 Item; none."]) {
+      const { run, groups } = await askAbout("invoice.md", invoice, "What is the total amount of the invoice?", [lines("operation: sum", "column: 3 Amount", "filters: none", `group: ${group}`)]);
+      expect(run).toMatchObject({ outcome: "ran", asks: 1 });
+      expect(run?.call?.args).not.toHaveProperty("group_by");
+      expect(groups).toMatchObject([{ values: { "sum:Amount": 100 } }]);
+    }
+    const teams = await askAbout("teams.csv", "team,tickets\nalpha,12\nbeta,7\ngamma,5", "How many tickets are there in total?", [
+      "operation: sum :\ncolumn: 2 tickets :\nfilters: none :\ngroup: 1 team; none;",
+    ]);
+    expect(teams.run).toMatchObject({ outcome: "ran", asks: 1, call: { args: { document_id: "t", metrics: ["sum:tickets"] } } });
+    expect(teams.run?.call?.args).not.toHaveProperty("group_by");
+    expect(teams.groups?.[0]?.values["sum:tickets"]).toBe(24);
+    const europe = await askAbout("sales.csv", SALES, EUROPE_QUESTION, ["operation: sum :\ncolumn: 6 revenue :\nfilters: Europe :\n  quarter: Q1; Q2; Q3; Q4 :\ngroup: none :"]);
+    expect(europe.run).toMatchObject({ outcome: "ran", asks: 1 });
+    expect(europe.run?.call?.args).toEqual({ document_id: "t", metrics: ["sum:revenue"], filters: [{ column: "region", op: "=", value: "Europe" }] });
+    expect(europe.groups?.[0]?.values["sum:revenue"]).toBe(EUROPE_REVENUE);
+  });
+
+  const VISITS = [
+    "id,patient,doctor,date,time,room,fee,paid,minutes",
+    "1,Ann,Dr A,2026-01-01,9:15,R1,100,yes,15",
+    "2,Bob,Dr B,2026-01-01,9:15,R2,120,yes,30",
+    "3,Cid,Dr A,2026-01-02,9:15,R1,100,no,45",
+    "4,Dan,Dr C,2026-01-02,10:30,R3,90,yes,15",
+    "5,Eve,Dr B,2026-01-03,10:30,R2,120,yes,20",
+    "6,Fay,Dr C,2026-01-03,11:00,R3,90,no,25",
+    "7,Gil,Dr A,2026-01-04,11:00,R1,100,yes,35",
+  ].join("\n");
+
+  it("reads a value or a column with a separator in it whole: a time, a dashed name", async () => {
+    for (const filters of ["9:15: none", "9:15; none", "none; 9:15"]) {
+      const { run, groups } = await askAbout("visits.csv", VISITS, "How many visits were at 9:15?", [lines("operation: count", "column: none", `filters: ${filters}`, "group: none")]);
+      expect(run).toMatchObject({ outcome: "ran", asks: 1, misses: [], call: { args: { document_id: "t", metrics: ["count"], filters: [{ column: "time", op: "=", value: "9:15" }] } } });
+      expect(groups?.[0]?.count).toBe(3);
+    }
+    const plans = ["plan,billing,seats", "Pro,Monthly,5", "Pro,Annual,7", "Pro - Annual,Annual,10", "Pro - Annual,Annual,20", "Team,Monthly,3", "Team,Annual,4"].join("\n");
+    for (const filters of ["Pro - Annual; none", "Pro - Annual: none"]) {
+      const { run, groups } = await askAbout("plans.csv", plans, "How many seats are on the Pro - Annual plan?", [lines("operation: sum", "column: seats", `filters: ${filters}`, "group: none")]);
+      expect(run).toMatchObject({ outcome: "ran", asks: 1, misses: [], call: { args: { filters: [{ column: "plan", op: "=", value: "Pro - Annual" }] } } });
+      expect(groups?.[0]?.values["sum:seats"]).toBe(30);
+    }
+    const fx = ["id,Amount,Amount - USD,Currency", "1,100,110,EUR", "2,50,50,USD", "3,200,220,EUR", "4,30,30,USD"].join("\n");
+    const usd = await askAbout("fx.csv", fx, "What is the total Amount - USD of the payments, in USD?", [lines("operation: sum", "column: Amount - USD: none", "filters: none", "group: none")]);
+    expect(usd.run).toMatchObject({ outcome: "ran", asks: 1, misses: [], call: { args: { document_id: "t", metrics: ["sum:Amount - USD"] } } });
+    expect(usd.groups?.[0]?.values["sum:Amount - USD"]).toBe(410);
+  });
+
+  it("refuses a column's place followed by a number: it may be a time", async () => {
+    const spaced = await refusedOnce("visits.csv", VISITS, "How many visits were at 9:15?", lines("operation: count", "column: none", "filters: 9: 15", "group: none"));
+    expect(spaced.misses).toMatchObject([{ ask: 1, field: "filters", value: "9: 15", reason: "is not a value in visits.csv" }]);
+    // By its name, the column and a number after it are a filter.
+    const named = await askAbout("visits.csv", VISITS, "How many visits took 15 minutes?", [lines("operation: count", "column: none", "filters: minutes: 15", "group: none")]);
+    expect(named.groups?.[0]?.count).toBe(2);
+  });
+
+  it("reads a value made of separators as written, and refuses it when it is no value", async () => {
+    const adult = ["id,workclass,hours", "1,Private,40", "2,?,20", "3,Private,45", "4,?,10", "5,Self-emp,50"].join("\n");
+    for (const reply of [lines("operation: count", "column: none", "filters: ?", "group: none"), "operation: count; column: none; filters: ?; group: none"]) {
+      const { run, groups } = await askAbout("adult.csv", adult, "How many people have an unknown workclass?", [reply]);
+      expect(run).toMatchObject({ outcome: "ran", asks: 1, call: { args: { document_id: "t", metrics: ["count"], filters: [{ column: "workclass", op: "=", value: "?" }] } } });
+      expect(groups?.[0]?.count).toBe(2);
+    }
+    const none = await refusedOnce("sales.csv", SALES, EUROPE_QUESTION, lines("operation: sum", "column: revenue", "filters: ?", "group: none"));
+    expect(none.misses).toMatchObject([{ ask: 1, field: "filters", value: "?", reason: "is not a value in sales.csv" }]);
+  });
+
+  it("reads a none word with a separator at its end as none, even where None is a value", async () => {
+    const orders = ["id,status,amount", "1,Open,10", "2,N/A,20", "3,Closed,30", "4,N/A,5", "5,None,7"].join("\n");
+    for (const filters of ["none;", "none :"]) {
+      const { run, groups } = await askAbout("orders.csv", orders, "How many orders are there?", [lines("operation: count", "column: none", `filters: ${filters}`, "group: none")]);
+      expect(run).toMatchObject({ outcome: "ran", asks: 1, call: { args: { document_id: "t", metrics: ["count"] } } });
+      expect(groups?.[0]?.count).toBe(5);
+    }
+  });
+
+  it("reads parts between each separator, and a value on the operation line", async () => {
+    for (const column of ["4 product | HarnessPro", "product, HarnessPro", "product - HarnessPro", "product — HarnessPro", "product – HarnessPro"]) {
+      const { run, groups } = await askAbout("sales.csv", SALES, HARNESS_PRO_QUESTION, [lines("operation: count", `column: ${column}`, "filters: none", "group: none")]);
+      expect(run).toMatchObject({ outcome: "ran", asks: 1, misses: [], call: { args: { filters: expect.arrayContaining([{ column: "product", op: "=", value: "HarnessPro" }]) } } });
+      expect(groups?.[0]?.count).toBe(HARNESS_PRO_ORDERS);
+    }
+    for (const filters of ["HarnessPro | none", "HarnessPro, none", "HarnessPro - none"]) {
+      const { run } = await askAbout("sales.csv", SALES, HARNESS_PRO_QUESTION, [lines("operation: count", "column: none", `filters: ${filters}`, "group: none")]);
+      expect(run).toMatchObject({ outcome: "ran", asks: 1, misses: [], call: { args: { metrics: ["count"], filters: [{ column: "product", op: "=", value: "HarnessPro" }] } } });
+    }
+    const operation = await askAbout("sales.csv", SALES, HARNESS_PRO_QUESTION, [lines("operation: count: HarnessPro", "column: none", "filters: none", "group: none")]);
+    expect(operation.run).toMatchObject({ outcome: "ran", asks: 1, misses: [], call: { args: { metrics: ["count"], filters: [{ column: "product", op: "=", value: "HarnessPro" }] } } });
+    expect(operation.groups?.[0]?.count).toBe(HARNESS_PRO_ORDERS);
+  });
+
+  it("joins a value on another line to the filters, and refuses a number or a value of two columns there", async () => {
+    // A second value of a filter's column: grouped by it, as two filter lines are.
+    const both = await askAbout("sales.csv", SALES, "What is the total revenue for the Europe and APAC regions?", [lines("operation: sum", "column: revenue: APAC", "filters: Europe", "group: none")]);
+    expect(both.run).toMatchObject({ outcome: "ran", asks: 1, misses: [], call: { args: { metrics: ["sum:revenue"], group_by: ["region"] } } });
+    const number = await refusedOnce("sales.csv", SALES, "What is the total revenue of the HarnessPro orders of 650?", lines("operation: sum", "column: revenue: 650", "filters: HarnessPro", "group: none"));
+    expect(number.misses).toMatchObject([{ ask: 1, field: "column", value: "revenue: 650", reason: "is not a column" }]);
+    const routes = ["from,to,km", "Paris,London,340", "London,Paris,340", "Paris,Rome,1100"].join("\n");
+    const two = await refusedOnce("routes.csv", routes, "How many km of the routes are from London?", lines("operation: sum", "column: km: London", "filters: none", "group: none"));
+    expect(two.misses).toMatchObject([{ ask: 1, field: "column", value: "km: London", reason: "is not a column" }]);
+  });
+
+  it("reads part of one value only as whole words of 3 characters or more", async () => {
+    const shops = ["shop,amount", 'שופרסל בע"מ,250', "Café,65", "Central Market,40", "Unit 9012B,15", "Unit 12,30"].join("\n");
+    const hebrew = await askAbout("shops.csv", shops, 'כמה שילמתי בשופרסל בע"מ?', [lines("operation: sum", "column: amount", "filters: שופרסל: none", "group: none")]);
+    expect(hebrew.run).toMatchObject({ outcome: "ran", asks: 1, misses: [], call: { args: { filters: [{ column: "shop", op: "=", value: 'שופרסל בע"מ' }] } } });
+    expect(hebrew.groups?.[0]?.values["sum:amount"]).toBe(250);
+    const central = await askAbout("shops.csv", shops, "How much did I pay at Central Market?", [lines("operation: sum", "column: amount", "filters: Central: none", "group: none")]);
+    expect(central.groups?.[0]?.values["sum:amount"]).toBe(40);
+    for (const [question, filter] of [
+      ["How much did I pay at Unit 9012B?", "9012"],
+      ["How much did I pay at Café?", "Caf"],
+      ["How much did I pay at Unit 12?", "12"],
+    ] as const) {
+      const refused = await refusedOnce("shops.csv", shops, question, lines("operation: sum", "column: amount", `filters: ${filter}`, "group: none"));
+      expect(refused.misses).toMatchObject([{ ask: 1, field: "filters", value: filter, reason: "is not a value in shops.csv" }]);
+    }
+  });
+
+  it("finds the table of a reply by its answers as written first", async () => {
+    const store = new MemoryDocumentStore();
+    await store.put(await ingestDocument({ id: "costs", name: "costs.csv", text: COSTS }));
+    await store.put(await ingestDocument({ id: "budget", name: "budget.csv", text: "team,cost\nalpha team,5000\nbeta team,3000" }));
+    const scripted = scriptedModel([{ text: lines("operation: sum", "column: cost", "filters: alpha", "group: none") }, { text: "Done." }], { capabilities: CAPABILITIES });
+    // "alpha team" holds "alpha" and the question names it, but costs.csv has "alpha" as written.
+    const result = await askWithHarness({ store, model: scripted.model, documentIds: ["costs", "budget"], messages: user("What did the alpha team cost in total?") });
+    expect(scripted.left()).toBe(0);
+    expect(result.skills?.[0]).toMatchObject({
+      outcome: "ran",
+      asks: 1,
+      misses: [],
+      call: { args: { document_id: "costs", metrics: ["sum:cost"], filters: [{ column: "team", op: "=", value: "alpha" }] } },
+    });
+    const round = scripted.requests.map((record) => record.request).flatMap(toolRounds).find((each) => each.calls[0]?.id === "skill_1");
+    expect((round?.answers[0]?.result.groups as Array<{ values: Record<string, number> }>)[0]?.values["sum:cost"]).toBe(2100);
+  });
+
+  it("reads the rows once in a check, with the values on the operation, column and group lines", async () => {
+    const regions = ["Europe", "APAC", "LATAM"];
+    const rows = ["id,customer,region,quarter,product,channel,amount"];
+    for (let at = 0; at < 120; at++) {
+      rows.push(`${at + 1},Customer ${at + 1},${regions[at % 3]},Q${(at % 4) + 1},${at % 2 ? "EdgeGateway" : "HarnessPro"},${at % 5 ? "Partner" : "Direct"},${10 + at}`);
+    }
+    const stored = await ingestDocument({ id: "t", name: "orders.csv", text: rows.join("\n") });
+    let reads = 0;
+    const counted: StoredDocument = {
+      ...stored,
+      get text() {
+        reads++;
+        return stored.text;
+      },
+    };
+    const made = tableForm(BUILTIN_SKILLS[0]!, formTables([counted]), "What is the total amount for Europe, Q1, HarnessPro and Direct?", () => true);
+    const answers = readFormReply(lines("operation: sum: Europe", "column: amount: Q1", "filters: none", "group: 6 channel: Direct"), made.form!.fields)!;
+    reads = 0;
+    expect(made.check(answers)).toHaveProperty("picks");
+    expect(reads).toBe(1);
   });
 });
 

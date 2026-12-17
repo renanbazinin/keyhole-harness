@@ -337,6 +337,56 @@ function readJson(text: string, fields: readonly FormField[]): FormAnswers | und
 /** A reply as read: its answers, and its other "label: answer" lines, which named no field. */
 type ReadReply = { answers: FormAnswers; unread: string[] };
 
+/** The field a line's label names, by its name or one of its other labels. */
+function fieldOfLine(fields: readonly FormField[], line: string): FormField | undefined {
+  const parts = labeled(line);
+  if (!parts) return undefined;
+  const key = labelKey(parts.label);
+  return fieldOf(fields, key) ?? otherOf(fields, key);
+}
+
+/**
+ * The field a segment of a line starts: the field its label names by the field's own name (an "s"
+ * more or less) or as "<name> by". Not a label that is one of the other labels of the field the line
+ * is in ("group" for a filters line, when a column is named group): "group: B" is then a filter. Not a
+ * field's name with a number ("Group 2"), which may be a value.
+ */
+function startOf(fields: readonly FormField[], segment: string, current: FormField): FormField | undefined {
+  const parts = labeled(segment.trim());
+  if (!parts) return undefined;
+  const key = labelKey(parts.label);
+  if (current.otherLabels?.some((label) => labelKey(label) === key)) return undefined;
+  const named = (text: string) => fields.find((field) => names(field, text));
+  const [first, ...rest] = key.split(/[\s_-]+/);
+  return named(key) ?? (rest.length === 1 && rest[0] === "by" ? named(first!) : undefined);
+}
+
+/**
+ * A line that holds the lines of several fields, as "operation: count; column: 2; group: 4": one line
+ * for each, split before each ";" that a field's label and a colon or "=" follow (startOf), when one of
+ * them is another field's. A line such as "filters: Europe; Q1" or "filters: region: Europe; quarter:
+ * Q1" is one line, and so is "filters: status: Open; group: B" when a column is named group.
+ */
+function linesOf(line: string, fields: readonly FormField[]): string[] {
+  const segments = line.split(";");
+  const own = segments.length > 1 ? fieldOfLine(fields, line) : undefined;
+  if (!own) return [line];
+  const lines = [segments[0]!.trim()];
+  let current = own;
+  let other = false;
+  for (const segment of segments.slice(1)) {
+    const field = startOf(fields, segment, current);
+    if (!field) {
+      lines[lines.length - 1] += `;${segment}`;
+      continue;
+    }
+    lines.push(segment.trim());
+    current = field;
+    if (field !== own) other = true;
+  }
+  return other ? lines : [line];
+}
+
 function readReply(text: string, fields: readonly FormField[]): ReadReply | undefined {
   const json = readJson(text, fields);
   if (json) return { answers: json, unread: [] };
@@ -351,39 +401,42 @@ function readReply(text: string, fields: readonly FormField[]): ReadReply | unde
     const visible = removeInvisible(raw);
     if (!visible.trim()) continue;
     const indent = visible.length - visible.trimStart().length;
-    const { text: line, marked } = bareLine(visible);
-    const parts = labeled(line);
-    const key = parts ? labelKey(parts.label) : "";
-    const field = parts ? fieldOf(fields, key) : undefined;
-    if (field && parts) {
-      found = true;
-      const items = answersOn(parts.answer).filter(Boolean);
-      opened(answers, field);
-      add(answers, field, items);
-      open = { field, indent, empty: items.length === 0 };
-      continue;
+    const { text: whole, marked } = bareLine(visible);
+    for (const line of linesOf(whole, fields)) {
+      const parts = labeled(line);
+      const key = parts ? labelKey(parts.label) : "";
+      const field = parts ? fieldOf(fields, key) : undefined;
+      if (field && parts) {
+        found = true;
+        const items = answersOn(parts.answer).filter(Boolean);
+        opened(answers, field);
+        add(answers, field, items);
+        open = { field, indent, empty: items.length === 0 };
+        continue;
+      }
+      const other = parts ? otherOf(fields, key) : undefined;
+      if (other && parts) {
+        add(answers, other, [`${parts.label.replace(LABEL_EDGES, "")}: ${unwrapped(parts.answer)}`]);
+        continue;
+      }
+      const several = open !== undefined && (open.field.lines ?? 1) > 1;
+      if (open && (open.empty || (several && (marked || indent > open.indent)))) {
+        add(answers, open.field, answersOn(line));
+        if (!several) open = undefined;
+        continue;
+      }
+      if (parts && parts.answer.trim()) unread.push(line);
     }
-    const other = parts ? otherOf(fields, key) : undefined;
-    if (other && parts) {
-      add(answers, other, [`${parts.label.replace(LABEL_EDGES, "")}: ${unwrapped(parts.answer)}`]);
-      continue;
-    }
-    const several = open !== undefined && (open.field.lines ?? 1) > 1;
-    if (open && (open.empty || (several && (marked || indent > open.indent)))) {
-      add(answers, open.field, answersOn(line));
-      if (!several) open = undefined;
-      continue;
-    }
-    if (parts && parts.answer.trim()) unread.push(line);
   }
   return found ? { answers, unread } : undefined;
 }
 
 /**
  * The answers of a reply: its "field: answer" lines (or "field = answer", or a JSON object), without
- * list marks and markup, the field's name in any case. A field of several lines also takes the lines
- * under it, and the lines of its other labels. Other lines are left out. undefined when no line names
- * a field.
+ * list marks and markup, the field's name in any case. A line that holds the lines of several fields
+ * ("operation: count; column: 2") is read as one line for each. A field of several lines also takes
+ * the lines under it, and the lines of its other labels. Other lines are left out. undefined when no
+ * line names a field.
  */
 export function readFormReply(text: string, fields: readonly FormField[]): FormAnswers | undefined {
   return readReply(text, fields)?.answers;
