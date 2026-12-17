@@ -109,6 +109,9 @@ export type ModelRequest = {
    *  (WebLLM: `enable_thinking: false`) and says so in `capabilities.switchesThinkingOff`; an adapter
    *  that cannot ignores it. */
   thinking?: "off";
+  /** "form": a short request a plugin sends before the loop's first one (askForm), whose reply is a
+   *  few "field: answer" lines. Absent on the loop's own requests. */
+  purpose?: "form";
 };
 
 export type ModelUsage = {
@@ -215,7 +218,8 @@ export type HarnessConfig = {
   contextTokens?: number;
   /** Most model turns for one question. Default 8. */
   maxTurns?: number;
-  /** Most tool calls run from one reply. Default 8. */
+  /** Most tool calls run from one reply. Default 8. The plugins' first calls (QuestionHooks.firstCalls)
+   *  all run. */
   callsPerTurn?: number;
   /** How many of the latest tool rounds keep their full results. Default 2. */
   keepFullRounds?: number;
@@ -387,6 +391,12 @@ export type QuestionContext = {
   contextTokens: number;
   /** The text of the latest user message. */
   userText: string;
+  /** The question's messages: the earlier turns of the chat too. A frozen copy, to read only. */
+  messages?: readonly ChatMessage[];
+  /** The most turns the loop takes for this question. */
+  maxTurns?: number;
+  /** What the loop's estimates start out multiplied by (HarnessConfig.tokenScale, else the adapter's). */
+  tokenScale?: number;
   signal?: AbortSignal;
   /** Sends an event of the plugin's own to the caller, in order with the loop's events. */
   emit(event: PluginEvent): void;
@@ -401,7 +411,8 @@ export type QuestionHooks = {
   context?(): ContextBlock[];
   /** Tool calls the loop makes in the model's place, as turn 1, before the model's first request: for
    *  a step a small model is known to skip. Called once, after `context`; not used when the loop has
-   *  no tools or only one turn. */
+   *  no tools or only one turn. The first calls of every plugin run together in turn 1, in plugin
+   *  order, however many there are: callsPerTurn does not hold them. */
   firstCalls?(): ToolCall[];
   /** Called for every tool call that got an answer (run, answered from an earlier call, or refused as
    *  malformed), before its tool_call_end event. Every plugin sees every call. Not called for calls

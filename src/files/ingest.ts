@@ -2,6 +2,7 @@ import { buildCsvProfile, buildLogProfile, buildOutline, looksLikeCode, looksLik
 import { resolveBudget } from "./budget.js";
 import { planDocuments } from "./plan.js";
 import { MemoryDocumentStore } from "./store.js";
+import { buildTableProfiles, hasPipeRow } from "./tables.js";
 import { estimateTokens, textSizes } from "../core/tokens.js";
 import { LineIndex, normalizeText, splitLines, wrapLongLines } from "../core/text-utils.js";
 import type {
@@ -13,6 +14,7 @@ import type {
   DocumentPlan,
   DocumentStore,
   StoredDocument,
+  TableProfile,
 } from "./types.js";
 
 export type IngestInput = {
@@ -147,7 +149,9 @@ export async function ingestDocument(input: IngestInput): Promise<StoredDocument
   const logProfile = format === "log" || (format === "jsonl" && looksLikeLog(lines))
     ? buildLogProfile(lines)
     : undefined;
-  const csvProfile = format === "csv" ? buildCsvProfile(lines) : undefined;
+  const csvProfile = format === "csv" ? buildCsvProfile(lines, continued) : undefined;
+  // aggregate_table reads pipe tables in any file that is not a CSV.
+  const tables = format === "csv" ? undefined : buildTableProfiles(lines, continued);
 
   const meta: DocumentMeta = {
     id: input.id ?? makeDocumentId(input.name),
@@ -165,6 +169,7 @@ export async function ingestDocument(input: IngestInput): Promise<StoredDocument
     outline,
     ...(logProfile ? { logProfile } : {}),
     ...(csvProfile ? { csvProfile } : {}),
+    ...tableFields(tables),
     previewLines: lines.slice(0, 25),
     createdAt: new Date().toISOString(),
   };
@@ -174,6 +179,43 @@ export async function ingestDocument(input: IngestInput): Promise<StoredDocument
     text,
     lineStarts: Array.from(lineIndex.starts),
   };
+}
+
+/** A meta's table fields: the profiles kept, and the count when there are more tables. */
+function tableFields(found: { tables: TableProfile[]; count: number } | undefined): Pick<DocumentMeta, "tables" | "tableCount"> {
+  if (!found || found.tables.length === 0) return {};
+  return { tables: found.tables, ...(found.count > found.tables.length ? { tableCount: found.count } : {}) };
+}
+
+/** Metas profiled again, by the stored meta: a store may hand out a new copy of a document each time. */
+const profiled = new WeakMap<DocumentMeta, DocumentMeta>();
+
+/**
+ * A file as this version profiles it. A file stored by an older version has a CSV profile without
+ * its values, or no table profiles though it has a line of a pipe table: those are made again from
+ * its text, once per stored meta.
+ */
+export function withTableProfiles(document: StoredDocument): StoredDocument {
+  const { meta } = document;
+  const stale =
+    meta.format === "csv"
+      ? meta.csvProfile !== undefined && meta.csvProfile.headerLine === undefined
+      : meta.tables === undefined && hasPipeRow(document.text);
+  if (!stale) return document;
+  let next = profiled.get(meta);
+  if (!next) {
+    const lines = splitLines(document.text);
+    next = meta;
+    if (meta.format === "csv") {
+      const csvProfile = buildCsvProfile(lines, meta.lineSplits);
+      if (csvProfile) next = { ...meta, csvProfile };
+    } else {
+      const fields = tableFields(buildTableProfiles(lines, meta.lineSplits));
+      if (fields.tables) next = { ...meta, ...fields };
+    }
+    profiled.set(meta, next);
+  }
+  return next === meta ? document : { ...document, meta: next };
 }
 
 /**
@@ -211,7 +253,7 @@ export function createBrowserFiles(
       const docs: StoredDocument[] = [];
       for (const id of documentIds) {
         const doc = await store.get(id);
-        if (doc) docs.push(doc);
+        if (doc) docs.push(withTableProfiles(doc));
       }
       return planDocuments(docs, resolved);
     },

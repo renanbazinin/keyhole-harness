@@ -15,6 +15,7 @@ import { estimateTokens } from "../core/tokens.js";
 import type { ModelMessage, ModelReply, ModelTextMessage, ModelUsage, ToolStepRecord, ToolTurn } from "../core/types.js";
 import { resolveBudget } from "./budget.js";
 import { checkCitations } from "./citations.js";
+import { withTableProfiles } from "./ingest.js";
 import { mergeRanges } from "./masking.js";
 import { planDocuments } from "./plan.js";
 import type {
@@ -51,7 +52,7 @@ export async function askRaw(options: AskOptions): Promise<AskResult> {
   const docs: StoredDocument[] = [];
   for (const id of new Set(documentIds)) {
     const doc = await store.get(id);
-    if (doc) docs.push(doc);
+    if (doc) docs.push(withTableProfiles(doc));
   }
   const namesById: Record<string, string> = Object.fromEntries(
     docs.map((d) => [d.meta.id, d.meta.name]),

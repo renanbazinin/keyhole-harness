@@ -51,6 +51,7 @@ export function askWithHarness(options: AskOptions): Promise<AskResult> {
           maxWholeDocumentReads: options.limits?.wholeDocumentReads,
           extraTools: options.extraTools,
           ...(more.length > 0 ? { sources: true } : {}),
+          ...(options.skills !== undefined ? { skills: options.skills } : {}),
         }),
         ...more,
       ],

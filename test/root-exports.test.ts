@@ -129,7 +129,32 @@ export type FrozenTypes = [
 const ADDED: Record<string, string> = {
   detectRepetition: "function",
   trimRepeatedTail: "function",
+  buildTableProfiles: "function",
+  hasTable: "function",
+  isTable: "function",
+  resolveColumn: "function",
+  valueKey: "function",
+  withTableProfiles: "function",
+  answerRoomFor: "function",
+  requestTokensFor: "function",
+  askForm: "function",
+  formFits: "function",
+  formOutputTokens: "function",
+  formText: "function",
+  readFormReply: "function",
+  FORM_SYSTEM: "string",
+  parseSkill: "function",
+  BUILTIN_SKILLS: "object",
+  TABLE_NUMBER_SKILL: "string",
 };
+
+// Types added after the seed. One that goes missing fails the type check.
+export type AddedTypes = [
+  root.TableProfile, root.ColumnRef, root.DatePart,
+  root.Form, root.FormAnswers, root.FormCheck<unknown>, root.FormField, root.FormMiss, root.FormQuestion,
+  root.FormResult<unknown>, root.FormSkip, root.Skill, root.SkillField, root.SkillMiss, root.SkillRun,
+  root.SkillSource, root.SkillStep,
+];
 
 const typesOf = (names: Record<string, string>) =>
   Object.fromEntries(Object.keys(names).map((name) => [name, typeof (root as Record<string, unknown>)[name]]));

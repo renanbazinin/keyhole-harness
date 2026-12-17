@@ -14,8 +14,11 @@ import type {
 import { resolveBudget } from "./budget.js";
 import { checkCitations } from "./citations.js";
 import { evidenceOf, mergeRanges, stubResult } from "./masking.js";
-import { ingestDocument } from "./ingest.js";
-import { canBeReadWhole, planDocuments, renderCard, renderToolGuide, TABLE_FORMATS } from "./plan.js";
+import { ingestDocument, withTableProfiles } from "./ingest.js";
+import { canBeReadWhole, cardTableTokens, planDocuments, renderCard, renderToolGuide } from "./plan.js";
+import { BUILTIN_SKILLS } from "./skills/builtin.js";
+import { runSkills } from "./skills/run.js";
+import { hasTable } from "./tables.js";
 import {
   alreadyShown,
   BUILTIN_DECLARATIONS,
@@ -34,6 +37,8 @@ import type {
   DocumentStore,
   Evidence,
   HarnessEvent,
+  Skill,
+  SkillRun,
   StoredDocument,
   TurnBudgetSnapshot,
 } from "./types.js";
@@ -71,8 +76,15 @@ export function files(options: {
    *  window, such as a web page. Each text comes back as a card and is read with the file tools,
    *  which are then offered from the start. The texts are kept in memory for the question only. */
   sources?: boolean;
+  /** The skills it runs before the first request (BUILTIN_SKILLS by default); false: none. */
+  skills?: false | readonly Skill[];
 }): Plugin {
-  const begin = (question: QuestionContext, budget: Budget, docs: StoredDocument[]): QuestionHooks => {
+  const skills = options.skills === false ? [] : (options.skills ?? BUILTIN_SKILLS);
+  const begin = (
+    question: QuestionContext,
+    budget: Budget,
+    docs: StoredDocument[],
+  ): { hooks: QuestionHooks; startSkills(): Promise<void> } => {
     const { model } = question;
     const emit = (event: HarnessEvent) => question.emit(event);
 
@@ -101,7 +113,8 @@ export function files(options: {
     const rawDocumentsTokens = plan.totalDocumentTokens;
     const evidence: Evidence[] = [];
 
-    const hasTables = docs.some((d) => TABLE_FORMATS.has(d.meta.format));
+    // By content: a CSV profile or a pipe table, in a file of any format.
+    const hasTables = docs.some((d) => hasTable(d.meta));
     const canWholeRead =
       options.wholeDocumentAnalysis !== false &&
       typeof model.generateText === "function" &&
@@ -141,7 +154,7 @@ export function files(options: {
               await toolSet.addSource(doc);
               namesById[id] = source.name;
               if (source.kind === "web") webIds.add(id);
-              return { id, card: renderCard(doc.meta, doc.meta.previewLines, "not_offered") };
+              return { id, card: renderCard(doc.meta, doc.meta.previewLines, "not_offered", cardTableTokens(budget)) };
             },
             async delete(id) {
               await toolSet.removeSource(id);
@@ -205,12 +218,34 @@ export function files(options: {
       if (!declared.has(declaration.name)) tools.push(definition(declaration, true));
     }
 
+    // The skills, asked before the first request: for a question with a file that is a table, when the
+    // loop has a turn for the call and aggregate_table is the file tool's own. One that ran gives the
+    // loop its call as turn 1, and its body for the system text.
+    let skillRuns: SkillRun[] = [];
+    let skillCall: ToolCall | undefined;
+    let skillBody: string | undefined;
+    const startSkills = async (): Promise<void> => {
+      const last = question.messages?.at(-1);
+      if (skills.length === 0 || !question.userText.trim() || (last && last.role !== "user")) return;
+      if ((question.maxTurns ?? 2) < 2 || !declared.has(TOOL_NAMES.aggregate)) return;
+      if (options.extraTools?.some((extra) => extra.declaration.name === TOOL_NAMES.aggregate)) return;
+      try {
+        const outcome = await runSkills(question, docs, skills);
+        skillRuns = outcome.runs;
+        skillCall = outcome.call;
+        skillBody = outcome.body;
+      } catch {
+        // A skill that failed is left out, and the question runs without it. An abort is thrown.
+        question.signal?.throwIfAborted();
+      }
+    };
+
     const inlineBlocksText = plan.inline.map((m) => plan.cards[m.id] ?? "").filter(Boolean).join("\n\n");
     const cardBlocksText = plan.searchable.map((m) => plan.cards[m.id] ?? "").filter(Boolean).join("\n\n");
     const inlineDocsTokensBase = estimateTokens(inlineBlocksText);
     const docCardsTokensBase = estimateTokens(cardBlocksText);
 
-    return {
+    const hooks: QuestionHooks = {
       tools,
       ...(sources ? { sources } : {}),
       context(): ContextBlock[] {
@@ -231,10 +266,12 @@ export function files(options: {
         });
         return [
           { placement: "system", text: guide },
+          ...(skillBody ? [{ placement: "system" as const, text: skillBody }] : []),
           { placement: "first-user", text: inlineBlocksText },
           { placement: "first-user", text: cardBlocksText },
         ];
       },
+      firstCalls: () => (skillCall ? [skillCall] : []),
       afterToolCall(call, result) {
         // A tool that brings a passage of a stored text with it (web_fetch's `found`) showed those lines.
         const shown =
@@ -324,9 +361,11 @@ export function files(options: {
           finalSentTokens: result.finalSentTokens,
           savingsPercent: lastSnap?.savingsPercent ?? 0,
           tokenScale: result.tokenScale,
+          ...(skillRuns.length > 0 ? { skills: skillRuns } : {}),
         };
       },
     };
+    return { hooks, startSkills };
   };
 
   return {
@@ -340,14 +379,27 @@ export function files(options: {
         );
       const ids = new Set(options.documentIds);
       // With no file to load nothing is awaited, so the question runs up to the first request at once.
-      if (ids.size === 0) return begin(question, budget, []);
+      if (ids.size === 0) return begin(question, budget, []).hooks;
       return (async () => {
         const docs: StoredDocument[] = [];
         for (const id of ids) {
           const doc = await options.store.get(id);
-          if (doc) docs.push(doc);
+          if (!doc) continue;
+          const current = withTableProfiles(doc);
+          // A file an older version stored is profiled again, and stored so, while the store still
+          // has it: its details then match what the question sends. A failed write changes nothing.
+          if (current !== doc) {
+            try {
+              if (await options.store.getMeta(id)) await options.store.put(current);
+            } catch {
+              // The file is used as profiled; the store keeps the older details.
+            }
+          }
+          docs.push(current);
         }
-        return begin(question, budget, docs);
+        const started = begin(question, budget, docs);
+        await started.startSkills();
+        return started.hooks;
       })();
     },
   };

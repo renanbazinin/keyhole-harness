@@ -52,6 +52,7 @@ test("11 stand-ins for old tool rounds", async () => {
       messages: user("Look at everything"),
       extraTools: [bigTool],
       budget: { contextTokens: 32_768 },
+      skills: false,
     },
     wide,
   );

@@ -7,6 +7,7 @@ import type {
   ModelErrorKind,
   ModelUsage,
   Plugin,
+  ToolCall,
   ToolStepRecord,
   ToolTurn,
 } from "../core/types.js";
@@ -48,16 +49,38 @@ export type CsvColumnProfile = {
   name: string;
   type: "number" | "date" | "boolean" | "string" | "empty";
   nonEmpty: number;
+  /** Distinct non-empty values, told apart as aggregate_table does (valueKey): exact up to 2,000. */
   distinctEstimate: number;
   min?: string | number;
   max?: string | number;
+  /** The first 3 distinct cells; one over 40 characters is cut, and ends in "…". */
   samples: string[];
+  /** true: more than 2,000 distinct values, and distinctEstimate stops at 2,000. */
+  distinctCapped?: boolean;
+  /** Every distinct value, written as its first cell, in file order: only when there are at most 50
+   *  of them in at most 2,000 characters. */
+  values?: string[];
 };
 
 export type CsvProfile = {
   separator: string;
   rowCount: number;
   columnCount: number;
+  columns: CsvColumnProfile[];
+  /** The header's line. A profile stored by an older version has none, and is made again on load. */
+  headerLine?: number;
+};
+
+/** A pipe table in a file that is not a CSV: a Markdown table, or a spreadsheet laid out as one. */
+export type TableProfile = {
+  /** Its number, as aggregate_table's `table` counts tables. */
+  table: number;
+  /** The header's line. */
+  line: number;
+  /** The line of its last row. */
+  lastLine: number;
+  /** The rows under the header, as aggregate_table reads them. */
+  rows: number;
   columns: CsvColumnProfile[];
 };
 
@@ -80,6 +103,10 @@ export type DocumentMeta = {
   outline: OutlineEntry[];
   logProfile?: LogProfile;
   csvProfile?: CsvProfile;
+  /** The pipe tables of a file that is not a CSV, each with at least one row: the first 10. */
+  tables?: TableProfile[];
+  /** How many pipe tables with rows the file has, when it has more than the 10 in `tables`. */
+  tableCount?: number;
   /** First lines cached for fast card rendering. */
   previewLines: string[];
   createdAt: string;
@@ -259,6 +286,8 @@ export type HarnessEvent =
   /** The loop stopped thinking (its budget was spent, or it looped) or an answer that looped. */
   | Extract<LoopEvent, { type: "thinking_stopped" | "answer_stopped" }>
   | { type: "citations_verified"; timestamp: number; report: CitationReport }
+  /** A skill was asked for: what its form got, and the call the harness makes as turn 1 when it ran. */
+  | ({ type: "skill_run"; timestamp: number } & SkillRun)
   | { type: "complete"; timestamp: number; result: AskResult }
   | {
       type: "error";
@@ -300,6 +329,9 @@ export type AskOptions = {
   plugins?: Plugin[];
   /** Bypass harness cards/tools and send raw truncated document text for side-by-side comparison. */
   bypassHarness?: boolean;
+  /** The skills the harness runs itself (BUILTIN_SKILLS by default); false: none. A list replaces the
+   *  built-in ones: give `[...BUILTIN_SKILLS, mine]` to add one. */
+  skills?: false | readonly Skill[];
   onText?: (delta: string) => void;
   onThinking?: (delta: string) => void;
   onEvent?: (event: HarnessEvent) => void;
@@ -328,4 +360,61 @@ export type AskResult = {
   finalSentTokens: number;
   savingsPercent: number;
   tokenScale: number;
+  /** The skills asked for in this question, in order. Absent when none was. */
+  skills?: SkillRun[];
+};
+
+// --- Skills ---
+
+/** A list a skill's form takes its choices from: the tables' columns, the values of the columns that
+ *  list all of theirs, or those columns, to group by. */
+export type SkillSource = "table-columns" | "table-values" | "table-groups";
+
+/** A field of a skill's form: a fixed list of words, or a list the harness makes from the files. */
+export type SkillField = { name: string; choices: string[] } | { name: string; source: SkillSource };
+
+/** A step of a skill: a form the model fills in, or a tool the harness calls with its answers. */
+export type SkillStep = { kind: "ask"; fields: SkillField[] } | { kind: "tool"; tool: "aggregate_table" };
+
+/** A skill, as parseSkill reads it from Markdown with a frontmatter. */
+export type Skill = {
+  name: string;
+  description: string;
+  /** The files it is for: "table", a question with a file that is a table. */
+  appliesTo: "table";
+  steps: SkillStep[];
+  /** The Markdown after the frontmatter. It goes into the system text of a question the skill ran for. */
+  body: string;
+};
+
+/** An answer of a skill's form that the harness refused. */
+export type SkillMiss = {
+  /** The ask it came from: 1, or 2 for the second. */
+  ask: number;
+  field: string;
+  /** The answer as written; "" when the reply had none. */
+  value: string;
+  reason: string;
+  /** What the second ask offered instead, the closest first. */
+  choices?: string[];
+};
+
+/** What happened when a skill was asked for. */
+export type SkillRun = {
+  skill: string;
+  /** The answers read, as written: a field's line, or its lines for a list field. After a second
+   *  ask, its reply's answers over the first reply's. */
+  picks: Record<string, string | string[]>;
+  /** The form requests sent: 0 when the form did not fit the window ("too long"). */
+  asks: 0 | 1 | 2;
+  /** "ran": the harness makes `call` as turn 1. "none": the model answered that no operation fits.
+   *  "skipped": the form was given up (see `reason`), and the question runs without the skill. */
+  outcome: "ran" | "none" | "skipped";
+  misses: SkillMiss[];
+  /** The call the harness makes, when it ran. */
+  call?: ToolCall;
+  /** Why it was skipped: "unreadable", "cut off", "missed twice", "too long" or "error". */
+  reason?: string;
+  /** The error's message, for reason "error". */
+  error?: string;
 };

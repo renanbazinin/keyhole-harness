@@ -18,6 +18,10 @@
 --- Large file: handbook.md (document_id: md) ---
 markdown · 21 KB · 247 lines · ~5,729 tokens
 NOT in context. Use tools to search, read lines, or analyze whole.
+Table 1 (lines 15-19, 3 rows, 3 cols):
+  team (string, 2 distinct)
+  tickets (number [3..12])
+  hours (number [9..30])
 Outline (12/21):
   L1 Operations handbook
   L3   Section 1: procedure 1

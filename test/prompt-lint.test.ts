@@ -65,7 +65,7 @@ type RuleName = (typeof RULES)[number]["name"];
 type Known = { rule: RuleName; text: string; source: string; step: string };
 
 /** Where the log cards' masked lines come from. Their text is the lint's own log (test/helpers/prompt-texts.ts). */
-const LOG_CARD = "src/files/analyze.ts:205-209, put on the card by src/files/plan.ts:139";
+const LOG_CARD = "src/files/analyze.ts:205-209, put on the card by src/files/plan.ts:241";
 const NO_STEP = "none (no step plans it yet)";
 
 const KNOWN: readonly Known[] = [
@@ -86,7 +86,7 @@ const KNOWN: readonly Known[] = [
     source: "src/files/ask.ts:19",
     step: "step 4",
   },
-  { rule: "sample-citation", text: "Cite evidence as (filename L123) or (filename L10-L20)", source: "src/files/plan.ts:217", step: "step 4" },
+  { rule: "sample-citation", text: "Cite evidence as (filename L123) or (filename L10-L20)", source: "src/files/plan.ts:316", step: "step 4" },
   {
     rule: "line-placeholder",
     text: "Write your final grounded answer now with (filename Lnnn) citations.",
@@ -209,9 +209,20 @@ const ALLOWED = [
 /** Places the matrix must reach (see test/helpers/prompt-texts.ts). */
 const REACHED = [
   ...["en", "he", "ar", "ru", "fr"].map((language) => `askWithHarness › no files (${language}) › request 1 › system`),
-  ...["small CSV, inline", "large CSV, card", "large log with errors, card", "Markdown file, card", "plain text file, inline"].map(
+  ...["large log with errors, card", "Markdown file, card", "plain text file, inline"].map(
     (file) => `askWithHarness › ${file} (he) › request 1 › message 1 (user) part 1`,
   ),
+  // A table file: the table skill's form first, then the loop's first request.
+  ...["small CSV, inline", "large CSV, card"].flatMap((file) => [
+    `askWithHarness › ${file} (he) › request 1 (form) › message 1 (user)`,
+    `askWithHarness › ${file} (he) › request 2 › message 1 (user) part 1`,
+  ]),
+  "askWithHarness › table skill: filled › request 1 (form) › system",
+  "askWithHarness › table skill: filled › request 2 › system",
+  "askWithHarness › table skill: asked again › request 2 (form) › message 3 (user)",
+  "askWithHarness › table skill: other refusals › request 2 (form) › message 3 (user)",
+  "askWithHarness › table skill: a follow-up about several tables › request 1 (form) › message 1 (user)",
+  "skill table-number › body",
   "askWithHarness › large log, raw text (bypassHarness) › request 1 › message 1 (user) part 1",
   "askWithHarness › whole-file read: items › generateText 1 › prompt",
   "askWithHarness › whole-file read: Markdown under headings › generateText 2 › prompt",
@@ -283,6 +294,13 @@ describe("prompt lint", () => {
     // A whole-file read sends three system texts: for the notes on each part, for merging them, and for the answer.
     const system = /^askWithHarness › whole-file read: notes, merged › generateText \d+ › system$/;
     expect(texts.filter(({ where }) => where.some((place) => system.test(place)))).toHaveLength(3);
+  });
+
+  // A small model copies a <placeholder> or a {…} of a format: a form and a skill's body have none at all.
+  it("finds no angle bracket and no brace in a form or a skill's body", () => {
+    const formTexts = texts.filter(({ where }) => where.some((place) => place.includes(" (form) › ") || place.startsWith("skill ")));
+    expect(formTexts.length).toBeGreaterThanOrEqual(10);
+    expect(formTexts.filter(({ text }) => /[<>{}]/.test(text)).map(({ text }) => text)).toEqual([]);
   });
 
   it("finds no violation that is not in KNOWN", () => {

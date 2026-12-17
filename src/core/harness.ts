@@ -30,6 +30,7 @@ import type {
   ToolAnswer,
   ToolCall,
   ToolDefinition,
+  ModelPart,
   ToolResult,
   ToolStepRecord,
   ToolTurn,
@@ -153,6 +154,25 @@ export function startingTokenScale(given: number | undefined, model: ModelAdapte
 }
 
 /**
+ * The room the loop keeps free for the answer: a request that fills the window leaves the model
+ * nothing to write with, and its answer is cut off. An eighth of the window, at least 512 tokens
+ * (about 380 words) and at most 2,048, but never more than a quarter of it: in 4,096 tokens, 512.
+ */
+export function answerRoomFor(contextTokens: number): number {
+  return Math.min(Math.floor(contextTokens / 4), 2_048, Math.max(512, Math.floor(contextTokens / 8)));
+}
+
+/**
+ * The largest request the loop sends in a window of `contextTokens`, in scaled tokens: the rest of
+ * the window after the answer's room, less the room for the estimate being under the request's count
+ * (ESTIMATE_ERROR_SHARE of it), so that an estimate that far under still leaves the answer its room.
+ * In 4,096 tokens, 3,318.
+ */
+export function requestTokensFor(contextTokens: number): number {
+  return Math.floor((contextTokens - answerRoomFor(contextTokens)) / (1 + ESTIMATE_ERROR_SHARE));
+}
+
+/**
  * The scale after a reply that counted its request: 70% the scale, 30% the reply's count over the
  * estimate before the scale. A count far from the estimate (under half, over two and a half times) is
  * left out: it is likely not a count of the whole request, or not of its text. An adapter whose
@@ -181,6 +201,18 @@ function shrinkActiveRoundResults(
     return changed ? { role: "tools", calls: msg.calls, answers: newAnswers } : msg;
   });
   return { messages: out, changed };
+}
+
+/** A message as the plugins see it (QuestionContext.messages): a frozen copy, so that a plugin can
+ *  change neither the caller's messages nor the request the loop makes of them. */
+function frozenMessage(message: ChatMessage): ChatMessage {
+  if (message.role === "tools") {
+    return Object.freeze({ ...message, calls: Object.freeze(message.calls.map((call) => Object.freeze({ ...call }))) as ToolTurn["calls"] });
+  }
+  if ("parts" in message) {
+    return Object.freeze({ ...message, parts: Object.freeze(message.parts.map((part) => Object.freeze({ ...part }))) as ModelPart[] });
+  }
+  return Object.freeze({ ...message });
 }
 
 /** The window: the configured number (default 8,192), lowered by the model's own limit. */
@@ -237,14 +269,9 @@ export function createHarness(config: HarnessConfig): Harness {
       const thinkingShare = thinkingShareOf(config);
       // What the estimates are multiplied by, learned from the replies' counts of their requests.
       let tokenScale = startingTokenScale(config.tokenScale, model);
-      // Room kept free for the answer: a request that fills the window leaves the model nothing to
-      // write with, and its answer is cut off. An eighth of the window, at least 512 tokens (about 380
-      // words) and at most 2,048, but never more than a quarter of it: in 4,096 tokens, 512.
-      const answerRoom = Math.min(Math.floor(contextTokens / 4), 2_048, Math.max(512, Math.floor(contextTokens / 8)));
-      // The largest request the pre-send guard lets through: the rest of the window, less the room for
-      // the estimate being under the request's count (ESTIMATE_ERROR_SHARE of it), so that an
-      // estimate that far under still leaves the answer its room. In 4,096 tokens, 3,318.
-      const requestTokens = Math.floor((contextTokens - answerRoom) / (1 + ESTIMATE_ERROR_SHARE));
+      // Room kept free for the answer, and the largest request the pre-send guard lets through.
+      const answerRoom = answerRoomFor(contextTokens);
+      const requestTokens = requestTokensFor(contextTokens);
 
       // What the model may write in a request: the rest of the window, less a margin for the error of
       // the estimate. At least 64 tokens, and never more than the model's own output limit.
@@ -284,11 +311,16 @@ export function createHarness(config: HarnessConfig): Harness {
           ? lastUserMsg.parts.map((p) => p.text).join("\n")
           : lastUserMsg.text;
 
+      const maxTurns = Math.max(1, Math.trunc(config.maxTurns ?? DEFAULT_MAX_TURNS));
+
       // The plugins start the question. Only a promise is awaited.
       const context: QuestionContext = {
         model,
         contextTokens,
         userText: latestUserText,
+        messages: Object.freeze(question.messages.map(frozenMessage)),
+        maxTurns,
+        tokenScale,
         signal,
         emit,
         addUsage: (u) => {
@@ -356,7 +388,6 @@ export function createHarness(config: HarnessConfig): Harness {
       for (const tool of tools) toolsByName.set(tool.declaration.name, tool);
       const sources = hooks.find((h) => h.sources)?.sources;
 
-      const maxTurns = Math.max(1, Math.trunc(config.maxTurns ?? DEFAULT_MAX_TURNS));
       const callsPerTurn = Math.max(1, Math.trunc(config.callsPerTurn ?? DEFAULT_CALLS_PER_TURN));
       let keepFullRounds = Math.max(0, Math.trunc(config.keepFullRounds ?? DEFAULT_KEEP_FULL_ROUNDS));
 
@@ -799,10 +830,10 @@ export function createHarness(config: HarnessConfig): Harness {
             workingMessages.push({ role: "user", parts: [{ text: notes.finalAnswer }] });
           }
 
-          let { reply } =
-            turn === 1 && phase === "tools" && firstCalls.length > 0
-              ? { reply: { text: "", calls: firstCalls } as ModelReply }
-              : await sendWithRecovery(turn, phase, workingMessages);
+          const madeFirstCalls = turn === 1 && phase === "tools" && firstCalls.length > 0;
+          let { reply } = madeFirstCalls
+            ? { reply: { text: "", calls: firstCalls } as ModelReply }
+            : await sendWithRecovery(turn, phase, workingMessages);
           let parsed = parseToolCallsFromText(reply.text, reply.calls);
 
           // Empty or malformed turn 1-retry nudge
@@ -854,9 +885,9 @@ export function createHarness(config: HarnessConfig): Harness {
             break;
           }
 
-          // Execute tool calls
-          const callsToRun = parsed.calls.slice(0, callsPerTurn);
-          const overflowCalls = parsed.calls.slice(callsPerTurn);
+          // Execute tool calls. The plugins' first calls all run: callsPerTurn holds the model's replies.
+          const callsToRun = madeFirstCalls ? parsed.calls : parsed.calls.slice(0, callsPerTurn);
+          const overflowCalls = madeFirstCalls ? [] : parsed.calls.slice(callsPerTurn);
           const roundAnswers: ToolAnswer[] = [];
           const turnCallsLog: ToolTurn["calls"] = [];
 

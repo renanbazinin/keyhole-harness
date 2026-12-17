@@ -44,7 +44,7 @@ test("05 a card and the document tools", async () => {
         return { text: "Done." };
       },
     ],
-    { store: await storeWith("log", "sales"), documentIds: ["log", "sales"], messages: user("Look"), extraTools: [echo] },
+    { store: await storeWith("log", "sales"), documentIds: ["log", "sales"], messages: user("Look"), extraTools: [echo], skills: false },
   );
   expect(sent[1]).toBe(sent[0]);
   expect(sent[0]).toHaveLength(5);
@@ -130,7 +130,7 @@ test("07 repeated calls get pointers", async () => {
       },
       { text: "Done (app.log L5)." },
     ],
-    { store: await storeWith("log", "csv"), documentIds: ["log", "csv"], messages: user("Look around") },
+    { store: await storeWith("log", "csv"), documentIds: ["log", "csv"], messages: user("Look around"), skills: false },
   );
   await g.end();
 });
@@ -183,7 +183,7 @@ test("22 table errors and odd arguments", async () => {
       },
       { text: "Done (orders.csv row 2)." },
     ],
-    { store: await storeWith("log", "csv"), documentIds: ["log", "csv"], messages: user("Totals?") },
+    { store: await storeWith("log", "csv"), documentIds: ["log", "csv"], messages: user("Totals?"), skills: false },
   );
   await g.end();
 });
@@ -266,7 +266,7 @@ test("24 tools that run undeclared, tools with one name, and results of extra to
       },
       { text: "North appears twice (sales.csv L2)." },
     ],
-    { store: await storeWith("sales"), documentIds: ["sales"], messages: user("What is in the table?") },
+    { store: await storeWith("sales"), documentIds: ["sales"], messages: user("What is in the table?"), skills: false },
   );
   await g.ask(
     "no file and one extra tool: the document tools answer that no files are attached",

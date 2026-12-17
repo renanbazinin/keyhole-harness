@@ -82,9 +82,9 @@ training. A provider gets `news: true` for a news search and may use a mode for 
 
 `fakeModel` from `keyhole-harness/testing` is a fake model made from behavior switches: whether it
 calls tools, how it writes a call, how it thinks, where its numbers come from, which language it
-answers in, whether it copies the prompt, and whether its answer is cut off. `fakeBehaviors` names
-the sets that reproduce the failures of small models in the live test chats. A plan says what a
-careful model would call and answer for one question:
+answers in, whether it copies the prompt, whether its answer is cut off, and how it fills in a
+skill's form. `fakeBehaviors` names the sets that reproduce the failures of small models in the live
+test chats. A plan says what a careful model would call, pick on a form and answer for one question:
 
 ```ts
 import { fakeBehaviors, fakeModel } from "keyhole-harness/testing";

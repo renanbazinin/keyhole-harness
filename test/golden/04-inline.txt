@@ -15,7 +15,7 @@
 @81fe4d45 = {checked:3,supported:2,unchecked:0,unsupported:[{document:"notes.txt",line:40}],citations:[{document:"notes.txt",documentId:"notes",from:2,to:2,form:"line",status:"supported"},{document:"notes.txt",documentId:"notes",from:3,to:3,form:"line",status:"supported"},{document:"notes.txt",documentId:"notes",from:40,to:40,form:"line",status:"unsupported"}]}
 @6cff669a = {notes:{documentId:"notes",name:"notes.txt",totalLines:6,placement:"inline",matchedLines:[],readLines:[[1,6]],citedLines:[[2,3]]}}
 @28ae275f = {contextTokens:8192,maxRequestBytes:2000000,inlineTokens:5000,reservedTokens:2048,mapChunkTokens:3500,maxMapChunks:20,toolResultCharacters:3200}
-@6c84da53 = {inline:[{id:"sales",name:"sales.csv",mimeType:"text/csv",format:"csv",bytes:46,textBytes:46,jsonBytes:52,characters:46,lines:5,estimatedTokens:22,wrappedLines:0,outline:[],csvProfile:{separator:",",rowCount:4,columnCount:2,columns:[{name:"region",type:"string",nonEmpty:4,distinctEstimate:3,samples:["north","south","east"]},{name:"amount",type:"number",nonEmpty:4,distinctEstimate:4,samples:["10","20","5"],min:5,max:20}]},previewLines:["region,amount","north,10","south,20","north,5","east,7"],createdAt:"2026-01-01T00:00:00.000Z"}],searchable:[],inlineTokens:35,inlineBytes:77,totalDocumentTokens:22,inlineThreshold:5000,cards:{sales:$1226ad3c},decisions:[{documentId:"sales",name:"sales.csv",format:"csv",lines:5,estimatedTokens:22,placement:"inline",reason:"<= 5,000 tok threshold (22 tok)"}]}
+@8c7bc7c7 = {inline:[{id:"sales",name:"sales.csv",mimeType:"text/csv",format:"csv",bytes:46,textBytes:46,jsonBytes:52,characters:46,lines:5,estimatedTokens:22,wrappedLines:0,outline:[],csvProfile:{separator:",",rowCount:4,columnCount:2,columns:[{name:"region",type:"string",nonEmpty:4,distinctEstimate:3,samples:["north","south","east"],values:["north","south","east"]},{name:"amount",type:"number",nonEmpty:4,distinctEstimate:4,samples:["10","20","5"],min:5,max:20,values:["10","20","5","7"]}],headerLine:1},previewLines:["region,amount","north,10","south,20","north,5","east,7"],createdAt:"2026-01-01T00:00:00.000Z"}],searchable:[],inlineTokens:35,inlineBytes:77,totalDocumentTokens:22,inlineThreshold:5000,cards:{sales:$1226ad3c},decisions:[{documentId:"sales",name:"sales.csv",format:"csv",lines:5,estimatedTokens:22,placement:"inline",reason:"<= 5,000 tok threshold (22 tok)"}]}
 @089c6a90 = {sales:{documentId:"sales",name:"sales.csv",totalLines:5,placement:"inline",matchedLines:[],readLines:[[1,5]],citedLines:[]}}
 @cf3cfbcc = {turn:1,contextTokens:8192,systemTokens:179,inlineDocsTokens:96,docCardsTokens:0,historyTokens:14,activeToolsTokens:0,standInsTokens:0,totalSentTokens:549,freeTokens:7643,rawDocumentsTokens:22,savingsPercent:0,tokenScale:1,toolListTokens:260,outputTokens:7479}
 @186569c5 = {role:"user",parts:[{text:$1226ad3c},{text:"Total per region?"}]}
@@ -26,13 +26,13 @@
 @3cdc0d4e = {id:"a1",name:"aggregate_table",args:{document_id:"sales",metrics:["sum:amount"],group_by:["region"]},source:"native"}
 @c952e887 = {checked:2,supported:2,unchecked:0,unsupported:[],citations:[{document:"sales.csv",documentId:"sales",from:2,to:2,form:"line",status:"supported"},{document:"sales.csv",documentId:"sales",from:3,to:3,form:"row",status:"supported"}]}
 @09977363 = {sales:{documentId:"sales",name:"sales.csv",totalLines:5,placement:"inline",matchedLines:[],readLines:[[1,5]],citedLines:[[2,3]]}}
-@d34f2b55 = {inline:[{id:"memo",name:"memo.md",mimeType:"text/markdown",format:"markdown",bytes:82,textBytes:82,jsonBytes:90,characters:82,lines:7,estimatedTokens:37,wrappedLines:0,outline:[{line:1,level:1,title:"Memo",kind:"heading"}],previewLines:["# Memo","","| team | tickets |","| --- | --- |","| alpha | 12 |","| beta | 7 |","| alpha | 3 |"],createdAt:"2026-01-01T00:00:00.000Z"}],searchable:[],inlineTokens:56,inlineBytes:125,totalDocumentTokens:37,inlineThreshold:5000,cards:{memo:$3c95a445},decisions:[{documentId:"memo",name:"memo.md",format:"markdown",lines:7,estimatedTokens:37,placement:"inline",reason:"<= 5,000 tok threshold (37 tok)"}]}
+@635ca381 = {inline:[{id:"memo",name:"memo.md",mimeType:"text/markdown",format:"markdown",bytes:82,textBytes:82,jsonBytes:90,characters:82,lines:7,estimatedTokens:37,wrappedLines:0,outline:[{line:1,level:1,title:"Memo",kind:"heading"}],tables:[{table:1,line:3,lastLine:7,rows:3,columns:[{name:"team",type:"string",nonEmpty:3,distinctEstimate:2,samples:["alpha","beta"],values:["alpha","beta"]},{name:"tickets",type:"number",nonEmpty:3,distinctEstimate:3,samples:["12","7","3"],min:3,max:12,values:["12","7","3"]}]}],previewLines:["# Memo","","| team | tickets |","| --- | --- |","| alpha | 12 |","| beta | 7 |","| alpha | 3 |"],createdAt:"2026-01-01T00:00:00.000Z"}],searchable:[],inlineTokens:56,inlineBytes:125,totalDocumentTokens:37,inlineThreshold:5000,cards:{memo:$1b76a32d},decisions:[{documentId:"memo",name:"memo.md",format:"markdown",lines:7,estimatedTokens:37,placement:"inline",reason:"<= 5,000 tok threshold (37 tok)"}]}
 @b3172287 = {memo:{documentId:"memo",name:"memo.md",totalLines:7,placement:"inline",matchedLines:[],readLines:[[1,7]],citedLines:[]}}
-@8f2b6e8c = {turn:1,contextTokens:8192,systemTokens:179,inlineDocsTokens:107,docCardsTokens:0,historyTokens:15,activeToolsTokens:0,standInsTokens:0,totalSentTokens:561,freeTokens:7631,rawDocumentsTokens:37,savingsPercent:0,tokenScale:1,toolListTokens:260,outputTokens:7467}
-@358224ce = {role:"user",parts:[{text:$3c95a445},{text:"Tickets per team?"}]}
+@3c08405a = {turn:1,contextTokens:8192,systemTokens:179,inlineDocsTokens:113,docCardsTokens:0,historyTokens:15,activeToolsTokens:0,standInsTokens:0,totalSentTokens:567,freeTokens:7625,rawDocumentsTokens:37,savingsPercent:0,tokenScale:1,toolListTokens:260,outputTokens:7461}
+@498ddac6 = {role:"user",parts:[{text:$1b76a32d},{text:"Tickets per team?"}]}
 @d2021f16 = {id:"m1",turn:1,name:"aggregate_table",args:{document_id:"memo",metrics:["sum:tickets"],group_by:["team"]},describe:"Aggregate memo.md",summary:"3 rows, 2 groups",startedAt:1750000000007,durationMs:1,resultChars:294,resultTokens:89,result:@17f8abb3}
 @17f8abb3 = {document:"memo.md",table:"Table 1",columns:["team","tickets"],header_line:3,rows_read:3,rows_matched:3,total_groups:2,groups:[{key:{team:"alpha"},count:2,values:{"sum:tickets":15},lines:[5,7]},{key:{team:"beta"},count:1,values:{"sum:tickets":7},lines:[6]}]}
-@15779a67 = {turn:2,contextTokens:8192,systemTokens:179,inlineDocsTokens:107,docCardsTokens:0,historyTokens:15,activeToolsTokens:128,standInsTokens:0,totalSentTokens:689,freeTokens:7503,rawDocumentsTokens:37,savingsPercent:0,tokenScale:1,toolListTokens:260,outputTokens:7339}
+@1e21f7e5 = {turn:2,contextTokens:8192,systemTokens:179,inlineDocsTokens:113,docCardsTokens:0,historyTokens:15,activeToolsTokens:128,standInsTokens:0,totalSentTokens:695,freeTokens:7497,rawDocumentsTokens:37,savingsPercent:0,tokenScale:1,toolListTokens:260,outputTokens:7333}
 @956a19fe = {id:"m1",name:"aggregate_table",args:{document_id:"memo",metrics:["sum:tickets"],group_by:["team"]},source:"native"}
 @c6fa1862 = {checked:1,supported:1,unchecked:0,unsupported:[],citations:[{document:"memo.md",documentId:"memo",from:5,to:5,form:"line",status:"supported"}]}
 @ecec58e1 = {memo:{documentId:"memo",name:"memo.md",totalLines:7,placement:"inline",matchedLines:[],readLines:[[1,7]],citedLines:[[5,5]]}}
@@ -72,24 +72,24 @@ counts: 1 requests, 8 events, 0 scripted replies left
 
 == a csv file: aggregate_table is offered
 store.get "sales"
-e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@6c84da53,bypassHarness:false}
-e2 before=691ad116 {type:"coverage_update",timestamp:1750000000002,coverage:@089c6a90}
-e3 before=6192868a {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
-e4 before=31f46446 {type:"token_budget",timestamp:1750000000004,snapshot:@cf3cfbcc}
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@8c7bc7c7,bypassHarness:false}
+e2 before=abcc5310 {type:"coverage_update",timestamp:1750000000002,coverage:@089c6a90}
+e3 before=8a961420 {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
+e4 before=8fedaa84 {type:"token_budget",timestamp:1750000000004,snapshot:@cf3cfbcc}
 send 1 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$c960df78,messages:[@186569c5],tools:@74b38d0a,toolChoice:"auto",maxOutputTokens:7479}
-e5 before=93b38763 {type:"tool_call_start",timestamp:1750000000006,turn:1,callId:"a1",name:"aggregate_table",args:{document_id:"sales",metrics:["sum:amount"],group_by:["region"]},describe:"Aggregate sales.csv"}
+e5 before=0af3e981 {type:"tool_call_start",timestamp:1750000000006,turn:1,callId:"a1",name:"aggregate_table",args:{document_id:"sales",metrics:["sum:amount"],group_by:["region"]},describe:"Aggregate sales.csv"}
 store.get "sales"
-e6 before=0a5e4a0d {type:"tool_call_end",timestamp:1750000000008,step:@bec2065c}
-e7 before=0cbb15a2 {type:"coverage_update",timestamp:1750000000009,coverage:@089c6a90}
-e8 before=03150ba3 {type:"turn_start",timestamp:1750000000010,turn:2,maxTurns:8,phase:"tools"}
-e9 before=b3121a02 {type:"token_budget",timestamp:1750000000011,snapshot:@272fc7b4}
+e6 before=38209e23 {type:"tool_call_end",timestamp:1750000000008,step:@bec2065c}
+e7 before=ff2153ac {type:"coverage_update",timestamp:1750000000009,coverage:@089c6a90}
+e8 before=b8a5fb35 {type:"turn_start",timestamp:1750000000010,turn:2,maxTurns:8,phase:"tools"}
+e9 before=92da33cc {type:"token_budget",timestamp:1750000000011,snapshot:@272fc7b4}
 send 2 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$c960df78,messages:[@186569c5,{role:"tools",calls:[@3cdc0d4e],answers:[{call:@3cdc0d4e,result:@892c58ab}]}],tools:@74b38d0a,toolChoice:"auto",maxOutputTokens:7328}
 onText "North total is 15 (sales.csv L2), see row 3."
-e10 before=67f5b6d5 {type:"text_delta",timestamp:1750000000014,turn:2,delta:"North total is 15 (sales.csv L2), see row 3."}
-e11 before=36d0de00 changed=e2,e7 {type:"citations_verified",timestamp:1750000000015,report:@c952e887}
-e12 before=8e3f7e72 {type:"coverage_update",timestamp:1750000000016,coverage:@09977363}
-e13 before=3d2a91d2 {type:"complete",timestamp:1750000000017,result:<result>}
-returned (the result of e13) {text:"North total is 15 (sales.csv L2), see row 3.",answered:true,bypassed:false,plan:@6c84da53,budget:@28ae275f,turns:2,finishReason:undefined,usage:{requests:2,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[{tool:"inline",documentId:"sales",document:"sales.csv",lines:[[1,5]],whole:true},{tool:"aggregate_table",documentId:"sales",document:"sales.csv",callId:"a1",lines:[[1,5]]}],citations:@c952e887,coverage:@09977363,toolTurns:[{role:"tools",calls:[{id:"a1",name:"aggregate_table",args:{document_id:"sales",metrics:["sum:amount"],group_by:["region"]},source:"native",result:@892c58ab}]}],steps:[@bec2065c],budgetSnapshots:[@cf3cfbcc,@272fc7b4],events:<e1..e13>,rawDocumentsTokens:22,finalSentTokens:700,savingsPercent:0,tokenScale:1}
+e10 before=c289b39f {type:"text_delta",timestamp:1750000000014,turn:2,delta:"North total is 15 (sales.csv L2), see row 3."}
+e11 before=80ffff2a changed=e2,e7 {type:"citations_verified",timestamp:1750000000015,report:@c952e887}
+e12 before=b9015830 {type:"coverage_update",timestamp:1750000000016,coverage:@09977363}
+e13 before=4ef54244 {type:"complete",timestamp:1750000000017,result:<result>}
+returned (the result of e13) {text:"North total is 15 (sales.csv L2), see row 3.",answered:true,bypassed:false,plan:@8c7bc7c7,budget:@28ae275f,turns:2,finishReason:undefined,usage:{requests:2,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[{tool:"inline",documentId:"sales",document:"sales.csv",lines:[[1,5]],whole:true},{tool:"aggregate_table",documentId:"sales",document:"sales.csv",callId:"a1",lines:[[1,5]]}],citations:@c952e887,coverage:@09977363,toolTurns:[{role:"tools",calls:[{id:"a1",name:"aggregate_table",args:{document_id:"sales",metrics:["sum:amount"],group_by:["region"]},source:"native",result:@892c58ab}]}],steps:[@bec2065c],budgetSnapshots:[@cf3cfbcc,@272fc7b4],events:<e1..e13>,rawDocumentsTokens:22,finalSentTokens:700,savingsPercent:0,tokenScale:1}
 e2 at the end {type:"coverage_update",timestamp:1750000000002,coverage:@09977363}
 e7 at the end {type:"coverage_update",timestamp:1750000000009,coverage:@09977363}
 same: result e13.result
@@ -103,26 +103,26 @@ same: e9.snapshot result.budgetSnapshots[1]
 same: e11.report result.citations
 counts: 2 requests, 13 events, 0 scripted replies left
 
-== a small Markdown file: aggregate_table is offered, though its block shows no document_id
+== a small Markdown file with a table: aggregate_table is offered, and its block shows its document_id
 store.get "memo"
-e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@d34f2b55,bypassHarness:false}
-e2 before=3f10e77c {type:"coverage_update",timestamp:1750000000002,coverage:@b3172287}
-e3 before=3657e0a9 {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
-e4 before=f3a6d181 {type:"token_budget",timestamp:1750000000004,snapshot:@8f2b6e8c}
-send 1 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$c960df78,messages:[@358224ce],tools:@74b38d0a,toolChoice:"auto",maxOutputTokens:7467}
-e5 before=963fc07a {type:"tool_call_start",timestamp:1750000000006,turn:1,callId:"m1",name:"aggregate_table",args:{document_id:"memo",metrics:["sum:tickets"],group_by:["team"]},describe:"Aggregate memo.md"}
+e1 before=811c9dc5 {type:"plan",timestamp:1750000000001,plan:@635ca381,bypassHarness:false}
+e2 before=f953e752 {type:"coverage_update",timestamp:1750000000002,coverage:@b3172287}
+e3 before=b87542fb {type:"turn_start",timestamp:1750000000003,turn:1,maxTurns:8,phase:"tools"}
+e4 before=1fbdc103 {type:"token_budget",timestamp:1750000000004,snapshot:@3c08405a}
+send 1 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$c960df78,messages:[@498ddac6],tools:@74b38d0a,toolChoice:"auto",maxOutputTokens:7461}
+e5 before=7b2a7076 {type:"tool_call_start",timestamp:1750000000006,turn:1,callId:"m1",name:"aggregate_table",args:{document_id:"memo",metrics:["sum:tickets"],group_by:["team"]},describe:"Aggregate memo.md"}
 store.get "memo"
-e6 before=bbd9576f {type:"tool_call_end",timestamp:1750000000008,step:@d2021f16}
-e7 before=07eb2c84 {type:"coverage_update",timestamp:1750000000009,coverage:@b3172287}
-e8 before=230ffe44 {type:"turn_start",timestamp:1750000000010,turn:2,maxTurns:8,phase:"tools"}
-e9 before=582a645d {type:"token_budget",timestamp:1750000000011,snapshot:@15779a67}
-send 2 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$c960df78,messages:[@358224ce,{role:"tools",calls:[@956a19fe],answers:[{call:@956a19fe,result:@17f8abb3}]}],tools:@74b38d0a,toolChoice:"auto",maxOutputTokens:7339}
+e6 before=816e7313 {type:"tool_call_end",timestamp:1750000000008,step:@d2021f16}
+e7 before=4309c0d0 {type:"coverage_update",timestamp:1750000000009,coverage:@b3172287}
+e8 before=4305d5f8 {type:"turn_start",timestamp:1750000000010,turn:2,maxTurns:8,phase:"tools"}
+e9 before=0d216171 {type:"token_budget",timestamp:1750000000011,snapshot:@1e21f7e5}
+send 2 keys=system,messages,tools,toolChoice,maxOutputTokens hooks=signal:object,onThinking:function,onText:function,onTextRetract:function this=model {system:$c960df78,messages:[@498ddac6,{role:"tools",calls:[@956a19fe],answers:[{call:@956a19fe,result:@17f8abb3}]}],tools:@74b38d0a,toolChoice:"auto",maxOutputTokens:7333}
 onText "Alpha has 15 tickets (memo.md L5)."
-e10 before=6d1e8709 {type:"text_delta",timestamp:1750000000014,turn:2,delta:"Alpha has 15 tickets (memo.md L5)."}
-e11 before=49989f96 changed=e2,e7 {type:"citations_verified",timestamp:1750000000015,report:@c6fa1862}
-e12 before=954a3d77 {type:"coverage_update",timestamp:1750000000016,coverage:@ecec58e1}
-e13 before=31e8dc63 {type:"complete",timestamp:1750000000017,result:<result>}
-returned (the result of e13) {text:"Alpha has 15 tickets (memo.md L5).",answered:true,bypassed:false,plan:@d34f2b55,budget:@28ae275f,turns:2,finishReason:undefined,usage:{requests:2,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[{tool:"inline",documentId:"memo",document:"memo.md",lines:[[1,7]],whole:true},{tool:"aggregate_table",documentId:"memo",document:"memo.md",callId:"m1",lines:[[3,3],[5,7]]}],citations:@c6fa1862,coverage:@ecec58e1,toolTurns:[{role:"tools",calls:[{id:"m1",name:"aggregate_table",args:{document_id:"memo",metrics:["sum:tickets"],group_by:["team"]},source:"native",result:@17f8abb3}]}],steps:[@d2021f16],budgetSnapshots:[@8f2b6e8c,@15779a67],events:<e1..e13>,rawDocumentsTokens:37,finalSentTokens:689,savingsPercent:0,tokenScale:1}
+e10 before=b6670df7 {type:"text_delta",timestamp:1750000000014,turn:2,delta:"Alpha has 15 tickets (memo.md L5)."}
+e11 before=7ac77444 changed=e2,e7 {type:"citations_verified",timestamp:1750000000015,report:@c6fa1862}
+e12 before=22695e61 {type:"coverage_update",timestamp:1750000000016,coverage:@ecec58e1}
+e13 before=417534a9 {type:"complete",timestamp:1750000000017,result:<result>}
+returned (the result of e13) {text:"Alpha has 15 tickets (memo.md L5).",answered:true,bypassed:false,plan:@635ca381,budget:@28ae275f,turns:2,finishReason:undefined,usage:{requests:2,inputTokens:0,cachedInputTokens:0,outputTokens:0,thoughtTokens:0},evidence:[{tool:"inline",documentId:"memo",document:"memo.md",lines:[[1,7]],whole:true},{tool:"aggregate_table",documentId:"memo",document:"memo.md",callId:"m1",lines:[[3,3],[5,7]]}],citations:@c6fa1862,coverage:@ecec58e1,toolTurns:[{role:"tools",calls:[{id:"m1",name:"aggregate_table",args:{document_id:"memo",metrics:["sum:tickets"],group_by:["team"]},source:"native",result:@17f8abb3}]}],steps:[@d2021f16],budgetSnapshots:[@3c08405a,@1e21f7e5],events:<e1..e13>,rawDocumentsTokens:37,finalSentTokens:695,savingsPercent:0,tokenScale:1}
 e2 at the end {type:"coverage_update",timestamp:1750000000002,coverage:@ecec58e1}
 e7 at the end {type:"coverage_update",timestamp:1750000000009,coverage:@ecec58e1}
 same: result e13.result

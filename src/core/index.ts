@@ -1,7 +1,23 @@
 // The core: the loop (createHarness), its plugin contract, and the model, message and tool types.
 // It imports nothing outside src/core and nothing from Node (npm run check:core).
 export * from "./types.js";
-export { createHarness } from "./harness.js";
+export { createHarness, answerRoomFor, requestTokensFor } from "./harness.js";
+export {
+  askForm,
+  formFits,
+  formOutputTokens,
+  formText,
+  readFormReply,
+  FORM_SYSTEM,
+  type Form,
+  type FormAnswers,
+  type FormCheck,
+  type FormField,
+  type FormMiss,
+  type FormQuestion,
+  type FormResult,
+  type FormSkip,
+} from "./forms.js";
 export { detectLanguageDirective } from "./language.js";
 export { estimateTokens, utf8Bytes, jsonBytes, textSizes } from "./tokens.js";
 export {

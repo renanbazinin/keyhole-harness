@@ -266,7 +266,7 @@ test("29 small rules of the tools and the files", async () => {
   await g.ask(
     "two files, a citation that names none: unchecked",
     [{ text: "The launch moved (L2)." }],
-    { store: await storeWith("notes", "sales"), documentIds: ["notes", "sales"], messages: user("Where?") },
+    { store: await storeWith("notes", "sales"), documentIds: ["notes", "sales"], messages: user("Where?"), skills: false },
   );
   await g.end();
 });

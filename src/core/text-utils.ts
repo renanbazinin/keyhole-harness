@@ -1,6 +1,8 @@
 /** Lines longer than this are split so line-based tools return bounded output. */
 export const MAX_LINE_CHARACTERS = 2_000;
-export const MAX_LINE_SPLITS = 4_096;
+/** The most splits wrapLongLines numbers (`continued`); past it, it numbers none. A split comes at
+ *  most once in 1,600 characters, so only a text of over 1.6 billion characters reaches it. */
+export const MAX_LINE_SPLITS = 1_048_576;
 
 // eslint-disable-next-line no-control-regex
 const ANSI_ESCAPE = /\x1b(?:\[[0-?]*[ -/]*[@-~]|\][^\x07\x1b\n]*(?:\x07|\x1b\\)|[ -/]+[0-~]|[0-~])|(?<![\x80-\xff])\x9b[0-?]+[ -/]*[@-~]/g;
